@@ -3,9 +3,17 @@ name: Historia del dia
 # y lo deja para aprobar. El cerebro es Claude con el plan del dueno (CLAUDE_CODE_OAUTH_TOKEN); la voz, Edge TTS (gratis);
 # el render final, aqui mismo sin tarjeta (render=github) o en Kaggle con tarjeta (render=kaggle).
 on:
+  # 4 turnos por dia (hora ARG), cada uno con un repuesto 2 h despues por si GitHub se salta el horario:
+  # A 0:17 espanol (GitHub) · B 6:17 ingles (GitHub) · C 12:17 espanol (Kaggle) · D 18:17 ingles (Kaggle)
   schedule:
-    - cron: '17 3 * * *'    # 0:17 ARG -> espanol, render en GitHub
-    - cron: '17 15 * * *'   # 12:17 ARG -> ingles, render en Kaggle
+    - cron: '17 3 * * *'
+    - cron: '17 5 * * *'
+    - cron: '17 9 * * *'
+    - cron: '17 11 * * *'
+    - cron: '17 15 * * *'
+    - cron: '17 17 * * *'
+    - cron: '17 21 * * *'
+    - cron: '17 23 * * *'
   workflow_dispatch:
     inputs:
       idioma: { description: 'es-MX, es-ES o en', default: 'es-MX' }
@@ -16,7 +24,8 @@ permissions:
   contents: write
   issues: write
 concurrency:
-  group: historia-${{ github.event.inputs.idioma || github.event.schedule }}
+  # el turno y su repuesto van en fila: el repuesto arranca despues y, si el turno ya dejo su historia, no hace nada
+  group: historia-${{ contains(fromJSON('["17 3 * * *","17 5 * * *"]'), github.event.schedule) && 'A' || contains(fromJSON('["17 9 * * *","17 11 * * *"]'), github.event.schedule) && 'B' || contains(fromJSON('["17 15 * * *","17 17 * * *"]'), github.event.schedule) && 'C' || contains(fromJSON('["17 21 * * *","17 23 * * *"]'), github.event.schedule) && 'D' || format('manual-{0}', github.run_id) }}
   cancel-in-progress: false
 jobs:
   historia:
@@ -25,7 +34,6 @@ jobs:
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
       MANOS_LOCAL: '1'
       FOTOS_EN_GPU: '0'
@@ -42,19 +50,29 @@ jobs:
             --idioma "${{ github.event.inputs.idioma }}" --idea "${{ github.event.inputs.idea }}" \
             --nicho "${{ github.event.inputs.nicho }}" --render "${{ github.event.inputs.render }}" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
+      - name: Si este turno ya dejo su historia hoy, no repetir
+        id: ya
+        run: |
+          if [ -n "${{ steps.plan.outputs.turno }}" ] && grep -q "\"turno\": \"${{ steps.plan.outputs.turno }}\", \"dia\": \"$(TZ=America/Argentina/Buenos_Aires date +%F)\"" canal/registro.jsonl 2>/dev/null && grep "\"turno\": \"${{ steps.plan.outputs.turno }}\", \"dia\": \"$(TZ=America/Argentina/Buenos_Aires date +%F)\"" canal/registro.jsonl | grep -q '"ok": true'; then
+            echo "saltar=true" >> "$GITHUB_OUTPUT"; echo "El turno ${{ steps.plan.outputs.turno }} ya hizo su historia hoy"; fi
       - name: Sin permiso de Claude no se empieza
+        if: steps.ya.outputs.saltar != 'true'
         run: |
           if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
             echo "::error::Falta el secreto CLAUDE_CODE_OAUTH_TOKEN (claude setup-token)"; exit 1; fi
       - name: Hacer sitio en el disco (la biblioteca de sonido son 7 GB)
+        if: steps.ya.outputs.saltar != 'true'
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
           df -h /
       - uses: actions/setup-node@v4
+        if: steps.ya.outputs.saltar != 'true'
         with: { node-version: '24' }
       - uses: actions/setup-python@v5
+        if: steps.ya.outputs.saltar != 'true'
         with: { python-version: '3.12' }
       - name: Herramientas
+        if: steps.ya.outputs.saltar != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
@@ -62,13 +80,14 @@ jobs:
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code
           claude --version
       - name: Biblioteca de sonido (cache)
+        if: steps.ya.outputs.saltar != 'true'
         id: cache-sonidos
         uses: actions/cache@v4
         with:
           path: /home/runner/sonidos
           key: sonidos-v1
       - name: Bajar la biblioteca de sonido (solo la primera vez)
-        if: steps.cache-sonidos.outputs.cache-hit != 'true'
+        if: steps.ya.outputs.saltar != 'true' && steps.cache-sonidos.outputs.cache-hit != 'true'
         run: |
           mkdir -p /home/runner/sonidos
           curl -fsSL --retry 5 https://recursos.skilio.com/fabrica-sonidos/sonidos.tar | tar -x -C /home/runner/sonidos
@@ -76,16 +95,19 @@ jobs:
           [ -f /home/runner/sonidos/sonido.db ] || { [ -d /home/runner/sonidos/sonidos ] && mv /home/runner/sonidos/sonidos/* /home/runner/sonidos/; }
           ls /home/runner/sonidos | head; du -sh /home/runner/sonidos
       - name: Lo aprendido (cuaderno compartido) al alcance del agente
+        if: steps.ya.outputs.saltar != 'true'
         run: |
           mkdir -p base/formato/referencias
           cp canal/aprendizajes.md base/formato/referencias/aprendizajes.md
           cp canal/CANAL.md base/formato/referencias/canal.md
       - name: Encargo
+        if: steps.ya.outputs.saltar != 'true'
         working-directory: base
         run: |
           python fabrica.py nuevo "${{ steps.plan.outputs.nombre }}" --idioma "${{ steps.plan.outputs.idioma }}" \
             --nicho "${{ steps.plan.outputs.nicho }}" --idea "${{ steps.plan.outputs.idea }}"
       - name: Producir (de la idea al master)
+        if: steps.ya.outputs.saltar != 'true'
         working-directory: base
         env:
           RENDER_EN: ${{ steps.plan.outputs.render }}
@@ -93,12 +115,13 @@ jobs:
           python fabrica.py producir "${{ steps.plan.outputs.nombre }}" --max-min 300 --max-sesiones 4 --esfuerzo high || echo "producir salio con error"
           ls -la "videos/${{ steps.plan.outputs.nombre }}/renders" || true
       - name: Publicar para aprobar
-        if: always()
+        if: always() && steps.ya.outputs.saltar != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          TURNO: ${{ steps.plan.outputs.turno }}
         run: python3 canal/publicar.py "base/videos/${{ steps.plan.outputs.nombre }}" "${{ steps.plan.outputs.idioma }}" "${{ steps.plan.outputs.nicho }}" "${{ steps.plan.outputs.render }}"
       - name: Guardar todo lo del video (para revisar o retomar)
-        if: always()
+        if: always() && steps.ya.outputs.saltar != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ steps.plan.outputs.nombre }}
