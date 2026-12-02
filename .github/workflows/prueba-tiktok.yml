@@ -1,0 +1,16 @@
+name: Prueba leer TikTok
+on:
+  push:
+    paths: ['.github/workflows/prueba-tiktok.yml']
+  workflow_dispatch:
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in sidekickdaily7 sidekickdiario; do
+            curl -sL -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' -H 'Accept-Language: en-US' "https://www.tiktok.com/@$u" -o /tmp/$u.html
+            echo "== $u $(wc -c < /tmp/$u.html) bytes"
+            grep -o '"stats":{[^}]*}' /tmp/$u.html | head -2
+            grep -o '"statsV2":{[^}]*}' /tmp/$u.html | head -2
+          done
