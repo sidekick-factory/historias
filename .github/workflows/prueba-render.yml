@@ -1,0 +1,59 @@
+name: Prueba de render y voz gratis (GitHub, sin GPU)
+# Mide cuanto tarda GitHub (4 nucleos, sin tarjeta) en renderizar la demo 3D del motor, y prueba voces gratis.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/prueba-render.yml']
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          nproc; free -g; google-chrome --version || true
+      - name: Render de la demo (20 s) en calidad final
+        working-directory: base/motor/demo
+        run: |
+          HF="hyperframes@$(tr -d ' \r\n' < version-hyperframes.txt)"
+          export HYPERFRAMES_BROWSER_PATH="$(command -v google-chrome-stable || command -v google-chrome)"
+          T0=$(date +%s)
+          npx --yes "$HF" check . || echo "check fallo"
+          npx --yes "$HF" render . --quality looks --fps 30 --workers 4 -o /tmp/demo.mp4 2>&1 | tail -25
+          echo "TIEMPO render 20 s de video: $(( $(date +%s) - T0 )) s"
+          ls -la /tmp/demo.mp4
+      - name: Voces gratis (Edge TTS) con marca de cada palabra
+        run: |
+          pip install -q edge-tts
+          mkdir -p /tmp/voz
+          cat > /tmp/voz.py <<'EOF'
+          import asyncio, json, sys, edge_tts
+          async def main(voz, texto, nombre):
+              com = edge_tts.Communicate(texto, voz, rate="+8%", boundary="WordBoundary")
+              palabras = []
+              with open(f"/tmp/voz/{nombre}.mp3", "wb") as f:
+                  async for c in com.stream():
+                      if c["type"] == "audio": f.write(c["data"])
+                      elif c["type"] == "WordBoundary":
+                          palabras.append({"texto": c["text"], "ini": c["offset"]/1e7, "fin": (c["offset"]+c["duration"])/1e7})
+              json.dump(palabras, open(f"/tmp/voz/{nombre}.json", "w"), ensure_ascii=False)
+              print(nombre, len(palabras), "palabras, ultima en", palabras[-1]["fin"] if palabras else None)
+          ES = "Le vendió la Torre Eiffel a un chatarrero, y no era suya. Verás, en mil novecientos veinticinco París no sabía qué hacer con la torre. Él se presentó como funcionario y nadie le pidió papeles."
+          EN = "He sold the Eiffel Tower to a scrap dealer, and it wasn't his. You see, in nineteen twenty five Paris didn't know what to do with the tower. He showed up as an official and nobody asked for papers."
+          for voz, t, n in [("es-MX-JorgeNeural", ES, "es-MX-Jorge"), ("es-AR-TomasNeural", ES, "es-AR-Tomas"), ("es-ES-AlvaroNeural", ES, "es-ES-Alvaro"), ("en-US-AndrewMultilingualNeural", EN, "en-US-Andrew"), ("en-US-BrianMultilingualNeural", EN, "en-US-Brian")]:
+              try: asyncio.run(main(voz, t, n))
+              except Exception as e: print(n, "ERROR", e)
+          EOF
+          python /tmp/voz.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prueba
+          path: |
+            /tmp/demo.mp4
+            /tmp/voz/
+          retention-days: 7
