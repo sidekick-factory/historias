@@ -4,7 +4,7 @@ Lo escriben las dos fábricas (clips de Sidekick y canales propios). Cada línea
 Solo cosas medidas (vistas, retención, fallos), nunca opiniones.
 
 ## Ganchos y títulos
-- 2-12-2026 · biblia de Adrián Sáenz (31 shorts medidos) · los ganchos «Él hizo X absurdo» van mejor; los que empiezan con
+- 2-12-2026 · biblia del formato (31 shorts medidos) · los ganchos «Él hizo X absurdo» van mejor; los que empiezan con
   pregunta («¿Sabías que…?») son los peores.
 
 ## Duración y ritmo
