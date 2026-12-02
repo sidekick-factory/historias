@@ -59,7 +59,7 @@ sys.path.insert(0, str(RAIZ / "herramientas"))
 import cupo  # noqa: E402
 VIDEOS = RAIZ / "videos"
 MOTOR = RAIZ / "motor"
-MODELO = "claude-fable-5-2"
+MODELO = os.environ.get("FABRICA_MODELO", "claude-opus-5-5")   # Kresko: Opus por defecto (rinde más con el mismo plan)
 # Los dos modelos de la fábrica (el dueño, 20-11-2026): el sistema con Fable no se desecha; quien lo use elige en el panel
 # entre Fable 5.2 y Opus 5.5. Fable gasta su propio cupo (la mitad del semanal) y Opus el semanal general (herramientas/cupo.py).
 MODELOS = {"claude-fable-5-2": "Fable 5.2", "claude-opus-5-5": "Opus 5.5"}
@@ -193,6 +193,9 @@ def _entorno(cuenta: Path | None, modelo: str = MODELO) -> dict:
     env = {k: v for k, v in os.environ.items() if not FUERA.match(k)}
     if cuenta is not None:
         env["CLAUDE_CONFIG_DIR"] = str(cuenta)
+    # Kresko (2-12-2026): en GitHub Actions / Kaggle la cuenta es el token del plan del dueño (claude setup-token): se deja pasar
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        env["CLAUDE_CODE_OAUTH_TOKEN"] = os.environ["CLAUDE_CODE_OAUTH_TOKEN"]
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONUTF8"] = "1"
     env["FABRICA_RAIZ"] = str(RAIZ)

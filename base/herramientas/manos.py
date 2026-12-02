@@ -1311,6 +1311,133 @@ def _arg(nombre: str, defecto: str | None = None) -> str | None:
     return sys.argv[sys.argv.index(nombre) + 1] if nombre in sys.argv else defecto
 
 
+# --- Modo local (Kresko, 2-12-2026): sin clave de vast.ai no se alquila nada. El render se hace en ESTA máquina (GitHub
+# Actions sin tarjeta, o Kaggle con tarjeta) con HyperFrames y el Chrome del sistema. Lo demás (guardia, limpiar, gasto)
+# no tiene nada que hacer y sale bien.
+def modo_local() -> bool:
+    return os.environ.get("MANOS_LOCAL") == "1" or not clave("VAST_API_KEY", obligatoria=False)
+
+
+def render_local(video: Path, previa: bool = False, workers: int = 0) -> Path:
+    import shutil as _sh
+    escena = video / "escena"
+    if not (escena / "index.html").is_file():
+        raise Fallo(f"{escena} no tiene index.html")
+    hf = "hyperframes@" + ((escena / "version-hyperframes.txt").read_text().strip() if (escena / "version-hyperframes.txt").exists() else "0.8.61")
+    env = dict(os.environ)
+    chrome = _sh.which("google-chrome-stable") or _sh.which("google-chrome") or _sh.which("chromium")
+    if chrome:
+        env.setdefault("HYPERFRAMES_BROWSER_PATH", chrome)
+    env.setdefault("NODE_OPTIONS", "--max-old-space-size=6144")
+    hay_gpu = _sh.which("nvidia-smi") is not None and subprocess.run(["nvidia-smi"], capture_output=True).returncode == 0
+    w = workers or max(2, min(4, (os.cpu_count() or 4)))
+    calidad = "draft" if previa else "looks"
+    destino = video / "renders" / ("previa.mp4" if previa else "render.mp4")
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    log = video / "renders" / ("render-local-previa.log" if previa else "render-local.log")
+    if (escena / "package.json").is_file():
+        subprocess.run(["npm", "install", "--no-audit", "--no-fund"], cwd=escena, env=env, capture_output=True)
+    t0 = time.time()
+    chk = subprocess.run(["npx", "--yes", hf, "check", "."], cwd=escena, env=env, capture_output=True, text=True)
+    if chk.returncode:
+        raise Fallo("hyperframes check no pasa: no se renderiza\n" + (chk.stdout + chk.stderr)[-3000:])
+    cmd = ["npx", "--yes", hf, "render", ".", "--quality", calidad, "--fps", "30", "--workers", str(w), "-o", str(destino)]
+    if hay_gpu:
+        cmd.append("--browser-gpu")
+    with log.open("w", encoding="utf-8") as f:
+        r = subprocess.run(cmd, cwd=escena, env=env, stdout=f, stderr=subprocess.STDOUT)
+    if r.returncode or not destino.is_file():
+        raise Fallo(f"el render local de {video.name} falló (rc {r.returncode}): {log}\n" + log.read_text(errors="replace")[-2500:])
+    _di(f"✓ {destino} ({destino.stat().st_size / 1e6:.1f} MB) · render local {'con' if hay_gpu else 'sin'} tarjeta, "
+        f"{w} workers, {time.time() - t0:.0f} s · 0 $")
+    return destino
+
+
+KAGGLE_SCRIPT = r'''
+import glob, os, subprocess, shutil, time
+def sh(c):
+    print("$", c, flush=True); return subprocess.run(c, shell=True).returncode
+t0 = time.time()
+src = [d for d in glob.glob("/kaggle/input/*") if os.path.isfile(os.path.join(d, "index.html"))]
+src = src[0] if src else glob.glob("/kaggle/input/*/*/index.html")[0].rsplit("/", 1)[0]
+shutil.copytree(src, "/kaggle/working/escena", dirs_exist_ok=True)
+sh("nvidia-smi || true")
+sh("curl -fsSL https://deb.nodesource.com/setup_24.x | bash - >/dev/null && apt-get install -y -qq nodejs >/dev/null")
+sh("curl -fsSLo /tmp/c.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && apt-get install -y -qq /tmp/c.deb ffmpeg libegl1 libgles2 libvulkan1 >/dev/null")
+os.environ["HYPERFRAMES_BROWSER_PATH"] = shutil.which("google-chrome-stable") or ""
+os.environ["NODE_OPTIONS"] = "--max-old-space-size=8192"
+os.chdir("/kaggle/working/escena")
+v = open("version-hyperframes.txt").read().strip() if os.path.exists("version-hyperframes.txt") else "0.8.61"
+rc = sh(f"npx --yes hyperframes@{v} render . --quality looks --fps 30 --workers 4 --browser-gpu -o /kaggle/working/render.mp4 > /kaggle/working/render.log 2>&1")
+if rc:
+    rc = sh(f"npx --yes hyperframes@{v} render . --quality looks --fps 30 --workers 4 -o /kaggle/working/render.mp4 >> /kaggle/working/render.log 2>&1")
+open("/kaggle/working/tiempos.txt", "w").write(f"rc {rc} en {time.time()-t0:.0f} s\n")
+shutil.rmtree("/kaggle/working/escena", ignore_errors=True)
+'''
+
+
+def render_kaggle(video: Path) -> Path | None:
+    """El render final en Kaggle (GPU gratis). Devuelve None si no se pudo (y se hace aquí)."""
+    import shutil as _sh
+    usuario = os.environ.get("KAGGLE_USERNAME")
+    if not usuario or not os.environ.get("KAGGLE_KEY") or not _sh.which("kaggle"):
+        _di("Kaggle no está configurado: render aquí")
+        return None
+    escena = video / "escena"
+    slug = re.sub(r"[^a-z0-9-]", "-", ("h-" + video.name.lower()))[:45].strip("-") + "-" + time.strftime("%H%M%S")
+    t0 = time.time()
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            ds = Path(tmp) / "ds"
+            _sh.copytree(escena, ds / "escena", ignore=_sh.ignore_patterns("node_modules", "*.mp4"))
+            # Kaggle aplana un nivel: se sube la escena tal cual (con sus subcarpetas) en modo zip
+            (ds / "escena" / "dataset-metadata.json").write_text(json.dumps(
+                {"title": slug, "id": f"{usuario}/{slug}", "licenses": [{"name": "CC0-1.0"}]}))
+            r = subprocess.run(["kaggle", "datasets", "create", "-p", str(ds / "escena"), "--dir-mode", "zip", "-q"],
+                               capture_output=True, text=True)
+            if r.returncode:
+                raise Fallo("kaggle datasets create: " + (r.stdout + r.stderr)[-500:])
+            kd = Path(tmp) / "kernel"
+            kd.mkdir()
+            (kd / "run.py").write_text(KAGGLE_SCRIPT)
+            meta = {"id": f"{usuario}/{slug}-render", "title": f"{slug}-render", "code_file": "run.py", "language": "python",
+                    "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+                    "dataset_sources": [f"{usuario}/{slug}"], "competition_sources": [], "kernel_sources": []}
+            (kd / "kernel-metadata.json").write_text(json.dumps(meta))
+            for intento in range(20):                       # el conjunto de datos tarda en estar listo
+                r = subprocess.run(["kaggle", "kernels", "push", "-p", str(kd)], capture_output=True, text=True)
+                if r.returncode == 0 and "error" not in (r.stdout + r.stderr).lower():
+                    break
+                time.sleep(30)
+            else:
+                raise Fallo("kaggle kernels push: " + (r.stdout + r.stderr)[-500:])
+            _di(f"render enviado a Kaggle ({meta['id']})")
+            estado = ""
+            while time.time() - t0 < 90 * 60:
+                time.sleep(45)
+                r = subprocess.run(["kaggle", "kernels", "status", meta["id"]], capture_output=True, text=True)
+                estado = (r.stdout + r.stderr).lower()
+                if any(x in estado for x in ("complete", "error", "cancel")):
+                    break
+            out = Path(tmp) / "out"
+            out.mkdir()
+            subprocess.run(["kaggle", "kernels", "output", meta["id"], "-p", str(out)], capture_output=True, text=True)
+            mp4 = out / "render.mp4"
+            for f in ("render.log", "tiempos.txt"):
+                if (out / f).exists():
+                    _sh.copy(out / f, video / "renders" / f"kaggle-{f}")
+            if not mp4.is_file():
+                raise Fallo(f"Kaggle terminó ({estado.strip()[:120]}) sin render.mp4")
+            destino = video / "renders" / "render.mp4"
+            os.replace(mp4, destino)
+            subprocess.run(["kaggle", "datasets", "delete", f"{usuario}/{slug}", "-y"], capture_output=True)
+            _di(f"✓ {destino} renderizado en Kaggle con tarjeta en {time.time() - t0:.0f} s · 0 $")
+            return destino
+    except Exception as e:  # noqa: BLE001 - cualquier fallo de Kaggle: se renderiza aquí
+        _di(f"⚠ Kaggle no pudo ({e}); render aquí")
+        return None
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) < 2:
@@ -1327,6 +1454,19 @@ def main() -> int:
         # que un kill (el panel al parar un vídeo: SIGTERM al grupo, y SIGKILL a los 5 s) pase por los `finally` y suelte la
         # máquina en ese momento; lo que no le dé tiempo, lo recoge el repaso
         signal.signal(signal.SIGTERM, lambda *a: sys.exit(143))
+    if modo_local():
+        if orden == "render":
+            try:
+                if os.environ.get("RENDER_EN") == "kaggle" and "--previa" not in sys.argv:
+                    if render_kaggle(Path(sys.argv[2]).resolve()):
+                        return 0
+                render_local(Path(sys.argv[2]).resolve(), previa="--previa" in sys.argv, workers=int(_arg("--workers", "0") or 0))
+                return 0
+            except Fallo as e:
+                print(f"✗ {e}", file=sys.stderr)
+                return 1
+        print(f"modo local (sin vast.ai): «{orden}» no tiene nada que hacer aquí")
+        return 0
     try:
         if orden == "vigia":
             vigia(int(sys.argv[2]), float(sys.argv[3]))

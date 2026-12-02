@@ -32,6 +32,7 @@ from __future__ import annotations
 import array
 import base64
 import json
+import os
 import re
 import subprocess
 import sys
@@ -73,8 +74,65 @@ def _cabeceras() -> dict:
             "User-Agent": "fabrica-shorts/0.1"}
 
 
+# --- Voz gratis (Kresko, 2-12-2026): sin clave de Cartesia, la voz la pone Edge TTS (voces neuronales de Microsoft, gratis).
+# VOZ_MOTOR=edge la fuerza; VOZ_MOTOR=cartesia, la de antes. Las marcas de cada palabra vienen de Edge (WordBoundary).
+VOCES_EDGE = {"es-ES": "es-ES-AlvaroNeural", "es-MX": "es-MX-JorgeNeural", "es-AR": "es-AR-TomasNeural",
+              "en": "en-US-AndrewMultilingualNeural"}
+
+
+def _motor_voz() -> str:
+    m = os.environ.get("VOZ_MOTOR", "").lower()
+    if m:
+        return m
+    try:
+        return "cartesia" if clave("CARTESIA_API_KEY", obligatoria=False) else "edge"
+    except TypeError:
+        return "edge"
+
+
+def locuta_edge(texto: str, idioma: str) -> tuple[bytes, list[dict]]:
+    import asyncio
+    import tempfile
+    try:
+        import edge_tts
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "edge-tts"], check=True)
+        import edge_tts
+    voz = os.environ.get("VOZ_EDGE") or VOCES_EDGE.get(idioma) or VOCES_EDGE.get(idioma.split("-")[0]) or (
+        "es-MX-JorgeNeural" if idioma.startswith("es") else VOCES_EDGE["en"])
+    palabras: list[dict] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        mp3 = Path(tmp) / "v.mp3"
+
+        async def _hablar() -> None:
+            com = edge_tts.Communicate(texto, voz, boundary="WordBoundary")
+            with mp3.open("wb") as f:
+                async for c in com.stream():
+                    if c["type"] == "audio":
+                        f.write(c["data"])
+                    elif c["type"] == "WordBoundary":
+                        palabras.append({"texto": c["text"], "ini": c["offset"] / 1e7,
+                                         "fin": (c["offset"] + c["duration"]) / 1e7})
+        for intento in range(3):
+            try:
+                palabras.clear()
+                asyncio.run(_hablar())
+                break
+            except Exception as e:  # noqa: BLE001 - red de Microsoft: se reintenta
+                if intento == 2:
+                    sys.exit(f"Edge TTS: {e}")
+        raw = Path(tmp) / "v.raw"
+        _ffmpeg("-i", mp3, "-ar", 44100, "-ac", 1, "-f", "s16le", "-c:a", "pcm_s16le", raw)
+        pcm = raw.read_bytes()
+    if not pcm or not palabras:
+        sys.exit("Edge TTS no devolvió audio o marcas de palabras")
+    return pcm, palabras
+
+
 def locuta(texto: str, voz_id: str, idioma: str) -> tuple[bytes, list[dict]]:
     """El audio (PCM de 16 bits, 44,1 kHz, mono) y las palabras con su tiempo, de una sola llamada."""
+    if _motor_voz() == "edge":
+        return locuta_edge(texto, idioma)
     # los tres idiomas de la casa, como siempre (el idioma y el acento de su voz); los demás, con su `locale` si Cartesia lo
     # admite (si no, el idioma base, y el acento lo pone la voz, que es nativa de él)
     loc = (idiomas.IDIOMAS.get(idioma) or {}).get("locale") if idioma not in VOCES else None
