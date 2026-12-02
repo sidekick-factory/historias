@@ -1,0 +1,57 @@
+name: Medir TikTok
+# Lee el perfil publico de cada cuenta de TikTok (seguidores, me gusta y videos) y lo deja en gh-pages/medidas/tiktok.json.
+# Studio lo lee y ya no hace falta anotarlo a mano. Las vistas no salen del perfil: siguen a mano.
+on:
+  schedule:
+    - cron: '41 11 * * *'
+    - cron: '41 23 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/medir-tiktok.yml']
+permissions:
+  contents: write
+concurrency:
+  group: medir-tiktok
+  cancel-in-progress: false
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: principal, sparse-checkout: canal }
+      - name: Leer los perfiles
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, datetime, pathlib
+          CUENTAS = json.loads(pathlib.Path("principal/canal/cuentas-tiktok.json").read_text())
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=3)).strftime("%Y-%m-%d")
+          out = {}
+          for u in CUENTAS:
+              try:
+                  req = urllib.request.Request(f"https://www.tiktok.com/{chr(64)}{u}", headers={"User-Agent": UA, "Accept-Language": "en-US"})
+                  html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+                  m = re.search(r'"stats":(\{[^}]*\})', html)
+                  s = json.loads(m.group(1)) if m else None
+              except Exception as e:
+                  print(u, "no se pudo leer:", e); s = None
+              if not s:
+                  print(u, "sin datos"); continue
+              out[u] = {"seguidores": int(s.get("followerCount", 0)), "megusta": int(s.get("heartCount", s.get("heart", 0))), "videos": int(s.get("videoCount", 0))}
+              print(u, out[u])
+          if not out:
+              raise SystemExit("No se pudo leer ninguna cuenta: no se toca lo que habia")
+          d = pathlib.Path("medidas"); d.mkdir(exist_ok=True)
+          (d / "tiktok.json").write_text(json.dumps({"fecha": hoy, "cuentas": out}, indent=1))
+          with (d / "tiktok-historial.jsonl").open("a") as f:
+              f.write(json.dumps({"fecha": hoy, "cuentas": out}) + "\n")
+          PY
+      - name: Guardar
+        run: |
+          git config user.name "fabrica-bot"; git config user.email "fabrica-bot"
+          rm -rf principal
+          git add medidas
+          git commit -q -m "Medidas de TikTok $(date -u +%F)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase origin gh-pages && git push -q origin HEAD:gh-pages && break; sleep 5; done
