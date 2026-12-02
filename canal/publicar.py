@@ -1,0 +1,124 @@
+"""Deja el vídeo terminado para aprobar: el máster y su miniatura en la rama gh-pages, y una lista de aprobación
+(issue con la etiqueta `aprobacion-historias`). Si no hubo máster, lo apunta como fallo. Siempre apunta la corrida en
+canal/registro.jsonl (lo lee Studio).
+
+    python canal/publicar.py <carpeta del vídeo> <idioma> <nicho> <render>
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timedelta
+from pathlib import Path
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "sidekick-factory/historias")
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def sh(*c, check=True, cwd=None):
+    r = subprocess.run(c, cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode:
+        print(f"$ {' '.join(c)}\n{r.stdout}{r.stderr}")
+        raise SystemExit(1)
+    return r.stdout.strip()
+
+
+def git_id(cwd):
+    sh("git", "config", "user.name", "fabrica-bot", cwd=cwd)
+    sh("git", "config", "user.email", "fabrica-bot@users.noreply.github.com", cwd=cwd)
+
+
+def titulos(desc: str) -> list[str]:
+    out = []
+    for linea in desc.splitlines():
+        t = re.sub(r"^\s*(\d+[.)]|[-*•])\s*", "", linea).strip().strip('"«»')
+        if t and len(t) <= 100 and not t.lower().startswith(("título", "titulo", "title", "descrip", "música", "music", "créditos", "credits")):
+            out.append(t)
+        if len(out) == 3:
+            break
+    return out
+
+
+def main():
+    v = Path(sys.argv[1])
+    idioma, nicho, render = sys.argv[2], sys.argv[3], sys.argv[4]
+    nombre = v.name
+    fecha = (datetime.utcnow() - timedelta(hours=3)).strftime("%Y-%m-%d")
+    master = v / "renders" / f"{nombre}.mp4"
+    desc = (v / "renders" / "descripcion.txt").read_text(encoding="utf-8") if (v / "renders" / "descripcion.txt").exists() else ""
+    guion = (v / "guion.txt").read_text(encoding="utf-8").strip() if (v / "guion.txt").exists() else ""
+    voz = json.loads((v / "voz" / "voz.json").read_text(encoding="utf-8")) if (v / "voz" / "voz.json").exists() else {}
+    tiempos = ""
+    for f in ("kaggle-tiempos.txt",):
+        if (v / "renders" / f).exists():
+            tiempos = (v / "renders" / f).read_text().strip()
+    registro = {"fecha": fecha, "nombre": nombre, "idioma": idioma, "nicho": nicho[:60], "render": render,
+                "run": os.environ.get("GITHUB_RUN_ID"), "ok": master.is_file(), "duracion": voz.get("duracion"),
+                "palabras": voz.get("palabras"), "kaggle": tiempos}
+    url = ""
+    if master.is_file():
+        tmp = Path(tempfile.mkdtemp())
+        pages = tmp / "pages"
+        r = subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "gh-pages",
+                            f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{REPO}.git", str(pages)],
+                           capture_output=True, text=True)
+        if r.returncode:
+            pages.mkdir(parents=True)
+            sh("git", "init", "-q", "-b", "gh-pages", cwd=pages)
+            sh("git", "remote", "add", "origin", f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{REPO}.git", cwd=pages)
+        git_id(pages)
+        dest = pages / "historias" / fecha
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy(master, dest / f"{nombre}.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", str(master), "-frames:v", "1", "-vf", "scale=540:-1",
+                        str(dest / f"{nombre}.jpg")])
+        (dest / f"{nombre}.txt").write_text(desc + "\n\n---\n" + guion, encoding="utf-8")
+        # índice para Studio: todas las historias publicadas
+        indice = pages / "historias" / "indice.json"
+        lista = json.loads(indice.read_text()) if indice.exists() else []
+        lista = [x for x in lista if x.get("nombre") != nombre]
+        base = f"https://github.com/{REPO}/raw/gh-pages/historias/{fecha}/{nombre}"
+        lista.insert(0, {**registro, "mp4": base + ".mp4", "jpg": base + ".jpg", "titulos": titulos(desc)})
+        indice.write_text(json.dumps(lista[:200], ensure_ascii=False, indent=1))
+        sh("git", "add", "-A", cwd=pages)
+        sh("git", "commit", "-q", "-m", f"Historia {nombre}", cwd=pages, check=False)
+        sh("git", "push", "-q", "origin", "gh-pages", cwd=pages)
+        url = base + ".mp4"
+        registro["mp4"] = url
+        sh("gh", "label", "create", "aprobacion-historias", "-R", REPO, "--color", "0E8A16",
+           "--description", "Historias animadas para aprobar", check=False)
+        tt = titulos(desc)
+        cuerpo = [f"**{('Español' if idioma.startswith('es') else 'Inglés')}** · {nicho[:80]} · render en {render}",
+                  "", f"▶️ Video: {url}", f"🖼️ Miniatura: {base}.jpg", "",
+                  "- [ ] Aprobar para publicar", "",
+                  "Títulos propuestos:"] + [f"- {t}" for t in tt] + ["", "<details><summary>Guion y descripción</summary>", "",
+                  guion, "", "---", desc, "</details>"]
+        titulo = f"Aprobar historia {fecha} {idioma}: {(tt[0] if tt else nombre)[:70]}"
+        out = sh("gh", "issue", "create", "-R", REPO, "--label", "aprobacion-historias", "--title", titulo, "--body", "\n".join(cuerpo))
+        registro["issue"] = out.rsplit("/", 1)[-1]
+        print("lista de aprobación:", out)
+    else:
+        print("✗ no hubo máster: se apunta como fallo (los registros del vídeo quedan en el artefacto de la corrida)")
+    # registro en main (y quitar la idea usada de la cola)
+    git_id(RAIZ)
+    reg = RAIZ / "canal" / "registro.jsonl"
+    with reg.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(registro, ensure_ascii=False) + "\n")
+    ideas_f = RAIZ / "canal" / "ideas.json"
+    enc = json.loads((v / "encargo.json").read_text(encoding="utf-8")) if (v / "encargo.json").exists() else {}
+    if master.is_file() and enc.get("idea") and ideas_f.exists():
+        ideas = [i for i in json.loads(ideas_f.read_text(encoding="utf-8")) if i.get("idea") != enc["idea"]]
+        ideas_f.write_text(json.dumps(ideas, ensure_ascii=False, indent=1), encoding="utf-8")
+    sh("git", "add", "canal", cwd=RAIZ)
+    sh("git", "commit", "-q", "-m", f"Registro {nombre}", cwd=RAIZ, check=False)
+    for _ in range(3):
+        if subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=RAIZ).returncode == 0 and \
+           subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=RAIZ).returncode == 0:
+            break
+
+
+if __name__ == "__main__":
+    main()
