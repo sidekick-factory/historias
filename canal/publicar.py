@@ -28,7 +28,7 @@ def sh(*c, check=True, cwd=None):
 
 def git_id(cwd):
     sh("git", "config", "user.name", "fabrica-bot", cwd=cwd)
-    sh("git", "config", "user.email", "fabrica-bot@users.noreply.github.com", cwd=cwd)
+    sh("git", "config", "user.email", "fabrica-bot", cwd=cwd)  # git no exige que sea un correo
 
 
 def titulos(desc: str) -> list[str]:
@@ -55,20 +55,29 @@ def main():
     for f in ("kaggle-tiempos.txt",):
         if (v / "renders" / f).exists():
             tiempos = (v / "renders" / f).read_text().strip()
-    registro = {"fecha": fecha, "nombre": nombre, "idioma": idioma, "nicho": nicho[:60], "render": render,
+    registro = {"turno": os.environ.get("TURNO", ""), "dia": fecha, "fecha": fecha, "nombre": nombre, "idioma": idioma, "nicho": nicho[:60], "render": render,
                 "run": os.environ.get("GITHUB_RUN_ID"), "ok": master.is_file(), "duracion": voz.get("duracion"),
-                "palabras": voz.get("palabras"), "kaggle": tiempos}
+                "palabras": voz.get("palabras"), "kaggle": tiempos,
+                "render_real": "kaggle" if (v / "renders" / "kaggle-tiempos.txt").exists() else "github"}
     url = ""
     if master.is_file():
         tmp = Path(tempfile.mkdtemp())
         pages = tmp / "pages"
-        r = subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "gh-pages",
-                            f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{REPO}.git", str(pages)],
+        # el permiso del trabajo se reutiliza tal como lo dejo actions/checkout (nunca va escrito en la direccion)
+        clave = "http.https://github.com/.extraheader"
+        hdr = sh("git", "config", "--get", clave, cwd=RAIZ, check=False)
+        if not hdr:
+            sh("gh", "auth", "setup-git", check=False)
+        con = ["-c", f"{clave}={hdr}"] if hdr else []
+        r = subprocess.run(["git", *con, "clone", "-q", "--depth", "1", "-b", "gh-pages",
+                            f"https://github.com/{REPO}.git", str(pages)],
                            capture_output=True, text=True)
         if r.returncode:
             pages.mkdir(parents=True)
             sh("git", "init", "-q", "-b", "gh-pages", cwd=pages)
-            sh("git", "remote", "add", "origin", f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{REPO}.git", cwd=pages)
+            sh("git", "remote", "add", "origin", f"https://github.com/{REPO}.git", cwd=pages)
+        if hdr:
+            sh("git", "config", clave, hdr, cwd=pages)
         git_id(pages)
         dest = pages / "historias" / fecha
         dest.mkdir(parents=True, exist_ok=True)
