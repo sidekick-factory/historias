@@ -26,6 +26,7 @@ jobs:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
       MANOS_LOCAL: '1'
       FOTOS_EN_GPU: '0'
       VOZ_MOTOR: edge
@@ -57,7 +58,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-          pip install -q edge-tts numpy kaggle
+          pip install -q edge-tts numpy 'kaggle>=1.8'
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code
           claude --version
       - name: Biblioteca de sonido (cache)
