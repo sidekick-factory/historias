@@ -1358,9 +1358,15 @@ import glob, os, subprocess, shutil, time
 def sh(c):
     print("$", c, flush=True); return subprocess.run(c, shell=True).returncode
 t0 = time.time()
-src = [d for d in glob.glob("/kaggle/input/*") if os.path.isfile(os.path.join(d, "index.html"))]
-src = src[0] if src else glob.glob("/kaggle/input/*/*/index.html")[0].rsplit("/", 1)[0]
-shutil.copytree(src, "/kaggle/working/escena", dirs_exist_ok=True)
+# 0.2 (Kresko): la escena viaja como UN archivo escena.tar.gz (Kaggle aplana carpetas); se abre aquí
+os.makedirs("/kaggle/working/escena", exist_ok=True)
+tars = glob.glob("/kaggle/input/**/escena.tar.gz", recursive=True)
+if tars:
+    sh(f"tar -xzf {tars[0]} -C /kaggle/working/escena")
+else:
+    idx = glob.glob("/kaggle/input/**/index.html", recursive=True)
+    shutil.copytree(idx[0].rsplit("/", 1)[0], "/kaggle/working/escena", dirs_exist_ok=True)
+print("escena:", os.listdir("/kaggle/working/escena")[:20], flush=True)
 sh("nvidia-smi || true")
 sh("curl -fsSL https://deb.nodesource.com/setup_24.x | bash - >/dev/null && apt-get install -y -qq nodejs >/dev/null")
 sh("curl -fsSLo /tmp/c.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && apt-get install -y -qq /tmp/c.deb ffmpeg libegl1 libgles2 libvulkan1 >/dev/null")
@@ -1380,7 +1386,7 @@ def render_kaggle(video: Path) -> Path | None:
     """El render final en Kaggle (GPU gratis). Devuelve None si no se pudo (y se hace aquí)."""
     import shutil as _sh
     usuario = os.environ.get("KAGGLE_USERNAME")
-    if not usuario or not os.environ.get("KAGGLE_KEY") or not _sh.which("kaggle"):
+    if not usuario or not (os.environ.get("KAGGLE_API_TOKEN") or os.environ.get("KAGGLE_KEY")) or not _sh.which("kaggle"):
         _di("Kaggle no está configurado: render aquí")
         return None
     escena = video / "escena"
@@ -1389,12 +1395,15 @@ def render_kaggle(video: Path) -> Path | None:
     try:
         with tempfile.TemporaryDirectory() as tmp:
             ds = Path(tmp) / "ds"
-            _sh.copytree(escena, ds / "escena", ignore=_sh.ignore_patterns("node_modules", "*.mp4"))
-            # Kaggle aplana un nivel: se sube la escena tal cual (con sus subcarpetas) en modo zip
+            (ds / "escena").mkdir(parents=True)
+            # la escena entera en UN archivo (Kaggle aplana carpetas al subir): se abre en el cuaderno
+            subprocess.run(["tar", "-czf", str(ds / "escena" / "escena.tar.gz"), "--exclude=node_modules", "--exclude=*.mp4",
+                            "-C", str(escena), "."], check=True)
             (ds / "escena" / "dataset-metadata.json").write_text(json.dumps(
                 {"title": slug, "id": f"{usuario}/{slug}", "licenses": [{"name": "CC0-1.0"}]}))
-            r = subprocess.run(["kaggle", "datasets", "create", "-p", str(ds / "escena"), "--dir-mode", "zip", "-q"],
+            r = subprocess.run(["kaggle", "datasets", "create", "-p", str(ds / "escena")],
                                capture_output=True, text=True)
+            _di("kaggle datasets create: " + (r.stdout + r.stderr).strip()[-300:])
             if r.returncode:
                 raise Fallo("kaggle datasets create: " + (r.stdout + r.stderr)[-500:])
             kd = Path(tmp) / "kernel"
@@ -1406,6 +1415,7 @@ def render_kaggle(video: Path) -> Path | None:
             (kd / "kernel-metadata.json").write_text(json.dumps(meta))
             for intento in range(20):                       # el conjunto de datos tarda en estar listo
                 r = subprocess.run(["kaggle", "kernels", "push", "-p", str(kd)], capture_output=True, text=True)
+                _di("kaggle kernels push: " + (r.stdout + r.stderr).strip()[-200:])
                 if r.returncode == 0 and "error" not in (r.stdout + r.stderr).lower():
                     break
                 time.sleep(30)
