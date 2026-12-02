@@ -1,0 +1,19 @@
+name: Prueba Gemini (guion gratis)
+# Hace solo la historia y el guion de un encargo de prueba con Gemini y muestra el resultado. No publica nada.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/prueba-gemini.yml', 'canal/gemini_guion.py']
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p /tmp/v
+          echo '{"nombre":"prueba","idioma":"es-MX","idioma_nombre":"español de Latinoamérica","duracion_objetivo":58,"duracion_max":59.5,"nicho":"Estafas, timos y trampas famosas","idea":""}' > /tmp/v/encargo.json
+          python3 canal/gemini_guion.py /tmp/v
+          echo "=== guion.txt ==="; cat /tmp/v/guion.txt 2>/dev/null || echo "(no hubo guion)"
+          echo "=== gemini.json ==="; cat /tmp/v/gemini.json 2>/dev/null || true
