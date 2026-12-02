@@ -1,5 +1,5 @@
 name: Aplicar la adaptacion Kresko a la base
-# La base (base/) es el codigo de Adrian tal cual; los cambios de Kresko viven en canal/kresko-base*.patch (en orden)
+# La base (base/) es el codigo base gratuito tal cual; los cambios de Kresko viven en canal/kresko-base*.patch (en orden)
 # y se aplican aqui. Un parche ya aplicado se salta.
 on:
   workflow_dispatch:

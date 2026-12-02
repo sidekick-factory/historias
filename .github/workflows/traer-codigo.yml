@@ -1,10 +1,8 @@
-name: Traer el codigo de la Fabrica de YouTube (Adrian Saenz)
-# Baja el paquete que Adrian regala en recursos.skilio.com/fabrica-youtube y lo deja en la carpeta base/.
-# Se corre a mano (o sola al subir este archivo). No toca nada fuera de base/.
+name: Traer el codigo de la Fabrica de YouTube
+# Baja el paquete gratuito de recursos.skilio.com/fabrica-youtube y lo deja en la carpeta base/.
+# Solo se corre a mano: rehace base/ entera, asi que despues hay que correr "Aplicar la adaptacion Kresko".
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/workflows/traer-codigo.yml']
 permissions:
   contents: write
 jobs:
@@ -25,7 +23,7 @@ jobs:
       - name: Guardar
         run: |
           git config user.name "fabrica-bot"
-          git config user.email "fabrica-bot@users.noreply.github.com"
+          git config user.email "fabrica-bot"
           git add base
-          git commit -m "Codigo base de la Fabrica de YouTube (Adrian Saenz), version $(cat base/VERSION)" || echo "sin cambios"
+          git commit -m "Codigo base de la Fabrica de YouTube, version $(cat base/VERSION)" || echo "sin cambios"
           git push
