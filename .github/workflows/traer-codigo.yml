@@ -1,0 +1,31 @@
+name: Traer el codigo de la Fabrica de YouTube (Adrian Saenz)
+# Baja el paquete que Adrian regala en recursos.skilio.com/fabrica-youtube y lo deja en la carpeta base/.
+# Se corre a mano (o sola al subir este archivo). No toca nada fuera de base/.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/traer-codigo.yml']
+permissions:
+  contents: write
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar y abrir el paquete
+        run: |
+          curl -fsSL --retry 3 -o /tmp/f.tgz https://recursos.skilio.com/fabrica-youtube/fabrica-de-youtube.tar.gz
+          curl -fsSL --retry 3 -o /tmp/instalar.sh https://recursos.skilio.com/fabrica-youtube/instalar.sh
+          rm -rf base && mkdir -p base
+          tar -xzf /tmp/f.tgz -C base
+          cp /tmp/instalar.sh base/panel/instalar-original.sh
+          sha256sum /tmp/f.tgz > base/ORIGEN.txt
+          echo "Bajado de https://recursos.skilio.com/fabrica-youtube/ el $(date -u +%F)" >> base/ORIGEN.txt
+          du -sh base
+      - name: Guardar
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add base
+          git commit -m "Codigo base de la Fabrica de YouTube (Adrian Saenz), version $(cat base/VERSION)" || echo "sin cambios"
+          git push
