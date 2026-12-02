@@ -55,10 +55,20 @@ def main():
     for f in ("kaggle-tiempos.txt",):
         if (v / "renders" / f).exists():
             tiempos = (v / "renders" / f).read_text().strip()
+    # cuánto costó: lo que dice cada sesión de Claude (equivalente API; con el plan no se paga aparte) y si Gemini hizo el guion
+    coste = 0.0
+    if (v / "sesiones.jsonl").exists():
+        for l in (v / "sesiones.jsonl").read_text(encoding="utf-8").splitlines():
+            try:
+                coste += float(json.loads(l).get("coste_api_usd") or 0)
+            except ValueError:
+                pass
+    gem = json.loads((v / "gemini.json").read_text(encoding="utf-8")) if (v / "gemini.json").exists() else None
     registro = {"turno": os.environ.get("TURNO", ""), "dia": fecha, "fecha": fecha, "nombre": nombre, "idioma": idioma, "nicho": nicho[:60], "render": render,
                 "run": os.environ.get("GITHUB_RUN_ID"), "ok": master.is_file(), "duracion": voz.get("duracion"),
                 "palabras": voz.get("palabras"), "kaggle": tiempos,
-                "render_real": "kaggle" if (v / "renders" / "kaggle-tiempos.txt").exists() else "github"}
+                "render_real": "kaggle" if (v / "renders" / "kaggle-tiempos.txt").exists() else "github",
+                "coste_claude_usd": round(coste, 2), "guion_por": (gem or {}).get("modelo") or "claude"}
     url = ""
     if master.is_file():
         tmp = Path(tempfile.mkdtemp())
