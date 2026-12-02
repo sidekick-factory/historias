@@ -1,0 +1,42 @@
+name: Prueba de las llaves de YouTube (solo lee, no sube nada)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/prueba-youtube.yml
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir cada canal con su llave y leer su nombre
+        env:
+          CID: ${{ secrets.YT_CLIENT_ID }}
+          CSEC: ${{ secrets.YT_CLIENT_SECRET }}
+          R_ES: ${{ secrets.YT_REFRESH_ES }}
+          R_EN: ${{ secrets.YT_REFRESH_EN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          fallos = 0
+          for idioma, var in (("es", "R_ES"), ("en", "R_EN")):
+              try:
+                  datos = urllib.parse.urlencode({
+                      "client_id": os.environ["CID"].strip(),
+                      "client_secret": os.environ["CSEC"].strip(),
+                      "refresh_token": os.environ[var].strip(),
+                      "grant_type": "refresh_token",
+                  }).encode()
+                  tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", datos))["access_token"]
+                  req = urllib.request.Request(
+                      "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                      headers={"Authorization": "Bearer " + tok})
+                  canal = json.load(urllib.request.urlopen(req))["items"][0]
+                  print(f"{idioma}: OK -> {canal['snippet']['title']} ({canal['id']})")
+              except Exception as e:
+                  fallos += 1
+                  detalle = getattr(e, "read", lambda: b"")().decode()[:300]
+                  print(f"{idioma}: FALLA -> {e} {detalle}")
+          raise SystemExit(1 if fallos else 0)
+          PY
