@@ -18,7 +18,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 API = "https://generativelanguage.googleapis.com/v1beta"
-CLAVE = os.environ.get("GEMINI_API_KEY", "")
+CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()  # al pegarla puede venir con un salto de línea
 
 
 def pedir(ruta, cuerpo=None, intentos=3):
