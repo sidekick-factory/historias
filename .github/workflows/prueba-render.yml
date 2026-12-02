@@ -7,7 +7,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,16 +17,6 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
           nproc; free -g; google-chrome --version || true
-      - name: Render de la demo (20 s) en calidad final
-        working-directory: base/motor/demo
-        run: |
-          HF="hyperframes@$(tr -d ' \r\n' < version-hyperframes.txt)"
-          export HYPERFRAMES_BROWSER_PATH="$(command -v google-chrome-stable || command -v google-chrome)"
-          T0=$(date +%s)
-          npx --yes "$HF" check . || echo "check fallo"
-          npx --yes "$HF" render . --quality looks --fps 30 --workers 4 -o /tmp/demo.mp4 2>&1 | tail -25
-          echo "TIEMPO render 20 s de video: $(( $(date +%s) - T0 )) s"
-          ls -la /tmp/demo.mp4
       - name: Voces gratis (Edge TTS) con marca de cada palabra
         run: |
           pip install -q edge-tts
@@ -50,10 +40,22 @@ jobs:
               except Exception as e: print(n, "ERROR", e)
           EOF
           python /tmp/voz.py
+      - name: Render de la demo (20 s), borrador y final, con tope de 40 min cada uno
+        working-directory: base/motor/demo
+        run: |
+          HF="hyperframes@$(tr -d ' \r\n' < version-hyperframes.txt)"
+          export HYPERFRAMES_BROWSER_PATH="$(command -v google-chrome-stable || command -v google-chrome)"
+          npx --yes "$HF" check . || echo "check fallo"
+          for q in draft looks; do
+            T0=$(date +%s)
+            timeout 2400 npx --yes "$HF" render . --quality $q --fps 30 --workers 4 -o /tmp/demo-$q.mp4 || echo "render $q salio con $?"
+            echo "TIEMPO $q (20 s de video): $(( $(date +%s) - T0 )) s"
+            ls -la /tmp/demo-$q.mp4 || true
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: prueba
           path: |
-            /tmp/demo.mp4
+            /tmp/demo-*.mp4
             /tmp/voz/
           retention-days: 7
