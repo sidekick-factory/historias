@@ -21,7 +21,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()  # al pegarla puede venir con un salto de línea
 
 
-def pedir(ruta, cuerpo=None, intentos=3):
+def pedir(ruta, cuerpo=None, intentos=2):
     for i in range(intentos):
         try:
             req = urllib.request.Request(API + ruta, data=json.dumps(cuerpo).encode() if cuerpo else None,
@@ -38,7 +38,7 @@ def elegir_modelo():
     """El flash más nuevo que haya (sin lite/imagen/voz). Así no se rompe cuando Google cambia de versión."""
     forzado = os.environ.get("GEMINI_MODELO")
     if forzado:
-        return forzado
+        return [forzado]
     lista = pedir("/models?pageSize=200") or {}
     nombres = [m["name"].split("/", 1)[1] for m in lista.get("models", [])
                if "generateContent" in m.get("supportedGenerationMethods", [])]
@@ -46,7 +46,9 @@ def elegir_modelo():
     if not buenos:
         buenos = [n for n in nombres if "flash" in n and not re.search(r"image|tts|audio|live", n)]
     ver = lambda n: [int(x) for x in re.findall(r"\d+", n)[:2]] or [0]
-    return sorted(buenos, key=ver)[-1] if buenos else "gemini-2.5-flash"
+    # del más nuevo al más viejo: si uno no tiene cupo gratis (429), se prueba el siguiente
+    orden = sorted(buenos, key=ver, reverse=True)
+    return orden + [m for m in ("gemini-2.5-flash", "gemini-2.0-flash") if m not in orden]
 
 
 def seccion(texto, desde, hasta=None):
@@ -100,16 +102,21 @@ Responde EXACTAMENTE con estos tres bloques y nada más:
 ===GUION_MD===
 (los tres ganchos y por qué ganó uno; el guion con su tramo al lado de cada frase; la cuenta de palabras)
 """
-    modelo = elegir_modelo()
+    modelos = elegir_modelo()
+    modelo = modelos.pop(0)
     print("gemini:", modelo, flush=True)
     nota = ""
-    for intento in range(1, 4):
+    for intento in range(1, 7):
         r = pedir(f"/models/{modelo}:generateContent", {
             "contents": [{"role": "user", "parts": [{"text": pedido + nota}]}],
             "tools": [{"google_search": {}}],
             "generationConfig": {"temperature": 0.8, "maxOutputTokens": 8192}})
         if not r:
-            break
+            if not modelos:
+                break
+            modelo = modelos.pop(0)
+            print("  pruebo con", modelo, flush=True)
+            continue
         try:
             texto = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
         except (KeyError, IndexError):
