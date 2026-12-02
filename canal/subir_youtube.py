@@ -1,0 +1,187 @@
+"""Sube a YouTube las historias que Stephano aprobó (casilla «Aprobar para publicar» marcada en su lista de aprobación).
+
+- Español -> «Historias con Truco» (YT_REFRESH_ES) · Inglés -> «Tricky Tales» (YT_REFRESH_EN).
+- Como máximo 4 subidas por canal y por día (hora ARG); lo que sobre espera al día siguiente.
+- Si una subida falla, la lista queda abierta y se reintenta en la próxima pasada; al tercer fallo se marca
+  «subida-fallo» para que se vea en Studio y se pueda reintentar con un clic (o a mano desde Actions).
+- Nada sin aprobar se sube nunca. Lo subido se anota en canal/subidas.jsonl (lo lee Studio).
+
+    python canal/subir_youtube.py            # todas las aprobadas pendientes
+    python canal/subir_youtube.py 12         # solo la lista nº 12 (reintento manual)
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta
+from pathlib import Path
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "sidekick-factory/historias")
+RAIZ = Path(__file__).resolve().parent.parent
+REG = RAIZ / "canal" / "subidas.jsonl"
+MAX_DIA = 4
+CANALES = {"es": "YT_REFRESH_ES", "en": "YT_REFRESH_EN"}
+
+
+def gh(*a):
+    r = subprocess.run(["gh", *a, "-R", REPO], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(r.stderr.strip()[:300])
+    return r.stdout
+
+
+def hoy():
+    return (datetime.utcnow() - timedelta(hours=3)).strftime("%Y-%m-%d")
+
+
+def leer_registro():
+    if not REG.exists():
+        return []
+    return [json.loads(l) for l in REG.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def token(idioma):
+    datos = urllib.parse.urlencode({
+        "client_id": os.environ["YT_CLIENT_ID"].strip(),
+        "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
+        "refresh_token": os.environ[CANALES[idioma]].strip(),
+        "grant_type": "refresh_token",
+    }).encode()
+    return json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", datos, timeout=60))["access_token"]
+
+
+def descripcion(txt):
+    """La descripción del vídeo sin la lista de títulos propuestos y sin el guion; los créditos de música se quedan
+    (la licencia CC BY los exige)."""
+    desc = txt.split("\n---\n")[0]
+    lineas, saltar = [], False
+    for l in desc.splitlines():
+        if re.match(r"^\s*(t[ií]tulos?|titles?)\b", l, re.I):
+            saltar = True
+            continue
+        if saltar and (re.match(r"^\s*\d+[.)]\s", l) or not l.strip()):
+            if not l.strip():
+                saltar = False
+            continue
+        saltar = False
+        lineas.append(l)
+    return ("\n".join(lineas).strip() + "\n\n#Shorts").strip()[:4900]
+
+
+def subir(idioma, mp4, titulo, desc):
+    tok = token(idioma)
+    meta = {
+        "snippet": {"title": titulo[:100], "description": desc, "categoryId": "24",
+                    "defaultLanguage": "es" if idioma == "es" else "en",
+                    "defaultAudioLanguage": "es" if idioma == "es" else "en"},
+        # privado: Stephano lo revisa en YouTube y lo pasa a público (y mientras la app no tenga la auditoría de
+        # Google, YouTube lo deja privado igual). Contenido hecho con IA: se declara.
+        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
+    }
+    datos = Path(mp4).read_bytes()
+    ini = urllib.request.Request(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        data=json.dumps(meta).encode(), method="POST",
+        headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(datos))})
+    destino = urllib.request.urlopen(ini, timeout=60).headers["Location"]
+    put = urllib.request.Request(destino, data=datos, method="PUT",
+                                 headers={"Authorization": "Bearer " + tok, "Content-Type": "video/mp4"})
+    return json.load(urllib.request.urlopen(put, timeout=600))["id"]
+
+
+def bajar(url, dest):
+    with urllib.request.urlopen(url, timeout=300) as r, open(dest, "wb") as f:
+        f.write(r.read())
+    if Path(dest).stat().st_size < 100_000:
+        raise RuntimeError("el vídeo bajado es demasiado chico (¿no existe?)")
+
+
+def main():
+    solo = sys.argv[1] if len(sys.argv) > 1 else None
+    indice = json.loads(subprocess.run(
+        ["git", "show", "origin/gh-pages:historias/indice.json"], cwd=RAIZ, capture_output=True, text=True).stdout or "[]")
+    por_issue = {str(x.get("issue")): x for x in indice if x.get("issue")}
+    # el índice no siempre trae el número de lista: se cruza también por el nombre del registro
+    for l in (RAIZ / "canal" / "registro.jsonl").read_text(encoding="utf-8").splitlines():
+        r = json.loads(l)
+        if r.get("issue") and str(r["issue"]) not in por_issue:
+            x = next((i for i in indice if i.get("nombre") == r.get("nombre")), None)
+            if x:
+                por_issue[str(r["issue"])] = x
+    listas = json.loads(gh("issue", "list", "--label", "aprobacion-historias", "--state", "open",
+                           "--json", "number,body,labels", "--limit", "100"))
+    for nombre_et, color in (("subida-youtube", "1D76DB"), ("subida-fallo", "D93F0B")):
+        subprocess.run(["gh", "label", "create", nombre_et, "--color", color, "-R", REPO], capture_output=True)
+    registro = leer_registro()
+    hechos = {str(r["issue"]) for r in registro if r.get("ok")}
+    cambios = False
+    for it in sorted(listas, key=lambda i: i["number"]):
+        n = str(it["number"])
+        if solo and n != solo:
+            continue
+        if n in hechos:
+            continue
+        if not re.search(r"- \[[xX]\] Aprobar para publicar", it["body"] or ""):
+            continue  # sin su «sí», nunca
+        h = por_issue.get(n)
+        if not h:
+            print(f"#{n}: no encuentro su vídeo en el índice; se deja como está")
+            continue
+        idioma = "es" if h["idioma"].startswith("es") else "en"
+        if sum(1 for r in registro if r.get("ok") and r.get("dia") == hoy() and r.get("idioma") == idioma) >= MAX_DIA:
+            print(f"#{n}: el canal {idioma} ya tiene {MAX_DIA} subidas hoy; queda para mañana")
+            continue
+        titulo = (h.get("titulos") or [h["nombre"]])[0]
+        try:
+            tmp = Path(tempfile.mkdtemp())
+            bajar(h["mp4"], tmp / "v.mp4")
+            txt = subprocess.run(["git", "show", f"origin/gh-pages:historias/{h['fecha']}/{h['nombre']}.txt"],
+                                 cwd=RAIZ, capture_output=True, text=True).stdout
+            vid = subir(idioma, tmp / "v.mp4", titulo, descripcion(txt))
+        except Exception as e:
+            det = e.read().decode()[:300] if isinstance(e, urllib.error.HTTPError) else ""
+            fallos = sum(1 for r in registro if str(r.get("issue")) == n and not r.get("ok")) + 1
+            r = {"issue": n, "nombre": h["nombre"], "idioma": idioma, "dia": hoy(), "ok": False,
+                 "error": f"{e} {det}".strip()[:300], "intento": fallos}
+            registro.append(r)
+            REG.open("a", encoding="utf-8").write(json.dumps(r, ensure_ascii=False) + "\n")
+            cambios = True
+            print(f"#{n}: FALLÓ la subida (intento {fallos}): {r['error']}")
+            if fallos >= 3:
+                gh("issue", "edit", n, "--add-label", "subida-fallo")
+                gh("issue", "comment", n, "--body",
+                   f"⚠️ No se pudo subir a YouTube tras {fallos} intentos: `{r['error'][:200]}`. "
+                   "Sigue aprobado: se puede reintentar desde Studio o desde Actions → «Subir a YouTube».")
+            continue
+        url = f"https://youtube.com/shorts/{vid}"
+        r = {"issue": n, "nombre": h["nombre"], "idioma": idioma, "dia": hoy(), "ok": True, "video": vid,
+             "url": url, "titulo": titulo, "estado": "privado"}
+        registro.append(r)
+        REG.open("a", encoding="utf-8").write(json.dumps(r, ensure_ascii=False) + "\n")
+        cambios = True
+        print(f"#{n}: subido -> {url}")
+        try:
+            gh("issue", "comment", n, "--body", f"✅ Subido a YouTube (privado por ahora): {url}")
+            gh("issue", "edit", n, "--add-label", "subida-youtube")
+            gh("issue", "close", n)
+        except RuntimeError as e:
+            print(f"#{n}: subido, pero no pude anotarlo en la lista: {e}")
+    if cambios:
+        subprocess.run(["git", "config", "user.name", "fabrica-bot"], cwd=RAIZ)
+        subprocess.run(["git", "config", "user.email", "fabrica-bot"], cwd=RAIZ)
+        subprocess.run(["git", "add", str(REG)], cwd=RAIZ)
+        subprocess.run(["git", "commit", "-q", "-m", "Subidas a YouTube"], cwd=RAIZ)
+        for _ in range(3):
+            if subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=RAIZ).returncode == 0 and \
+               subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=RAIZ).returncode == 0:
+                break
+
+
+if __name__ == "__main__":
+    main()
