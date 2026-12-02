@@ -1,0 +1,108 @@
+name: Historia del dia
+# Hace un short animado de principio a fin con la fabrica de base/ (guion, voz, escenas 3D, sonido, critica, master)
+# y lo deja para aprobar. El cerebro es Claude con el plan del dueno (CLAUDE_CODE_OAUTH_TOKEN); la voz, Edge TTS (gratis);
+# el render final, aqui mismo sin tarjeta (render=github) o en Kaggle con tarjeta (render=kaggle).
+on:
+  schedule:
+    - cron: '17 3 * * *'    # 0:17 ARG -> espanol, render en GitHub
+    - cron: '17 15 * * *'   # 12:17 ARG -> ingles, render en Kaggle
+  workflow_dispatch:
+    inputs:
+      idioma: { description: 'es-MX, es-ES o en', default: 'es-MX' }
+      idea: { description: 'La idea (vacio: la elige la fabrica del nicho del dia)', default: '' }
+      nicho: { description: 'Nicho (vacio: el que toca hoy)', default: '' }
+      render: { description: 'github o kaggle', default: 'github' }
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: historia-${{ github.event.inputs.idioma || github.event.schedule }}
+  cancel-in-progress: false
+jobs:
+  historia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      MANOS_LOCAL: '1'
+      FOTOS_EN_GPU: '0'
+      VOZ_MOTOR: edge
+      FABRICA_SONIDOS: /home/runner/sonidos
+      FABRICA_MODELO: claude-opus-5-5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Que toca hoy
+        id: plan
+        run: |
+          python3 canal/plan.py \
+            --evento "${{ github.event_name }}" --cron "${{ github.event.schedule }}" \
+            --idioma "${{ github.event.inputs.idioma }}" --idea "${{ github.event.inputs.idea }}" \
+            --nicho "${{ github.event.inputs.nicho }}" --render "${{ github.event.inputs.render }}" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+      - name: Sin permiso de Claude no se empieza
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::error::Falta el secreto CLAUDE_CODE_OAUTH_TOKEN (claude setup-token)"; exit 1; fi
+      - name: Hacer sitio en el disco (la biblioteca de sonido son 7 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          df -h /
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          pip install -q edge-tts numpy kaggle
+          npm install -g --no-fund --no-audit @anthropic-ai/claude-code
+          claude --version
+      - name: Biblioteca de sonido (cache)
+        id: cache-sonidos
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/sonidos
+          key: sonidos-v1
+      - name: Bajar la biblioteca de sonido (solo la primera vez)
+        if: steps.cache-sonidos.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /home/runner/sonidos
+          curl -fsSL --retry 5 https://recursos.skilio.com/fabrica-sonidos/sonidos.tar | tar -x -C /home/runner/sonidos
+          # el tar puede traer una carpeta sonidos/ dentro
+          [ -f /home/runner/sonidos/sonido.db ] || { [ -d /home/runner/sonidos/sonidos ] && mv /home/runner/sonidos/sonidos/* /home/runner/sonidos/; }
+          ls /home/runner/sonidos | head; du -sh /home/runner/sonidos
+      - name: Lo aprendido (cuaderno compartido) al alcance del agente
+        run: |
+          mkdir -p base/formato/referencias
+          cp canal/aprendizajes.md base/formato/referencias/aprendizajes.md
+          cp canal/CANAL.md base/formato/referencias/canal.md
+      - name: Encargo
+        working-directory: base
+        run: |
+          python fabrica.py nuevo "${{ steps.plan.outputs.nombre }}" --idioma "${{ steps.plan.outputs.idioma }}" \
+            --nicho "${{ steps.plan.outputs.nicho }}" --idea "${{ steps.plan.outputs.idea }}"
+      - name: Producir (de la idea al master)
+        working-directory: base
+        env:
+          RENDER_EN: ${{ steps.plan.outputs.render }}
+        run: |
+          python fabrica.py producir "${{ steps.plan.outputs.nombre }}" --max-min 300 --max-sesiones 4 --esfuerzo high || echo "producir salio con error"
+          ls -la "videos/${{ steps.plan.outputs.nombre }}/renders" || true
+      - name: Publicar para aprobar
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 canal/publicar.py "base/videos/${{ steps.plan.outputs.nombre }}" "${{ steps.plan.outputs.idioma }}" "${{ steps.plan.outputs.nicho }}" "${{ steps.plan.outputs.render }}"
+      - name: Guardar todo lo del video (para revisar o retomar)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ steps.plan.outputs.nombre }}
+          path: |
+            base/videos/${{ steps.plan.outputs.nombre }}
+            !base/videos/${{ steps.plan.outputs.nombre }}/escena/motor
+            !base/videos/${{ steps.plan.outputs.nombre }}/escena/node_modules
+          retention-days: 7

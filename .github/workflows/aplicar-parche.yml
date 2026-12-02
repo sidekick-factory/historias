@@ -1,0 +1,24 @@
+name: Aplicar la adaptacion Kresko a la base
+# La base (base/) es el codigo de Adrian tal cual; los cambios de Kresko viven en canal/kresko-base.patch y se aplican aqui.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['canal/kresko-base.patch']
+permissions:
+  contents: write
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "fabrica-bot"; git config user.email "fabrica-bot@users.noreply.github.com"
+          if git apply --check canal/kresko-base.patch 2>/dev/null; then
+            git apply canal/kresko-base.patch
+            python3 -c "import ast;[ast.parse(open(f,encoding='utf-8').read()) for f in ['base/fabrica.py','base/herramientas/manos.py','base/herramientas/voz.py']]"
+            git add base && git commit -m "Adaptacion Kresko: voz gratis (Edge), render local o en Kaggle, token del plan" && git push
+          elif git apply --check -R canal/kresko-base.patch 2>/dev/null; then
+            echo "ya estaba aplicado"
+          else
+            git apply --check -v canal/kresko-base.patch; exit 1
+          fi
