@@ -1,0 +1,31 @@
+name: Prueba diaria de Kaggle (8)
+# Cada dia comprueba que la clave de Kaggle sirve y que se puede pedir un cuaderno con tarjeta. Si no, la corrida sale en rojo
+# (GitHub avisa) y el motivo queda en el resumen: asi se sabe ANTES de gastar un video entero.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+  push:
+    paths: ['.github/workflows/prueba-kaggle.yml']
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q 'kaggle>=1.8'
+      - name: Clave y cuenta
+        run: |
+          [ -n "$KAGGLE_USERNAME" ] || { echo "::error title=Kaggle::falta el secreto KAGGLE_USERNAME"; exit 1; }
+          [ -n "$KAGGLE_API_TOKEN" ] || { echo "::error title=Kaggle::falta el secreto KAGGLE_KEY"; exit 1; }
+          if kaggle kernels list --mine --page-size 1 >/tmp/k.txt 2>&1; then
+            echo "- **Kaggle: la clave sirve** (cuenta $KAGGLE_USERNAME)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error title=Kaggle::la clave no sirve o venció: $(tail -c 200 /tmp/k.txt)"
+            echo "- **Kaggle: la clave NO sirve** — $(tail -c 200 /tmp/k.txt)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
