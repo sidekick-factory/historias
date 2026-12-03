@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -175,12 +176,26 @@ def main():
     if cambios:
         subprocess.run(["git", "config", "user.name", "fabrica-bot"], cwd=RAIZ)
         subprocess.run(["git", "config", "user.email", "fabrica-bot"], cwd=RAIZ)
-        subprocess.run(["git", "add", str(REG)], cwd=RAIZ)
-        subprocess.run(["git", "commit", "-q", "-m", "Subidas a YouTube"], cwd=RAIZ)
-        for _ in range(3):
-            if subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=RAIZ).returncode == 0 and \
-               subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=RAIZ).returncode == 0:
+        # Dos pasadas seguidas agregan líneas al final del mismo archivo y el rebase choca (así se perdió la #1
+        # el 2-dic). Por eso: se guardan las líneas nuevas, se toma lo último de main y se vuelven a agregar.
+        base = subprocess.run(["git", "show", "HEAD:canal/subidas.jsonl"], cwd=RAIZ, capture_output=True, text=True).stdout.splitlines()
+        mias = [l for l in REG.read_text(encoding="utf-8").splitlines() if l.strip() and l not in base]
+        for _ in range(5):
+            subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=RAIZ)
+            subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], cwd=RAIZ)
+            hay = REG.read_text(encoding="utf-8").splitlines() if REG.exists() else []
+            faltan = [l for l in mias if l not in hay]
+            if not faltan:
                 break
+            with REG.open("a", encoding="utf-8") as f:
+                if hay and not REG.read_text(encoding="utf-8").endswith("\n"):
+                    f.write("\n")
+                f.write("\n".join(faltan) + "\n")
+            subprocess.run(["git", "add", str(REG)], cwd=RAIZ)
+            subprocess.run(["git", "commit", "-q", "-m", "Subidas a YouTube"], cwd=RAIZ)
+            if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=RAIZ).returncode == 0:
+                break
+            time.sleep(5)
 
 
 if __name__ == "__main__":
