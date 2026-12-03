@@ -51,6 +51,12 @@ if not nicho and o.carril.strip().isdigit():
     reg = AQUI / "registro.jsonl"
     hechas = sum(1 for l in reg.read_text(encoding="utf-8").splitlines() if f'"{hoy:%Y-%m-%d}"' in l) if reg.exists() else 0
     nicho = NICHOS[(hoy.timetuple().tm_yday + hechas + int(o.carril)) % len(NICHOS)]["nicho"]
+    # 8: con los pesos del maestro semanal, el nicho que rinde sale más seguido (sorteo fijo por día y número de historia)
+    pesos = json.loads((AQUI / "pesos-nichos.json").read_text(encoding="utf-8")) if (AQUI / "pesos-nichos.json").exists() else {}
+    if pesos:
+        import random
+        w = [float(pesos.get(n["nicho"].split(":")[0], {}).get("peso", 1.0)) for n in NICHOS]
+        nicho = random.Random(f"{hoy:%Y%m%d}-{hechas}-{o.carril}").choices(NICHOS, weights=w)[0]["nicho"]
 if not nicho:
     nicho = NICHOS[(hoy.timetuple().tm_yday + "ABCD".find(turno or "A")) % len(NICHOS)]["nicho"]   # cada turno, otro tema
 
