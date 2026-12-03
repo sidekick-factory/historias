@@ -1417,7 +1417,10 @@ def render_pc(video: Path) -> Path | None:
         return subprocess.run(["gh", *a, "-R", repo] if a[0] != "api" else ["gh", *a], capture_output=True, text=True, **k)
     r = gh("api", f"repos/{repo}/issues?state=open&labels=ayudante-pc&per_page=5")
     try:
-        cuerpo = next((i.get("body") or "" for i in json.loads(r.stdout or "[]") if i.get("title") == "Ayudante PC"), "")
+        issue = next((i for i in json.loads(r.stdout or "[]") if i.get("title") == "Ayudante PC"), {})
+        if "usar-pc" not in {e.get("name") for e in issue.get("labels", [])}:
+            return None  # 5: la PC solo arma si Stephano la activa en Studio («Usar mi PC»)
+        cuerpo = issue.get("body") or ""
         lat = re.search(r"latido: (\S+)", cuerpo)
         edad = time.time() - datetime.strptime(lat.group(1), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp() if lat else 1e9
     except (ValueError, AttributeError):
