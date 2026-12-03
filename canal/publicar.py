@@ -33,14 +33,9 @@ def git_id(cwd):
 
 
 def titulos(desc: str) -> list[str]:
-    out = []
-    for linea in desc.splitlines():
-        t = re.sub(r"^\s*(\d+[.)]|[-*•])\s*", "", linea).strip().strip('"«»')
-        if t and len(t) <= 100 and not t.lower().startswith(("título", "titulo", "title", "descrip", "música", "music", "créditos", "credits")):
-            out.append(t)
-        if len(out) == 3:
-            break
-    return out
+    # 9: los créditos de sonido («Sound: ...») nunca son un título (el 3-dic uno salió así); la regla vive en titulos.py
+    from titulos import titulos_reales
+    return titulos_reales(desc)
 
 
 def main():
@@ -49,6 +44,8 @@ def main():
     nombre = v.name
     fecha = (datetime.utcnow() - timedelta(hours=3)).strftime("%Y-%m-%d")
     master = v / "renders" / f"{nombre}.mp4"
+    # 9: si el agente no dejó los títulos, se escriben aquí (Gemini gratis o la primera frase del guion); nunca frena
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "titulos.py"), str(v)], check=False)
     desc = (v / "renders" / "descripcion.txt").read_text(encoding="utf-8") if (v / "renders" / "descripcion.txt").exists() else ""
     guion = (v / "guion.txt").read_text(encoding="utf-8").strip() if (v / "guion.txt").exists() else ""
     voz = json.loads((v / "voz" / "voz.json").read_text(encoding="utf-8")) if (v / "voz" / "voz.json").exists() else {}
