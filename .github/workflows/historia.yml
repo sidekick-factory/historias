@@ -116,6 +116,7 @@ jobs:
         working-directory: base
         env:
           RENDER_EN: ${{ steps.plan.outputs.render }}
+          GH_TOKEN: ${{ github.token }}  # 4: para dejar el render en la fila de la PC de Stephano si esta prendida
         run: |
           python fabrica.py producir "${{ steps.plan.outputs.nombre }}" --max-min 300 --max-sesiones 4 --esfuerzo high || echo "producir salio con error"
           ls -la "videos/${{ steps.plan.outputs.nombre }}/renders" || true
