@@ -1,0 +1,26 @@
+name: Vigia de la fabrica
+# Cada rato revisa que cada carril de la cadena tenga una corrida viva; si alguno quedo sin nada (porque fallo o
+# porque GitHub perdio el aviso), lo arranca. No toca las que estan trabajando, por mucho que tarden.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['canal/fila.json']
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: vigia
+  cancel-in-progress: true
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: canal }
+      - name: Revisar los carriles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 canal/cadena.py vigia
