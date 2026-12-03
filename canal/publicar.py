@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -93,21 +94,30 @@ def main():
             sh("git", "config", clave, hdr, cwd=pages)
         git_id(pages)
         dest = pages / "historias" / fecha
-        dest.mkdir(parents=True, exist_ok=True)
-        shutil.copy(master, dest / f"{nombre}.mp4")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", str(master), "-frames:v", "1", "-vf", "scale=540:-1",
-                        str(dest / f"{nombre}.jpg")])
-        (dest / f"{nombre}.txt").write_text(desc + "\n\n---\n" + guion, encoding="utf-8")
-        # índice para Studio: todas las historias publicadas
-        indice = pages / "historias" / "indice.json"
-        lista = json.loads(indice.read_text()) if indice.exists() else []
-        lista = [x for x in lista if x.get("nombre") != nombre]
         base = f"https://github.com/{REPO}/raw/gh-pages/historias/{fecha}/{nombre}"
-        lista.insert(0, {**registro, "mp4": base + ".mp4", "jpg": base + ".jpg", "titulos": titulos(desc)})
-        indice.write_text(json.dumps(lista[:200], ensure_ascii=False, indent=1))
-        sh("git", "add", "-A", cwd=pages)
-        sh("git", "commit", "-q", "-m", f"Historia {nombre}", cwd=pages, check=False)
-        sh("git", "push", "-q", "origin", "gh-pages", cwd=pages)
+        jpg = tmp / f"{nombre}.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", str(master), "-frames:v", "1", "-vf", "scale=540:-1", str(jpg)])
+        entrada = {**registro, "mp4": base + ".mp4", "jpg": base + ".jpg", "titulos": titulos(desc)}
+        # 5: varias fábricas a la vez publican en la misma rama: si el envío choca, se trae lo último y se rehace
+        for intento in range(8):
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copy(master, dest / f"{nombre}.mp4")
+            if jpg.exists():
+                shutil.copy(jpg, dest / f"{nombre}.jpg")
+            (dest / f"{nombre}.txt").write_text(desc + "\n\n---\n" + guion, encoding="utf-8")
+            # índice para Studio: todas las historias publicadas
+            indice = pages / "historias" / "indice.json"
+            lista = json.loads(indice.read_text()) if indice.exists() else []
+            lista = [x for x in lista if x.get("nombre") != nombre]
+            lista.insert(0, entrada)
+            indice.write_text(json.dumps(lista[:300], ensure_ascii=False, indent=1))
+            sh("git", "add", "-A", cwd=pages)
+            sh("git", "commit", "-q", "-m", f"Historia {nombre}", cwd=pages, check=False)
+            if subprocess.run(["git", "push", "-q", "origin", "gh-pages"], cwd=pages).returncode == 0:
+                break
+            subprocess.run(["git", "fetch", "-q", "origin", "gh-pages"], cwd=pages)
+            subprocess.run(["git", "reset", "-q", "--hard", "origin/gh-pages"], cwd=pages)
+            time.sleep(3 + 4 * intento)
         url = base + ".mp4"
         registro["mp4"] = url
         sh("gh", "label", "create", "aprobacion-historias", "-R", REPO, "--color", "0E8A16",
@@ -127,19 +137,25 @@ def main():
     # registro en main (y quitar la idea usada de la cola)
     git_id(RAIZ)
     reg = RAIZ / "canal" / "registro.jsonl"
-    with reg.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(registro, ensure_ascii=False) + "\n")
-    ideas_f = RAIZ / "canal" / "ideas.json"
+    linea = json.dumps(registro, ensure_ascii=False)
     enc = json.loads((v / "encargo.json").read_text(encoding="utf-8")) if (v / "encargo.json").exists() else {}
-    if master.is_file() and enc.get("idea") and ideas_f.exists():
-        ideas = [i for i in json.loads(ideas_f.read_text(encoding="utf-8")) if i.get("idea") != enc["idea"]]
-        ideas_f.write_text(json.dumps(ideas, ensure_ascii=False, indent=1), encoding="utf-8")
-    sh("git", "add", "canal", cwd=RAIZ)
-    sh("git", "commit", "-q", "-m", f"Registro {nombre}", cwd=RAIZ, check=False)
-    for _ in range(3):
-        if subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=RAIZ).returncode == 0 and \
-           subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=RAIZ).returncode == 0:
+    # 5: varias corridas a la vez agregan al mismo registro: se trae lo último de main, se agrega la línea y se reintenta
+    for intento in range(8):
+        hay = reg.read_text(encoding="utf-8") if reg.exists() else ""
+        if linea not in hay:
+            with reg.open("a", encoding="utf-8") as f:
+                f.write(("" if not hay or hay.endswith("\n") else "\n") + linea + "\n")
+        ideas_f = RAIZ / "canal" / "ideas.json"
+        if master.is_file() and enc.get("idea") and ideas_f.exists():
+            ideas = [i for i in json.loads(ideas_f.read_text(encoding="utf-8")) if i.get("idea") != enc["idea"]]
+            ideas_f.write_text(json.dumps(ideas, ensure_ascii=False, indent=1), encoding="utf-8")
+        sh("git", "add", "canal", cwd=RAIZ)
+        sh("git", "commit", "-q", "-m", f"Registro {nombre}", cwd=RAIZ, check=False)
+        if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=RAIZ).returncode == 0:
             break
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=RAIZ)
+        subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], cwd=RAIZ)
+        time.sleep(3 + 4 * intento)
 
 
 if __name__ == "__main__":
