@@ -2,6 +2,7 @@
 import argparse
 import datetime as dt
 import json
+import os
 import re
 from pathlib import Path
 
@@ -22,8 +23,19 @@ if o.evento == "schedule" and o.cron:
     idioma, render = POR_TURNO[turno]
 elif o.carril.strip().isdigit():
     # 5: modo en cadena. Carriles impares en español, pares en inglés; el armado va a Kaggle (con GitHub de respaldo)
+    # 7: con un solo carril (canal/fila.json simultaneas: 1) se alterna: si la última fue en español, ahora inglés
     carril = int(o.carril)
     idioma, render = ("es-MX" if carril % 2 else "en"), (o.render or "kaggle")
+    try:
+        una = int(json.loads((AQUI / "fila.json").read_text(encoding="utf-8")).get("simultaneas", 6)) == 1
+    except (OSError, ValueError):
+        una = False
+    if o.idioma:
+        idioma = o.idioma
+    elif una and (AQUI / "registro.jsonl").exists():
+        ultimas = [l for l in (AQUI / "registro.jsonl").read_text(encoding="utf-8").splitlines() if '"idioma"' in l]
+        if ultimas:
+            idioma = "es-MX" if json.loads(ultimas[-1]).get("idioma", "es-MX").startswith("en") else "en"
 else:
     idioma, render = (o.idioma or "es-MX"), (o.render or "github")
 
@@ -45,6 +57,18 @@ if not nicho:
 slug = re.sub(r"[^a-z0-9]+", "-", (nicho.split(":")[0]).lower())[:24].strip("-")
 nombre = (f"{hoy:%Y%m%d-%H%M}-c{o.carril.strip()}-{idioma.lower()}-{slug}" if o.carril.strip().isdigit()
           else f"{hoy:%Y%m%d}-{(turno or 'm').lower()}-{idioma.lower()}-{slug}")
+# 7: en cadena y sin idea ni nicho pedidos, primero se termina lo que quedó a medias (su paquete guardado)
+retoma = ""
+if o.carril.strip().isdigit() and not o.idea.strip() and not o.nicho.strip() and os.environ.get("GH_TOKEN"):
+    import retomar
+    e = retomar.elegir(idioma)
+    if e:
+        nombre, retoma = e[0], str(e[1])
+        previo = next((json.loads(l) for l in (AQUI / "registro.jsonl").read_text(encoding="utf-8").splitlines()
+                       if f'"{nombre}"' in l), {})
+        corto = previo.get("nicho") or ""             # el registro guarda solo el comienzo del nicho
+        nicho = next((x["nicho"] for x in NICHOS if corto and x["nicho"].startswith(corto)), corto or nicho)
+        idea = ""
 limpio = lambda t: t.replace("\n", " ").replace('"', "'")
 print(f"nombre={nombre}")
 print(f"idioma={idioma}")
@@ -52,3 +76,5 @@ print(f"nicho={limpio(nicho)}")
 print(f"idea={limpio(idea)}")
 print(f"render={render}")
 print(f"turno={turno}")
+print(f"retoma={retoma}")
+print(f"modelo={os.environ.get('FABRICA_MODELO', 'claude-sonnet-5-5')}")
