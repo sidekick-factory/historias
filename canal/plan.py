@@ -9,7 +9,7 @@ AQUI = Path(__file__).resolve().parent
 NICHOS = json.loads((AQUI / "nichos.json").read_text(encoding="utf-8"))
 
 a = argparse.ArgumentParser()
-for n in ("evento", "cron", "idioma", "idea", "nicho", "render"):
+for n in ("evento", "cron", "idioma", "idea", "nicho", "render", "carril"):
     a.add_argument("--" + n, default="")
 o = a.parse_args()
 
@@ -20,6 +20,10 @@ turno = ""
 if o.evento == "schedule" and o.cron:
     turno = TURNOS.get(o.cron.split()[1], "A")
     idioma, render = POR_TURNO[turno]
+elif o.carril.strip().isdigit():
+    # 5: modo en cadena. Carriles impares en español, pares en inglés; el armado va a Kaggle (con GitHub de respaldo)
+    carril = int(o.carril)
+    idioma, render = ("es-MX" if carril % 2 else "en"), (o.render or "kaggle")
 else:
     idioma, render = (o.idioma or "es-MX"), (o.render or "github")
 
@@ -30,11 +34,17 @@ if not idea:
         if i.get("idioma") in (None, "", idioma, idioma[:2]):
             idea, nicho = i["idea"], nicho or i.get("nicho", "")
             break
+if not nicho and o.carril.strip().isdigit():
+    # en cadena: el tema rota con cada historia hecha hoy (y con el carril), para que dos carriles no repitan
+    reg = AQUI / "registro.jsonl"
+    hechas = sum(1 for l in reg.read_text(encoding="utf-8").splitlines() if f'"{hoy:%Y-%m-%d}"' in l) if reg.exists() else 0
+    nicho = NICHOS[(hoy.timetuple().tm_yday + hechas + int(o.carril)) % len(NICHOS)]["nicho"]
 if not nicho:
     nicho = NICHOS[(hoy.timetuple().tm_yday + "ABCD".find(turno or "A")) % len(NICHOS)]["nicho"]   # cada turno, otro tema
 
 slug = re.sub(r"[^a-z0-9]+", "-", (nicho.split(":")[0]).lower())[:24].strip("-")
-nombre = f"{hoy:%Y%m%d}-{(turno or 'm').lower()}-{idioma.lower()}-{slug}"
+nombre = (f"{hoy:%Y%m%d-%H%M}-c{o.carril.strip()}-{idioma.lower()}-{slug}" if o.carril.strip().isdigit()
+          else f"{hoy:%Y%m%d}-{(turno or 'm').lower()}-{idioma.lower()}-{slug}")
 limpio = lambda t: t.replace("\n", " ").replace('"', "'")
 print(f"nombre={nombre}")
 print(f"idioma={idioma}")
