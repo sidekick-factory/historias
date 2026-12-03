@@ -1,0 +1,74 @@
+name: Medir YouTube
+# Lee las vistas, me gusta y comentarios de cada historia subida a YouTube (lista en canal/subidas.jsonl) y las deja en
+# gh-pages/medidas/youtube.json. Studio las cruza con el tema, el titulo y como se hizo cada historia: asi se ve que rinde.
+# Cuesta 1 unidad de cuota por canal y pasada (subir un video cuesta 1600): no le quita lugar a las subidas.
+on:
+  schedule:
+    - cron: '53 12 * * *'
+    - cron: '53 0 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/medir-youtube.yml']
+permissions:
+  contents: write
+concurrency:
+  group: medir-youtube
+  cancel-in-progress: false
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_ES: ${{ secrets.YT_REFRESH_ES }}
+      YT_REFRESH_EN: ${{ secrets.YT_REFRESH_EN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: principal, sparse-checkout: canal }
+      - name: Leer las medidas
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, datetime, urllib.parse, urllib.request
+          reg = pathlib.Path("principal/canal/subidas.jsonl")
+          filas = [json.loads(l) for l in reg.read_text(encoding="utf-8").splitlines() if l.strip()] if reg.exists() else []
+          ids = {"es": [], "en": []}
+          for f in filas:
+              if f.get("ok") and f.get("video") and f.get("idioma") in ids and f["video"] not in ids[f["idioma"]]:
+                  ids[f["idioma"]].append(f["video"])
+          hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=3)).strftime("%Y-%m-%d")
+          out = {}
+          for idioma, lista in ids.items():
+              if not lista:
+                  continue
+              try:
+                  datos = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"].strip(),
+                      "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
+                      "refresh_token": os.environ["YT_REFRESH_" + idioma.upper()].strip(),
+                      "grant_type": "refresh_token"}).encode()
+                  tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", datos, timeout=60))["access_token"]
+                  for i in range(0, len(lista), 50):
+                      q = urllib.parse.urlencode({"part": "statistics,status", "id": ",".join(lista[i:i + 50])})
+                      req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?" + q, headers={"Authorization": "Bearer " + tok})
+                      for v in json.load(urllib.request.urlopen(req, timeout=60)).get("items", []):
+                          s = v.get("statistics", {})
+                          out[v["id"]] = {"idioma": idioma, "vistas": int(s.get("viewCount", 0)), "megusta": int(s.get("likeCount", 0)),
+                                          "comentarios": int(s.get("commentCount", 0)), "estado": v.get("status", {}).get("privacyStatus", "")}
+              except Exception as e:
+                  print(idioma, "no se pudo medir:", e)
+          print(len(out), "videos medidos")
+          if not out:
+              raise SystemExit("Nada medido (o nada subido todavia): no se toca lo que habia")
+          d = pathlib.Path("medidas"); d.mkdir(exist_ok=True)
+          (d / "youtube.json").write_text(json.dumps({"fecha": hoy, "videos": out}, indent=1))
+          with (d / "youtube-historial.jsonl").open("a") as f:
+              f.write(json.dumps({"fecha": hoy, "videos": out}) + "\n")
+          PY
+      - name: Guardar
+        run: |
+          git config user.name "fabrica-bot"; git config user.email "fabrica-bot"
+          rm -rf principal
+          git add medidas
+          git commit -q -m "Medidas de YouTube $(date -u +%F)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase origin gh-pages && git push -q origin HEAD:gh-pages && break; sleep 5; done
