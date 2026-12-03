@@ -1,0 +1,53 @@
+name: Evidencia para Google (capturas y PDF)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/evidencia.yml
+permissions:
+  contents: write
+jobs:
+  hacer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: pages }
+      - name: Navegador
+        run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - name: Capturas y PDF
+        run: |
+          python3 - <<'PY'
+          import html, pathlib
+          from playwright.sync_api import sync_playwright
+          s = pathlib.Path('canal/subir_youtube.py').read_text()
+          w = pathlib.Path('.github/workflows/subir-youtube.yml').read_text()
+          pathlib.Path('/tmp/script.html').write_text(f"""<!doctype html><meta charset=utf-8><style>body{{font-family:sans-serif;margin:30px}}pre{{font-size:9px;white-space:pre-wrap;border:1px solid #ccc;padding:10px}}</style>
+          <h1>Fabrica Historias - complete upload script</h1>
+          <p>Internal tool. Flow: the owner approves a video by ticking "Aprobar para publicar" in its GitHub approval list; the workflow below runs; subir_youtube.py uploads it with videos.insert (private, containsSyntheticMedia=true) to the owner's channel (Spanish: Historias con Truco, English: Tricky Tales), max 4 per channel per day, and records the video ID. Nothing is uploaded without manual approval.</p>
+          <h2>.github/workflows/subir-youtube.yml</h2><pre>{html.escape(w)}</pre><h2>canal/subir_youtube.py</h2><pre>{html.escape(s)}</pre>""")
+          pathlib.Path('/tmp/flujo.html').write_text("""<!doctype html><meta charset=utf-8><style>body{font-family:sans-serif;margin:0;padding:30px;width:1140px}h1{font-size:24px}.r{display:flex;align-items:center;gap:10px}.b{border:2px solid #333;border-radius:12px;padding:14px;width:190px;min-height:110px;font-size:14px;background:#f6f6f6}.b b{display:block;margin-bottom:6px}.a{font-size:28px}.y{background:#fff0f0;border-color:#c00}</style>
+          <h1>Fabrica Historias - end-to-end flow (internal tool, single owner)</h1><div class=r>
+          <div class=b><b>1. Video made</b>The owner's story factory renders an original animated Short.</div><div class=a>&rarr;</div>
+          <div class=b><b>2. Approval list</b>A GitHub issue shows the video. Only the owner ticks "Aprobar para publicar".</div><div class=a>&rarr;</div>
+          <div class=b><b>3. Scheduled job</b>Runs when the list is edited and every hour. Max 4 uploads/channel/day.</div><div class=a>&rarr;</div>
+          <div class="b y"><b>4. YouTube Data API</b>OAuth (owner's own channels). videos.insert as private, containsSyntheticMedia=true. channels.list(mine) check.</div><div class=a>&rarr;</div>
+          <div class=b><b>5. Record</b>Only the video ID and link are kept, shown in the owner's dashboard.</div></div>
+          <p>Channels (both owned by the applicant): Historias con Truco (ES), Tricky Tales (EN). No other users, no third-party YouTube data.</p>""")
+          out = pathlib.Path('pages/evidencia'); out.mkdir(exist_ok=True)
+          base = 'file://' + str(pathlib.Path('pages').resolve()) + '/'
+          with sync_playwright() as p:
+              b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1100, 'height': 900})
+              pg.goto(base + 'privacidad.html'); pg.screenshot(path=str(out / 'privacy-policy.png'), full_page=True)
+              pg.goto(base + 'index.html'); pg.screenshot(path=str(out / 'homepage.png'), full_page=True)
+              pg.goto(base + 'terminos.html'); pg.pdf(path=str(out / 'terms-of-service.pdf'), format='A4', print_background=True)
+              pg.goto('file:///tmp/script.html'); pg.pdf(path=str(out / 'upload-script.pdf'), format='A4', print_background=True)
+              pg.set_viewport_size({'width': 1200, 'height': 420}); pg.goto('file:///tmp/flujo.html'); pg.screenshot(path=str(out / 'user-flow.png'), full_page=True)
+              b.close()
+          PY
+          ls -la pages/evidencia
+      - name: Guardar en la web
+        working-directory: pages
+        run: |
+          git config user.name fabrica-bot; git config user.email fabrica-bot
+          git add evidencia && git commit -qm "Evidencia para Google" && git push -q origin gh-pages || echo "sin cambios"
