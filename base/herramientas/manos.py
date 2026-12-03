@@ -1382,6 +1382,29 @@ shutil.rmtree("/kaggle/working/escena", ignore_errors=True)
 '''
 
 
+def _kaggle_estado(video: Path, estado: str, kernel: str = "", t0: float = 0.0, detalle: str = "") -> None:
+    """3 (Kresko): el estado del render en Kaggle, a la vista: aviso arriba en la corrida de GitHub (con el enlace al
+    cuaderno), una línea en el resumen de la corrida y renders/kaggle-estado.json para Studio."""
+    url = f"https://www.kaggle.com/code/{kernel}" if kernel else ""
+    minutos = round((time.time() - t0) / 60, 1) if t0 else 0
+    texto = f"Kaggle: {estado}" + (f" ({minutos} min)" if minutos else "") + (f" · {detalle}" if detalle else "")
+    nivel = "warning" if estado == "falló" else "notice"
+    print(f"::{nivel} title=Render en Kaggle::{texto}" + (f" · {url}" if url else ""), flush=True)
+    resumen = os.environ.get("GITHUB_STEP_SUMMARY")
+    if resumen:
+        try:
+            with open(resumen, "a", encoding="utf-8") as f:
+                f.write(f"- **{texto}**" + (f" · [ver el cuaderno en Kaggle]({url})" if url else "") + "\n")
+        except OSError:
+            pass
+    try:
+        (video / "renders").mkdir(parents=True, exist_ok=True)
+        (video / "renders" / "kaggle-estado.json").write_text(json.dumps(
+            {"estado": estado, "url": url, "minutos": minutos, "detalle": detalle[:200], "cuando": _ahora()}, ensure_ascii=False))
+    except OSError:
+        pass
+
+
 def render_kaggle(video: Path) -> Path | None:
     """El render final en Kaggle (GPU gratis). Devuelve None si no se pudo (y se hace aquí)."""
     import shutil as _sh
@@ -1422,11 +1445,17 @@ def render_kaggle(video: Path) -> Path | None:
             else:
                 raise Fallo("kaggle kernels push: " + (r.stdout + r.stderr)[-500:])
             _di(f"render enviado a Kaggle ({meta['id']})")
+            _kaggle_estado(video, "en cola", meta["id"], t0)
             estado = ""
+            visto = ""
             while time.time() - t0 < 90 * 60:
                 time.sleep(45)
                 r = subprocess.run(["kaggle", "kernels", "status", meta["id"]], capture_output=True, text=True)
                 estado = (r.stdout + r.stderr).lower()
+                ahora = "armando" if "running" in estado else ("en cola" if "queued" in estado else "")
+                if ahora and ahora != visto:
+                    visto = ahora
+                    _kaggle_estado(video, ahora, meta["id"], t0)
                 if any(x in estado for x in ("complete", "error", "cancel")):
                     break
             out = Path(tmp) / "out"
@@ -1442,9 +1471,11 @@ def render_kaggle(video: Path) -> Path | None:
             os.replace(mp4, destino)
             subprocess.run(["kaggle", "datasets", "delete", f"{usuario}/{slug}", "-y"], capture_output=True)
             _di(f"✓ {destino} renderizado en Kaggle con tarjeta en {time.time() - t0:.0f} s · 0 $")
+            _kaggle_estado(video, "listo", meta["id"], t0)
             return destino
     except Exception as e:  # noqa: BLE001 - cualquier fallo de Kaggle: se renderiza aquí
         _di(f"⚠ Kaggle no pudo ({e}); render aquí")
+        _kaggle_estado(video, "falló", locals().get("meta", {}).get("id", ""), t0, f"{e}; se renderiza en GitHub")
         return None
 
 
