@@ -16,8 +16,9 @@ jobs:
           git config user.name "fabrica-bot"; git config user.email "fabrica-bot"
           hechos=""
           for p in $(ls canal/kresko-base*.patch | sort -V); do
-            if git apply --check -R "$p" 2>/dev/null; then echo "ya estaba: $p"; continue; fi
-            git apply --check -v "$p" && git apply "$p" && hechos="$hechos $p"
+            if git apply --check -R "$p" 2>/dev/null || git apply --check -R --ignore-whitespace "$p" 2>/dev/null; then echo "ya estaba: $p"; continue; fi
+            # los parches subidos desde la web pierden los finales de linea de Windows: se aplican ignorando espacios
+            if git apply --check "$p" 2>/dev/null; then git apply "$p"; else git apply --check -v --ignore-whitespace "$p" && git apply --ignore-whitespace "$p"; fi && hechos="$hechos $p"
           done
           python3 -c "import ast;[ast.parse(open(f,encoding='utf-8').read()) for f in ['base/fabrica.py','base/herramientas/manos.py','base/herramientas/voz.py']]"
           if [ -n "$hechos" ]; then git add base && git commit -m "Adaptacion Kresko:$hechos" && git push; fi
