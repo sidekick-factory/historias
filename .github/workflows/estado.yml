@@ -1,0 +1,35 @@
+name: Estado de la fabrica (pagina simple)
+# 8: arma la pagina de estado (que paso, por que fallo, que se reutilizo) y la deja en gh-pages/estado/
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Historia del dia", "Maestro semanal"]
+    types: [completed]
+  schedule:
+    - cron: '41 10 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: estado
+  cancel-in-progress: false
+jobs:
+  estado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: paginas }
+      - name: Armar la pagina
+        run: |
+          python3 canal/estado.py paginas/estado
+          mkdir -p paginas/estado/biblioteca
+          cp -r biblioteca/fotos paginas/estado/biblioteca/ 2>/dev/null || true
+          cp biblioteca/hoja.html paginas/estado/biblioteca/ 2>/dev/null || true
+      - name: Guardar
+        working-directory: paginas
+        run: |
+          git config user.name fabrica-bot; git config user.email fabrica-bot
+          git add estado
+          git commit -q -m "Estado de la fabrica $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin gh-pages && git push -q origin HEAD:gh-pages && break; sleep 7; done
