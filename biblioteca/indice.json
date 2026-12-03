@@ -33,7 +33,8 @@
    "estado": "en prueba",
    "usos": [],
    "fallos": [],
-   "entro": "2026-12-03"
+   "entro": "2026-12-03",
+   "plantilla": true
   },
   "plato-ejemplo-2a8645313d": {
    "tipo": "plato",
@@ -66,7 +67,8 @@
    "estado": "en prueba",
    "usos": [],
    "fallos": [],
-   "entro": "2026-12-03"
+   "entro": "2026-12-03",
+   "plantilla": true
   },
   "escena-20261203-0652-c1-es-mx-estafas-timos-y-t-780227c2ab": {
    "tipo": "escena",
@@ -102,7 +104,8 @@
    "estado": "en prueba",
    "usos": [],
    "fallos": [],
-   "entro": "2026-12-03"
+   "entro": "2026-12-03",
+   "plantilla": true
   },
   "escena-20261203-0653-c5-es-mx-hackers-y-tecnolo-780227c2ab": {
    "tipo": "escena",
@@ -137,7 +140,8 @@
    "estado": "en prueba",
    "usos": [],
    "fallos": [],
-   "entro": "2026-12-03"
+   "entro": "2026-12-03",
+   "plantilla": true
   },
   "escena-20261203-0653-c6-en-historia-780227c2ab": {
    "tipo": "escena",
@@ -171,7 +175,8 @@
    "estado": "en prueba",
    "usos": [],
    "fallos": [],
-   "entro": "2026-12-03"
+   "entro": "2026-12-03",
+   "plantilla": true
   },
   "escena-20261203-0653-c3-es-mx-historia-780227c2ab": {
    "tipo": "escena",
@@ -206,7 +211,8 @@
    "usos": [],
    "fallos": [],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/escena-20261203-0653-c3-es-mx-historia-780227c2ab.jpg"
+   "foto": "biblioteca/fotos/escena-20261203-0653-c3-es-mx-historia-780227c2ab.jpg",
+   "plantilla": true
   },
   "plato-zz-prueba-9f34f0f48e": {
    "tipo": "plato",
@@ -268,7 +274,8 @@
    "estado": "en prueba",
    "usos": [],
    "fallos": [],
-   "entro": "2026-12-03"
+   "entro": "2026-12-03",
+   "plantilla": true
   },
   "escena-20261203-d-en-hackers-y-tecnolog-a-e8e1c8c5ff": {
    "tipo": "escena",
@@ -2833,5 +2840,5 @@
   "video-20261203-0653-c6-en-historia",
   "video-20261203-d-en-hackers-y-tecnolog-a"
  ],
- "actualizado": "2026-12-03T14:04Z"
+ "actualizado": "2026-12-03T14:24Z"
 }
