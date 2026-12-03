@@ -9,11 +9,12 @@ on:
   # Carriles impares = espanol, pares = ingles. Cuantos a la vez y el tope por dia: canal/fila.json.
   workflow_dispatch:
     inputs:
-      idioma: { description: 'es-MX, es-ES o en', default: 'es-MX' }
+      idioma: { description: 'es-MX, es-ES o en (vacio: espanol; en cadena alterna)', default: '' }
       idea: { description: 'La idea (vacio: la elige la fabrica del nicho del dia)', default: '' }
       nicho: { description: 'Nicho (vacio: el que toca hoy)', default: '' }
       render: { description: 'github o kaggle (vacio: lo decide la fabrica)', default: '' }
       carril: { description: 'Carril de la cadena (1, 2, 3...). Vacio: historia suelta', default: '' }
+      modelo: { description: 'Vacio: Sonnet. claude-opus-5-5 solo como respaldo', default: '' }
 permissions:
   contents: write
   issues: write
@@ -34,11 +35,14 @@ jobs:
       FOTOS_EN_GPU: '0'
       VOZ_MOTOR: edge
       FABRICA_SONIDOS: /home/runner/sonidos
-      FABRICA_MODELO: claude-opus-5-5
+      # 7 (3-dic-2026): Sonnet por gasto (Opus solo si se pide a mano como respaldo)
+      FABRICA_MODELO: ${{ github.event.inputs.modelo || 'claude-sonnet-5-5' }}
     steps:
       - uses: actions/checkout@v4
       - name: Que toca hoy
         id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}  # 7: para buscar un video a medias que retomar
         run: |
           python3 canal/plan.py \
             --evento "${{ github.event_name }}" --cron "${{ github.event.schedule }}" \
@@ -46,6 +50,11 @@ jobs:
             --nicho "${{ github.event.inputs.nicho }}" --render "${{ github.event.inputs.render }}" \
             --carril "${{ github.event.inputs.carril }}" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
+      - name: Retomar lo guardado (7)
+        if: steps.plan.outputs.retoma != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 canal/retomar.py traer "${{ steps.plan.outputs.retoma }}" "base/videos/${{ steps.plan.outputs.nombre }}"
       - name: Si este turno ya dejo su historia hoy, no repetir
         id: ya
         run: |
@@ -96,14 +105,19 @@ jobs:
           mkdir -p base/formato/referencias
           cp canal/aprendizajes.md base/formato/referencias/aprendizajes.md
           cp canal/CANAL.md base/formato/referencias/canal.md
+          # 7: el catalogo de la biblioteca (el agente trabaja desde base/, por eso las rutas van con ../) y la regla de
+          # buscar antes de crear, para el agente y para el constructor de platos
+          sed 's#`biblioteca/#`../biblioteca/#g' biblioteca/CATALOGO.md > base/formato/referencias/biblioteca.md
+          cat canal/biblioteca-regla.md >> base/CLAUDE.md
+          cat canal/biblioteca-regla.md >> base/.claude/agents/constructor-plato.md
       - name: Encargo
-        if: steps.ya.outputs.saltar != 'true'
+        if: steps.ya.outputs.saltar != 'true' && steps.plan.outputs.retoma == ''
         working-directory: base
         run: |
           python fabrica.py nuevo "${{ steps.plan.outputs.nombre }}" --idioma "${{ steps.plan.outputs.idioma }}" \
             --nicho "${{ steps.plan.outputs.nicho }}" --idea "${{ steps.plan.outputs.idea }}"
       - name: Historia y guion con Gemini (gratis; si no pasa, los hace Claude)
-        if: steps.ya.outputs.saltar != 'true'
+        if: steps.ya.outputs.saltar != 'true' && steps.plan.outputs.retoma == ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 canal/gemini_guion.py "base/videos/${{ steps.plan.outputs.nombre }}" || true
@@ -114,7 +128,8 @@ jobs:
           RENDER_EN: ${{ steps.plan.outputs.render }}
           GH_TOKEN: ${{ github.token }}  # 4: para dejar el render en la fila de la PC de Stephano si esta prendida
         run: |
-          python fabrica.py producir "${{ steps.plan.outputs.nombre }}" --max-min 300 --max-sesiones 4 --esfuerzo high || echo "producir salio con error"
+          # 7: 2 sesiones de hasta 150 min (la segunda retoma la misma conversacion): entran en las 5 h 45 de la corrida
+          python fabrica.py producir "${{ steps.plan.outputs.nombre }}" --modelo "$FABRICA_MODELO" --max-min 150 --max-sesiones 2 --esfuerzo high || echo "producir salio con error"
           ls -la "videos/${{ steps.plan.outputs.nombre }}/renders" || true
       - name: Publicar para aprobar
         if: always() && steps.ya.outputs.saltar != 'true'
