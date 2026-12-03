@@ -1,0 +1,29 @@
+name: Maestro semanal
+# 8: cada lunes aprende de las vistas (gh-pages/medidas) y ajusta pesos de nichos y notas de piezas.
+# Nunca borra ni retira: lo de retirar queda como propuesta en canal/maestro.md hasta el si de Stephano.
+on:
+  schedule:
+    - cron: '23 13 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: maestro
+  cancel-in-progress: false
+jobs:
+  maestro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: paginas, sparse-checkout: medidas }
+      - name: Aprender de la semana
+        run: python3 canal/maestro.py paginas
+      - name: Guardar
+        run: |
+          rm -rf paginas
+          git config user.name fabrica-bot; git config user.email fabrica-bot
+          git add canal/pesos-nichos.json canal/maestro.md biblioteca/indice.json
+          git commit -q -m "Maestro semanal $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
