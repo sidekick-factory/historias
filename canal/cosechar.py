@@ -52,8 +52,19 @@ def main():
     hechos = set(indice.get("paquetes_cosechados", []))
     arts = gh_json(f"repos/{REPO}/actions/artifacts?per_page=100").get("artifacts", [])
     nuevos = 0
+    # 7: lo que es copia exacta de la plantilla del motor no es una pieza (no se borra: se marca y no sale en el catálogo)
+    molde = {hashlib.sha1(t.encode()).hexdigest()[:10] for f in (RAIZ / "base" / "motor" / "plantilla").rglob("*.js")
+             for t in {f.read_bytes().decode("utf-8", "replace"), f.read_bytes().decode("utf-8", "replace").replace("\r", "")}}
+    for pid, f in piezas.items():
+        if pid.rsplit("-", 1)[-1] in molde:
+            f["plantilla"] = True
+    viejo = indice.get("actualizado", "")
     for a in arts:
-        if not a["name"].startswith("video-") or a.get("expired") or a["name"] in hechos:
+        # 7: un video retomado deja otro paquete con el mismo nombre: se cosecha por nombre@id
+        clave = f"{a['name']}@{a['id']}"
+        if not a["name"].startswith("video-") or a.get("expired") or clave in hechos:
+            continue
+        if a["name"] in hechos and a.get("created_at", "") <= viejo.replace("Z", ":59Z"):
             continue
         datos = bajar_zip(a["id"])
         if not datos:
@@ -63,6 +74,19 @@ def main():
         z = zipfile.ZipFile(io.BytesIO(datos))
         nombres = z.namelist()
         foto = next((n for n in nombres if re.search(r"(snapshots|fotos-banco|previa).*\.(png|jpg)$", n)), None)
+        # 7: qué piezas de la biblioteca usó este video (lo apunta el agente en biblioteca-uso.json)
+        for uso in (n for n in nombres if re.search(r"biblioteca-uso(/[^/]+)?\.json$", n)):
+            try:
+                datos_uso = json.loads(z.read(uso).decode("utf-8", "replace"))
+                for u in (datos_uso if isinstance(datos_uso, list) else [datos_uso]):
+                    pid_u = Path(str(u.get("pieza", ""))).stem
+                    if pid_u in piezas:
+                        lista = "fallos" if u.get("como") == "descartada" else "usos"
+                        marca = f"{video}: {u.get('motivo', '')}".strip(": ") if lista == "fallos" else video
+                        if marca not in piezas[pid_u][lista]:
+                            piezas[pid_u][lista].append(marca)
+            except (ValueError, AttributeError):
+                print("biblioteca-uso.json ilegible en", a["name"])
         for n in nombres:
             m = re.search(r"escena/platos/([^/]+)\.js$", n)
             es_hist = n.endswith("escena/historia.js")
@@ -72,6 +96,8 @@ def main():
             if len(txt) < 200:
                 continue
             h = hashlib.sha1(txt.encode()).hexdigest()[:10]
+            if h in molde or hashlib.sha1(txt.replace("\r", "").encode()).hexdigest()[:10] in molde:
+                continue
             tipo = "plato" if m else "escena"
             nombre = m.group(1) if m else video
             pid = f"{tipo}-{re.sub(r'[^a-z0-9]+', '-', nombre.lower())[:40]}-{h}"
@@ -91,7 +117,7 @@ def main():
                 ficha["foto"] = str(fdest.relative_to(RAIZ))
             piezas[pid] = ficha
             nuevos += 1
-        hechos.add(a["name"])
+        hechos.add(clave)
     indice["paquetes_cosechados"] = sorted(hechos)
     indice["actualizado"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     idx_f.write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -99,10 +125,13 @@ def main():
     lineas = ["# Biblioteca de piezas (leer ANTES de crear un plató o un personaje)", "",
               "Busca aquí por etiquetas. Si hay una pieza parecida, cópiala a escena/platos/ y adáptala en vez de crearla de",
               "cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si no encaja, créala nueva.", ""]
-    for pid, f in sorted(piezas.items()):
-        if f["estado"] == "retirada":
+    for pid, f in sorted(piezas.items(), key=lambda kv: (kv[1]["tipo"] != "plato", kv[1]["nombre"], kv[0])):
+        if f["estado"] == "retirada" or f.get("plantilla"):
             continue
-        lineas.append(f"- `{f['archivo']}` · {f['tipo']} · {f['nombre']} · {f['estado']} · {', '.join(f['etiquetas'][:10])}")
+        foto = f" · foto del video `{f['foto']}`" if f.get("foto") else ""
+        usado = f" · usada {len(f['usos'])}" if f.get("usos") else ""
+        lineas.append(f"- `{f['archivo']}` · {f['tipo']} · {f['nombre']} · {f['estado']}{usado} · "
+                      f"{', '.join(f['etiquetas'][:10])}{foto}")
     (BIB / "CATALOGO.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
     print(f"{nuevos} piezas nuevas · {len(piezas)} en total · {len(hechos)} paquetes cosechados")
 
