@@ -1,0 +1,12 @@
+diff --git a/base/fabrica.py b/base/fabrica.py
+--- a/base/fabrica.py
++++ b/base/fabrica.py
+@@ -62,7 +62,7 @@
+ MODELO = os.environ.get("FABRICA_MODELO", "claude-opus-5-5")   # Kresko: Opus por defecto (rinde más con el mismo plan)
+ # Los dos modelos de la fábrica (el dueño, 20-11-2026): el sistema con Fable no se desecha; quien lo use elige en el panel
+ # entre Fable 5.2 y Opus 5.5. Fable gasta su propio cupo (la mitad del semanal) y Opus el semanal general (herramientas/cupo.py).
+-MODELOS = {"claude-fable-5-2": "Fable 5.2", "claude-opus-5-5": "Opus 5.5"}
++MODELOS = {"claude-fable-5-2": "Fable 5.2", "claude-opus-5-5": "Opus 5.5", "claude-sonnet-5-5": "Sonnet 5.5"}  # Kresko 6: Sonnet para gastar menos
+ # solo en el PC del dueño (Windows): fuera, sería una ruta relativa a la carpeta en curso, y mirarla puede dar un error
+ ROTACION = Path(r"C:\Servidor\cuentas-claude") if os.name == "nt" else Path("/nonexistent/cuentas-claude")
+ import idiomas  # noqa: E402
