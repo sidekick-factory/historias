@@ -81,7 +81,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-          pip install -q edge-tts numpy 'kaggle>=1.8'
+          pip install -q edge-tts numpy 'kaggle>=1.8' six python-slugify  # 8: sin six el programa kaggle se rompe al arrancar (por eso Kaggle nunca funciono)
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code
           claude --version
       - name: Biblioteca de sonido (cache)
