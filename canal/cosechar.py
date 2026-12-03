@@ -42,6 +42,25 @@ def etiquetas_de(nombre, texto):
     return sorted((base | piezas) - ruido)[:25]
 
 
+def hoja(piezas: dict) -> None:
+    """8: la hoja de contacto (biblioteca/hoja.html): una tarjeta por pieza con su foto. Es solo para mirar: nada espera por ella."""
+    import html
+    tarjetas = []
+    for pid, f in sorted(piezas.items(), key=lambda kv: (kv[1]["tipo"] != "plato", kv[1]["nombre"])):
+        if f["estado"] == "retirada" or f.get("plantilla"):
+            continue
+        img = f'<img src="{html.escape(Path(f["foto"]).name and "fotos/" + Path(f["foto"]).name)}" loading="lazy">' if f.get("foto") else '<div class="sf">sin foto</div>'
+        tarjetas.append(f'<div class="t">{img}<b>{html.escape(f["nombre"])[:42]}</b><i>{f["tipo"]} · {f["estado"]} · usada {len(f.get("usos", []))}</i>'
+                        f'<small>{html.escape(", ".join(f["etiquetas"][:8]))}</small></div>')
+    cuerpo = "".join(tarjetas) or "<p>Aún no hay piezas.</p>"
+    (BIB / "hoja.html").write_text('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+        '<title>Biblioteca</title><style>body{font:14px system-ui;margin:16px;background:#111;color:#eee}.g{display:grid;'
+        'grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.t{background:#1c1c1c;border-radius:10px;padding:8px;'
+        'display:flex;flex-direction:column;gap:4px}.t img,.sf{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;'
+        'background:#333;display:flex;align-items:center;justify-content:center}i,small{opacity:.7;font-size:12px}</style>'
+        f'<h2>Biblioteca de piezas</h2><div class="g">{cuerpo}</div>', encoding="utf-8")
+
+
 def main():
     BIB.mkdir(exist_ok=True)
     for d in ("platos", "escenas", "fotos"):
@@ -73,7 +92,8 @@ def main():
         video = a["name"][6:]
         z = zipfile.ZipFile(io.BytesIO(datos))
         nombres = z.namelist()
-        foto = next((n for n in nombres if re.search(r"(snapshots|fotos-banco|previa).*\.(png|jpg)$", n)), None)
+        fotos_v = [n for n in nombres if re.search(r"(snapshots|fotos-banco|previa).*\.(png|jpg)$", n)]
+        foto = fotos_v[0] if fotos_v else None
         # 7: qué piezas de la biblioteca usó este video (lo apunta el agente en biblioteca-uso.json)
         for uso in (n for n in nombres if re.search(r"biblioteca-uso(/[^/]+)?\.json$", n)):
             try:
@@ -111,9 +131,11 @@ def main():
                      "idioma": "en" if "-en-" in video else "es", "etiquetas": etiquetas_de(nombre + " " + video, txt),
                      "lineas": txt.count("\n"), "estado": "en prueba", "usos": [], "fallos": [],
                      "entro": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
-            if foto:
-                fdest = BIB / "fotos" / f"{pid}{Path(foto).suffix}"
-                fdest.write_bytes(z.read(foto))
+            # 8: la foto de CADA pieza: la que lleva el nombre del plato si existe; si no, la primera del video
+            foto_p = next((f for f in fotos_v if re.sub(r"[^a-z0-9]", "", nombre.lower())[:12] in re.sub(r"[^a-z0-9]", "", f.lower())), foto)
+            if foto_p and len(z.read(foto_p)) < 600_000:
+                fdest = BIB / "fotos" / f"{pid}{Path(foto_p).suffix}"
+                fdest.write_bytes(z.read(foto_p))
                 ficha["foto"] = str(fdest.relative_to(RAIZ))
             piezas[pid] = ficha
             nuevos += 1
@@ -133,6 +155,7 @@ def main():
         lineas.append(f"- `{f['archivo']}` · {f['tipo']} · {f['nombre']} · {f['estado']}{usado} · "
                       f"{', '.join(f['etiquetas'][:10])}{foto}")
     (BIB / "CATALOGO.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    hoja(piezas)
     print(f"{nuevos} piezas nuevas · {len(piezas)} en total · {len(hechos)} paquetes cosechados")
 
 
