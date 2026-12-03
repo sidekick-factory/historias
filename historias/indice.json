@@ -1,5 +1,36 @@
 [
  {
+  "turno": "",
+  "dia": "2026-12-03",
+  "fecha": "2026-12-03",
+  "nombre": "20261203-0652-c2-en-hackers-y-tecnolog-a",
+  "idioma": "en",
+  "nicho": "Hackers y tecnología: un truco ridículamente simple que tumb",
+  "render": "kaggle",
+  "run": "47126736311",
+  "ok": true,
+  "duracion": 56.353,
+  "palabras": 204,
+  "kaggle": "",
+  "render_real": "github",
+  "coste_claude_usd": 1.61,
+  "guion_por": "claude",
+  "kaggle_estado": {
+   "estado": "falló",
+   "url": "",
+   "minutos": 0.0,
+   "detalle": "kaggle datasets create: 64/lib/python3.12/site-packages/kaggle/__init__.py\", line 3, in <module>\n    from kaggle.api.kaggle_api_extended import KaggleApi\n  File \"/opt/hostedtoolcache/Python/3.12.16/x6",
+   "cuando": "2026-12-03T17:21:47Z"
+  },
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-03/20261203-0652-c2-en-hackers-y-tecnolog-a.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-03/20261203-0652-c2-en-hackers-y-tecnolog-a.jpg",
+  "titulos": [
+   "He caught a KGB spy over 75 cents",
+   "The FBI laughed at his 75 cents. Then...",
+   "A 75-cent error that exposed a spy ring"
+  ]
+ },
+ {
   "turno": "D",
   "dia": "2026-12-03",
   "fecha": "2026-12-03",
