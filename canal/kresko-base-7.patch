@@ -1,0 +1,36 @@
+diff --git a/base/herramientas/manos.py b/base/herramientas/manos.py
+--- a/base/herramientas/manos.py
++++ b/base/herramientas/manos.py
+@@ -1478,8 +1478,19 @@
+     """El render final en Kaggle (GPU gratis). Devuelve None si no se pudo (y se hace aquí)."""
+     import shutil as _sh
+     usuario = os.environ.get("KAGGLE_USERNAME")
+-    if not usuario or not (os.environ.get("KAGGLE_API_TOKEN") or os.environ.get("KAGGLE_KEY")) or not _sh.which("kaggle"):
++    # Kresko 7: la clave puede venir del entorno o de ~/.kaggle (el entorno no siempre llega a lo que lanza el agente)
++    ficha = Path.home() / ".kaggle" / "kaggle.json"
++    if ficha.is_file() and not usuario:
++        try:
++            usuario = json.loads(ficha.read_text()).get("username")
++        except (OSError, ValueError):
++            pass
++    tiene_clave = bool(os.environ.get("KAGGLE_API_TOKEN") or os.environ.get("KAGGLE_KEY") or ficha.is_file()
++                       or (Path.home() / ".kaggle" / "access_token").is_file())
++    if not usuario or not tiene_clave or not _sh.which("kaggle"):
++        falta = [n for n, ok in (("usuario", usuario), ("clave", tiene_clave), ("programa kaggle", _sh.which("kaggle"))) if not ok]
+         _di("Kaggle no está configurado: render aquí")
++        _kaggle_estado(video, "no disponible", "", 0.0, "falta: " + ", ".join(falta) + "; se renderiza en GitHub")
+         return None
+     escena = video / "escena"
+     slug = re.sub(r"[^a-z0-9-]", "-", ("h-" + video.name.lower()))[:45].strip("-") + "-" + time.strftime("%H%M%S")
+@@ -1569,7 +1580,10 @@
+             try:
+                 if "--previa" not in sys.argv and render_pc(Path(sys.argv[2]).resolve()):
+                     return 0
+-                if os.environ.get("RENDER_EN") == "kaggle" and "--previa" not in sys.argv:
++                # Kresko 7: el destino viaja tambien en un archivo del video (render-en.txt): si el entorno no llega, el archivo si
++                _marca = Path(sys.argv[2]).resolve() / "render-en.txt"
++                _en = os.environ.get("RENDER_EN") or (_marca.read_text().strip() if _marca.is_file() else "")
++                if _en == "kaggle" and "--previa" not in sys.argv:
+                     if render_kaggle(Path(sys.argv[2]).resolve()):
+                         return 0
+                 render_local(Path(sys.argv[2]).resolve(), previa="--previa" in sys.argv, workers=int(_arg("--workers", "0") or 0))
