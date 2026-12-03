@@ -2,30 +2,25 @@ name: Historia del dia
 # Hace un short animado de principio a fin con la fabrica de base/ (guion, voz, escenas 3D, sonido, critica, master)
 # y lo deja para aprobar. El cerebro es Claude con el plan del dueno (CLAUDE_CODE_OAUTH_TOKEN); la voz, Edge TTS (gratis);
 # el render final, aqui mismo sin tarjeta (render=github) o en Kaggle con tarjeta (render=kaggle).
+run-name: Historia ${{ github.event.inputs.carril && format('carril {0}', github.event.inputs.carril) || 'del dia' }}
 on:
-  # 4 turnos por dia (hora ARG), cada uno con un repuesto 2 h despues por si GitHub se salta el horario:
-  # A 0:17 espanol (GitHub) · B 6:17 ingles (GitHub) · C 12:17 espanol (Kaggle) · D 18:17 ingles (Kaggle)
-  schedule:
-    - cron: '17 3 * * *'
-    - cron: '17 5 * * *'
-    - cron: '17 9 * * *'
-    - cron: '17 11 * * *'
-    - cron: '17 15 * * *'
-    - cron: '17 17 * * *'
-    - cron: '17 21 * * *'
-    - cron: '17 23 * * *'
+  # 5 (3-dic-2026): ya no hay horarios. La fabrica va en cadena: cada carril, al terminar una historia, pide la
+  # siguiente (canal/cadena.py), y el vigia (vigia.yml) arranca los carriles que no tienen ninguna corrida viva.
+  # Carriles impares = espanol, pares = ingles. Cuantos a la vez y el tope por dia: canal/fila.json.
   workflow_dispatch:
     inputs:
       idioma: { description: 'es-MX, es-ES o en', default: 'es-MX' }
       idea: { description: 'La idea (vacio: la elige la fabrica del nicho del dia)', default: '' }
       nicho: { description: 'Nicho (vacio: el que toca hoy)', default: '' }
-      render: { description: 'github o kaggle', default: 'github' }
+      render: { description: 'github o kaggle (vacio: lo decide la fabrica)', default: '' }
+      carril: { description: 'Carril de la cadena (1, 2, 3...). Vacio: historia suelta', default: '' }
 permissions:
   contents: write
   issues: write
+  actions: write
 concurrency:
   # el turno y su repuesto van en fila: el repuesto arranca despues y, si el turno ya dejo su historia, no hace nada
-  group: historia-${{ contains(fromJSON('["17 3 * * *","17 5 * * *"]'), github.event.schedule) && 'A' || contains(fromJSON('["17 9 * * *","17 11 * * *"]'), github.event.schedule) && 'B' || contains(fromJSON('["17 15 * * *","17 17 * * *"]'), github.event.schedule) && 'C' || contains(fromJSON('["17 21 * * *","17 23 * * *"]'), github.event.schedule) && 'D' || format('manual-{0}', github.run_id) }}
+  group: historia-${{ github.event.inputs.carril && format('carril-{0}', github.event.inputs.carril) || contains(fromJSON('["17 3 * * *","17 5 * * *"]'), github.event.schedule) && 'A' || contains(fromJSON('["17 9 * * *","17 11 * * *"]'), github.event.schedule) && 'B' || contains(fromJSON('["17 15 * * *","17 17 * * *"]'), github.event.schedule) && 'C' || contains(fromJSON('["17 21 * * *","17 23 * * *"]'), github.event.schedule) && 'D' || format('manual-{0}', github.run_id) }}
   cancel-in-progress: false
 jobs:
   historia:
@@ -48,7 +43,8 @@ jobs:
           python3 canal/plan.py \
             --evento "${{ github.event_name }}" --cron "${{ github.event.schedule }}" \
             --idioma "${{ github.event.inputs.idioma }}" --idea "${{ github.event.inputs.idea }}" \
-            --nicho "${{ github.event.inputs.nicho }}" --render "${{ github.event.inputs.render }}" >> "$GITHUB_OUTPUT"
+            --nicho "${{ github.event.inputs.nicho }}" --render "${{ github.event.inputs.render }}" \
+            --carril "${{ github.event.inputs.carril }}" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - name: Si este turno ya dejo su historia hoy, no repetir
         id: ya
@@ -136,3 +132,13 @@ jobs:
             !base/videos/${{ steps.plan.outputs.nombre }}/escena/motor
             !base/videos/${{ steps.plan.outputs.nombre }}/escena/node_modules
           retention-days: 7
+      - name: Siguiente en la cadena
+        if: always() && github.event.inputs.carril != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f "base/videos/${{ steps.plan.outputs.nombre }}/renders/${{ steps.plan.outputs.nombre }}.mp4" ]; then
+            python3 canal/cadena.py siguiente "${{ github.event.inputs.carril }}"
+          else
+            echo "Esta no dejo video: no se encadena enseguida; el vigia reintenta el carril en un rato."
+          fi
