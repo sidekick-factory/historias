@@ -1,0 +1,31 @@
+name: Cosechar biblioteca
+# Saca de los paquetes guardados de cada video sus piezas reutilizables (platos, escenas, personajes) a biblioteca/.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Historia del dia']
+    types: [completed]
+  schedule:
+    - cron: '41 6 * * *'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: cosechar
+  cancel-in-progress: false
+jobs:
+  cosechar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cosechar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 canal/cosechar.py
+      - name: Guardar
+        run: |
+          git config user.name fabrica-bot; git config user.email fabrica-bot
+          git add biblioteca
+          git commit -q -m "Biblioteca: cosecha" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
