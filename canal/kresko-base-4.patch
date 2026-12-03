@@ -1,0 +1,86 @@
+diff --git a/base/herramientas/manos.py b/base/herramientas/manos.py
+index f894fa0..8bf895d 100644
+--- a/base/herramientas/manos.py
++++ b/base/herramientas/manos.py
+@@ -1405,6 +1405,72 @@ def _kaggle_estado(video: Path, estado: str, kernel: str = "", t0: float = 0.0,
+         pass
+ 
+ 
++def render_pc(video: Path) -> Path | None:
++    """4 (Kresko): el render en la PC de Stephano si está prendida (su ayudante avisa cada minuto en la lista
++    «Ayudante PC»). La escena va a una release render-…; la PC la toma, sube render.mp4 y aquí se baja.
++    Si la PC no está, no responde en 75 min o falla: None, y se sigue con Kaggle o GitHub como siempre."""
++    import shutil as _sh
++    if not os.environ.get("GH_TOKEN") or not _sh.which("gh"):
++        return None
++    repo = os.environ.get("GITHUB_REPOSITORY", "sidekick-factory/historias")
++    def gh(*a, **k):
++        return subprocess.run(["gh", *a, "-R", repo] if a[0] != "api" else ["gh", *a], capture_output=True, text=True, **k)
++    r = gh("api", f"repos/{repo}/issues?state=open&labels=ayudante-pc&per_page=5")
++    try:
++        cuerpo = next((i.get("body") or "" for i in json.loads(r.stdout or "[]") if i.get("title") == "Ayudante PC"), "")
++        lat = re.search(r"latido: (\S+)", cuerpo)
++        edad = time.time() - datetime.strptime(lat.group(1), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp() if lat else 1e9
++    except (ValueError, AttributeError):
++        edad = 1e9
++    if edad > 10 * 60:
++        _di("la PC no está prendida: sigo sin ella")
++        return None
++    escena = video / "escena"
++    tag = "render-" + re.sub(r"[^a-z0-9-]", "-", video.name.lower())[:60].strip("-") + "-" + time.strftime("%H%M%S")
++    t0 = time.time()
++    try:
++        with tempfile.TemporaryDirectory() as tmp:
++            tar = Path(tmp) / "escena.tar.gz"
++            subprocess.run(["tar", "-czf", str(tar), "--exclude=node_modules", "--exclude=*.mp4", "-C", str(escena), "."], check=True)
++            r = gh("release", "create", tag, str(tar), "--prerelease", "--title", tag, "--notes", "Render para la PC (se borra solo).")
++            if r.returncode:
++                raise Fallo("no pude dejar la escena para la PC: " + (r.stdout + r.stderr)[-300:])
++            print(f"::notice title=Render en tu PC::en la fila ({tag})", flush=True)
++            nombres: set = set()
++            while time.time() - t0 < 75 * 60:
++                time.sleep(30)
++                r = gh("release", "view", tag, "--json", "assets")
++                try:
++                    nombres = {a["name"] for a in json.loads(r.stdout or "{}").get("assets", [])}
++                except ValueError:
++                    continue
++                if nombres & {"render.mp4", "fallo.txt"}:
++                    break
++                if "tomado.txt" not in nombres and time.time() - t0 > 10 * 60:
++                    break  # nadie la tomó en 10 min: la PC se apagó
++            if "render.mp4" not in nombres:
++                print(f"::warning title=Render en tu PC::no salió ({', '.join(sorted(nombres)) or 'sin respuesta'}); sigo sin la PC", flush=True)
++                return None
++            out = Path(tmp) / "out"
++            out.mkdir()
++            gh("release", "download", tag, "-D", str(out), "-p", "render.mp4", "-p", "tiempos.txt")
++            if not (out / "render.mp4").is_file():
++                return None
++            (video / "renders").mkdir(parents=True, exist_ok=True)
++            if (out / "tiempos.txt").exists():
++                _sh.copy(out / "tiempos.txt", video / "renders" / "pc-tiempos.txt")
++            destino = video / "renders" / "render.mp4"
++            os.replace(out / "render.mp4", destino)
++            print(f"::notice title=Render en tu PC::listo en {(time.time() - t0) / 60:.1f} min", flush=True)
++            _di(f"✓ {destino} renderizado en la PC de Stephano en {time.time() - t0:.0f} s · 0 $")
++            return destino
++    except Exception as e:  # noqa: BLE001 - cualquier fallo de la PC: se sigue sin ella
++        _di(f"⚠ la PC no pudo ({e}); sigo sin ella")
++        return None
++    finally:
++        gh("release", "delete", tag, "--yes", "--cleanup-tag")
++
++
+ def render_kaggle(video: Path) -> Path | None:
+     """El render final en Kaggle (GPU gratis). Devuelve None si no se pudo (y se hace aquí)."""
+     import shutil as _sh
+@@ -1498,6 +1564,8 @@ def main() -> int:
+     if modo_local():
+         if orden == "render":
+             try:
++                if "--previa" not in sys.argv and render_pc(Path(sys.argv[2]).resolve()):
++                    return 0
+                 if os.environ.get("RENDER_EN") == "kaggle" and "--previa" not in sys.argv:
+                     if render_kaggle(Path(sys.argv[2]).resolve()):
+                         return 0
