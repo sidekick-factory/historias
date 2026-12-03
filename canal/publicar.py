@@ -69,7 +69,7 @@ def main():
     registro = {"turno": os.environ.get("TURNO", ""), "dia": fecha, "fecha": fecha, "nombre": nombre, "idioma": idioma, "nicho": nicho[:60], "render": render,
                 "run": os.environ.get("GITHUB_RUN_ID"), "ok": master.is_file(), "duracion": voz.get("duracion"),
                 "palabras": voz.get("palabras"), "kaggle": tiempos,
-                "render_real": "kaggle" if (v / "renders" / "kaggle-tiempos.txt").exists() else "github",
+                "render_real": "pc" if (v / "renders" / "pc-tiempos.txt").exists() else "kaggle" if (v / "renders" / "kaggle-tiempos.txt").exists() else "github",
                 "coste_claude_usd": round(coste, 2), "guion_por": (gem or {}).get("modelo") or "claude",
                 "kaggle_estado": kaggle_estado}
     url = ""
