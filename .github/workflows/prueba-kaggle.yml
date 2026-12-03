@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q 'kaggle>=1.8'
+      - run: pip install -q 'kaggle>=1.8' six python-slugify
       - name: Clave y cuenta
         run: |
           [ -n "$KAGGLE_USERNAME" ] || { echo "::error title=Kaggle::falta el secreto KAGGLE_USERNAME"; exit 1; }
