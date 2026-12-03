@@ -116,6 +116,21 @@ jobs:
         run: |
           python fabrica.py nuevo "${{ steps.plan.outputs.nombre }}" --idioma "${{ steps.plan.outputs.idioma }}" \
             --nicho "${{ steps.plan.outputs.nicho }}" --idea "${{ steps.plan.outputs.idea }}"
+      - name: Kaggle - credenciales en archivo y destino del render (8)
+        if: steps.ya.outputs.saltar != 'true'
+        env:
+          K_USER: ${{ secrets.KAGGLE_USERNAME }}
+          K_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          # el agente lanza el render en su propio proceso y el entorno no siempre le llega: la clave tambien va a ~/.kaggle
+          # y el destino a un archivo del video (render-en.txt). Nada de esto se imprime.
+          mkdir -p ~/.kaggle && chmod 700 ~/.kaggle
+          if [ -n "$K_KEY" ]; then
+            case "$K_KEY" in KGAT_*) printf '%s' "$K_KEY" > ~/.kaggle/access_token ;; *) printf '{"username":"%s","key":"%s"}' "$K_USER" "$K_KEY" > ~/.kaggle/kaggle.json ;; esac
+            chmod 600 ~/.kaggle/* || true
+          fi
+          mkdir -p "base/videos/${{ steps.plan.outputs.nombre }}"
+          printf '%s' "${{ steps.plan.outputs.render }}" > "base/videos/${{ steps.plan.outputs.nombre }}/render-en.txt"
       - name: Historia y guion con Gemini (gratis; si no pasa, los hace Claude)
         if: steps.ya.outputs.saltar != 'true' && steps.plan.outputs.retoma == ''
         env:
@@ -131,6 +146,16 @@ jobs:
           # 7: 2 sesiones de hasta 150 min (la segunda retoma la misma conversacion): entran en las 5 h 45 de la corrida
           python fabrica.py producir "${{ steps.plan.outputs.nombre }}" --modelo "$FABRICA_MODELO" --max-min 150 --max-sesiones 2 --esfuerzo high || echo "producir salio con error"
           ls -la "videos/${{ steps.plan.outputs.nombre }}/renders" || true
+      - name: Render - lo pedido contra lo real (8)
+        if: always() && steps.ya.outputs.saltar != 'true'
+        run: |
+          V="base/videos/${{ steps.plan.outputs.nombre }}/renders"
+          if [ -f "$V/kaggle-tiempos.txt" ]; then REAL=kaggle; elif [ -f "$V/pc-tiempos.txt" ]; then REAL=pc; elif [ -f "$V/render.mp4" ]; then REAL=github; else REAL="ninguno (no llego al render final)"; fi
+          echo "- **Render: pedido ${{ steps.plan.outputs.render }} · real $REAL**" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.plan.outputs.render }}" = "kaggle" ] && [ "$REAL" != "kaggle" ]; then
+            MOTIVO=$(python3 -c "import json,sys;print(json.load(open('$V/kaggle-estado.json')).get('detalle','sin aviso de Kaggle: el agente no uso la orden de render'))" 2>/dev/null || echo "sin aviso de Kaggle: el agente no uso la orden de render")
+            echo "::warning title=Render pedido en Kaggle, hecho en $REAL::$MOTIVO"
+          fi
       - name: Publicar para aprobar
         if: always() && steps.ya.outputs.saltar != 'true'
         env:
