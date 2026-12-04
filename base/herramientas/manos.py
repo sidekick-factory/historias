@@ -1386,6 +1386,7 @@ def _kaggle_estado(video: Path, estado: str, kernel: str = "", t0: float = 0.0, 
     """3 (Kresko): el estado del render en Kaggle, a la vista: aviso arriba en la corrida de GitHub (con el enlace al
     cuaderno), una línea en el resumen de la corrida y renders/kaggle-estado.json para Studio."""
     url = f"https://www.kaggle.com/code/{kernel}" if kernel else ""
+    detalle = " ".join(str(detalle).split())          # 4-dic: en una sola línea (el aviso de GitHub corta en el salto)
     minutos = round((time.time() - t0) / 60, 1) if t0 else 0
     texto = f"Kaggle: {estado}" + (f" ({minutos} min)" if minutos else "") + (f" · {detalle}" if detalle else "")
     nivel = "warning" if estado == "falló" else "notice"
@@ -1400,7 +1401,7 @@ def _kaggle_estado(video: Path, estado: str, kernel: str = "", t0: float = 0.0, 
     try:
         (video / "renders").mkdir(parents=True, exist_ok=True)
         (video / "renders" / "kaggle-estado.json").write_text(json.dumps(
-            {"estado": estado, "url": url, "minutos": minutos, "detalle": detalle[:200], "cuando": _ahora()}, ensure_ascii=False))
+            {"estado": estado, "url": url, "minutos": minutos, "detalle": detalle[:400], "cuando": _ahora()}, ensure_ascii=False))
     except OSError:
         pass
 
@@ -1474,6 +1475,22 @@ def render_pc(video: Path) -> Path | None:
         gh("release", "delete", tag, "--yes", "--cleanup-tag")
 
 
+def _cola_log(ruta: Path, lineas: int = 4, tope: int = 380) -> str:
+    """4-dic: las últimas líneas del registro del cuaderno de Kaggle (viene como lista JSON o como texto), para que la
+    fábrica lea sola el error y no haga falta abrir Kaggle a mano."""
+    try:
+        txt = ruta.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+    try:
+        partes = json.loads(txt)
+        txt = "".join(p.get("data", "") for p in partes if isinstance(p, dict))
+    except (ValueError, TypeError, AttributeError):
+        pass
+    fin = [l.strip() for l in txt.splitlines() if l.strip()]
+    return " | ".join(fin[-lineas:])[-tope:]
+
+
 def render_kaggle(video: Path) -> Path | None:
     """El render final en Kaggle (GPU gratis). Devuelve None si no se pudo (y se hace aquí)."""
     import shutil as _sh
@@ -1509,6 +1526,17 @@ def render_kaggle(video: Path) -> Path | None:
             _di("kaggle datasets create: " + (r.stdout + r.stderr).strip()[-300:])
             if r.returncode:
                 raise Fallo("kaggle datasets create: " + (r.stdout + r.stderr)[-500:])
+            # 4-dic: el cuaderno arrancaba antes de que el paquete estuviera listo y no veía ningún archivo
+            # (IndexError en el cuaderno, «No Attached Data Sources»): se espera el «ready» de Kaggle antes de lanzarlo
+            for _ in range(40):                              # hasta ~10 min
+                r = subprocess.run(["kaggle", "datasets", "status", f"{usuario}/{slug}"], capture_output=True, text=True)
+                est = (r.stdout + r.stderr).strip().lower()
+                if "ready" in est and "not ready" not in est:
+                    _di(f"paquete de datos listo en Kaggle ({time.time() - t0:.0f} s)")
+                    break
+                time.sleep(15)
+            else:
+                _di("el paquete de datos no dijo «ready» en 10 min; se lanza igual: " + est[-120:])
             kd = Path(tmp) / "kernel"
             kd.mkdir()
             (kd / "run.py").write_text(KAGGLE_SCRIPT)
@@ -1542,11 +1570,19 @@ def render_kaggle(video: Path) -> Path | None:
             out.mkdir()
             subprocess.run(["kaggle", "kernels", "output", meta["id"], "-p", str(out)], capture_output=True, text=True)
             mp4 = out / "render.mp4"
+            (video / "renders").mkdir(parents=True, exist_ok=True)
             for f in ("render.log", "tiempos.txt"):
                 if (out / f).exists():
                     _sh.copy(out / f, video / "renders" / f"kaggle-{f}")
+            cola = ""
+            for f in sorted(out.glob("*.log")):              # 4-dic: también el registro del cuaderno (su error real)
+                if f.name != "render.log":
+                    _sh.copy(f, video / "renders" / f"kaggle-{f.name}")
+                    cola = _cola_log(f) or cola
+            if not cola and (out / "render.log").exists():
+                cola = _cola_log(out / "render.log")
             if not mp4.is_file():
-                raise Fallo(f"Kaggle terminó ({estado.strip()[:120]}) sin render.mp4")
+                raise Fallo(f"Kaggle terminó ({estado.strip()[:120]}) sin render.mp4" + (f" · registro: {cola}" if cola else ""))
             destino = video / "renders" / "render.mp4"
             os.replace(mp4, destino)
             subprocess.run(["kaggle", "datasets", "delete", f"{usuario}/{slug}", "-y"], capture_output=True)
