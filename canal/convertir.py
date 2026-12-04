@@ -183,10 +183,76 @@ REGLAS (todas obligatorias):
 Responde SOLO con JSON: {{"frases": ["...", "..."], "mensaje": "..."}}"""
 
 
+def _lista_de(texto: str, clave: str) -> list[str] | None:
+    """Saca la lista `"clave": [ ... ]` línea por línea aunque el JSON esté roto (comillas sin escapar dentro de una frase)."""
+    m = re.search(r'"%s"\s*:\s*\[' % re.escape(clave), texto)
+    if not m:
+        return None
+    cuerpo = texto[m.end():]
+    fin = re.search(r'^\s*\]', cuerpo, re.M)
+    cuerpo = cuerpo[:fin.start()] if fin else cuerpo
+    items = []
+    for l in cuerpo.splitlines():
+        l = l.strip().rstrip(",").strip()
+        if len(l) >= 2 and l[0] == '"' and l[-1] == '"':
+            items.append(l[1:-1].replace('\\"', '"'))
+    return items or None
+
+
+def leer_respuesta(texto: str) -> dict | None:
+    """Convierte lo que contestó el modelo en un dict. Primero JSON de verdad; si no, lectura tolerante; si no, líneas numeradas."""
+    texto = (texto or "").strip()
+    a, b = texto.find("{"), texto.rfind("}")
+    if 0 <= a < b:
+        try:
+            return json.loads(texto[a:b + 1])
+        except Exception:  # noqa: BLE001
+            pass
+    d: dict = {}
+    for clave in ("frases", "ultimas"):
+        lst = _lista_de(texto, clave)
+        if lst:
+            d[clave] = lst
+    m = re.search(r'"mensaje"\s*:\s*"(.*)"\s*[,}]?\s*$', texto, re.M)
+    if m:
+        d["mensaje"] = m.group(1).replace('\\"', '"')
+    if d.get("frases") or d.get("ultimas"):
+        return d
+    num = [re.sub(r"^\s*\d+[.)]\s*", "", l).strip() for l in texto.splitlines() if re.match(r"^\s*\d+[.)]\s+\S", l)]
+    if num:
+        return {"frases": num, "mensaje": ""}
+    return None
+
+
 def _llamar(entrada: str, modelo: str = MODELO) -> dict:
-    import revisar_cierre as rc
-    rc.TIEMPO_MAX = max(rc.TIEMPO_MAX, 240)
-    return rc._llamar(entrada, modelo)
+    """Una llamada al CLI de Claude (Sonnet). Nunca lanza. Si la respuesta no se entiende, deja el principio en el registro."""
+    exe = os.environ.get("FABRICA_CLAUDE_BIN") or shutil.which("claude")
+    if not exe:
+        return {"ok": False, "motivo": "no hay CLI claude"}
+    import tempfile
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run([exe, "-p", "--model", modelo, "--output-format", "json"], input=entrada, capture_output=True,
+                               text=True, timeout=240, cwd=tmp)
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "motivo": "tardó más de 240 s"}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "motivo": f"error al llamar: {type(e).__name__}"}
+    if r.returncode:
+        print(f"[llamar] código {r.returncode}: {(r.stderr or r.stdout)[:300]!r}", file=sys.stderr)
+        return {"ok": False, "motivo": f"salió con código {r.returncode}"}
+    try:
+        sobre = json.loads(r.stdout)
+        coste = float(sobre.get("total_cost_usd") or sobre.get("cost_usd") or 0)
+        texto = (sobre.get("result") or "").strip()
+    except Exception:  # noqa: BLE001
+        print(f"[llamar] sobre ilegible: {r.stdout[:300]!r}", file=sys.stderr)
+        return {"ok": False, "motivo": "respuesta que no se pudo leer"}
+    d = leer_respuesta(texto)
+    if d is None:
+        print(f"[llamar] no se entendió: {texto[:500]!r}", file=sys.stderr)
+        return {"ok": False, "motivo": "respuesta que no se pudo leer"}
+    return {"ok": True, "d": d, "coste": coste}
 
 
 def adaptar(carpeta: str, idioma: str) -> None:
@@ -200,7 +266,7 @@ def adaptar(carpeta: str, idioma: str) -> None:
     pedido = PROMPT_ADAPTAR.format(destino=destino, destino_corto=destino.split(" (")[0], n=n, maxpal=maxpal,
                                    numerado="\n".join(f"{i + 1}. {l}" for i, l in enumerate(ori)))
     ultimo = ""
-    for intento in range(2):
+    for intento in range(3):
         r = _llamar(pedido + (f"\n\nOJO: tu respuesta anterior tenía {ultimo}. Devuelve exactamente {n} frases." if ultimo else ""))
         if not r["ok"]:
             ultimo = r.get("motivo", "un error")
@@ -334,6 +400,14 @@ def probar() -> None:
     js = "{ de: 'p4', actores: { a: { habla: ['p9', 'p13f'], acciones: [{ t: 'p14+0.2' }, { t: \"p8\" }] } }, k: 'p12x' }"
     r, n = reatar_texto(js, f)
     assert n == 5 and "'p4'" in r and "'p10'" in r and "'p14f'" in r and "p15+0.2" in r and "'p12x'" in r, r
+    # lectura tolerante de la respuesta del modelo
+    ok = leer_respuesta('```json\n{"frases": ["uno", "dos"], "mensaje": "m"}\n```')
+    assert ok == {"frases": ["uno", "dos"], "mensaje": "m"}, ok
+    roto = '{"frases": [\n  "Dijo "hola" y se fue",\n  "Fin."\n], "mensaje": "Gana quien "calla""}'
+    rr = leer_respuesta(roto)
+    assert rr and rr["frases"] == ['Dijo "hola" y se fue', "Fin."] and rr["mensaje"].startswith("Gana"), rr
+    assert leer_respuesta("1. Uno.\n2. Dos.\n")["frases"] == ["Uno.", "Dos."]
+    assert leer_respuesta("no puedo ayudar") is None
     print("prueba ok")
 
 
