@@ -27,6 +27,7 @@ MODELO = os.environ.get("CIERRE_MODELO", "claude-haiku-5-5")
 TIEMPO_MAX = int(os.environ.get("CIERRE_TIEMPO_MAX", "150"))   # segundos por llamada
 MAX_REVISIONES = 2
 MAX_REESCRITURAS = 1
+MODELO_JUEZ = os.environ.get("CIERRE_MODELO_JUEZ", "claude-sonnet-5-5")   # el juez es el que decide: un modelo mejor (cuesta ~1 centavo)
 
 PROMPT_CIEGO = """Eres un espectador cualquiera de YouTube Shorts: no sabes nada de esta historia salvo lo que dice el guion.
 Esto es lo que dice la voz, una frase por línea (idioma: {idioma}):
@@ -41,7 +42,10 @@ PROMPT_JUEZ = """Eres un editor exigente. Un autor quería dejar este MENSAJE DE
 
 {mensaje}
 
-Esto es lo que dice la voz en las ÚLTIMAS 5 FRASES del guion:
+GUION COMPLETO (para saber qué se presentó antes):
+{guion}
+
+ÚLTIMAS 5 FRASES (el cierre):
 {final}
 
 Esto es lo que entendió un espectador que vio el short entero y no sabe nada más:
@@ -49,10 +53,11 @@ Esto es lo que entendió un espectador que vio el short entero y no sabe nada m�
 - Sobre la última frase: {ultima}
 
 Haz esto:
-1. Separa el mensaje en sus 2 o 3 IDEAS CLAVE.
-2. Para cada idea, di si las ÚLTIMAS 5 FRASES la dicen de forma EXPLÍCITA (que se diga ahí, no solo al principio del short). Una idea que solo se
-   adivina o que solo está en el gancho cuenta como «no dicha».
-3. Di si la última frase cierra la idea (true) o si termina en un dato suelto que el espectador no sabe cómo interpretar (false).
+1. Separa el mensaje en sus 2 IDEAS CLAVE como máximo (lo mínimo imprescindible, sin detalles).
+2. Para cada idea, di si el cierre (las ÚLTIMAS 5 FRASES) la entrega: vale si se dice ahí con claridad, o si el cierre la retoma con una pregunta o un
+   guiño a algo que ya se presentó antes (por ejemplo «¿Y el FBI?» retoma al FBI). No vale si solo se adivina, o si estaba al principio y el cierre no vuelve a ella.
+3. Di si la última frase remata (true): viendo el short entero se entiende por qué importa o hace gracia; o si termina en un dato suelto que el espectador
+   no sabe cómo interpretar (false). Un remate irónico o una vuelta al gancho es válido.
 4. Si algo falla, reescribe las ÚLTIMAS 2 a 4 frases (mismo idioma, mismo tono, sin hechos nuevos) para que se digan las ideas que faltan.
 
 Responde SOLO con un JSON (sin texto antes ni después, sin ```), con estas claves:
@@ -71,14 +76,14 @@ def _claude() -> str | None:
     return os.environ.get("FABRICA_CLAUDE_BIN") or shutil.which("claude")
 
 
-def _llamar(entrada: str) -> dict:
+def _llamar(entrada: str, modelo: str = MODELO) -> dict:
     """Una llamada al CLI. Devuelve {"ok": True, "d": json, "coste": float} o {"ok": False, "motivo": ...}. Nunca lanza."""
     exe = _claude()
     if not exe:
         return {"ok": False, "motivo": "no hay CLI claude"}
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            r = subprocess.run([exe, "-p", "--model", MODELO, "--output-format", "json"], input=entrada, capture_output=True,
+            r = subprocess.run([exe, "-p", "--model", modelo, "--output-format", "json"], input=entrada, capture_output=True,
                                text=True, timeout=TIEMPO_MAX, cwd=tmp)
     except subprocess.TimeoutExpired:
         return {"ok": False, "motivo": f"tardó más de {TIEMPO_MAX} s"}
@@ -107,7 +112,7 @@ def revisar(guion: str, mensaje: str, idioma: str) -> dict:
         return c1
     d1 = c1["d"]
     c2 = _llamar(PROMPT_JUEZ.format(mensaje=mensaje.strip() or "(el autor no dejó mensaje: usa como idea clave lo que el espectador debería entender de la historia)",
-                                    final=final, entiendo=d1.get("entiendo", ""), ultima=d1.get("ultima_frase_significa", "")))
+                                    final=final, guion=guion, entiendo=d1.get("entiendo", ""), ultima=d1.get("ultima_frase_significa", "")), MODELO_JUEZ)
     if not c2["ok"]:
         return c2
     d = c2["d"]
