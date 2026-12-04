@@ -110,12 +110,14 @@ jobs:
           sed 's#`biblioteca/#`../biblioteca/#g' biblioteca/CATALOGO.md > base/formato/referencias/biblioteca.md
           cat canal/biblioteca-regla.md >> base/CLAUDE.md
           cat canal/biblioteca-regla.md >> base/.claude/agents/constructor-plato.md
+          # 4-dic: el cierre manda (guion maestro, mensaje del cierre, tope blando de 65 s, revision con topes)
+          python3 canal/aplicar_cierre.py base
       - name: Encargo
         if: steps.ya.outputs.saltar != 'true' && steps.plan.outputs.retoma == ''
         working-directory: base
         run: |
           python fabrica.py nuevo "${{ steps.plan.outputs.nombre }}" --idioma "${{ steps.plan.outputs.idioma }}" \
-            --nicho "${{ steps.plan.outputs.nicho }}" --idea "${{ steps.plan.outputs.idea }}"
+            --nicho "${{ steps.plan.outputs.nicho }}" --idea "${{ steps.plan.outputs.idea }}" --duracion-max 65
       - name: Kaggle - credenciales en archivo y destino del render (8)
         if: steps.ya.outputs.saltar != 'true'
         env:
