@@ -64,12 +64,39 @@ def main():
     gem = json.loads((v / "gemini.json").read_text(encoding="utf-8")) if (v / "gemini.json").exists() else None
     ke = v / "renders" / "kaggle-estado.json"
     kaggle_estado = json.loads(ke.read_text(encoding="utf-8")) if ke.exists() else None
+    # 4-dic: estado del cierre (lo deja revisar_cierre.py) y contador de la biblioteca para la pantalla «Biblioteca» de Studio
+    ce = v / "cierre-estado.json"
+    try:
+        cierre_e = json.loads(ce.read_text(encoding="utf-8")) if ce.exists() else {}
+    except ValueError:
+        cierre_e = {}
+    uso = {"platos": 0, "reutilizada": 0, "adaptada": 0, "nueva": 0, "descartada": 0}
+    ficheros = list((v / "biblioteca-uso").glob("*.json")) if (v / "biblioteca-uso").is_dir() else []
+    if (v / "biblioteca-uso.json").exists():
+        ficheros.append(v / "biblioteca-uso.json")
+    for f in ficheros:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        for u in (d if isinstance(d, list) else [d]):
+            c = (u or {}).get("como", "")
+            if c in uso:
+                uso[c] += 1
+                if c != "descartada":
+                    uso["platos"] += 1
+    try:
+        uso["piezas_en_biblioteca"] = len(json.loads((RAIZ / "biblioteca" / "indice.json").read_text(encoding="utf-8")).get("piezas", {}))
+    except (OSError, ValueError):
+        pass
     registro = {"turno": os.environ.get("TURNO", ""), "dia": fecha, "fecha": fecha, "nombre": nombre, "idioma": idioma, "nicho": nicho[:60], "render": render,
                 "run": os.environ.get("GITHUB_RUN_ID"), "ok": master.is_file(), "duracion": voz.get("duracion"),
                 "palabras": voz.get("palabras"), "kaggle": tiempos,
                 "render_real": "pc" if (v / "renders" / "pc-tiempos.txt").exists() else "kaggle" if (v / "renders" / "kaggle-tiempos.txt").exists() else "github",
                 "coste_claude_usd": round(coste, 2), "guion_por": (gem or {}).get("modelo") or "claude",
-                "kaggle_estado": kaggle_estado}
+                "kaggle_estado": kaggle_estado,
+                "cierre": cierre_e.get("estado") or "sin_revisar", "cierre_revisiones": cierre_e.get("revisiones", 0),
+                "cierre_coste_usd": cierre_e.get("coste_usd", 0), "biblioteca_uso": uso}
     url = ""
     if master.is_file():
         tmp = Path(tempfile.mkdtemp())
