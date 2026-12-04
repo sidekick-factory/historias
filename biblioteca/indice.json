@@ -758,8 +758,12 @@
    ],
    "lineas": 132,
    "estado": "en prueba",
-   "usos": [],
-   "fallos": [],
+   "usos": [
+    "20261203-0653-c4-en-estafas-timos-y-trampas"
+   ],
+   "fallos": [
+    "20261203-0653-c4-en-estafas-timos-y-trampas: Es una escuela primaria amarilla con cancha; la ficha pide fachada de ladrillo con cartel BUSINESS SCHOOL y escalinata."
+   ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-patio-9243f07796.jpg"
   },
@@ -1748,7 +1752,9 @@
    ],
    "lineas": 74,
    "estado": "en prueba",
-   "usos": [],
+   "usos": [
+    "20261203-0653-c4-en-estafas-timos-y-trampas"
+   ],
    "fallos": [],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-calle-7459bccbda.jpg"
@@ -2032,7 +2038,8 @@
    "estado": "en prueba",
    "usos": [
     "20261203-0652-c2-en-hackers-y-tecnolog-a",
-    "20261203-m-es-mx-hackers-y-tecnolog-a"
+    "20261203-m-es-mx-hackers-y-tecnolog-a",
+    "20261204-v99a9-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -2355,7 +2362,8 @@
    "lineas": 119,
    "estado": "en prueba",
    "usos": [
-    "20261203-m-es-mx-hackers-y-tecnolog-a"
+    "20261203-m-es-mx-hackers-y-tecnolog-a",
+    "20261204-v99a9-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -3384,7 +3392,8 @@
    "nombre": "cuarto",
    "archivo": "biblioteca/platos/plato-cuarto-3d6e65b340.js",
    "origen": [
-    "20261203-m-es-mx-hackers-y-tecnolog-a"
+    "20261203-m-es-mx-hackers-y-tecnolog-a",
+    "20261204-v99a9-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -3426,7 +3435,8 @@
    "nombre": "muro",
    "archivo": "biblioteca/platos/plato-muro-d780b11d97.js",
    "origen": [
-    "20261203-m-es-mx-hackers-y-tecnolog-a"
+    "20261203-m-es-mx-hackers-y-tecnolog-a",
+    "20261204-v99a9-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -3467,7 +3477,8 @@
    "nombre": "oficina",
    "archivo": "biblioteca/platos/plato-oficina-098c5298cb.js",
    "origen": [
-    "20261203-m-es-mx-hackers-y-tecnolog-a"
+    "20261203-m-es-mx-hackers-y-tecnolog-a",
+    "20261204-v99a9-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -3508,7 +3519,8 @@
    "nombre": "plaza",
    "archivo": "biblioteca/platos/plato-plaza-c0cce4e9cc.js",
    "origen": [
-    "20261203-m-es-mx-hackers-y-tecnolog-a"
+    "20261203-m-es-mx-hackers-y-tecnolog-a",
+    "20261204-v99a9-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -3549,7 +3561,8 @@
    "nombre": "porteria",
    "archivo": "biblioteca/platos/plato-porteria-e5421e4c5b.js",
    "origen": [
-    "20261203-m-es-mx-hackers-y-tecnolog-a"
+    "20261203-m-es-mx-hackers-y-tecnolog-a",
+    "20261204-v99a9-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -3683,6 +3696,254 @@
    "usos": [],
    "fallos": [],
    "entro": "2026-12-04"
+  },
+  "escena-20261203-0653-c4-en-estafas-timos-y-tram-4466cd481c": {
+   "tipo": "escena",
+   "nombre": "20261203-0653-c4-en-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261203-0653-c4-en-estafas-timos-y-tram-4466cd481c.js",
+   "origen": [
+    "20261203-0653-c4-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 20,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/escena-20261203-0653-c4-en-estafas-timos-y-tram-4466cd481c.jpg"
+  },
+  "plato-aula-02b539dfb6": {
+   "tipo": "plato",
+   "nombre": "aula",
+   "archivo": "biblioteca/platos/plato-aula-02b539dfb6.js",
+   "origen": [
+    "20261203-0653-c4-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "alfombra",
+    "atril",
+    "aula",
+    "aula_pupitre",
+    "banderines",
+    "botin",
+    "calc",
+    "calculadora",
+    "cartel",
+    "ciudad",
+    "colinas",
+    "cortina",
+    "cuadro",
+    "escritorio",
+    "estafas",
+    "estanteria",
+    "fajos",
+    "jarron",
+    "lampara",
+    "libros",
+    "mapa",
+    "mesa_simple",
+    "paisaje",
+    "papelera",
+    "pared"
+   ],
+   "lineas": 86,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-aula-02b539dfb6.jpg"
+  },
+  "plato-campus-ceae75d624": {
+   "tipo": "plato",
+   "nombre": "campus",
+   "archivo": "biblioteca/platos/plato-campus-ceae75d624.js",
+   "origen": [
+    "20261203-0653-c4-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "adoquin",
+    "arbol",
+    "arbusto",
+    "baldosa",
+    "banco_calle",
+    "banderines",
+    "camino",
+    "campus",
+    "campus_facultad",
+    "cartel",
+    "ciudad",
+    "colinas",
+    "contenedor",
+    "contento",
+    "estafas",
+    "estandarte",
+    "facultad",
+    "farola",
+    "fila",
+    "flores",
+    "general",
+    "grupo",
+    "hierba",
+    "libros",
+    "maceta"
+   ],
+   "lineas": 87,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-campus-ceae75d624.jpg"
+  },
+  "plato-gradas-baf634c4bd": {
+   "tipo": "plato",
+   "nombre": "gradas",
+   "archivo": "biblioteca/platos/plato-gradas-baf634c4bd.js",
+   "origen": [
+    "20261203-0653-c4-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "abajo",
+    "abstracto",
+    "alfombra",
+    "banco_madera",
+    "banderines",
+    "calvo",
+    "camino",
+    "cartel",
+    "ciudad",
+    "coleta",
+    "colinas",
+    "contento",
+    "cuadro",
+    "entero",
+    "estafas",
+    "estandarte",
+    "estanteria",
+    "estrella",
+    "flequillo",
+    "formacion",
+    "gorra",
+    "gradas",
+    "gradas_grada",
+    "grafica",
+    "grafica_barras"
+   ],
+   "lineas": 146,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-gradas-baf634c4bd.jpg"
+  },
+  "plato-mente-9dad3be9bd": {
+   "tipo": "plato",
+   "nombre": "mente",
+   "archivo": "biblioteca/platos/plato-mente-9dad3be9bd.js",
+   "origen": [
+    "20261203-0653-c4-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "balanza",
+    "balanza_sitio",
+    "baldosa",
+    "billete",
+    "caja",
+    "calculadora",
+    "cartel_precio",
+    "carton",
+    "estafas",
+    "fajos",
+    "madera",
+    "mente",
+    "mente_charco",
+    "mente_flota",
+    "mente_monolito",
+    "mente_neurona",
+    "mente_rejilla",
+    "monedas",
+    "monton",
+    "noche",
+    "pilas",
+    "saco_dinero",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 81,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-mente-9dad3be9bd.jpg"
+  },
+  "plato-parada-236f0f4688": {
+   "tipo": "plato",
+   "nombre": "parada",
+   "archivo": "biblioteca/platos/plato-parada-236f0f4688.js",
+   "origen": [
+    "20261203-0653-c4-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "aire_acondicionado",
+    "arbol",
+    "arbusto",
+    "asiento",
+    "banco_calle",
+    "banderines",
+    "buzon",
+    "camara_seguridad",
+    "camino",
+    "carretera",
+    "cartel",
+    "charco",
+    "ciudad",
+    "contenedor",
+    "dos_postes",
+    "edificio",
+    "estafas",
+    "farola",
+    "hormigon",
+    "kiosco",
+    "marquesina",
+    "noche",
+    "obra",
+    "papelera",
+    "parada"
+   ],
+   "lineas": 83,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-parada-236f0f4688.jpg"
+  },
+  "escena-20261204-v99a9-en-hackers-y-tecnolog-a-10a6696cd7": {
+   "tipo": "escena",
+   "nombre": "20261204-v99a9-en-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261204-v99a9-en-hackers-y-tecnolog-a-10a6696cd7.js",
+   "origen": [
+    "20261204-v99a9-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 19,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/escena-20261204-v99a9-en-hackers-y-tecnolog-a-10a6696cd7.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -3700,6 +3961,7 @@
   "video-20261203-0652-c2-en-hackers-y-tecnolog-a@15763296644",
   "video-20261203-0653-c3-es-mx-historia",
   "video-20261203-0653-c4-en-estafas-timos-y-trampas",
+  "video-20261203-0653-c4-en-estafas-timos-y-trampas@15846388403",
   "video-20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
   "video-20261203-0653-c6-en-historia",
   "video-20261203-d-en-hackers-y-tecnolog-a",
@@ -3709,7 +3971,8 @@
   "video-20261203-v212f-es-mx-estafas-timos-y-trampas@15802115438",
   "video-20261203-v212f-es-mx-estafas-timos-y-trampas@15807324324",
   "video-20261203-v2543-en-estafas-timos-y-trampas@15808285329",
-  "video-20261204-v2543-en-estafas-timos-y-trampas@15814011972"
+  "video-20261204-v2543-en-estafas-timos-y-trampas@15814011972",
+  "video-20261204-v99a9-en-hackers-y-tecnolog-a@15839041755"
  ],
- "actualizado": "2026-12-04T09:49Z"
+ "actualizado": "2026-12-04T13:37Z"
 }
