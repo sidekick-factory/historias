@@ -155,7 +155,9 @@ def main():
         base = f"https://github.com/{REPO}/raw/gh-pages/historias/{fecha}/{nombre}"
         jpg = tmp / f"{nombre}.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", str(master), "-frames:v", "1", "-vf", "scale=540:-1", str(jpg)])
-        entrada = {**registro, "mp4": base + ".mp4", "jpg": base + ".jpg", "titulos": titulos(desc)}
+        # 4-dic: el índice muestra dónde se renderizó DE VERDAD (render_real), no solo dónde se pidió (render_pedido)
+        entrada = {**registro, "render": registro.get("render_real") or render, "render_pedido": render,
+                   "mp4": base + ".mp4", "jpg": base + ".jpg", "titulos": titulos(desc)}
         # 5: varias fábricas a la vez publican en la misma rama: si el envío choca, se trae lo último y se rehace
         for intento in range(8):
             dest.mkdir(parents=True, exist_ok=True)
