@@ -1493,7 +1493,7 @@ def render_kaggle(video: Path) -> Path | None:
         _kaggle_estado(video, "no disponible", "", 0.0, "falta: " + ", ".join(falta) + "; se renderiza en GitHub")
         return None
     escena = video / "escena"
-    slug = re.sub(r"[^a-z0-9-]", "-", ("h-" + video.name.lower()))[:45].strip("-") + "-" + time.strftime("%H%M%S")
+    slug = re.sub(r"[^a-z0-9-]", "-", ("h-" + video.name.lower()))[:30].strip("-") + "-" + time.strftime("%H%M%S")
     t0 = time.time()
     try:
         with tempfile.TemporaryDirectory() as tmp:
