@@ -61,6 +61,14 @@ def main():
                 coste += float(json.loads(l).get("coste_api_usd") or 0)
             except ValueError:
                 pass
+    # 4-dic: horas de Kaggle que gastó este video (para el tope semanal). Se leen de kaggle-tiempos.txt (minutos u horas);
+    # si el archivo no se entiende pero el render fue en Kaggle, se cuentan 3 h por prudencia.
+    kaggle_horas = 0.0
+    if tiempos:
+        import re as _re
+        _m = _re.findall(r"(\d+(?:[.,]\d+)?)\s*(h|min|m|s)\b", tiempos.lower())
+        _seg = sum(float(n.replace(",", ".")) * {"h": 3600, "min": 60, "m": 60, "s": 1}[u] for n, u in _m)
+        kaggle_horas = round(_seg / 3600, 2) if _seg else 3.0
     gem = json.loads((v / "gemini.json").read_text(encoding="utf-8")) if (v / "gemini.json").exists() else None
     ke = v / "renders" / "kaggle-estado.json"
     kaggle_estado = json.loads(ke.read_text(encoding="utf-8")) if ke.exists() else None
@@ -110,6 +118,16 @@ def main():
                 "kaggle_estado": kaggle_estado,
                 "cierre": cierre_e.get("estado") or "sin_revisar", "cierre_revisiones": cierre_e.get("revisiones", 0),
                 "cierre_coste_usd": cierre_e.get("coste_usd", 0), "biblioteca_uso": uso}
+    registro["kaggle_horas"] = kaggle_horas if (registro.get("render_real") == "kaggle" or kaggle_horas) else 0
+    try:                                       # 4-dic: gasto real por escenas (canal/gasto.py; no rompe nada si falla)
+        import gasto
+        g = gasto.medir(v)
+        if g.get("medido"):
+            (v / "gasto.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
+            registro["gasto"] = {"total_usd": g["total_usd"], "principal_usd": g["principal_usd"], "por_etapa": g["por_etapa"],
+                                 "escenas": g["escenas"][:24], "n_ayudantes": g["n_ayudantes"]}
+    except Exception as e:
+        print(f"no pude medir el gasto por escenas: {e}")
     if conv_de:
         registro["conversion_de"] = conv_de
         registro["conversion_coste_usd"] = round(conv_coste, 4)

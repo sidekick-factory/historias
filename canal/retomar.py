@@ -11,6 +11,7 @@ Se elige la más nueva del idioma pedido.
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -55,6 +56,8 @@ def elegir(idioma):
     for a in arts:
         n = a["name"][6:] if a["name"].startswith("video-") else ""
         if not n or a.get("expired") or n in ok or intentos.get(n, 0) != 1:
+            continue
+        if re.search(r"^\d{8}-v[0-9a-f]{4}-", n):          # 4-dic: los paquetes de «Convertir idioma» no son videos a medias
             continue
         if not (f"-{idioma.lower()}-" in n or (idioma.startswith("es") and "-es-" in n)):
             continue

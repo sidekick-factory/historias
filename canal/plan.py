@@ -25,7 +25,13 @@ elif o.carril.strip().isdigit():
     # 5: modo en cadena. Carriles impares en español, pares en inglés; el armado va a Kaggle (con GitHub de respaldo)
     # 7: con un solo carril (canal/fila.json simultaneas: 1) se alterna: si la última fue en español, ahora inglés
     carril = int(o.carril)
-    idioma, render = ("es-MX" if carril % 2 else "en"), (o.render or "kaggle")
+    try:
+        _f = json.loads((AQUI / "fila.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        _f = {}
+    # 4-dic: el modo de render lo manda fila.json («github», «kaggle» o «auto»: Kaggle hasta el tope semanal de horas)
+    _modo = (_f.get("render") or "github").strip().lower()
+    idioma, render = ("es-MX" if carril % 2 else "en"), (o.render or ("kaggle" if _modo == "kaggle" else "github" if _modo == "github" else "auto"))
     try:
         una = int(json.loads((AQUI / "fila.json").read_text(encoding="utf-8")).get("simultaneas", 6)) == 1
     except (OSError, ValueError):
@@ -33,11 +39,32 @@ elif o.carril.strip().isdigit():
     if o.idioma:
         idioma = o.idioma
     elif una and (AQUI / "registro.jsonl").exists():
-        ultimas = [l for l in (AQUI / "registro.jsonl").read_text(encoding="utf-8").splitlines() if '"idioma"' in l]
+        # 4-dic: se alterna según el último video ORIGINAL; las traducciones (nombre «AAAAMMDD-vXXXX-…») no cuentan
+        ultimas = [l for l in (AQUI / "registro.jsonl").read_text(encoding="utf-8").splitlines()
+                   if '"idioma"' in l and not re.search(r'"nombre": "\d{8}-v[0-9a-f]{4}-', l)]
         if ultimas:
             idioma = "es-MX" if json.loads(ultimas[-1]).get("idioma", "es-MX").startswith("en") else "en"
 else:
     idioma, render = (o.idioma or "es-MX"), (o.render or "github")
+
+if render == "auto":
+    # 4-dic: Kaggle hasta el tope semanal de horas (fila.json: kaggle_horas_semana, 28 de las 30); pasado el tope, GitHub.
+    # Las horas se cuentan del registro (campo kaggle_horas de cada video, de los últimos 7 días).
+    try:
+        _tope = float(json.loads((AQUI / "fila.json").read_text(encoding="utf-8")).get("kaggle_horas_semana", 28))
+    except (OSError, ValueError):
+        _tope = 28.0
+    _horas, _desde = 0.0, dt.datetime.utcnow() - dt.timedelta(days=7)
+    if (AQUI / "registro.jsonl").exists():
+        for _l in (AQUI / "registro.jsonl").read_text(encoding="utf-8").splitlines():
+            try:
+                _x = json.loads(_l)
+                if _x.get("kaggle_horas") and dt.datetime.strptime((_x.get("dia") or _x.get("fecha") or "2000-01-01"), "%Y-%m-%d") >= _desde:
+                    _horas += float(_x["kaggle_horas"])
+            except (ValueError, TypeError):
+                pass
+    render = "kaggle" if _horas < _tope else "github"
+    print(f"render auto: {_horas:.1f} h de Kaggle en 7 días (tope {_tope:g}) → {render}", file=__import__('sys').stderr)
 
 ideas = json.loads((AQUI / "ideas.json").read_text(encoding="utf-8")) if (AQUI / "ideas.json").exists() else []
 idea, nicho = o.idea.strip(), o.nicho.strip()

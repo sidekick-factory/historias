@@ -3,12 +3,14 @@ pide la siguiente al instante. Un vigía revisa cada rato que cada carril tenga 
 
     python canal/cadena.py siguiente 3   # al final de una corrida del carril 3: pide la siguiente si corresponde
     python canal/cadena.py vigia         # arranca los carriles que no tienen ninguna corrida viva
+    python canal/cadena.py traducir <nombre> <idioma>   # 4-dic: al terminar un video, lanza su traducción al otro idioma
 
 Se controla con canal/fila.json: {"simultaneas": 6, "max_por_dia": 40, "pausa": false}.
 Carriles impares = español, pares = inglés (lo decide canal/plan.py).
 """
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -110,9 +112,44 @@ def vigia():
         lanzar(c)
 
 
+def otro_idioma(idioma):
+    return "en" if (idioma or "").lower().startswith("es") else "es-MX"
+
+
+def traducir(nombre, idioma):
+    """Lanza «Convertir idioma» (GitHub, en paralelo; no usa el agente caro) con el video recién hecho como origen.
+    No se frena por el cierre: sea «claro», «dudoso» o «sin_revisar», la traducción corre (decide Stephano al aprobar).
+    Salvo que fila.json diga «traducir»: false, que el video ya sea una traducción, o que ya exista su traducción."""
+    if fila_extra().get("traducir", True) is False:
+        print("traducción automática apagada (canal/fila.json: traducir=false)")
+        return
+    if re.match(r"^\d{8}-v[0-9a-f]{4}-", nombre):
+        print("este video ya es una traducción: no se vuelve a traducir")
+        return
+    destino = otro_idioma(idioma)
+    hechas = [x for x in registro() if x.get("conversion_de") == nombre and x.get("ok") and (x.get("idioma") or "").lower()[:2] == destino.lower()[:2]]
+    if hechas:
+        print(f"{nombre} ya tiene su traducción ({hechas[-1].get('nombre')})")
+        return
+    gh("workflow", "run", "convertir.yml", "-R", REPO, "-f", f"origen={nombre}", "-f", f"idioma={destino}")
+    print(f"traducción lanzada: {nombre} → {destino}")
+
+
+def fila_extra():
+    try:
+        return json.loads((AQUI / "fila.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "siguiente":
         siguiente(sys.argv[2])
+    elif len(sys.argv) > 3 and sys.argv[1] == "traducir":
+        try:
+            traducir(sys.argv[2], sys.argv[3])
+        except Exception as e:                       # una traducción que no arranca nunca frena la cadena
+            print(f"no pude lanzar la traducción: {e}")
     elif len(sys.argv) > 1 and sys.argv[1] == "vigia":
         vigia()
     else:
