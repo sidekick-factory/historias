@@ -17,6 +17,17 @@ CREDITO = re.compile(r"^\s*[-*•]?\s*(music|música|musica|sound|sonido|efecto|
 CABECERA = re.compile(r"^\s*(t[ií]tulos?|titles?|descrip\w*|description)\b", re.I)
 
 
+def limpiar(t: str) -> str:
+    """Un título limpio: sin numeración repetida («1. 2. …»), sin flechas ni comillas sueltas al final (3-dic: salió «… corrupto" ->»)."""
+    for _ in range(3):
+        t2 = re.sub(r"^\s*(\d+[.)]|[-*•])\s*", "", t)
+        if t2 == t:
+            break
+        t = t2
+    t = re.sub(r"\s*(-+>|=+>|→|➔)\s*.*$", "", t)
+    return t.strip().strip('"«»“”\'').strip()
+
+
 def titulos_reales(desc: str) -> list[str]:
     """Los títulos que el agente escribió arriba, antes de los créditos. Si no hay, lista vacía."""
     out = []
@@ -26,7 +37,7 @@ def titulos_reales(desc: str) -> list[str]:
         if CABECERA.match(linea) and not re.match(r"^\s*(t[ií]tulos?|titles?)\s*:\s*\S", linea, re.I):
             continue
         t = re.sub(r"^\s*(t[ií]tulos?|titles?)\s*:\s*", "", linea, flags=re.I)
-        t = re.sub(r"^\s*(\d+[.)]|[-*•])\s*", "", t).strip().strip('"«»')
+        t = limpiar(t)
         if t and len(t) <= 100:
             out.append(t)
         if len(out) == 3:

@@ -89,6 +89,19 @@ def main():
         uso["piezas_en_biblioteca"] = len(json.loads((RAIZ / "biblioteca" / "indice.json").read_text(encoding="utf-8")).get("piezas", {}))
     except (OSError, ValueError):
         pass
+    # 4-dic: una conversión de idioma no usa el agente caro, pero sí gasta (adaptar el guion con Sonnet): se anota
+    conv_de, conv_coste = "", 0.0
+    cc = v / "conversion-coste.txt"
+    if cc.is_file():
+        try:
+            conv_coste = float(cc.read_text(encoding="utf-8").strip() or 0)
+        except ValueError:
+            conv_coste = 0.0
+        try:
+            conv_de = str((json.loads((v / "encargo.json").read_text(encoding="utf-8")).get("conversion") or {}).get("de", ""))
+        except (OSError, ValueError, AttributeError):
+            conv_de = ""
+        coste += conv_coste
     registro = {"turno": os.environ.get("TURNO", ""), "dia": fecha, "fecha": fecha, "nombre": nombre, "idioma": idioma, "nicho": nicho[:60], "render": render,
                 "run": os.environ.get("GITHUB_RUN_ID"), "ok": master.is_file(), "duracion": voz.get("duracion"),
                 "palabras": voz.get("palabras"), "kaggle": tiempos,
@@ -97,6 +110,9 @@ def main():
                 "kaggle_estado": kaggle_estado,
                 "cierre": cierre_e.get("estado") or "sin_revisar", "cierre_revisiones": cierre_e.get("revisiones", 0),
                 "cierre_coste_usd": cierre_e.get("coste_usd", 0), "biblioteca_uso": uso}
+    if conv_de:
+        registro["conversion_de"] = conv_de
+        registro["conversion_coste_usd"] = round(conv_coste, 4)
     url = ""
     if master.is_file():
         tmp = Path(tempfile.mkdtemp())
