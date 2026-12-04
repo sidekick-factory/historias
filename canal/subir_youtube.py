@@ -56,6 +56,18 @@ def token(idioma):
     return json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", datos, timeout=60))["access_token"]
 
 
+def elegido(cuerpo):
+    """El título que Stephano eligió o escribió en Studio: línea «Título elegido: …» en la CABECERA de la lista
+    (antes de «<details»). Sin esa línea, o si queda vacía o rara, no hay elegido y se usa el primero propuesto."""
+    cab = (cuerpo or "").split("<details", 1)[0]
+    m = re.search(r"^Título elegido:[ \t]*(.+?)[ \t]*$", cab, re.M)
+    if not m:
+        return ""
+    t = re.sub(r"[\x00-\x1f\x7f<>]", " ", m.group(1))
+    t = re.sub(r"\s+", " ", t).strip()
+    return t[:100].strip()
+
+
 def descripcion(txt):
     """La descripción del vídeo sin la lista de títulos propuestos y sin el guion; los créditos de música se quedan
     (la licencia CC BY los exige)."""
@@ -138,7 +150,7 @@ def main():
         if sum(1 for r in registro if r.get("ok") and r.get("dia") == hoy() and r.get("idioma") == idioma) >= MAX_DIA:
             print(f"#{n}: el canal {idioma} ya tiene {MAX_DIA} subidas hoy; queda para mañana")
             continue
-        titulo = (h.get("titulos") or [h["nombre"]])[0]
+        titulo = elegido(it["body"]) or (h.get("titulos") or [h["nombre"]])[0]
         try:
             tmp = Path(tempfile.mkdtemp())
             bajar(h["mp4"], tmp / "v.mp4")
