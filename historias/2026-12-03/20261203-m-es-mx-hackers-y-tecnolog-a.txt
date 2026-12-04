@@ -1,0 +1,34 @@
+TÍTULOS
+1. Un astrónomo cazó a un espía por 75 centavos
+2. El error de 75 centavos que destapó a la KGB
+3. Nadie lo escuchó, pero cazó a un espía
+
+DESCRIPCIÓN
+En 1986 un astrónomo convertido en administrador de sistemas buscó un descuadre de setenta y cinco centavos y encontró a un espía.
+Basado en la historia real de Clifford Stoll y «El huevo del cuco».
+
+Fuentes: Stoll, «Stalking the Wily Hacker» (CACM, 1988); The Cuckoo's Egg (Wikipedia); Harvard Crimson/AP, 4-3-1989.
+
+CRÉDITOS
+Music: "Thoughtcrime" by paniq, CC BY-SA 2.0
+
+
+---
+Un astrónomo descubrió a un espía de la KGB por un error de setenta y cinco centavos.
+Cuidaba las computadoras de un laboratorio en California.
+Su jefe le pidió cuadrar las cuentas, y alguien había usado la máquina nueve segundos sin pagar.
+Pero él llamó al FBI.
+«¿Setenta y cinco centavos? Qué problema tan interesante, pero no es asunto nuestro.»
+Casi nadie más quiso hacerse cargo.
+Así que siguió por su cuenta.
+Un fin de semana conectó terminales prestadas a todas las líneas telefónicas del laboratorio.
+Y el intruso entraba hasta en computadoras militares.
+Pero había un problema: el intruso casi nunca se quedaba conectado lo suficiente.
+Espera, ¿cómo atrapas a alguien que desaparece en minutos?
+Verás, rastrear una llamada es como seguir la cuerda de una cometa: solo puedes seguirla mientras sigue en el aire.
+Así que tenía que mantenerlo conectado.
+Inventó un departamento falso del laboratorio, con archivos oficiales aburridísimos.
+El intruso se tragó el anzuelo y pasó más de una hora leyéndolos.
+Tiempo de sobra para seguir la cuerda hasta una casa en Hannover.
+Meses después, un contacto húngaro de los espías escribió a ese departamento pidiendo más información.
+A un departamento que no existía.
