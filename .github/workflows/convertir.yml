@@ -1,0 +1,82 @@
+name: Convertir idioma
+# El conversor (4-dic-2026): toma un video ya terminado (su paquete «video-<origen>», que dura 7 dias) y lo rehace en el otro
+# idioma sin el agente caro: guion adaptado frase por frase, voz nueva, escenas atadas a las palabras nuevas, render, mezcla y
+# publicacion para aprobar. Varias conversiones pueden correr a la vez (no gastan el agente de las historias).
+run-name: Convertir ${{ github.event.inputs.origen }} a ${{ github.event.inputs.idioma }}
+on:
+  workflow_dispatch:
+    inputs:
+      origen: { description: 'Nombre del video terminado (su paquete es video-<nombre>)', required: true }
+      idioma: { description: 'es-MX o en', required: true }
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: convertir-${{ github.event.inputs.origen }}-${{ github.event.inputs.idioma }}
+  cancel-in-progress: false
+jobs:
+  convertir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      MANOS_LOCAL: '1'
+      FOTOS_EN_GPU: '0'
+      VOZ_MOTOR: edge
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          pip install -q edge-tts numpy six python-slugify
+          npm install -g --no-fund --no-audit @anthropic-ai/claude-code
+          claude --version
+      - name: Prueba de la logica (sin red)
+        run: python3 canal/convertir.py probar
+      - name: Nombre del video nuevo
+        id: n
+        run: python3 canal/convertir.py nombre "${{ github.event.inputs.origen }}" "${{ github.event.inputs.idioma }}" | tee -a "$GITHUB_OUTPUT"
+      - name: Traer el paquete original
+        run: python3 canal/convertir.py traer "${{ github.event.inputs.origen }}" "${{ steps.n.outputs.nombre }}" "${{ github.event.inputs.idioma }}" "base/videos/${{ steps.n.outputs.nombre }}"
+      - name: Adaptar el guion (frase por frase)
+        run: python3 canal/convertir.py adaptar "base/videos/${{ steps.n.outputs.nombre }}" "${{ github.event.inputs.idioma }}"
+      - name: Revisar el cierre (con los topes de siempre)
+        run: python3 canal/convertir.py cierre "base/videos/${{ steps.n.outputs.nombre }}" "${{ github.event.inputs.idioma }}" || true
+      - name: Voz nueva
+        working-directory: base
+        run: python herramientas/voz.py "videos/${{ steps.n.outputs.nombre }}" --idioma "${{ github.event.inputs.idioma }}"
+      - name: Atar escenas y sonido a las palabras nuevas
+        run: python3 canal/convertir.py atar "base/videos/${{ steps.n.outputs.nombre }}"
+      - name: Mezcla de audio
+        working-directory: base
+        run: python herramientas/mezcla.py "videos/${{ steps.n.outputs.nombre }}" --solo-audio
+      - name: Render
+        working-directory: base
+        run: python herramientas/manos.py render "videos/${{ steps.n.outputs.nombre }}"
+      - name: Master y control de calidad
+        working-directory: base
+        run: |
+          python herramientas/mezcla.py "videos/${{ steps.n.outputs.nombre }}"
+          python herramientas/hoja.py qa "videos/${{ steps.n.outputs.nombre }}/renders/${{ steps.n.outputs.nombre }}.mp4" || echo "QC con avisos"
+          python herramientas/hoja.py "videos/${{ steps.n.outputs.nombre }}/renders/${{ steps.n.outputs.nombre }}.mp4" --fps 2 -o "videos/${{ steps.n.outputs.nombre }}/renders/hojas" || true
+      - name: Publicar para aprobar
+        if: always()
+        run: python3 canal/publicar.py "base/videos/${{ steps.n.outputs.nombre }}" "${{ github.event.inputs.idioma }}" "${{ steps.n.outputs.nicho }}" github
+      - name: Guardar todo lo del video
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ steps.n.outputs.nombre }}
+          path: |
+            base/videos/${{ steps.n.outputs.nombre }}
+            !base/videos/${{ steps.n.outputs.nombre }}/escena/motor
+            !base/videos/${{ steps.n.outputs.nombre }}/escena/node_modules
+          retention-days: 7
