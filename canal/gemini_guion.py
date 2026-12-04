@@ -70,12 +70,13 @@ def main():
     biblia = (base / "formato" / "BIBLIA.md").read_text(encoding="utf-8")
     skill = (base / ".claude" / "skills" / "short-animado" / "SKILL.md").read_text(encoding="utf-8")
     extra = ""
-    for f in ("canal/CANAL.md", "canal/aprendizajes.md"):
+    for f in ("canal/CANAL.md", "canal/aprendizajes.md", "canal/cierre-regla.md"):
         p = RAIZ / f
         if p.exists():
             extra += f"\n\n--- {f} ---\n" + p.read_text(encoding="utf-8")
     es = e["idioma"].startswith("es")
-    lo, hi = (185, 212) if e["idioma"] == "es-MX" else (190, 220)
+    # 4-dic: el cierre manda (canal/cierre-regla.md): un poco más de margen para que el final se entienda
+    lo, hi = (185, 225) if e["idioma"] == "es-MX" else (190, 232)
     if e.get("duracion_max"):
         hi = min(hi, int((e["duracion_max"] - 2) * 3.7))
     pedido = f"""Eres el guionista de una fábrica de shorts animados. Haz SOLO las puertas 1 y 2 de este procedimiento.
@@ -94,11 +95,16 @@ Usa la búsqueda de Google para comprobar el hecho central, el mecanismo y cada 
 No hay verificador aparte: sé tú el verificador y descarta lo que no se sostenga.
 El guion: entre {lo} y {hi} palabras exactas, escrito de primeras en {e['idioma_nombre']}, cifras en letra, una frase por línea.
 
-Responde EXACTAMENTE con estos tres bloques y nada más:
+Antes del guion decide el MENSAJE DEL CIERRE (una sola frase, lo que el espectador debe llevarse) y haz que las últimas
+tres frases lo entreguen (regla «El cierre manda» de CIERRE-REGLA arriba). Numera las frases en guion.md (F1, F2…).
+
+Responde EXACTAMENTE con estos cuatro bloques y nada más:
 ===INVESTIGACION===
 (contenido de investigacion.md: la historia en cinco líneas; los cuatro requisitos uno por uno; lo comprobado con sus enlaces https; lo que es leyenda; y las descartadas en una línea cada una)
 ===GUION_TXT===
 (solo lo que dice la voz, una frase por línea)
+===MENSAJE_CIERRE===
+(una sola frase: lo que el espectador se lleva al terminar)
 ===GUION_MD===
 (los tres ganchos y por qué ganó uno; el guion con su tramo al lado de cada frase; la cuenta de palabras)
 """
@@ -121,8 +127,9 @@ Responde EXACTAMENTE con estos tres bloques y nada más:
             texto = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
         except (KeyError, IndexError):
             print("  respuesta sin texto:", str(r)[:300]); continue
-        b = dict(re.findall(r"===(INVESTIGACION|GUION_TXT|GUION_MD)===\s*(.*?)(?=\n===[A-Z_]+===|\Z)", texto, re.S))
+        b = dict(re.findall(r"===(INVESTIGACION|GUION_TXT|MENSAJE_CIERRE|GUION_MD)===\s*(.*?)(?=\n===[A-Z_]+===|\Z)", texto, re.S))
         inv, gtxt, gmd = (b.get(k, "").strip() for k in ("INVESTIGACION", "GUION_TXT", "GUION_MD"))
+        mensaje = " ".join(b.get("MENSAJE_CIERRE", "").split())
         gtxt = "\n".join(l.strip() for l in gtxt.splitlines() if l.strip() and not l.strip().startswith(("#", "(", "[")))
         palabras = len(gtxt.split())
         fuentes = len(set(re.findall(r"https?://[^\s)\]>]+", inv)))
@@ -131,6 +138,8 @@ Responde EXACTAMENTE con estos tres bloques y nada más:
             fallos.append(f"el guion tiene {palabras} palabras y debe tener entre {lo} y {hi}")
         if fuentes < 2:
             fallos.append("la investigación necesita al menos dos enlaces https de fuentes independientes")
+        if len(mensaje) < 15:
+            fallos.append("falta el bloque MENSAJE_CIERRE (una frase con lo que el espectador se lleva)")
         if not gmd or gtxt.count("\n") < 6:
             fallos.append("faltan bloques o el guion no va una frase por línea")
         print(f"  intento {intento}: {palabras} palabras, {fuentes} fuentes, {'OK' if not fallos else '; '.join(fallos)}", flush=True)
@@ -138,6 +147,7 @@ Responde EXACTAMENTE con estos tres bloques y nada más:
             (v / "investigacion.md").write_text(inv + "\n", encoding="utf-8")
             (v / "guion.txt").write_text(gtxt + "\n", encoding="utf-8")
             (v / "guion.md").write_text(gmd + "\n", encoding="utf-8")
+            (v / "mensaje-cierre.txt").write_text(mensaje + "\n", encoding="utf-8")
             (v / "gemini.json").write_text(json.dumps({"modelo": modelo, "intentos": intento, "palabras": palabras,
                                                         "fuentes": fuentes}, ensure_ascii=False) + "\n", encoding="utf-8")
             (v / "ESTADO.md").write_text(
@@ -145,9 +155,10 @@ Responde EXACTAMENTE con estos tres bloques y nada más:
                 f"- Puertas 1 y 2 hechas por Gemini ({modelo}), gratis: `investigacion.md`, `guion.txt` ({palabras} palabras) y `guion.md`.\n"
                 "- Lo que te toca de la puerta 2: SOLO el paso 6 (el `verificador` sobre este guion) y aplicar sus correcciones. "
                 "Si dice «no se sostiene» o el guion no cumple la biblia, rehaz tú la puerta 2 (y la 1 si hace falta).\n"
+                "- Después ejecuta la revisión del cierre (regla «El cierre manda»): `python3 ../canal/revisar_cierre.py videos/" + v.name + "`.\n"
                 "- Si está bien, NO rehagas ni releas la investigación: sigue en la puerta 3 (la voz).\n", encoding="utf-8")
             print("listo: puertas 1-2 por Gemini"); return 0
-        nota = "\n\nTU RESPUESTA ANTERIOR NO PASÓ: " + "; ".join(fallos) + ". Corrígelo y responde otra vez con los tres bloques."
+        nota = "\n\nTU RESPUESTA ANTERIOR NO PASÓ: " + "; ".join(fallos) + ". Corrígelo y responde otra vez con los cuatro bloques."
     print("Gemini no pasó: las puertas 1-2 las hace Claude"); return 0
 
 
