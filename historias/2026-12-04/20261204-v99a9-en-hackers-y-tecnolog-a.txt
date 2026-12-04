@@ -1,0 +1,27 @@
+Titles:
+1. s wall.
+2. Line 2:* It turns out Facebook was checking who could view
+
+Music: "Wingspan" by Blue Dot Sessions, CC BY 3.0
+Sound: "Whoosh_Swish_03.wav" by www.bonson.ca, CC BY 4.0
+Sound: "Bell Ding" by Natty23, CC BY 4.0
+Sound: "Coins 1" by AceOfSpadesProduc100, CC BY 4.0
+
+
+---
+He posted on Zuckerberg's wall without being his friend, just so they'd believe him.
+See, a security researcher found a hole in Facebook.
+Anyone could post on anyone's wall, even without being friends.
+He reported it, and a security employee opened his link, saw nothing, and shut it down.
+He pushed back, with proof on the wall of a friend of Zuckerberg's.
+The employee replied: "Sorry, this is not a bug."
+So the researcher thought: "If they won't believe me, I'll tell the boss."
+And he wrote on Zuckerberg's wall: "Sorry for breaking your privacy."
+How could a total stranger post there?
+Turns out Facebook let you post on a wall without checking you were friends with its owner.
+Like a bouncer who checks your ID at the door, then lets you open any room inside.
+That's why the employee saw nothing: viewing was protected, posting wasn't.
+Minutes later, a Facebook engineer was already messaging him for details.
+Facebook didn't pay him, but the internet chipped in over ten thousand dollars.
+Facebook's security team got it wrong, and even their security chief admitted they failed him.
+Two rejected reports, and the only one Facebook believed was the one on Zuckerberg's own wall.
