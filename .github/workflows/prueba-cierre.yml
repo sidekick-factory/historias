@@ -1,0 +1,27 @@
+name: prueba-cierre
+# Calibra el revisor del cierre con los dos videos de la KGB (3-dic): el ingles cierra bien y el español no.
+# Esperado: kgb-en -> claro; kgb-es -> dudoso. Cuesta centavos (modelo barato, 1 llamada por guion).
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: npm install -g --no-fund --no-audit @anthropic-ai/claude-code
+      - name: Revisar los dos cierres
+        run: |
+          for l in en es; do
+            echo "=== kgb-$l"
+            python3 canal/revisar_cierre.py --prueba canal/pruebas-cierre/kgb-$l.txt canal/pruebas-cierre/kgb-mensaje-$l.txt | tee "/tmp/res-$l.json"
+          done
+          {
+            echo "### Calibración del revisor de cierres"
+            for l in en es; do echo "**kgb-$l**"; echo '```json'; cat /tmp/res-$l.json; echo '```'; done
+          } >> "$GITHUB_STEP_SUMMARY"
