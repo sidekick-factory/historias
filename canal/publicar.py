@@ -155,13 +155,26 @@ def main():
         base = f"https://github.com/{REPO}/raw/gh-pages/historias/{fecha}/{nombre}"
         jpg = tmp / f"{nombre}.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", str(master), "-frames:v", "1", "-vf", "scale=540:-1", str(jpg)])
+        # 4-dic: GitHub rechaza archivos de más de 100 MB (el render de Kaggle salió de 104,7 MB y no se pudo publicar):
+        # si el master pasa de 95 MB se recomprime (mismas imágenes y sonido, menos peso) solo para publicar
+        fuente = master
+        if master.stat().st_size > 95 * 1024 * 1024:
+            for crf, tope in (("20", "10M"), ("23", "8M"), ("26", "6M")):
+                ligero = tmp / f"{nombre}-ligero.mp4"
+                rr = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(master), "-c:v", "libx264", "-preset", "veryfast",
+                                     "-crf", crf, "-maxrate", tope, "-bufsize", "20M", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                                     "-movflags", "+faststart", str(ligero)])
+                if rr.returncode == 0 and ligero.is_file() and ligero.stat().st_size <= 95 * 1024 * 1024:
+                    print(f"el master pesaba {master.stat().st_size / 1048576:.1f} MB: se publica recomprimido ({ligero.stat().st_size / 1048576:.1f} MB, crf {crf})")
+                    fuente = ligero
+                    break
         # 4-dic: el índice muestra dónde se renderizó DE VERDAD (render_real), no solo dónde se pidió (render_pedido)
         entrada = {**registro, "render": registro.get("render_real") or render, "render_pedido": render,
                    "mp4": base + ".mp4", "jpg": base + ".jpg", "titulos": titulos(desc)}
         # 5: varias fábricas a la vez publican en la misma rama: si el envío choca, se trae lo último y se rehace
         for intento in range(8):
             dest.mkdir(parents=True, exist_ok=True)
-            shutil.copy(master, dest / f"{nombre}.mp4")
+            shutil.copy(fuente, dest / f"{nombre}.mp4")
             if jpg.exists():
                 shutil.copy(jpg, dest / f"{nombre}.jpg")
             (dest / f"{nombre}.txt").write_text(desc + "\n\n---\n" + guion, encoding="utf-8")
