@@ -6,7 +6,7 @@
 Topes (siempre, pase lo que pase):
   * como mucho 2 revisiones por vídeo: la primera, y una segunda solo si el guion CAMBIÓ después de la primera;
   * como mucho 1 reescritura (la que hay entre las dos revisiones);
-  * cada llamada tiene tiempo máximo; si falla o tarda -> estado «sin_revisar» y el vídeo sigue (no se reintenta);
+  * una revisión son 2 llamadas baratas (espectador ciego + juez), cada una con tiempo máximo; si falla o tarda -> estado «sin_revisar» y el vídeo sigue (no se reintenta);
   * si tras la segunda sigue dudoso -> estado «dudoso» (lo verá Stephano en el registro) y el vídeo sigue igual.
 Nunca sale con error ni frena el vídeo: siempre termina con código 0 y dice al agente qué hacer.
 
@@ -28,26 +28,39 @@ TIEMPO_MAX = int(os.environ.get("CIERRE_TIEMPO_MAX", "150"))   # segundos por ll
 MAX_REVISIONES = 2
 MAX_REESCRITURAS = 1
 
-PROMPT = """Eres un espectador cualquiera de YouTube Shorts: no sabes nada de esta historia salvo lo que dice el guion.
-Abajo está lo que dice la voz, una frase por línea (idioma: {idioma}). Después va el mensaje que el autor quería dejar.
+PROMPT_CIEGO = """Eres un espectador cualquiera de YouTube Shorts: no sabes nada de esta historia salvo lo que dice el guion.
+Esto es lo que dice la voz, una frase por línea (idioma: {idioma}):
 
-GUION:
 {guion}
 
-PASO 1 (hazlo mirando SOLO el guion, antes de leer el mensaje del autor): ¿qué te llevas de la historia, en UNA frase?
-PASO 2: lee el mensaje que el autor quería dejar y compáralo con lo que entendiste.
+Responde SOLO con un JSON (sin texto antes ni después, sin ```), en el idioma del guion:
+{{"entiendo": "<qué te llevas de la historia, en UNA frase>",
+  "ultima_frase_significa": "<qué significa la ÚLTIMA frase para la historia, en una frase; si no se entiende, escribe: no se entiende>"}}"""
 
-MENSAJE QUE EL AUTOR QUERÍA DEJAR:
+PROMPT_JUEZ = """Eres un editor exigente. Un autor quería dejar este MENSAJE DEL CIERRE en un short:
+
 {mensaje}
 
+Esto es lo que dice la voz en las ÚLTIMAS 5 FRASES del guion:
+{final}
+
+Esto es lo que entendió un espectador que vio el short entero y no sabe nada más:
+- Se llevó: {entiendo}
+- Sobre la última frase: {ultima}
+
+Haz esto:
+1. Separa el mensaje en sus 2 o 3 IDEAS CLAVE.
+2. Para cada idea, di si las ÚLTIMAS 5 FRASES la dicen de forma EXPLÍCITA (que se diga ahí, no solo al principio del short). Una idea que solo se
+   adivina o que solo está en el gancho cuenta como «no dicha».
+3. Di si la última frase cierra la idea (true) o si termina en un dato suelto que el espectador no sabe cómo interpretar (false).
+4. Si algo falla, reescribe las ÚLTIMAS 2 a 4 frases (mismo idioma, mismo tono, sin hechos nuevos) para que se digan las ideas que faltan.
+
 Responde SOLO con un JSON (sin texto antes ni después, sin ```), con estas claves:
-{{"entiendo": "<tu frase del PASO 1>",
-  "coincide": true/false,                  (lo que entendiste dice lo mismo que el mensaje del autor)
-  "remata": true/false,                    (la última frase cierra la idea y se entiende por qué importa o hace gracia; es false si termina en un dato suelto)
-  "hilos_sueltos": ["<cosa nombrada en las últimas 5 frases que el espectador no conoce>", ...],
+{{"ideas": [{{"idea": "<idea clave>", "dicha_al_final": true/false}}],
+  "remata": true/false,
+  "hilos_sueltos": ["<cosa nombrada en las últimas 5 frases que NO aparece antes en el guion>"],
   "problema": "<una frase: qué falla en el cierre, o vacío si todo bien>",
-  "sugerencia": ["<última frase 1 reescrita>", "<última frase 2>", ...]   (solo si algo falla: reescribe las ÚLTIMAS 2 a 4 frases en el mismo idioma, mismo tono, sin añadir hechos nuevos; si todo bien, [])
-}}"""
+  "sugerencia": ["<frase reescrita 1>", "<frase 2>"]}}"""
 
 
 def _hash(texto: str) -> str:
@@ -58,13 +71,11 @@ def _claude() -> str | None:
     return os.environ.get("FABRICA_CLAUDE_BIN") or shutil.which("claude")
 
 
-def revisar(guion: str, mensaje: str, idioma: str) -> dict:
-    """Una sola llamada. Devuelve {"ok": bool, ...}. Nunca lanza."""
+def _llamar(entrada: str) -> dict:
+    """Una llamada al CLI. Devuelve {"ok": True, "d": json, "coste": float} o {"ok": False, "motivo": ...}. Nunca lanza."""
     exe = _claude()
     if not exe:
         return {"ok": False, "motivo": "no hay CLI claude"}
-    entrada = PROMPT.format(guion=guion.strip(), mensaje=(mensaje.strip() or "(el autor no dejó mensaje: juzga solo si el cierre se entiende solo)"),
-                            idioma=idioma)
     try:
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run([exe, "-p", "--model", MODELO, "--output-format", "json"], input=entrada, capture_output=True,
@@ -80,13 +91,33 @@ def revisar(guion: str, mensaje: str, idioma: str) -> dict:
         coste = float(sobre.get("total_cost_usd") or sobre.get("cost_usd") or 0)
         texto = (sobre.get("result") or "").strip()
         a, b = texto.find("{"), texto.rfind("}")
-        d = json.loads(texto[a:b + 1])
+        return {"ok": True, "d": json.loads(texto[a:b + 1]), "coste": coste}
     except Exception:  # noqa: BLE001
         return {"ok": False, "motivo": "respuesta que no se pudo leer"}
-    claro = bool(d.get("coincide")) and bool(d.get("remata")) and not d.get("hilos_sueltos")
-    return {"ok": True, "claro": claro, "coste_usd": round(coste, 4), "entiendo": d.get("entiendo", ""), "coincide": bool(d.get("coincide")),
-            "remata": bool(d.get("remata")), "hilos_sueltos": d.get("hilos_sueltos") or [], "problema": d.get("problema", ""),
-            "sugerencia": d.get("sugerencia") or []}
+
+
+def revisar(guion: str, mensaje: str, idioma: str) -> dict:
+    """Una revisión = 2 llamadas: (1) un espectador ciego dice qué entendió; (2) un juez comprueba, idea por idea, que el
+    mensaje del autor se dice de forma explícita en las últimas 5 frases. Nunca lanza."""
+    guion = guion.strip()
+    frases = [l for l in guion.splitlines() if l.strip()]
+    final = "\n".join(frases[-5:])
+    c1 = _llamar(PROMPT_CIEGO.format(guion=guion, idioma=idioma or "el del guion"))
+    if not c1["ok"]:
+        return c1
+    d1 = c1["d"]
+    c2 = _llamar(PROMPT_JUEZ.format(mensaje=mensaje.strip() or "(el autor no dejó mensaje: usa como idea clave lo que el espectador debería entender de la historia)",
+                                    final=final, entiendo=d1.get("entiendo", ""), ultima=d1.get("ultima_frase_significa", "")))
+    if not c2["ok"]:
+        return c2
+    d = c2["d"]
+    ideas = [i for i in (d.get("ideas") or []) if isinstance(i, dict)]
+    faltan = [str(i.get("idea", "")) for i in ideas if not i.get("dicha_al_final")]
+    remata = bool(d.get("remata"))
+    claro = (not faltan) and remata and bool(ideas)
+    return {"ok": True, "claro": claro, "coste_usd": round(c1["coste"] + c2["coste"], 4), "entiendo": d1.get("entiendo", ""),
+            "ultima": d1.get("ultima_frase_significa", ""), "faltan": faltan, "remata": remata,
+            "hilos_sueltos": d.get("hilos_sueltos") or [], "problema": d.get("problema", ""), "sugerencia": d.get("sugerencia") or []}
 
 
 def _leer(p: Path) -> str:
@@ -123,6 +154,8 @@ def decir(e: dict, r: dict | None = None):
         if r:
             if r.get("entiendo"):
                 print(f"- Un espectador entendió: {r['entiendo']}")
+            if r.get("faltan"):
+                print(f"- Ideas del mensaje que el final NO dice: {'; '.join(r['faltan'])}")
             if r.get("problema"):
                 print(f"- Problema: {r['problema']}")
             if r.get("hilos_sueltos"):
@@ -181,7 +214,7 @@ def main():
     else:
         e["coste_usd"] = round(e["coste_usd"] + r["coste_usd"], 4)
         e["estado"] = "claro" if r["claro"] else "dudoso"
-        e["historial"].append({"hash": h, **{k: r[k] for k in ("claro", "entiendo", "coincide", "remata", "hilos_sueltos", "problema", "sugerencia")}})
+        e["historial"].append({"hash": h, **{k: r[k] for k in ("claro", "entiendo", "ultima", "faltan", "remata", "hilos_sueltos", "problema", "sugerencia")}})
     _guardar(v, e)
     decir(e, r if r.get("ok") else None)
 
