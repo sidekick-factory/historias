@@ -236,7 +236,9 @@
    "lineas": 13,
    "estado": "en prueba",
    "usos": [],
-   "fallos": [],
+   "fallos": [
+    "20261203-0653-c3-es-mx-historia: Solo pone las piezas de hielo sobre hierba de día: no es un interior ni de noche; no aporta nada que adaptar."
+   ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-zz-prueba-9f34f0f48e.jpg"
   },
@@ -521,7 +523,9 @@
    "lineas": 184,
    "estado": "en prueba",
    "usos": [],
-   "fallos": [],
+   "fallos": [
+    "20261203-0653-c3-es-mx-historia: Es una granja industrial de tanques de aceite en Bayonne (tanques, tuberías, buque), sin nieve, estanque ni aserradero."
+   ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-granja-c7f1a7ad82.jpg"
   },
@@ -759,10 +763,12 @@
    "lineas": 132,
    "estado": "en prueba",
    "usos": [
-    "20261203-0653-c4-en-estafas-timos-y-trampas"
+    "20261203-0653-c4-en-estafas-timos-y-trampas",
+    "20261204-v276f-es-mx-estafas-timos-y-trampas"
    ],
    "fallos": [
-    "20261203-0653-c4-en-estafas-timos-y-trampas: Es una escuela primaria amarilla con cancha; la ficha pide fachada de ladrillo con cartel BUSINESS SCHOOL y escalinata."
+    "20261203-0653-c4-en-estafas-timos-y-trampas: Es una escuela primaria amarilla con cancha; la ficha pide fachada de ladrillo con cartel BUSINESS SCHOOL y escalinata.",
+    "20261204-v276f-es-mx-estafas-timos-y-trampas: Es una escuela primaria amarilla con cancha; la ficha pide fachada de ladrillo con cartel BUSINESS SCHOOL y escalinata."
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-patio-9243f07796.jpg"
@@ -1447,7 +1453,10 @@
    "lineas": 148,
    "estado": "en prueba",
    "usos": [],
-   "fallos": [],
+   "fallos": [
+    "20261203-0653-c3-es-mx-historia: Leido sin adaptar: es la playa de Tiro con dique y casa que cae, y depende de cinco piezas propias (costa-*, barca); no sirve para un muelle de tablones.",
+    "20261203-0653-c3-es-mx-historia: Playa mediterránea de Tiro con dique, casas de adobe y campamento; no tiene ensenada ni embarcadero y arrastra cinco piezas propias de otro vídeo (costa-playa, costa-dique, costa-casa, costa-isla, barca)."
+   ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-costa-aac49ba482.jpg"
   },
@@ -1489,7 +1498,9 @@
    "lineas": 165,
    "estado": "en prueba",
    "usos": [],
-   "fallos": [],
+   "fallos": [
+    "20261203-0653-c3-es-mx-historia: Calzada de piedra de Tiro en mar abierto con torres de asedio; no es un puerto de madera ni tiene sitio para quiosco, hielo y actores en cubierta."
+   ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-dique-d13346f7d4.jpg"
   },
@@ -1753,7 +1764,8 @@
    "lineas": 74,
    "estado": "en prueba",
    "usos": [
-    "20261203-0653-c4-en-estafas-timos-y-trampas"
+    "20261203-0653-c4-en-estafas-timos-y-trampas",
+    "20261204-v276f-es-mx-estafas-timos-y-trampas"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -1796,8 +1808,12 @@
    ],
    "lineas": 123,
    "estado": "en prueba",
-   "usos": [],
-   "fallos": [],
+   "usos": [
+    "20261203-0653-c3-es-mx-historia"
+   ],
+   "fallos": [
+    "20261203-0653-c3-es-mx-historia: Estilo moderno pastel (azulejos, pasteles, caja registradora): no sirve para una taberna de 1806."
+   ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-cafeteria-aae79ad552.jpg"
   },
@@ -3722,7 +3738,8 @@
    "nombre": "aula",
    "archivo": "biblioteca/platos/plato-aula-02b539dfb6.js",
    "origen": [
-    "20261203-0653-c4-en-estafas-timos-y-trampas"
+    "20261203-0653-c4-en-estafas-timos-y-trampas",
+    "20261204-v276f-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -3764,7 +3781,8 @@
    "nombre": "campus",
    "archivo": "biblioteca/platos/plato-campus-ceae75d624.js",
    "origen": [
-    "20261203-0653-c4-en-estafas-timos-y-trampas"
+    "20261203-0653-c4-en-estafas-timos-y-trampas",
+    "20261204-v276f-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -3806,7 +3824,8 @@
    "nombre": "gradas",
    "archivo": "biblioteca/platos/plato-gradas-baf634c4bd.js",
    "origen": [
-    "20261203-0653-c4-en-estafas-timos-y-trampas"
+    "20261203-0653-c4-en-estafas-timos-y-trampas",
+    "20261204-v276f-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -3848,7 +3867,8 @@
    "nombre": "mente",
    "archivo": "biblioteca/platos/plato-mente-9dad3be9bd.js",
    "origen": [
-    "20261203-0653-c4-en-estafas-timos-y-trampas"
+    "20261203-0653-c4-en-estafas-timos-y-trampas",
+    "20261204-v276f-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -3889,7 +3909,8 @@
    "nombre": "parada",
    "archivo": "biblioteca/platos/plato-parada-236f0f4688.js",
    "origen": [
-    "20261203-0653-c4-en-estafas-timos-y-trampas"
+    "20261203-0653-c4-en-estafas-timos-y-trampas",
+    "20261204-v276f-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -3944,6 +3965,335 @@
    "fallos": [],
    "entro": "2026-12-04",
    "foto": "biblioteca/fotos/escena-20261204-v99a9-en-hackers-y-tecnolog-a-10a6696cd7.jpg"
+  },
+  "escena-20261203-0653-c3-es-mx-historia-9846ca9dae": {
+   "tipo": "escena",
+   "nombre": "20261203-0653-c3-es-mx-historia",
+   "archivo": "biblioteca/escenas/escena-20261203-0653-c3-es-mx-historia-9846ca9dae.js",
+   "origen": [
+    "20261203-0653-c3-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "historia"
+   ],
+   "lineas": 23,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/escena-20261203-0653-c3-es-mx-historia-9846ca9dae.jpg"
+  },
+  "plato-bodega-ef9e1117ca": {
+   "tipo": "plato",
+   "nombre": "bodega",
+   "archivo": "biblioteca/platos/plato-bodega-ef9e1117ca.js",
+   "origen": [
+    "20261203-0653-c3-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "aserrin",
+    "barril",
+    "barril_lampara",
+    "bloque",
+    "bodega",
+    "caja",
+    "calor",
+    "carton",
+    "charco",
+    "charco_fusion",
+    "cobija",
+    "cubo",
+    "escalera",
+    "escalera_mano",
+    "estante",
+    "fardo",
+    "fondo",
+    "general",
+    "hielo",
+    "historia",
+    "jarra",
+    "lampara",
+    "lampara_pie",
+    "mastil",
+    "mesa"
+   ],
+   "lineas": 112,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-bodega-ef9e1117ca.jpg"
+  },
+  "plato-calcuta-d645bb1d74": {
+   "tipo": "plato",
+   "nombre": "calcuta",
+   "archivo": "biblioteca/platos/plato-calcuta-d645bb1d74.js",
+   "origen": [
+    "20261203-0653-c3-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "anfora",
+    "antorcha",
+    "arbol",
+    "arbusto",
+    "atardecer",
+    "banco",
+    "banderines",
+    "barco",
+    "barco_hielo",
+    "barco_india",
+    "barril",
+    "barriles",
+    "caja",
+    "calcuta",
+    "calcuta_almacen",
+    "calcuta_fulgor",
+    "calcuta_muelle",
+    "calcuta_orilla",
+    "calcuta_templo",
+    "camino",
+    "carro",
+    "cartel",
+    "carton",
+    "choza"
+   ],
+   "lineas": 164,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-calcuta-d645bb1d74.jpg"
+  },
+  "plato-carcel-4a9414d4d4": {
+   "tipo": "plato",
+   "nombre": "carcel",
+   "archivo": "biblioteca/platos/plato-carcel-4a9414d4d4.js",
+   "origen": [
+    "20261203-0653-c3-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abstracto",
+    "adoquin",
+    "alfombra",
+    "barril",
+    "caja",
+    "candil",
+    "carcel",
+    "carcel_candil",
+    "carcel_catre",
+    "carcel_detalles",
+    "carcel_reja",
+    "cartel",
+    "cartel_deudas",
+    "catre",
+    "cuadro",
+    "cubo",
+    "estante",
+    "fardo",
+    "fondo",
+    "hierba",
+    "historia",
+    "interior_frio",
+    "jarra",
+    "libros",
+    "madera"
+   ],
+   "lineas": 61,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-carcel-4a9414d4d4.jpg"
+  },
+  "plato-caribe-fdbe6556a6": {
+   "tipo": "plato",
+   "nombre": "caribe",
+   "archivo": "biblioteca/platos/plato-caribe-fdbe6556a6.js",
+   "origen": [
+    "20261203-0653-c3-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "americano",
+    "arbol",
+    "arbusto",
+    "banco",
+    "banderines",
+    "barco",
+    "barco_hielo",
+    "barril",
+    "caja",
+    "caribe",
+    "caribe_boya",
+    "caribe_canoa",
+    "caribe_cocos",
+    "caribe_embarcadero",
+    "caribe_estrella",
+    "caribe_isla",
+    "caribe_playa",
+    "caribe_sombrilla",
+    "charco",
+    "choza",
+    "colinas",
+    "embarcadero",
+    "encoger",
+    "fardo",
+    "flores"
+   ],
+   "lineas": 156,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04"
+  },
+  "plato-finca-38c4a09a8a": {
+   "tipo": "plato",
+   "nombre": "finca",
+   "archivo": "biblioteca/platos/plato-finca-38c4a09a8a.js",
+   "origen": [
+    "20261203-0653-c3-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "americano",
+    "arbusto",
+    "aserrin",
+    "banco",
+    "barril",
+    "bosque",
+    "caja",
+    "camino",
+    "cartel",
+    "cartel_boston",
+    "cartel_gratis",
+    "casa",
+    "cobertizo",
+    "colina",
+    "colinas",
+    "contento",
+    "cubo",
+    "estacas",
+    "estanque",
+    "finca",
+    "finca_cobertizo",
+    "finca_estanque",
+    "finca_huellas",
+    "finca_muneco",
+    "finca_pilas"
+   ],
+   "lineas": 153,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-finca-38c4a09a8a.jpg"
+  },
+  "plato-muelle-c65acb5141": {
+   "tipo": "plato",
+   "nombre": "muelle",
+   "archivo": "biblioteca/platos/plato-muelle-c65acb5141.js",
+   "origen": [
+    "20261203-0653-c3-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abajo",
+    "adoquin",
+    "amanecer",
+    "americano",
+    "arbol",
+    "arbusto",
+    "asco",
+    "atardecer",
+    "banco",
+    "banderines",
+    "barco",
+    "barco_amarrado",
+    "barco_carga",
+    "barco_hielo",
+    "barco_sale",
+    "barril",
+    "barriles",
+    "boina",
+    "bolsa",
+    "bonete",
+    "caja",
+    "capitan",
+    "carro",
+    "cartel",
+    "cartel_precio"
+   ],
+   "lineas": 199,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04"
+  },
+  "plato-taberna-3cc9960a8c": {
+   "tipo": "plato",
+   "nombre": "taberna",
+   "archivo": "biblioteca/platos/plato-taberna-3cc9960a8c.js",
+   "origen": [
+    "20261203-0653-c3-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "anfora",
+    "aparador",
+    "banco_madera",
+    "barril",
+    "caja",
+    "cartel",
+    "copa",
+    "copas",
+    "cuadro",
+    "detalle",
+    "estante",
+    "historia",
+    "hogar",
+    "interior_calido",
+    "jarra",
+    "lampara",
+    "libros",
+    "mesa",
+    "mesa_simple",
+    "mostrador",
+    "paisaje",
+    "pared",
+    "pila_hielo",
+    "planta"
+   ],
+   "lineas": 117,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04"
+  },
+  "escena-20261204-v276f-es-mx-estafas-timos-y-tra-8c1eb431e8": {
+   "tipo": "escena",
+   "nombre": "20261204-v276f-es-mx-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261204-v276f-es-mx-estafas-timos-y-tra-8c1eb431e8.js",
+   "origen": [
+    "20261204-v276f-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 20,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/escena-20261204-v276f-es-mx-estafas-timos-y-tra-8c1eb431e8.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -3960,6 +4310,7 @@
   "video-20261203-0652-c2-en-hackers-y-tecnolog-a",
   "video-20261203-0652-c2-en-hackers-y-tecnolog-a@15763296644",
   "video-20261203-0653-c3-es-mx-historia",
+  "video-20261203-0653-c3-es-mx-historia@15870492996",
   "video-20261203-0653-c4-en-estafas-timos-y-trampas",
   "video-20261203-0653-c4-en-estafas-timos-y-trampas@15846388403",
   "video-20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
@@ -3972,7 +4323,8 @@
   "video-20261203-v212f-es-mx-estafas-timos-y-trampas@15807324324",
   "video-20261203-v2543-en-estafas-timos-y-trampas@15808285329",
   "video-20261204-v2543-en-estafas-timos-y-trampas@15814011972",
+  "video-20261204-v276f-es-mx-estafas-timos-y-trampas@15858327542",
   "video-20261204-v99a9-en-hackers-y-tecnolog-a@15839041755"
  ],
- "actualizado": "2026-12-04T13:37Z"
+ "actualizado": "2026-12-04T18:03Z"
 }
