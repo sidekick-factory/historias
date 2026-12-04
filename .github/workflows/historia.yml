@@ -181,6 +181,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f "base/videos/${{ steps.plan.outputs.nombre }}/renders/${{ steps.plan.outputs.nombre }}.mp4" ]; then
+            # 4-dic: el video recien hecho pide su traduccion al otro idioma (corre en GitHub, en paralelo)
+            python3 canal/cadena.py traducir "${{ steps.plan.outputs.nombre }}" "${{ steps.plan.outputs.idioma }}" || true
             python3 canal/cadena.py siguiente "${{ github.event.inputs.carril }}"
           else
             echo "Esta no dejo video: no se encadena enseguida; el vigia reintenta el carril en un rato."
