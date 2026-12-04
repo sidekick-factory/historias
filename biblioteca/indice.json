@@ -940,7 +940,9 @@
    ],
    "lineas": 44,
    "estado": "en prueba",
-   "usos": [],
+   "usos": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
    "fallos": [],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-centralita-5b3caf7db7.jpg"
@@ -1831,7 +1833,8 @@
    "lineas": 85,
    "estado": "en prueba",
    "usos": [
-    "20261203-0652-c2-en-hackers-y-tecnolog-a"
+    "20261203-0652-c2-en-hackers-y-tecnolog-a",
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -2886,7 +2889,9 @@
    ],
    "lineas": 134,
    "estado": "en prueba",
-   "usos": [],
+   "usos": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
    "fallos": [],
    "entro": "2026-12-03"
   },
@@ -2969,7 +2974,9 @@
    ],
    "lineas": 188,
    "estado": "en prueba",
-   "usos": [],
+   "usos": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
    "fallos": [],
    "entro": "2026-12-03"
   },
@@ -3010,7 +3017,9 @@
    ],
    "lineas": 149,
    "estado": "en prueba",
-   "usos": [],
+   "usos": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
    "fallos": [],
    "entro": "2026-12-03"
   },
@@ -3055,6 +3064,275 @@
    "fallos": [],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-oficina-6f14ad34d8.jpg"
+  },
+  "escena-20261203-m-es-mx-hackers-y-tecnolog-a-10a822d0f9": {
+   "tipo": "escena",
+   "nombre": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261203-m-es-mx-hackers-y-tecnolog-a-10a822d0f9.js",
+   "origen": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/escena-20261203-m-es-mx-hackers-y-tecnolog-a-10a822d0f9.jpg"
+  },
+  "plato-centralita-9316079fad": {
+   "tipo": "plato",
+   "nombre": "centralita",
+   "archivo": "biblioteca/platos/plato-centralita-9316079fad.js",
+   "origen": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "archivador",
+    "baldosa",
+    "banderines",
+    "caja",
+    "cartel",
+    "cartel_trace",
+    "carton",
+    "centralita",
+    "centralita_cables",
+    "centralita_mapa",
+    "centralita_panel",
+    "centralita_telefono",
+    "centralita_terminal",
+    "cuadro",
+    "estante",
+    "estanteria",
+    "hackers",
+    "interior_frio",
+    "lampara",
+    "lampara_flexo",
+    "libros",
+    "madera",
+    "mapa",
+    "mesa_simple"
+   ],
+   "lineas": 99,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-centralita-9316079fad.jpg"
+  },
+  "plato-cometa-02c73ceafd": {
+   "tipo": "plato",
+   "nombre": "cometa",
+   "archivo": "biblioteca/platos/plato-cometa-02c73ceafd.js",
+   "origen": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "americano",
+    "arbol",
+    "arbusto",
+    "banco_madera",
+    "camino",
+    "carrete",
+    "cartel",
+    "colina",
+    "colinas",
+    "cometa",
+    "cometa_carrete",
+    "cometa_cuerda",
+    "cometa_pajaros",
+    "cometa_roja",
+    "cuerda",
+    "cuerda_b",
+    "cuerda_c",
+    "estacas",
+    "flores",
+    "hackers",
+    "hierba",
+    "molino",
+    "montanas",
+    "pino",
+    "poste"
+   ],
+   "lineas": 104,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-cometa-02c73ceafd.jpg"
+  },
+  "plato-fbi-c80b53bb8b": {
+   "tipo": "plato",
+   "nombre": "fbi",
+   "archivo": "biblioteca/platos/plato-fbi-c80b53bb8b.js",
+   "origen": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "archivador",
+    "caja_fuerte",
+    "cartel",
+    "cartel_fbi",
+    "ciudad",
+    "colinas",
+    "cuadro",
+    "detalle",
+    "escritorio",
+    "estandarte",
+    "estanteria",
+    "estrella",
+    "fbi_escudo",
+    "fbi_expedientes",
+    "fbi_faldon",
+    "fbi_hucha",
+    "fbi_perchero",
+    "fbi_persiana",
+    "fbi_placa",
+    "fbi_rayas_sol",
+    "fbi_taza",
+    "fbi_telefono",
+    "fondo",
+    "hackers"
+   ],
+   "lineas": 97,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-fbi-c80b53bb8b.jpg"
+  },
+  "plato-guarida-7aaaf44d83": {
+   "tipo": "plato",
+   "nombre": "guarida",
+   "archivo": "biblioteca/platos/plato-guarida-7aaaf44d83.js",
+   "origen": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abstracto",
+    "acceso",
+    "alfombra",
+    "baldosa",
+    "banco",
+    "cable_telefono",
+    "caja",
+    "camara_seguridad",
+    "capucha",
+    "cartel",
+    "cartel_hannover",
+    "carton",
+    "ciudad",
+    "codigo",
+    "conjunto",
+    "cuadro",
+    "detalle",
+    "edificio",
+    "escritorio",
+    "estante",
+    "estanteria",
+    "fino",
+    "fondo",
+    "grafica",
+    "guarida"
+   ],
+   "lineas": 175,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04"
+  },
+  "plato-lab-8944c65fcc": {
+   "tipo": "plato",
+   "nombre": "lab",
+   "archivo": "biblioteca/platos/plato-lab-8944c65fcc.js",
+   "origen": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abstracto",
+    "alfombra",
+    "americano",
+    "archivador",
+    "astro_mesa",
+    "astro_moneda",
+    "baldosa",
+    "banco",
+    "cable_rastreo",
+    "caja",
+    "calculadora",
+    "cartel",
+    "cartel_lab",
+    "carton",
+    "ciudad",
+    "cliff_cables",
+    "colinas",
+    "conjunto",
+    "contento",
+    "cuadro",
+    "detalle",
+    "escritorio",
+    "espia_moneda",
+    "estanteria",
+    "factura"
+   ],
+   "lineas": 198,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04"
+  },
+  "plato-oficina-60eb83644e": {
+   "tipo": "plato",
+   "nombre": "oficina",
+   "archivo": "biblioteca/platos/plato-oficina-60eb83644e.js",
+   "origen": [
+    "20261203-m-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "archivador",
+    "caja",
+    "carpetas",
+    "carta",
+    "cartel",
+    "cartel_sdinet",
+    "carton",
+    "ciudad",
+    "conducto",
+    "cuadro",
+    "detalle",
+    "edificio",
+    "enlucido",
+    "entero",
+    "escritorio",
+    "estanteria",
+    "fondo",
+    "hackers",
+    "hojas",
+    "interior_calido",
+    "lampara",
+    "libros",
+    "maceta",
+    "madera"
+   ],
+   "lineas": 187,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-04",
+   "foto": "biblioteca/fotos/plato-oficina-60eb83644e.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -3074,7 +3352,8 @@
   "video-20261203-0653-c4-en-estafas-timos-y-trampas",
   "video-20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
   "video-20261203-0653-c6-en-historia",
-  "video-20261203-d-en-hackers-y-tecnolog-a"
+  "video-20261203-d-en-hackers-y-tecnolog-a",
+  "video-20261203-m-es-mx-hackers-y-tecnolog-a@15789411647"
  ],
- "actualizado": "2026-12-03T19:01Z"
+ "actualizado": "2026-12-04T00:32Z"
 }
