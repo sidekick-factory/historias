@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-03",
+ "fecha": "2026-12-04",
  "videos": {
   "Xuxtn1dBF7c": {
    "idioma": "es",
@@ -9,6 +9,20 @@
    "estado": "private"
   },
   "e26BPvxyXoI": {
+   "idioma": "es",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "vOm9DadVeec": {
+   "idioma": "es",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "P28ZaJ-CKvM": {
    "idioma": "es",
    "vistas": 0,
    "megusta": 0,
@@ -31,8 +45,15 @@
   },
   "LjQ3BrZbrlI": {
    "idioma": "en",
-   "vistas": 2,
+   "vistas": 5,
    "megusta": 1,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "xYCnG2XS8sI": {
+   "idioma": "en",
+   "vistas": 0,
+   "megusta": 0,
    "comentarios": 0,
    "estado": "private"
   }
