@@ -1038,7 +1038,9 @@
    ],
    "lineas": 99,
    "estado": "en prueba",
-   "usos": [],
+   "usos": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+   ],
    "fallos": [],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-fbi-5b7ebe94b1.jpg"
@@ -1355,7 +1357,9 @@
    "usos": [],
    "fallos": [
     "20261203-0653-c6-en-historia: Vista el código y la foto: es el adarve de una muralla sobre un puerto (cadena, galeras), no una isla amurallada vista desde el mar y desde la calzada.",
-    "20261203-0653-c6-en-historia: Es lo alto de una muralla de puerto (adarve, cadena); plato-costa-aac49ba482 es un corte transversal de la barra de arena (sirve a arena, no a la orilla con casas)."
+    "20261203-0653-c6-en-historia: Es lo alto de una muralla de puerto (adarve, cadena); plato-costa-aac49ba482 es un corte transversal de la barra de arena (sirve a arena, no a la orilla con casas).",
+    "20261204-v4d34-es-mx-historia: Vista el código y la foto: es el adarve de una muralla sobre un puerto (cadena, galeras), no una isla amurallada vista desde el mar y desde la calzada.",
+    "20261204-v4d34-es-mx-historia: Es lo alto de una muralla de puerto (adarve, cadena); plato-costa-aac49ba482 es un corte transversal de la barra de arena (sirve a arena, no a la orilla con casas)."
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-muralla-mar-45e69ff468.jpg"
@@ -1465,7 +1469,10 @@
     "20261203-0653-c6-en-historia: Es un corte transversal bajo el agua con la isla de fondo y depende de piezas propias que no estan en este video; solo sirvio de referencia para la isla lejana.",
     "20261203-0653-c6-en-historia: Es una playa de día con dique y casa; ningún elemento (valla, nieve, noche) se aprovechaba.",
     "20261204-v8c19-en-historia: Leido sin adaptar: es la playa de Tiro con dique y casa que cae, y depende de cinco piezas propias (costa-*, barca); no sirve para un muelle de tablones.",
-    "20261204-v8c19-en-historia: Playa mediterránea de Tiro con dique, casas de adobe y campamento; no tiene ensenada ni embarcadero y arrastra cinco piezas propias de otro vídeo (costa-playa, costa-dique, costa-casa, costa-isla, barca)."
+    "20261204-v8c19-en-historia: Playa mediterránea de Tiro con dique, casas de adobe y campamento; no tiene ensenada ni embarcadero y arrastra cinco piezas propias de otro vídeo (costa-playa, costa-dique, costa-casa, costa-isla, barca).",
+    "20261204-v4d34-es-mx-historia: El fichero es una playa con dique (sin corte submarino ni barra); solo su foto mostraba el corte, así que no sirvió de base.",
+    "20261204-v4d34-es-mx-historia: Es un corte transversal bajo el agua con la isla de fondo y depende de piezas propias que no estan en este video; solo sirvio de referencia para la isla lejana.",
+    "20261204-v4d34-es-mx-historia: Es una playa de día con dique y casa; ningún elemento (valla, nieve, noche) se aprovechaba."
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-costa-aac49ba482.jpg"
@@ -1554,7 +1561,8 @@
    "estado": "en prueba",
    "usos": [],
    "fallos": [
-    "20261203-0653-c6-en-historia: Es un mapa de mesa para otro encuadre; la arena_hoy no sirve para una cámara a ras de suelo con ciudad al fondo."
+    "20261203-0653-c6-en-historia: Es un mapa de mesa para otro encuadre; la arena_hoy no sirve para una cámara a ras de suelo con ciudad al fondo.",
+    "20261204-v4d34-es-mx-historia: Es un mapa de mesa para otro encuadre; la arena_hoy no sirve para una cámara a ras de suelo con ciudad al fondo."
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-mapa-2a9a4f93a6.jpg"
@@ -1938,7 +1946,8 @@
    "lineas": 145,
    "estado": "en prueba",
    "usos": [
-    "20261203-0652-c2-en-hackers-y-tecnolog-a"
+    "20261203-0652-c2-en-hackers-y-tecnolog-a",
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -1984,7 +1993,9 @@
    "usos": [
     "20261203-0652-c2-en-hackers-y-tecnolog-a"
    ],
-   "fallos": [],
+   "fallos": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a: La foto de esa entrada era una pastelería (mostrador y tarta), no un laboratorio de computadoras."
+   ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-laboratorio-6a1185fb71.jpg"
   },
@@ -3353,7 +3364,9 @@
    ],
    "lineas": 198,
    "estado": "en prueba",
-   "usos": [],
+   "usos": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+   ],
    "fallos": [],
    "entro": "2026-12-04"
   },
@@ -3394,7 +3407,9 @@
    ],
    "lineas": 187,
    "estado": "en prueba",
-   "usos": [],
+   "usos": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+   ],
    "fallos": [],
    "entro": "2026-12-04",
    "foto": "biblioteca/fotos/plato-oficina-60eb83644e.jpg"
@@ -4339,7 +4354,8 @@
    "nombre": "arena",
    "archivo": "biblioteca/platos/plato-arena-4690292dcd.js",
    "origen": [
-    "20261203-0653-c6-en-historia"
+    "20261203-0653-c6-en-historia",
+    "20261204-v4d34-es-mx-historia"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -4380,7 +4396,8 @@
    "nombre": "ciudad",
    "archivo": "biblioteca/platos/plato-ciudad-96d581fad6.js",
    "origen": [
-    "20261203-0653-c6-en-historia"
+    "20261203-0653-c6-en-historia",
+    "20261204-v4d34-es-mx-historia"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -4421,7 +4438,8 @@
    "nombre": "costa",
    "archivo": "biblioteca/platos/plato-costa-663e5251c9.js",
    "origen": [
-    "20261203-0653-c6-en-historia"
+    "20261203-0653-c6-en-historia",
+    "20261204-v4d34-es-mx-historia"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -4462,7 +4480,8 @@
    "nombre": "espigon",
    "archivo": "biblioteca/platos/plato-espigon-8f62979b38.js",
    "origen": [
-    "20261203-0653-c6-en-historia"
+    "20261203-0653-c6-en-historia",
+    "20261204-v4d34-es-mx-historia"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -4503,7 +4522,8 @@
    "nombre": "hoy",
    "archivo": "biblioteca/platos/plato-hoy-2f791ef023.js",
    "origen": [
-    "20261203-0653-c6-en-historia"
+    "20261203-0653-c6-en-historia",
+    "20261204-v4d34-es-mx-historia"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -4545,7 +4565,8 @@
    "nombre": "nieve",
    "archivo": "biblioteca/platos/plato-nieve-6d8f1bdc18.js",
    "origen": [
-    "20261203-0653-c6-en-historia"
+    "20261203-0653-c6-en-historia",
+    "20261204-v4d34-es-mx-historia"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -4598,6 +4619,251 @@
    "fallos": [],
    "entro": "2026-12-04",
    "foto": "biblioteca/fotos/escena-20261204-v8c19-en-historia-b76319f27d.png"
+  },
+  "escena-20261203-0653-c5-es-mx-hackers-y-tecnolo-247c744633": {
+   "tipo": "escena",
+   "nombre": "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261203-0653-c5-es-mx-hackers-y-tecnolo-247c744633.js",
+   "origen": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-05",
+   "foto": "biblioteca/fotos/escena-20261203-0653-c5-es-mx-hackers-y-tecnolo-247c744633.jpg"
+  },
+  "plato-casa-5dcfefcaaf": {
+   "tipo": "plato",
+   "nombre": "casa",
+   "archivo": "biblioteca/platos/plato-casa-5dcfefcaaf.js",
+   "origen": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "acometida",
+    "antena",
+    "arbol",
+    "arbusto",
+    "atardecer",
+    "buzon",
+    "cable",
+    "cactus",
+    "camino",
+    "carretera",
+    "casa",
+    "casa_acometida",
+    "casa_cable",
+    "casa_fachada",
+    "casa_medidor",
+    "casa_poste",
+    "ceda",
+    "coche",
+    "colinas",
+    "contenedor",
+    "estacas",
+    "farola",
+    "flores",
+    "hackers",
+    "hierba"
+   ],
+   "lineas": 86,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-05",
+   "foto": "biblioteca/fotos/plato-casa-5dcfefcaaf.jpg"
+  },
+  "plato-fbi-49992dc50f": {
+   "tipo": "plato",
+   "nombre": "fbi",
+   "archivo": "biblioteca/platos/plato-fbi-49992dc50f.js",
+   "origen": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "archivador",
+    "bandera",
+    "camara_seguridad",
+    "cartel",
+    "cartel_fbi",
+    "ciudad",
+    "conjunto",
+    "cuadro",
+    "enlucido",
+    "escritorio_fbi",
+    "estante",
+    "estanteria",
+    "fbi_bandera",
+    "fbi_escritorio",
+    "fbi_placa",
+    "fbi_techo",
+    "fondo",
+    "hackers",
+    "impresora",
+    "interior_calido",
+    "jarron",
+    "lampara",
+    "lampara_mesa",
+    "libros"
+   ],
+   "lineas": 103,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-05",
+   "foto": "biblioteca/fotos/plato-fbi-49992dc50f.jpg"
+  },
+  "plato-guarida-b12f1332de": {
+   "tipo": "plato",
+   "nombre": "guarida",
+   "archivo": "biblioteca/platos/plato-guarida-b12f1332de.js",
+   "origen": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abstracto",
+    "alfombra",
+    "americano",
+    "cactus",
+    "caja",
+    "camara_seguridad",
+    "capucha",
+    "carton",
+    "ciudad",
+    "codigo",
+    "cuadro",
+    "detalle",
+    "edificio",
+    "entero",
+    "escritorio",
+    "estante",
+    "estanteria",
+    "fondo",
+    "gorro",
+    "guarida",
+    "guarida_cables",
+    "guarida_latas",
+    "guarida_monitor_busca",
+    "guarida_monitor_mil",
+    "guarida_neon"
+   ],
+   "lineas": 132,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-05"
+  },
+  "plato-lab-3f782fc615": {
+   "tipo": "plato",
+   "nombre": "lab",
+   "archivo": "biblioteca/platos/plato-lab-3f782fc615.js",
+   "origen": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "americano",
+    "archivador",
+    "baldosa",
+    "cable_rastreo",
+    "caja",
+    "cartel",
+    "cartel_buscado",
+    "cartel_lab",
+    "carton",
+    "ciudad",
+    "cobro",
+    "codigo",
+    "colinas",
+    "conjunto",
+    "cuadro",
+    "entero",
+    "escritorio",
+    "estanteria",
+    "fondo",
+    "hackers",
+    "impresora",
+    "lab_bandeja",
+    "lab_cable_rastreo",
+    "lab_cartel_buscado"
+   ],
+   "lineas": 155,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-05",
+   "foto": "biblioteca/fotos/plato-lab-3f782fc615.jpg"
+  },
+  "plato-sdinet-c1c4f95eb7": {
+   "tipo": "plato",
+   "nombre": "sdinet",
+   "archivo": "biblioteca/platos/plato-sdinet-c1c4f95eb7.js",
+   "origen": [
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "archivador",
+    "caja",
+    "cartel",
+    "cartel_sdinet",
+    "carton",
+    "ciudad",
+    "conducto",
+    "conjunto",
+    "cuadro",
+    "edificio",
+    "enlucido",
+    "escritorio",
+    "estanteria",
+    "fondo",
+    "hackers",
+    "hojas",
+    "interior_calido",
+    "lampara",
+    "lampara_flexo",
+    "libros",
+    "maceta",
+    "madera",
+    "mapa",
+    "papelera"
+   ],
+   "lineas": 142,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-05",
+   "foto": "biblioteca/fotos/plato-sdinet-c1c4f95eb7.jpg"
+  },
+  "escena-20261204-v4d34-es-mx-historia-c3c07649d6": {
+   "tipo": "escena",
+   "nombre": "20261204-v4d34-es-mx-historia",
+   "archivo": "biblioteca/escenas/escena-20261204-v4d34-es-mx-historia-c3c07649d6.js",
+   "origen": [
+    "20261204-v4d34-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "historia"
+   ],
+   "lineas": 23,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-05"
   }
  },
  "paquetes_cosechados": [
@@ -4618,6 +4884,7 @@
   "video-20261203-0653-c4-en-estafas-timos-y-trampas",
   "video-20261203-0653-c4-en-estafas-timos-y-trampas@15846388403",
   "video-20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+  "video-20261203-0653-c5-es-mx-hackers-y-tecnolog-a@15919801144",
   "video-20261203-0653-c6-en-historia",
   "video-20261203-0653-c6-en-historia@15896759411",
   "video-20261203-d-en-hackers-y-tecnolog-a",
@@ -4629,8 +4896,9 @@
   "video-20261203-v2543-en-estafas-timos-y-trampas@15808285329",
   "video-20261204-v2543-en-estafas-timos-y-trampas@15814011972",
   "video-20261204-v276f-es-mx-estafas-timos-y-trampas@15858327542",
+  "video-20261204-v4d34-es-mx-historia@15906560741",
   "video-20261204-v8c19-en-historia@15881150457",
   "video-20261204-v99a9-en-hackers-y-tecnolog-a@15839041755"
  ],
- "actualizado": "2026-12-04T23:01Z"
+ "actualizado": "2026-12-05T06:25Z"
 }
