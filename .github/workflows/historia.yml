@@ -35,8 +35,9 @@ jobs:
       FOTOS_EN_GPU: '0'
       VOZ_MOTOR: edge
       FABRICA_SONIDOS: /home/runner/sonidos
-      # 7 (3-dic-2026): Sonnet por gasto (Opus solo si se pide a mano como respaldo)
-      FABRICA_MODELO: ${{ github.event.inputs.modelo || 'claude-sonnet-5-5' }}
+      # 8 (4-dic-2026): el modelo y el motor (plan o API) los elige Studio (canal/ia.py); lo pedido a mano al lanzar manda
+      MODELO_MANUAL: ${{ github.event.inputs.modelo }}
+      KRESKO_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # solo se usa si Studio pide la API (canal/claude-motor.sh)
     steps:
       - uses: actions/checkout@v4
       - name: Que toca hoy
@@ -60,9 +61,17 @@ jobs:
         run: |
           if [ -n "${{ steps.plan.outputs.turno }}" ] && grep -q "\"turno\": \"${{ steps.plan.outputs.turno }}\", \"dia\": \"$(TZ=America/Argentina/Buenos_Aires date +%F)\"" canal/registro.jsonl 2>/dev/null && grep "\"turno\": \"${{ steps.plan.outputs.turno }}\", \"dia\": \"$(TZ=America/Argentina/Buenos_Aires date +%F)\"" canal/registro.jsonl | grep -q '"ok": true'; then
             echo "saltar=true" >> "$GITHUB_OUTPUT"; echo "El turno ${{ steps.plan.outputs.turno }} ya hizo su historia hoy"; fi
+      - name: Motor de IA de esta vuelta (plan o API, lo elige Studio)
+        if: steps.ya.outputs.saltar != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          chmod +x canal/claude-motor.sh
+          python3 canal/ia.py
       - name: Sin permiso de Claude no se empieza
         if: steps.ya.outputs.saltar != 'true'
         run: |
+          if [ "$FABRICA_MOTOR" = "api" ] && [ -n "$KRESKO_API_KEY" ]; then echo "Motor API: se usa la clave API"; exit 0; fi
           if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
             echo "::error::Falta el secreto CLAUDE_CODE_OAUTH_TOKEN (claude setup-token)"; exit 1; fi
       - name: Hacer sitio en el disco (la biblioteca de sonido son 7 GB)
@@ -146,7 +155,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}  # 4: para dejar el render en la fila de la PC de Stephano si esta prendida
         run: |
           # 7: 2 sesiones de hasta 150 min (la segunda retoma la misma conversacion): entran en las 5 h 45 de la corrida
-          python fabrica.py producir "${{ steps.plan.outputs.nombre }}" --modelo "$FABRICA_MODELO" --max-min 150 --max-sesiones 2 --esfuerzo high || echo "producir salio con error"
+          python fabrica.py producir "${{ steps.plan.outputs.nombre }}" --modelo "${FABRICA_MODELO:-claude-sonnet-5-5}" --max-min 150 --max-sesiones 2 --esfuerzo high || echo "producir salio con error"
           ls -la "videos/${{ steps.plan.outputs.nombre }}/renders" || true
       - name: Render - lo pedido contra lo real (8)
         if: always() && steps.ya.outputs.saltar != 'true'
