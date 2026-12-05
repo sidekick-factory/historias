@@ -1,7 +1,9 @@
 """Sube a YouTube las historias que Stephano aprobó (casilla «Aprobar para publicar» marcada en su lista de aprobación).
 
 - Español -> «Historias con Truco» (YT_REFRESH_ES) · Inglés -> «Tricky Tales» (YT_REFRESH_EN).
-- Como máximo 4 subidas por canal y por día (hora ARG); lo que sobre espera al día siguiente.
+- Tope de subidas por canal y por día (hora ARG): lo elige Studio (issue «studio», campo `subidas`: un número o «sin tope»;
+  sin dato o con error, 4). Lo que pasa el tope espera al día siguiente; un video aprobado con «subir ahora igual» (marca
+  <!-- fuera-de-tope --> en su lista) se sube sin aplicarle el tope. Los videos se siguen haciendo siempre.
 - Si una subida falla, la lista queda abierta y se reintenta en la próxima pasada; al tercer fallo se marca
   «subida-fallo» para que se vea en Studio y se pueda reintentar con un clic (o a mano desde Actions).
 - Nada sin aprobar se sube nunca. Lo subido se anota en canal/subidas.jsonl (lo lee Studio).
@@ -25,7 +27,7 @@ from pathlib import Path
 REPO = os.environ.get("GITHUB_REPOSITORY", "sidekick-factory/historias")
 RAIZ = Path(__file__).resolve().parent.parent
 REG = RAIZ / "canal" / "subidas.jsonl"
-MAX_DIA = 4
+MAX_DIA = 4  # el de siempre: si Studio no dejó nada o no se puede leer
 CANALES = {"es": "YT_REFRESH_ES", "en": "YT_REFRESH_EN"}
 
 
@@ -34,6 +36,21 @@ def gh(*a):
     if r.returncode:
         raise RuntimeError(r.stderr.strip()[:300])
     return r.stdout
+
+
+def tope_dia():
+    """Tope de subidas por canal y por día que dejó Studio (issue «studio», campo `subidas`). Un número, o None = sin tope.
+    Misma regla que Studio (KS.topeNormal). Cualquier duda o error al leer = el de siempre (MAX_DIA): leerlo mal nunca frena la fábrica."""
+    try:
+        lista = json.loads(gh("issue", "list", "--label", "studio", "--state", "open", "--limit", "1", "--json", "body") or "[]")
+        m = re.search(r"```json\s*(\{[\s\S]*?\})\s*```", (lista[0]["body"] if lista else "") or "")
+        cfg = (json.loads(m.group(1)).get("subidas") if m else None) or {}
+        if cfg.get("modo") == "sin":
+            return None
+        n = int(float(cfg.get("tope")))
+        return n if 1 <= n <= 50 else MAX_DIA
+    except Exception:
+        return MAX_DIA
 
 
 def hoy():
@@ -134,6 +151,8 @@ def main():
     registro = leer_registro()
     hechos = {str(r["issue"]) for r in registro if r.get("ok")}
     cambios = False
+    tope = tope_dia()
+    print("tope de subidas por canal y por día:", "sin tope" if tope is None else tope)
     for it in sorted(listas, key=lambda i: i["number"]):
         n = str(it["number"])
         if solo and n != solo:
@@ -147,8 +166,9 @@ def main():
             print(f"#{n}: no encuentro su vídeo en el índice; se deja como está")
             continue
         idioma = "es" if h["idioma"].startswith("es") else "en"
-        if sum(1 for r in registro if r.get("ok") and r.get("dia") == hoy() and r.get("idioma") == idioma) >= MAX_DIA:
-            print(f"#{n}: el canal {idioma} ya tiene {MAX_DIA} subidas hoy; queda para mañana")
+        fuera = "<!-- fuera-de-tope -->" in (it["body"] or "")   # Stephano dijo «subir ahora igual» en Studio
+        if tope is not None and not fuera and sum(1 for r in registro if r.get("ok") and r.get("dia") == hoy() and r.get("idioma") == idioma) >= tope:
+            print(f"#{n}: el canal {idioma} ya tiene {tope} subidas hoy (tope elegido en Studio); queda para mañana")
             continue
         titulo = elegido(it["body"]) or (h.get("titulos") or [h["nombre"]])[0]
         try:
