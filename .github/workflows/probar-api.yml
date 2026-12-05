@@ -1,0 +1,41 @@
+# Prueba corta (centavos): de que saldo sale el gasto cuando la clave API se usa por el CLI de Claude Code o por la API directa.
+# Se lanza a mano dos veces (via = cli y via = api) mirando el saldo en platform.claude.com/settings/billing entre una y otra.
+name: Probar API
+on:
+  workflow_dispatch:
+    inputs:
+      via:
+        description: "cli (Claude Code con la clave API) o api (llamada directa a la API)"
+        default: "cli"
+        type: choice
+        options: [cli, api]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KRESKO_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Texto de relleno (unos 75 mil tokens)
+        run: |
+          python3 - <<'PY' > relleno.txt
+          print("".join("Linea de relleno numero %d - el zorro marron salta sobre el perro perezoso. " % i for i in range(5200)))
+          PY
+      - name: Por el CLI de Claude Code (clave API)
+        if: inputs.via == 'cli'
+        run: |
+          npm i -g @anthropic-ai/claude-code >/dev/null 2>&1
+          unset CLAUDE_CODE_OAUTH_TOKEN
+          export ANTHROPIC_API_KEY="$KRESKO_API_KEY"
+          { cat relleno.txt; echo; echo "Responde solo con la palabra: ok"; } | claude -p --model claude-sonnet-5-5 --tools "" --no-session-persistence | head -c 200
+      - name: Por la API directa (clave API)
+        if: inputs.via == 'api'
+        run: |
+          python3 - <<'PY'
+          import json
+          t = open("relleno.txt", encoding="utf-8").read() + "\nResponde solo con la palabra: ok"
+          json.dump({"model": "claude-sonnet-5-5", "max_tokens": 20, "messages": [{"role": "user", "content": t}]}, open("pedido.json", "w"))
+          PY
+          curl -sS https://api.anthropic.com/v1/messages -H "x-api-key: $KRESKO_API_KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" --data @pedido.json | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('usage') or d.get('error'))"
