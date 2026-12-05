@@ -1,1 +1,1 @@
-{"simultaneas": 1, "max_por_dia": 40, "pausa": false, "render": "github", "traducir": true, "kaggle_horas_semana": 28}
+{"simultaneas": 1, "max_por_dia": 40, "pausa": true, "render": "github", "traducir": true, "kaggle_horas_semana": 28}
