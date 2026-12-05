@@ -1,6 +1,135 @@
 [
  {
   "turno": "",
+  "dia": "2026-12-05",
+  "fecha": "2026-12-05",
+  "nombre": "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+  "idioma": "es-MX",
+  "nicho": "Hackers y tecnología: un truco ridículamente simple que tumb",
+  "render": "github",
+  "run": "47466150883",
+  "ok": true,
+  "duracion": 57.928,
+  "palabras": 210,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "api",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 0.59,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "claro",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0232,
+  "biblioteca_uso": {
+   "platos": 5,
+   "reutilizada": 0,
+   "adaptada": 4,
+   "nueva": 1,
+   "descartada": 1,
+   "piezas_en_biblioteca": 124
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 0.5923,
+   "principal_usd": 0.2539,
+   "por_etapa": {
+    "Animación": 0.1448,
+    "Decorados": 0.1308,
+    "Verificación de datos": 0.0286,
+    "Crítico": 0.0269,
+    "Sonido": 0.0073
+   },
+   "escenas": [
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 4",
+     "usd": 0.0387
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató lab",
+     "usd": 0.037
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 5",
+     "usd": 0.033
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 2",
+     "usd": 0.0311
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató sdinet",
+     "usd": 0.0296
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verify script facts",
+     "usd": 0.0286
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató fbi",
+     "usd": 0.0238
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 3",
+     "usd": 0.0236
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató casa",
+     "usd": 0.0206
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató guarida",
+     "usd": 0.0197
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 1",
+     "usd": 0.0185
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.0124
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.0075
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo",
+     "usd": 0.0073
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.007
+    }
+   ],
+   "n_ayudantes": 15
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-05/20261203-0653-c5-es-mx-hackers-y-tecnolog-a.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-05/20261203-0653-c5-es-mx-hackers-y-tecnolog-a.jpg",
+  "titulos": [
+   "Lo atraparon por 75 centavos",
+   "El espía de la KGB que cayó por 75 centavos",
+   "El FBI se burló de este astrónomo (tenía razón)"
+  ]
+ },
+ {
+  "turno": "",
   "dia": "2026-12-04",
   "fecha": "2026-12-04",
   "nombre": "20261203-0653-c6-en-historia",
