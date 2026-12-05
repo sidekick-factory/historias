@@ -32,6 +32,42 @@ def git_id(cwd):
     sh("git", "config", "user.email", "fabrica-bot", cwd=cwd)  # git no exige que sea un correo
 
 
+LIMITE_MB = 95        # GitHub rechaza archivos de más de 100 MB: se publica con margen
+
+
+def _duracion(mp4):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def comprimir_para_publicar(master, ligero, limite_mb=LIMITE_MB):
+    """Baja el peso del master lo MÍNIMO para entrar en el límite: reparte limite_mb entre los segundos del video
+    (menos el sonido, que se copia igual) y deja que el compresor use todo ese peso con calidad alta (crf 14 con techo).
+    Si aun así se pasa, sube el crf de a poco. Devuelve la ruta del archivo ligero o None si no pudo."""
+    limite = limite_mb * 1024 * 1024
+    dur = _duracion(master)
+    if dur <= 0:
+        return None
+    audio_bps = 192_000
+    video_bps = int(limite * 0.96 * 8 / dur - audio_bps)         # 4 % de margen para el contenedor y los desvíos
+    if video_bps < 1_000_000:
+        video_bps = 1_000_000
+    for crf, factor in (("14", 1.0), ("16", 0.94), ("18", 0.88), ("21", 0.8), ("24", 0.7)):
+        techo = int(video_bps * factor)
+        rr = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(master), "-c:v", "libx264", "-preset", "medium",
+                             "-crf", crf, "-maxrate", str(techo), "-bufsize", str(techo * 2), "-pix_fmt", "yuv420p",
+                             "-c:a", "copy", "-movflags", "+faststart", str(ligero)])
+        if rr.returncode == 0 and Path(ligero).is_file() and Path(ligero).stat().st_size <= limite:
+            print(f"el master pesaba {Path(master).stat().st_size / 1048576:.1f} MB: se publica recomprimido "
+                  f"({Path(ligero).stat().st_size / 1048576:.1f} MB, ~{techo / 1e6:.1f} Mbps, crf {crf})")
+            return ligero
+    return None
+
+
 def titulos(desc: str) -> list[str]:
     # 9: los créditos de sonido («Sound: ...») nunca son un título (el 3-dic uno salió así); la regla vive en titulos.py
     from titulos import titulos_reales
@@ -156,23 +192,19 @@ def main():
         base = f"https://github.com/{REPO}/raw/gh-pages/historias/{fecha}/{nombre}"
         jpg = tmp / f"{nombre}.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", str(master), "-frames:v", "1", "-vf", "scale=540:-1", str(jpg)])
-        # 4-dic: GitHub rechaza archivos de más de 100 MB (el render de Kaggle salió de 104,7 MB y no se pudo publicar):
-        # si el master pasa de 95 MB se recomprime (mismas imágenes y sonido, menos peso) solo para publicar
+        # 4-dic: GitHub rechaza archivos de más de 100 MB (el render de Kaggle salió de 104,7 MB y no se pudo publicar).
+        # 5-dic: si el master pasa de 95 MB se recomprime solo para publicar, pero SIN bajar de más: el peso se reparte
+        # según la duración para quedar justo bajo 95 MB (antes bajaba a la mitad y se perdía calidad)
         fuente = master
-        if master.stat().st_size > 95 * 1024 * 1024:
-            for crf, tope in (("20", "10M"), ("23", "8M"), ("26", "6M")):
-                ligero = tmp / f"{nombre}-ligero.mp4"
-                rr = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(master), "-c:v", "libx264", "-preset", "veryfast",
-                                     "-crf", crf, "-maxrate", tope, "-bufsize", "20M", "-pix_fmt", "yuv420p", "-c:a", "copy",
-                                     "-movflags", "+faststart", str(ligero)])
-                if rr.returncode == 0 and ligero.is_file() and ligero.stat().st_size <= 95 * 1024 * 1024:
-                    print(f"el master pesaba {master.stat().st_size / 1048576:.1f} MB: se publica recomprimido ({ligero.stat().st_size / 1048576:.1f} MB, crf {crf})")
-                    fuente = ligero
-                    break
+        if master.stat().st_size > LIMITE_MB * 1024 * 1024:
+            ligero = comprimir_para_publicar(master, tmp / f"{nombre}-ligero.mp4")
+            if ligero:
+                fuente = ligero
         # 4-dic: el índice muestra dónde se renderizó DE VERDAD (render_real), no solo dónde se pidió (render_pedido)
         entrada = {**registro, "render": registro.get("render_real") or render, "render_pedido": render,
                    "mp4": base + ".mp4", "jpg": base + ".jpg", "titulos": titulos(desc)}
         # 5: varias fábricas a la vez publican en la misma rama: si el envío choca, se trae lo último y se rehace
+        subido, fallo_galeria = False, False
         for intento in range(8):
             dest.mkdir(parents=True, exist_ok=True)
             shutil.copy(fuente, dest / f"{nombre}.mp4")
@@ -188,24 +220,32 @@ def main():
             sh("git", "add", "-A", cwd=pages)
             sh("git", "commit", "-q", "-m", f"Historia {nombre}", cwd=pages, check=False)
             if subprocess.run(["git", "push", "-q", "origin", "gh-pages"], cwd=pages).returncode == 0:
+                subido = True
                 break
             subprocess.run(["git", "fetch", "-q", "origin", "gh-pages"], cwd=pages)
             subprocess.run(["git", "reset", "-q", "--hard", "origin/gh-pages"], cwd=pages)
             time.sleep(3 + 4 * intento)
+        if not subido:
+            # 5-dic: antes seguía como si nada y dejaba una lista de aprobación con enlaces muertos (el video de 112 MB, #18)
+            registro["ok"] = False
+            registro["error"] = "no se pudo subir el video a la galería (GitHub rechazó el envío)"
+            print("✗ no se pudo subir a la galería: no se crea la lista de aprobación; el paquete queda guardado para republicar")
+            fallo_galeria = True
         url = base + ".mp4"
         registro["mp4"] = url
-        sh("gh", "label", "create", "aprobacion-historias", "-R", REPO, "--color", "0E8A16",
-           "--description", "Historias animadas para aprobar", check=False)
-        tt = titulos(desc)
-        cuerpo = [f"**{('Español' if idioma.startswith('es') else 'Inglés')}** · {nicho[:80]} · render en {render}",
-                  "", f"▶️ Video: {url}", f"🖼️ Miniatura: {base}.jpg", "",
-                  "- [ ] Aprobar para publicar", "",
-                  "Títulos propuestos:"] + [f"- {t}" for t in tt] + ["", "<details><summary>Guion y descripción</summary>", "",
-                  guion, "", "---", desc, "</details>"]
-        titulo = f"Aprobar historia {fecha} {idioma}: {(tt[0] if tt else nombre)[:70]}"
-        out = sh("gh", "issue", "create", "-R", REPO, "--label", "aprobacion-historias", "--title", titulo, "--body", "\n".join(cuerpo))
-        registro["issue"] = out.rsplit("/", 1)[-1]
-        print("lista de aprobación:", out)
+        if not fallo_galeria:
+            sh("gh", "label", "create", "aprobacion-historias", "-R", REPO, "--color", "0E8A16",
+               "--description", "Historias animadas para aprobar", check=False)
+            tt = titulos(desc)
+            cuerpo = [f"**{('Español' if idioma.startswith('es') else 'Inglés')}** · {nicho[:80]} · render en {render}",
+                      "", f"▶️ Video: {url}", f"🖼️ Miniatura: {base}.jpg", "",
+                      "- [ ] Aprobar para publicar", "",
+                      "Títulos propuestos:"] + [f"- {t}" for t in tt] + ["", "<details><summary>Guion y descripción</summary>", "",
+                      guion, "", "---", desc, "</details>"]
+            titulo = f"Aprobar historia {fecha} {idioma}: {(tt[0] if tt else nombre)[:70]}"
+            out = sh("gh", "issue", "create", "-R", REPO, "--label", "aprobacion-historias", "--title", titulo, "--body", "\n".join(cuerpo))
+            registro["issue"] = out.rsplit("/", 1)[-1]
+            print("lista de aprobación:", out)
     else:
         print("✗ no hubo máster: se apunta como fallo (los registros del vídeo quedan en el artefacto de la corrida)")
     # registro en main (y quitar la idea usada de la cola)
@@ -230,6 +270,8 @@ def main():
         subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=RAIZ)
         subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], cwd=RAIZ)
         time.sleep(3 + 4 * intento)
+    if registro.get("error"):
+        sys.exit(1)           # 5-dic: la corrida se ve en rojo (el paquete igual se guarda: esos pasos corren siempre)
 
 
 if __name__ == "__main__":

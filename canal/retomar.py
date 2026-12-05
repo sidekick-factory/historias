@@ -4,7 +4,8 @@ paquete «video-<nombre>» de una corrida anterior) y lo termina, en vez de gast
     python canal/retomar.py elegir <idioma>                 # imprime nombre=… y art=… del pendiente (o nada)
     python canal/retomar.py traer <art_id> <carpeta>        # baja el paquete y lo deja listo para «producir»
 
-Pendiente = el registro dice que esa historia no dejó video, se intentó una sola vez y su paquete no venció.
+Pendiente = el registro dice que esa historia no dejó video, se intentó una sola vez, su paquete no venció y su hueco
+(carril-idioma-nicho) no lo terminó ya otra tanda (5-dic: así no se rehace la misma historia).
 Cada historia se retoma como mucho una vez (dos intentos en total): si tampoco sale, queda en la biblioteca y no se insiste.
 Se elige la más nueva del idioma pedido.
 """
@@ -43,25 +44,39 @@ def registro():
     return out
 
 
-def elegir(idioma):
-    reg = registro()
+def hueco(nombre):
+    """El «hueco» de la cadena sin la fecha-hora de la tanda: «20261202-2347-c2-en-hackers…» -> «c2-en-hackers…».
+    5-dic-2026: dos tandas distintas usan el mismo hueco; si una ya lo terminó, la otra es la misma historia repetida."""
+    return re.sub(r"^\d{8}-\d{4}-", "", nombre)
+
+
+def candidatos_a_retomar(reg, arts, idioma):
+    """Paquetes guardados que vale la pena terminar. Pura (sin red) para poder probarla."""
     intentos, ok = {}, set()
     for x in reg:
         n = x.get("nombre") or ""
         intentos[n] = intentos.get(n, 0) + 1
         if x.get("ok"):
             ok.add(n)
-    arts = gh_json(f"repos/{REPO}/actions/artifacts?per_page=100").get("artifacts", [])
-    candidatos = []
+    huecos_hechos = {hueco(n) for n in ok if re.match(r"^\d{8}-\d{4}-c\d+-", n)}
+    out = []
     for a in arts:
         n = a["name"][6:] if a["name"].startswith("video-") else ""
         if not n or a.get("expired") or n in ok or intentos.get(n, 0) != 1:
             continue
         if re.search(r"^\d{8}-v[0-9a-f]{4}-", n):          # 4-dic: los paquetes de «Convertir idioma» no son videos a medias
             continue
+        if re.match(r"^\d{8}-\d{4}-c\d+-", n) and hueco(n) in huecos_hechos:
+            continue                                           # 5-dic: ese hueco ya dejó su video en otra tanda: sería repetirlo
         if not (f"-{idioma.lower()}-" in n or (idioma.startswith("es") and "-es-" in n)):
             continue
-        candidatos.append((a["created_at"], n, a["id"]))
+        out.append((a["created_at"], n, a["id"]))
+    return out
+
+
+def elegir(idioma):
+    arts = gh_json(f"repos/{REPO}/actions/artifacts?per_page=100").get("artifacts", [])
+    candidatos = candidatos_a_retomar(registro(), arts, idioma)
     if not candidatos:
         return None
     _, n, art = max(candidatos)
