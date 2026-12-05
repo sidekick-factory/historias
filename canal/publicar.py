@@ -114,6 +114,7 @@ def main():
                 "run": os.environ.get("GITHUB_RUN_ID"), "ok": master.is_file(), "duracion": voz.get("duracion"),
                 "palabras": voz.get("palabras"), "kaggle": tiempos,
                 "render_real": "pc" if (v / "renders" / "pc-tiempos.txt").exists() else "kaggle" if (v / "renders" / "kaggle-tiempos.txt").exists() else "github",
+                "motor": os.environ.get("FABRICA_MOTOR") or "plan", "modelo": os.environ.get("FABRICA_MODELO") or "",
                 "coste_claude_usd": round(coste, 2), "guion_por": (gem or {}).get("modelo") or "claude",
                 "kaggle_estado": kaggle_estado,
                 "cierre": cierre_e.get("estado") or "sin_revisar", "cierre_revisiones": cierre_e.get("revisiones", 0),
