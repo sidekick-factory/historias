@@ -1039,7 +1039,8 @@
    "lineas": 99,
    "estado": "en prueba",
    "usos": [
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -1947,7 +1948,8 @@
    "estado": "en prueba",
    "usos": [
     "20261203-0652-c2-en-hackers-y-tecnolog-a",
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -1994,7 +1996,8 @@
     "20261203-0652-c2-en-hackers-y-tecnolog-a"
    ],
    "fallos": [
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a: La foto de esa entrada era una pastelería (mostrador y tarta), no un laboratorio de computadoras."
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a: La foto de esa entrada era una pastelería (mostrador y tarta), no un laboratorio de computadoras.",
+    "20261205-vacb5-en-hackers-y-tecnolog-a: La foto de esa entrada era una pastelería (mostrador y tarta), no un laboratorio de computadoras."
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-laboratorio-6a1185fb71.jpg"
@@ -3365,7 +3368,8 @@
    "lineas": 198,
    "estado": "en prueba",
    "usos": [
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-04"
@@ -3408,7 +3412,8 @@
    "lineas": 187,
    "estado": "en prueba",
    "usos": [
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-04",
@@ -4644,7 +4649,8 @@
    "nombre": "casa",
    "archivo": "biblioteca/platos/plato-casa-5dcfefcaaf.js",
    "origen": [
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -4686,7 +4692,8 @@
    "nombre": "fbi",
    "archivo": "biblioteca/platos/plato-fbi-49992dc50f.js",
    "origen": [
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -4728,7 +4735,8 @@
    "nombre": "guarida",
    "archivo": "biblioteca/platos/plato-guarida-b12f1332de.js",
    "origen": [
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -4769,7 +4777,8 @@
    "nombre": "lab",
    "archivo": "biblioteca/platos/plato-lab-3f782fc615.js",
    "origen": [
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -4811,7 +4820,8 @@
    "nombre": "sdinet",
    "archivo": "biblioteca/platos/plato-sdinet-c1c4f95eb7.js",
    "origen": [
-    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"
+    "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -4864,6 +4874,26 @@
    "usos": [],
    "fallos": [],
    "entro": "2026-12-05"
+  },
+  "escena-20261205-vacb5-en-hackers-y-tecnolog-a-bb0c27bfb0": {
+   "tipo": "escena",
+   "nombre": "20261205-vacb5-en-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261205-vacb5-en-hackers-y-tecnolog-a-bb0c27bfb0.js",
+   "origen": [
+    "20261205-vacb5-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "hackers",
+    "tecnolog",
+    "vacb"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-05",
+   "foto": "biblioteca/fotos/escena-20261205-vacb5-en-hackers-y-tecnolog-a-bb0c27bfb0.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -4898,7 +4928,8 @@
   "video-20261204-v276f-es-mx-estafas-timos-y-trampas@15858327542",
   "video-20261204-v4d34-es-mx-historia@15906560741",
   "video-20261204-v8c19-en-historia@15881150457",
-  "video-20261204-v99a9-en-hackers-y-tecnolog-a@15839041755"
+  "video-20261204-v99a9-en-hackers-y-tecnolog-a@15839041755",
+  "video-20261205-vacb5-en-hackers-y-tecnolog-a@15919619871"
  ],
- "actualizado": "2026-12-05T06:25Z"
+ "actualizado": "2026-12-05T07:53Z"
 }
