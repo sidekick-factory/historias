@@ -241,7 +241,8 @@
     "20261204-v8c19-en-historia: Solo pone las piezas de hielo sobre hierba de día: no es un interior ni de noche; no aporta nada que adaptar."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-zz-prueba-9f34f0f48e.jpg"
+   "foto": "biblioteca/fotos/plato-zz-prueba-9f34f0f48e.jpg",
+   "propuesta": "retirar (ver con Stephano)"
   },
   "escena-20261203-0653-c4-en-estafas-timos-y-tram-780227c2ab": {
    "tipo": "escena",
@@ -529,7 +530,8 @@
     "20261204-v8c19-en-historia: Es una granja industrial de tanques de aceite en Bayonne (tanques, tuberías, buque), sin nieve, estanque ni aserradero."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-granja-c7f1a7ad82.jpg"
+   "foto": "biblioteca/fotos/plato-granja-c7f1a7ad82.jpg",
+   "propuesta": "retirar"
   },
   "plato-zz-cocina-sep-2ae12d6ea8": {
    "tipo": "plato",
@@ -773,7 +775,8 @@
     "20261204-v276f-es-mx-estafas-timos-y-trampas: Es una escuela primaria amarilla con cancha; la ficha pide fachada de ladrillo con cartel BUSINESS SCHOOL y escalinata."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-patio-9243f07796.jpg"
+   "foto": "biblioteca/fotos/plato-patio-9243f07796.jpg",
+   "propuesta": "retirar (ver con Stephano)"
   },
   "plato-salon-afcd6f0928": {
    "tipo": "plato",
@@ -959,7 +962,9 @@
    ],
    "fallos": [],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-centralita-5b3caf7db7.jpg"
+   "foto": "biblioteca/fotos/plato-centralita-5b3caf7db7.jpg",
+   "nota": 5,
+   "prioridad": "normal"
   },
   "plato-cocina-92409b5883": {
    "tipo": "plato",
@@ -1369,7 +1374,8 @@
     "20261204-v4d34-es-mx-historia: Es lo alto de una muralla de puerto (adarve, cadena); plato-costa-aac49ba482 es un corte transversal de la barra de arena (sirve a arena, no a la orilla con casas)."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-muralla-mar-45e69ff468.jpg"
+   "foto": "biblioteca/fotos/plato-muralla-mar-45e69ff468.jpg",
+   "propuesta": "retirar"
   },
   "escena-20261202-2347-c6-en-historia-f1e4e28da5": {
    "tipo": "escena",
@@ -1482,7 +1488,8 @@
     "20261204-v4d34-es-mx-historia: Es una playa de día con dique y casa; ningún elemento (valla, nieve, noche) se aprovechaba."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-costa-aac49ba482.jpg"
+   "foto": "biblioteca/fotos/plato-costa-aac49ba482.jpg",
+   "propuesta": "retirar"
   },
   "plato-dique-d13346f7d4": {
    "tipo": "plato",
@@ -1527,7 +1534,8 @@
     "20261204-v8c19-en-historia: Calzada de piedra de Tiro en mar abierto con torres de asedio; no es un puerto de madera ni tiene sitio para quiosco, hielo y actores en cubierta."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-dique-d13346f7d4.jpg"
+   "foto": "biblioteca/fotos/plato-dique-d13346f7d4.jpg",
+   "propuesta": "retirar"
   },
   "plato-mapa-2a9a4f93a6": {
    "tipo": "plato",
@@ -1572,7 +1580,8 @@
     "20261204-v4d34-es-mx-historia: Es un mapa de mesa para otro encuadre; la arena_hoy no sirve para una cámara a ras de suelo con ciudad al fondo."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-mapa-2a9a4f93a6.jpg"
+   "foto": "biblioteca/fotos/plato-mapa-2a9a4f93a6.jpg",
+   "propuesta": "retirar"
   },
   "plato-rio-ef62fc670b": {
    "tipo": "plato",
@@ -1845,7 +1854,8 @@
     "20261204-v8c19-en-historia: Estilo moderno pastel (azulejos, pasteles, caja registradora): no sirve para una taberna de 1806."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-cafeteria-aae79ad552.jpg"
+   "foto": "biblioteca/fotos/plato-cafeteria-aae79ad552.jpg",
+   "propuesta": "retirar (ver con Stephano)"
   },
   "plato-fbi-c20fda8432": {
    "tipo": "plato",
@@ -1890,7 +1900,9 @@
    ],
    "fallos": [],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-fbi-c20fda8432.jpg"
+   "foto": "biblioteca/fotos/plato-fbi-c20fda8432.jpg",
+   "nota": 5,
+   "prioridad": "normal"
   },
   "plato-guarida-prueba21-a85d00077f": {
    "tipo": "plato",
@@ -2006,7 +2018,8 @@
     "20261205-vacb5-en-hackers-y-tecnolog-a: La foto de esa entrada era una pastelería (mostrador y tarta), no un laboratorio de computadoras."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-laboratorio-6a1185fb71.jpg"
+   "foto": "biblioteca/fotos/plato-laboratorio-6a1185fb71.jpg",
+   "propuesta": "retirar (ver con Stephano)"
   },
   "plato-mapa-fb3803601a": {
    "tipo": "plato",
@@ -2094,7 +2107,9 @@
    ],
    "fallos": [],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-oficina-e3a2865f2e.jpg"
+   "foto": "biblioteca/fotos/plato-oficina-e3a2865f2e.jpg",
+   "nota": 5,
+   "prioridad": "normal"
   },
   "plato-oficina-prueba-9e47265b26": {
    "tipo": "plato",
@@ -2418,7 +2433,9 @@
    ],
    "fallos": [],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-cuarto-619c88654b.jpg"
+   "foto": "biblioteca/fotos/plato-cuarto-619c88654b.jpg",
+   "nota": 5,
+   "prioridad": "normal"
   },
   "plato-ciudad-e5d23efd35": {
    "tipo": "plato",
@@ -2978,7 +2995,9 @@
     "20261203-m-es-mx-hackers-y-tecnolog-a"
    ],
    "fallos": [],
-   "entro": "2026-12-03"
+   "entro": "2026-12-03",
+   "nota": 5,
+   "prioridad": "normal"
   },
   "plato-fbi-f41ce0fcba": {
    "tipo": "plato",
@@ -3063,7 +3082,9 @@
     "20261203-m-es-mx-hackers-y-tecnolog-a"
    ],
    "fallos": [],
-   "entro": "2026-12-03"
+   "entro": "2026-12-03",
+   "nota": 5,
+   "prioridad": "normal"
   },
   "plato-guarida-f708edabf6": {
    "tipo": "plato",
@@ -3106,7 +3127,9 @@
     "20261203-m-es-mx-hackers-y-tecnolog-a"
    ],
    "fallos": [],
-   "entro": "2026-12-03"
+   "entro": "2026-12-03",
+   "nota": 5,
+   "prioridad": "normal"
   },
   "plato-oficina-6f14ad34d8": {
    "tipo": "plato",
