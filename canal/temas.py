@@ -45,8 +45,8 @@ def guardar(d):
 
 def coincide(texto, historia):
     t = " " + norm(texto) + " "
-    return sum(1 for c in historia.get("claves", []) if (" " + norm(c).strip() + " ") in t or
-               (len(norm(c).strip()) > 5 and norm(c).strip() in t))
+    # 8-dic: solo palabras enteras (antes «principe» coincidía dentro de «principal» y Humbert pasó por «correos tontos»)
+    return sum(1 for c in historia.get("claves", []) if (" " + norm(c).strip() + " ") in t)
 
 
 def buscar(texto, temas=None):
@@ -127,8 +127,9 @@ def probar():
     assert buscar("Thérèse Humbert y su caja fuerte de cien millones", d)["id"] == "humbert"
     assert buscar("He sold the Eiffel Tower for scrap", d)["id"] == "eiffel"
     assert buscar("Una historia nueva sobre el hielo del Caribe", d) is None
+    assert buscar("el principal banquero de Paris, lo dijo en un correo", {"historias": [{"id": "c", "claves": ["principe", "prince", "correo", "email"]}]}) is None
     assert "humbert" in claves_auto("# ESTADO · la caja fuerte (asunto Humbert)\nThérèse Humbert, París 1881-1902")
-    print("temas: 6 pruebas ok")
+    print("temas: 7 pruebas ok")
 
 
 if __name__ == "__main__":
