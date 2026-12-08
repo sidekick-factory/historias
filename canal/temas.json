@@ -176,6 +176,20 @@
     "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
     "20261208-ve9ce-en-estafas-timos-y-trampas"
    ]
+  },
+  {
+   "id": "20261202-2347-c3-es-mx-historia",
+   "titulo": "20261202-2347-c3-es-mx-historia",
+   "claves": [
+    "constantinopla",
+    "1453"
+   ],
+   "idiomas": [
+    "es"
+   ],
+   "videos": [
+    "20261202-2347-c3-es-mx-historia"
+   ]
   }
  ]
 }
