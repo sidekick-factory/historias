@@ -255,6 +255,14 @@ def main():
     enc = json.loads((v / "encargo.json").read_text(encoding="utf-8")) if (v / "encargo.json").exists() else {}
     # 5: varias corridas a la vez agregan al mismo registro: se trae lo último de main, se agrega la línea y se reintenta
     for intento in range(8):
+        # 7-dic: la huella de la historia queda en canal/temas.json (para no repetirla ni traducirla dos veces)
+        if master.is_file():
+            try:
+                sys.path.insert(0, str(RAIZ / "canal"))
+                import temas
+                temas.registrar(str(v), idioma, nombre)
+            except Exception as e:  # noqa: BLE001  (nunca frena la publicación)
+                print(f"temas: no se pudo anotar ({e})")
         hay = reg.read_text(encoding="utf-8") if reg.exists() else ""
         if linea not in hay:
             with reg.open("a", encoding="utf-8") as f:
