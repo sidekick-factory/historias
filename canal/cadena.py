@@ -38,7 +38,8 @@ def fila():
     import plan_studio
     p = plan_studio.leer()
     if p is not None:
-        out.update({"max_por_dia": p["producir"], "pausa": not plan_studio.produce_hoy(p), "fuente": "Plan del día de Studio"})
+        out.update({"max_por_dia": 10 ** 6 if p.get("seguir") else p["producir"], "pausa": not plan_studio.produce_hoy(p),
+                    "fuente": "Plan del día de Studio" + (" · seguir produciendo" if p.get("seguir") else "")})
     return out
 
 
@@ -55,9 +56,11 @@ def registro():
 
 
 def hechas_hoy(reg=None):
-    """Historias con video hechas hoy (día de Argentina)."""
+    """Historias con video hechas hoy (día de Argentina). 8-dic: una historia = su video + su traducción, así que las
+    traducciones (las que traen «conversion_de») no suman aparte: «6 por día» son 6 historias, en los dos idiomas."""
     hoy = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%d")
-    return sum(1 for x in (registro() if reg is None else reg) if (x.get("dia") or x.get("fecha")) == hoy and x.get("ok"))
+    return sum(1 for x in (registro() if reg is None else reg)
+               if (x.get("dia") or x.get("fecha")) == hoy and x.get("ok") and not x.get("conversion_de"))
 
 
 def corridas():
@@ -96,7 +99,49 @@ def siguiente(carril):
         lanzar(carril)
 
 
+def traducciones_pendientes(reg, vivos, ahora=None):
+    """8-dic: originales de los últimos 3 días con video y sin su traducción terminada. Cada historia sale siempre en
+    los dos idiomas: si la traducción falló o no arrancó, el vigía la vuelve a lanzar (máximo 2 fallos por historia).
+    No se lanza si ya corre una conversión de ese video (vivos = nombres de origen con corrida viva). Pura: se prueba sin red."""
+    ahora = ahora or datetime.now(timezone.utc)
+    desde = (ahora - timedelta(days=3, hours=3)).strftime("%Y-%m-%d")
+    hechas, fallos = set(), {}
+    for x in reg:
+        o = x.get("conversion_de")
+        if o and x.get("ok"):
+            hechas.add(o)
+        elif o:
+            fallos[o] = fallos.get(o, 0) + 1
+    out = []
+    for x in reg:
+        n = x.get("nombre") or ""
+        if (not x.get("ok") or x.get("conversion_de") or re.match(r"^\d{8}-v[0-9a-f]{4}-", n)
+                or (x.get("dia") or x.get("fecha") or "") < desde or n in hechas or n in vivos or fallos.get(n, 0) >= 2):
+            continue
+        if (n, x.get("idioma")) not in out:
+            out.append((n, x.get("idioma")))
+    return out
+
+
+def conversiones_vivas():
+    r = json.loads(gh("api", f"repos/{REPO}/actions/workflows/convertir.yml/runs?per_page=30", ok=True) or "{}")
+    vivos = set()
+    for x in r.get("workflow_runs", []):
+        if x.get("status") in ("queued", "in_progress", "waiting", "requested", "pending"):
+            m = re.match(r"Convertir (\S+) a ", x.get("display_title") or "")
+            if m:
+                vivos.add(m.group(1))
+    return vivos
+
+
 def vigia():
+    # 8-dic: primero, que ninguna historia quede sin su traducción (aunque la fábrica esté en pausa o en el tope)
+    try:
+        for n, idioma in traducciones_pendientes(registro(), conversiones_vivas()):
+            print(f"{n}: le falta la traducción; la lanzo")
+            traducir(n, idioma)
+    except Exception as e:  # noqa: BLE001  (nunca frena la cadena)
+        print(f"no pude revisar traducciones pendientes: {e}")
     f = fila()
     if not puede(f):
         return
