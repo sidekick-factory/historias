@@ -1,0 +1,14 @@
+{
+ "motor_tipo": "perillas",
+ "video": "20261208-p18b0-es-mx-estafas-timos-y-tram",
+ "total_usd": 0.52,
+ "por_etapa": {
+  "guion": 0.1375,
+  "ficha": 0.348,
+  "cierre": 0.0349
+ },
+ "platos_reutilizados": 5,
+ "platos_nuevos": 0,
+ "planos": 20,
+ "catalogo": 92
+}
