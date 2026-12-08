@@ -79,7 +79,7 @@ jobs:
           IDI="${{ github.event.inputs.idioma }}"
           NICHO="${{ github.event.inputs.nicho }}"
           if [ -z "$NICHO" ]; then NICHO=$(python3 -c "import json;p=json.load(open('canal/pesos-nichos.json'));n=json.load(open('canal/nichos.json'));m=max(p,key=lambda k:p[k].get('peso',1));print(next(x['nicho'] for x in n if x['nicho'].startswith(m)))"); fi
-          SLUG=$(python3 -c "import re,sys,unicodedata;s=unicodedata.normalize('NFKD',sys.argv[1].split(':')[0].lower());s=''.join(c for c in s if not unicodedata.combining(c));print(re.sub(r'[^a-z0-9]+','-',s).strip('-')[:28])" "$NICHO")
+          SLUG=$(python3 -c "import re,sys,unicodedata;s=unicodedata.normalize('NFKD',sys.argv[1].split(':')[0].lower());s=''.join(c for c in s if not unicodedata.combining(c));print(re.sub(r'[^a-z0-9]+','-',s).strip('-')[:20])" "$NICHO")
           NOMBRE="$(TZ=America/Argentina/Buenos_Aires date +%Y%m%d)-p$(openssl rand -hex 2)-$(echo $IDI | tr 'A-Z' 'a-z')-$SLUG"
           echo "nombre=$NOMBRE" >> "$GITHUB_OUTPUT"
           echo "nicho=$NICHO" >> "$GITHUB_OUTPUT"
@@ -145,6 +145,7 @@ jobs:
       - name: Publicar para aprobar (desde main, sin tocar su codigo)
         if: always() && github.event.inputs.tarea == 'piloto'
         run: |
+          if [ ! -f "base/videos/${{ steps.n.outputs.nombre }}/guion.txt" ]; then echo "no hubo guion: no se publica nada"; exit 0; fi
           git worktree add -q /tmp/main origin/main
           python3 /tmp/main/canal/publicar.py "$PWD/base/videos/${{ steps.n.outputs.nombre }}" "${{ github.event.inputs.idioma }}" "${{ steps.n.outputs.nicho }}" "${{ github.event.inputs.render }}"
       - name: Guardar el catalogo (platos nuevos y usos) en la rama
