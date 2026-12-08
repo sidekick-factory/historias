@@ -1,0 +1,14 @@
+{
+ "nota": "Huellas de las historias ya hechas (canal/temas.py). 2 claves en común = misma historia. Se anota sola al publicar.",
+ "historias": [
+  {"id": "torre-eiffel", "titulo": "Vendió la Torre Eiffel como chatarra (Lustig, 1925)", "claves": ["eiffel", "lustig", "chatarra", "scrap", "1925"], "idiomas": ["es", "en"], "videos": ["20261202-es-mx-estafas-timos-y-trampas", "20261204-v2543-en-estafas-timos-y-trampas"]},
+  {"id": "correos-tontos", "titulo": "Por qué los correos de estafa son tontos a propósito", "claves": ["principe", "prince", "nigeria", "nigerian", "herley", "correo", "email"], "idiomas": ["es", "en"], "videos": ["20261202-en-estafas-timos-y-trampas", "20261203-v212f-es-mx-estafas-timos-y-trampas"]},
+  {"id": "caja-sheriff", "titulo": "La caja mágica que engañó a un sheriff", "claves": ["caja magica", "money box", "sheriff", "billetes falsos", "counterfeit"], "idiomas": ["es", "en"], "videos": ["20261202-d-en-estafas-timos-y-trampas", "20261203-v131d-es-mx-estafas-timos-y-trampas"]},
+  {"id": "kgb-75-centavos", "titulo": "Atrapó a un espía de la KGB por 75 centavos", "claves": ["75 centavos", "75 cents", "kgb", "stoll", "hess", "fbi"], "idiomas": ["es", "en"], "videos": ["20261202-2347-c2-en-hackers-y-tecnolog-a", "20261203-0652-c2-en-hackers-y-tecnolog-a", "20261203-0653-c5-es-mx-hackers-y-tecnolog-a"]},
+  {"id": "muro-zuckerberg", "titulo": "Escribió en el muro de Zuckerberg sin ser su amigo", "claves": ["zuckerberg", "muro", "wall", "facebook"], "idiomas": ["es", "en"], "videos": ["20261203-m-es-mx-hackers-y-tecnolog-a", "20261204-v99a9-en-hackers-y-tecnolog-a"]},
+  {"id": "billete-20", "titulo": "Vendió un billete de 20 por 204 (subasta del dólar)", "claves": ["billete de 20", "20 bill", "204", "subasta", "auction", "shubik"], "idiomas": ["es", "en"], "videos": ["20261203-0653-c4-en-estafas-timos-y-trampas", "20261204-v276f-es-mx-estafas-timos-y-trampas"]},
+  {"id": "rey-del-hielo", "titulo": "Mandó hielo al Caribe y se rieron (Tudor)", "claves": ["hielo", "ice", "tudor", "caribe", "caribbean", "martinica"], "idiomas": ["es", "en"], "videos": ["20261203-0653-c3-es-mx-historia", "20261204-v8c19-en-historia"]},
+  {"id": "pavimento-el-mar", "titulo": "Pavimentó el mar para conquistar una isla (Tiro)", "claves": ["pavimento el mar", "paved the sea", "tiro", "tyre", "alejandro", "alexander", "isla imposible"], "idiomas": ["es", "en"], "videos": ["20261203-0653-c6-en-historia", "20261204-v4d34-es-mx-historia"]},
+  {"id": "caja-humbert", "titulo": "La caja fuerte de los cien millones (Humbert, en curso)", "claves": ["humbert", "caja fuerte", "cien millones", "crawford", "1902"], "idiomas": [], "videos": []}
+ ]
+}
