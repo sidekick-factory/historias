@@ -58,7 +58,21 @@ jobs:
         run: python3 canal/retomar.py traer "${{ steps.plan.outputs.retoma }}" "base/videos/${{ steps.plan.outputs.nombre }}"
       - name: Si este turno ya dejo su historia hoy, no repetir
         id: ya
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # 7-dic: un paquete retomado cuya HISTORIA ya existe en este idioma (canal/temas.py) se descarta y se pide el siguiente
+          if [ -n "${{ steps.plan.outputs.retoma }}" ]; then
+            set +e; python3 canal/temas.py revisar "base/videos/${{ steps.plan.outputs.nombre }}" "${{ steps.plan.outputs.idioma }}"; R=$?; set -e
+            if [ "$R" = "3" ]; then
+              echo "${{ steps.plan.outputs.nombre }}" >> canal/descartados.txt
+              git config user.name fabrica-bot; git config user.email fabrica-bot
+              git add canal/descartados.txt && git commit -qm "Descartado (historia repetida): ${{ steps.plan.outputs.nombre }}" && (git pull -q --rebase && git push -q || true)
+              echo "::warning title=Historia repetida::${{ steps.plan.outputs.nombre }} ya existe: se descarta y se pide el siguiente paquete"
+              gh workflow run historia.yml -R "${{ github.repository }}" -f idioma="${{ github.event.inputs.idioma }}" -f render="${{ github.event.inputs.render }}" -f carril="${{ github.event.inputs.carril }}" || true
+              echo "saltar=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
           if [ -n "${{ steps.plan.outputs.turno }}" ] && grep -q "\"turno\": \"${{ steps.plan.outputs.turno }}\", \"dia\": \"$(TZ=America/Argentina/Buenos_Aires date +%F)\"" canal/registro.jsonl 2>/dev/null && grep "\"turno\": \"${{ steps.plan.outputs.turno }}\", \"dia\": \"$(TZ=America/Argentina/Buenos_Aires date +%F)\"" canal/registro.jsonl | grep -q '"ok": true'; then
             echo "saltar=true" >> "$GITHUB_OUTPUT"; echo "El turno ${{ steps.plan.outputs.turno }} ya hizo su historia hoy"; fi
       - name: Motor de IA de esta vuelta (plan o API, lo elige Studio)
