@@ -3,6 +3,130 @@
   "turno": "",
   "dia": "2026-12-08",
   "fecha": "2026-12-08",
+  "nombre": "20261208-1528-c1-en-hackers-y-tecnolog-a",
+  "idioma": "en",
+  "nicho": "Hackers y tecnología: un truco ridículamente simple que tumb",
+  "render": "github",
+  "run": "48130625331",
+  "ok": true,
+  "duracion": 60.829,
+  "palabras": 220,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 1.81,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 5,
+   "reutilizada": 0,
+   "adaptada": 2,
+   "nueva": 3,
+   "descartada": 2,
+   "piezas_en_biblioteca": 142
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 1.8113,
+   "principal_usd": 0.4525,
+   "por_etapa": {
+    "Animación": 0.6534,
+    "Decorados": 0.5577,
+    "Crítico": 0.104,
+    "Sonido": 0.0265,
+    "Verificación de datos": 0.0172
+   },
+   "escenas": [
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 2",
+     "usd": 0.2076
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató tienda",
+     "usd": 0.1856
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 1",
+     "usd": 0.1743
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató centralita",
+     "usd": 0.1548
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 4",
+     "usd": 0.1473
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 3",
+     "usd": 0.1242
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató oficina",
+     "usd": 0.1091
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató calle",
+     "usd": 0.0617
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico vuelta 1",
+     "usd": 0.0551
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató cuarto",
+     "usd": 0.0465
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo",
+     "usd": 0.0265
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen vuelta 1",
+     "usd": 0.0257
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion vuelta 1",
+     "usd": 0.0232
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.0172
+    }
+   ],
+   "n_ayudantes": 14
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-08/20261208-1528-c1-en-hackers-y-tecnolog-a.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-08/20261208-1528-c1-en-hackers-y-tecnolog-a.jpg",
+  "titulos": [
+   "A cereal-box whistle beat America's phone network",
+   "He got free calls with a toy whistle (1969)",
+   "The 2600 Hz whistle that fooled Ma Bell"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-08",
+  "fecha": "2026-12-08",
   "nombre": "20261208-vacb5-en-hackers-y-tecnolog-a",
   "idioma": "en",
   "nicho": "Hackers y tecnología: un truco ridículamente simple que tumb",
