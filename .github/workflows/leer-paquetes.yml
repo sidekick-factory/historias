@@ -1,0 +1,35 @@
+name: Leer paquetes guardados
+# 7-dic-2026: dice de que historia es cada paquete a medias (titulo, guion, puertas). No usa IA ni cambia nada.
+on:
+  workflow_dispatch:
+    inputs:
+      filtro: { description: 'Parte del nombre (vacio: todos los video- sin terminar)', default: '' }
+permissions:
+  actions: read
+  contents: read
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Leer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILTRO: ${{ github.event.inputs.filtro }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired==false) | select(.name|startswith("video-")) | "\(.id) \(.name)"' > lista.txt
+          while read -r ID NOMBRE; do
+            case "$NOMBRE" in *-v[0-9a-f][0-9a-f][0-9a-f][0-9a-f]-*) continue;; esac
+            [ -n "$FILTRO" ] && case "$NOMBRE" in *"$FILTRO"*) ;; *) continue;; esac
+            mkdir -p "p/$ID" && gh api "repos/${{ github.repository }}/actions/artifacts/$ID/zip" > "p/$ID.zip" && unzip -qo "p/$ID.zip" -d "p/$ID" || continue
+            D=$(dirname "$(find "p/$ID" -name encargo.json | head -1)")
+            {
+              echo "### $NOMBRE (paquete $ID)"
+              echo '```'
+              head -1 "$D/ESTADO.md" 2>/dev/null
+              grep -E '^- \[[x ]\] Puerta' "$D/ESTADO.md" 2>/dev/null | cut -c1-140
+              echo '--- guion:'
+              head -c 700 "$D/guion.txt" 2>/dev/null || echo '(sin guion)'
+              echo
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done < lista.txt
