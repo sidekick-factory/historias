@@ -1,4 +1,8 @@
-"""Publica en TikTok e Instagram (por Buffer) las historias que ya salieron en YouTube.
+"""Publica por Buffer en TikTok, Instagram y YouTube las historias aprobadas.
+
+- YouTube (8-dic): si Studio dice «YouTube: Público», sale por Buffer (verificado por Google, así queda público).
+  También vuelve a publicar en público las que la API propia dejó bloqueadas en privado. Canal en Buffer: el que se
+  llame como «Historias con Truco» (español) o «Tricky Tales» (inglés), en cualquiera de las dos cuentas de Buffer.
 
 - Por canal y por día: las que diga Studio (Plan del día, campo `redesPorDia`; sin dato = 1). «Hoy no publicar» también vale aquí.
 - Horario: por la mañana (10:00 hora Argentina = 13:00 UTC). Si hoy ya salió la de ese canal, queda para mañana.
@@ -33,6 +37,7 @@ PROBAR = "probar" in sys.argv[1:]  # muestra lo que haría, sin programar nada
 # (idioma, red) -> (secreto con la llave de Buffer, nombre de la cuenta en Buffer)
 DESTINOS = {("es", "tiktok"): ("BUFFER_TOKEN", "historiascontrucotv"), ("es", "instagram"): ("BUFFER_TOKEN", "historiascontrucotv"),
             ("en", "tiktok"): ("BUFFER_TOKEN", "trickytalesstories"), ("en", "instagram"): ("BUFFER_TOKEN_SIDEKICK", "trickitalesstories")}
+YT_NOMBRES = {"es": ("truco",), "en": ("tricky",)}
 TAGS = {"es": "#historias #historiasreales", "en": "#storytime #truestory"}
 CREAR = """mutation($input: CreatePostInput!) { createPost(input: $input) { __typename
   ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }"""
@@ -61,6 +66,22 @@ def canales(llave):
             for n in {(c.get("name") or "").lower().lstrip("@"), (c.get("displayName") or "").lower().lstrip("@")}:
                 if n:
                     out[(red, n)] = c["id"]
+    return out
+
+
+def canales_youtube():
+    """{idioma: (secreto, id)} de los canales de YouTube conectados en Buffer."""
+    out = {}
+    for sec in ("BUFFER_TOKEN_SIDEKICK", "BUFFER_TOKEN"):
+        k = os.environ.get(sec, "").strip()
+        if not k:
+            continue
+        for (red, nombre), cid in canales(k).items():
+            if red != "youtube":
+                continue
+            for idioma, claves in YT_NOMBRES.items():
+                if idioma not in out and any(c in nombre for c in claves):
+                    out[idioma] = (sec, cid)
     return out
 
 
@@ -165,9 +186,13 @@ def main():
     if not plan_studio.publica_hoy(plan):
         print("hoy no se publica (Plan del día de Studio)")
         return
-    if not (plan and plan.get("redes")) and not PROBAR:
-        print("TikTok e Instagram automáticos están apagados en Studio (Plan del día): no se programa nada")
+    redes = ["tiktok", "instagram"] if (plan and plan.get("redes")) or PROBAR else []
+    if (plan or {}).get("youtube", "publico") == "publico":
+        redes.append("youtube")
+    if not redes:
+        print("TikTok e Instagram apagados y YouTube en privado (Plan del día de Studio): no se programa nada")
         return
+    print("redes de hoy:", ", ".join(redes))
     por_dia = 1  # uno por día por canal (lo pidió Stephano)
     hechas = leer_lineas(REG)
     ya = {(str(x.get("issue")), x.get("red")) for x in hechas if x.get("ok")}
@@ -188,6 +213,14 @@ def main():
             ids[sec] = canales(k)
         except Exception as e:
             print(f"Buffer ({sec}) no respondió: {e}")
+    yt = {}
+    if "youtube" in redes:
+        try:
+            yt = canales_youtube()
+        except Exception as e:
+            print("no pude ver los canales de YouTube en Buffer:", e)
+        if not yt:
+            print("YouTube público: todavía no hay canal de YouTube conectado en Buffer")
     nuevas = []
     # de la más nueva a la más vieja: sale primero lo último que subiste
     for n, s in sorted(ultimo.items(), key=lambda kv: (kv[1].get("dia", ""), int(kv[0])), reverse=True):
@@ -198,11 +231,20 @@ def main():
             cuerpo = json.loads(gh("issue", "view", n, "--json", "body"))["body"]
         except Exception:
             cuerpo = ""
-        for red in ("tiktok", "instagram"):
+        for red in redes:
             if (n, red) in ya:
                 continue
-            sec, cuenta = DESTINOS[(idioma, red)]
-            cid = ids.get(sec, {}).get((red, cuenta))
+            if red == "youtube":
+                # las que van por Buffer, y las que la API dejó bloqueadas en privado (se vuelven a subir en público)
+                if s.get("via") != "buffer" and s.get("estado") != "privado":
+                    continue
+                if idioma not in yt:
+                    continue
+                sec, cid = yt[idioma]
+                cuenta = "youtube-" + idioma
+            else:
+                sec, cuenta = DESTINOS[(idioma, red)]
+                cid = ids.get(sec, {}).get((red, cuenta))
             if not cid:
                 continue
             canal_red = f"{red}:{cuenta}"
@@ -226,6 +268,13 @@ def main():
                    "mode": "customScheduled", "dueAt": cuando.isoformat().replace("+00:00", "Z"), "assets": {"video": {"url": video}}}
             if red == "instagram":
                 inp["metadata"] = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
+            if red == "youtube":
+                tx = textos_red(cuerpo).get("youtube") or {}
+                titulo = (tx.get("titulo") or s.get("titulo") or "")[:100]
+                if not tx.get("texto"):
+                    inp["text"] = re.sub(r"^" + re.escape(s.get("titulo") or "") + r"\s*", "", inp["text"]).strip() + "\n\n#Shorts"
+                inp["metadata"] = {"youtube": {"title": titulo, "categoryId": "24", "type": "short", "madeForKids": False,
+                                               "isAiGenerated": True, "notifySubscribers": True}}
             if PROBAR:
                 print(f"[prueba] #{n} {red} ({cuenta}) {cuando.isoformat()} video={video}\n{inp['text'][:300]}\n")
                 nuevas.append({"issue": n, "red": red, "canal": canal_red, "dia": cuando.date().isoformat(), "ok": True})
@@ -242,7 +291,7 @@ def main():
                            "post": r["post"]["id"], "hora": cuando.isoformat()})
             print(f"#{n}: {red} ({cuenta}) programado para {cuando.isoformat()}")
     if not nuevas or PROBAR:
-        print("nada nuevo para TikTok ni Instagram" if not nuevas else "prueba: no se programó ni se anotó nada")
+        print("nada nuevo para TikTok, Instagram ni YouTube" if not nuevas else "prueba: no se programó ni se anotó nada")
         return
     for _ in range(5):
         subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=RAIZ)
@@ -251,7 +300,7 @@ def main():
             for x in nuevas:
                 f.write(json.dumps(x, ensure_ascii=False) + "\n")
         subprocess.run(["git", "add", str(REG)], cwd=RAIZ)
-        subprocess.run(["git", "-c", "user.name=fabrica-bot", "-c", "user.email=fabrica-bot", "commit", "-qm", "Redes: TikTok e Instagram"], cwd=RAIZ)
+        subprocess.run(["git", "-c", "user.name=fabrica-bot", "-c", "user.email=fabrica-bot", "commit", "-qm", "Redes: TikTok, Instagram y YouTube"], cwd=RAIZ)
         if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=RAIZ).returncode == 0:
             break
 
