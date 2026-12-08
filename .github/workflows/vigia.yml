@@ -7,6 +7,8 @@ on:
   workflow_dispatch:
   push:
     paths: ['canal/fila.json']
+  issues:
+    types: [edited]   # 8-dic: al guardar el plan en Studio (issue «studio») o con «Revisar ahora», revisa al instante
 permissions:
   actions: write
   contents: read
@@ -15,6 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   vigia:
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'studio')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
