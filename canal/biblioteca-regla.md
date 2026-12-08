@@ -2,6 +2,17 @@
 
 ## Biblioteca de piezas (Kresko): buscar antes de crear
 
+**OBLIGATORIO (7-dic): la lista de platós la arma un programa, no tú.**
+- Al terminar la puerta 4 (planos.md), y siempre antes de lanzar constructores, ejecuta
+  `python3 ../canal/preparar_platos.py videos/<este video>` (si el video es retomado ya está hecho: lee
+  `V/biblioteca-preasignada.md`).
+- Sigue ese archivo al pie de la letra: **TERMINAR** = trabajar sobre el archivo que ya existe, sin reescribirlo;
+  **COPIAR** = copiar la pieza indicada y adaptarla; **NUEVO** = crearlo. Pásale a cada constructor su línea.
+- Reutilizar no es reescribir: para TERMINAR o COPIAR, lee del manual del motor (`motor/API.md`) solo las secciones de
+  lo que vas a cambiar, no el archivo entero.
+- La calidad manda: si al ver la foto la pieza no sirve, se usa el respaldo o se termina el borrador; nunca se entrega
+  un plató peor para ahorrar.
+
 Antes de escribir un plató, un personaje o una escena, abre `formato/referencias/biblioteca.md` (el catálogo: una línea
 por pieza, con sus etiquetas). Es barato: no leas la biblioteca entera.
 
