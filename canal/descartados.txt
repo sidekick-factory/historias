@@ -1,0 +1,5 @@
+# Paquetes a medias cuya HISTORIA ya existe (no se retoman). Lo agrega solo historia.yml con canal/temas.py.
+# 7-dic-2026, revisados uno por uno con «Leer paquetes guardados»:
+20261202-2347-c5-es-mx-hackers-y-tecnolog-a
+20261202-2347-c6-en-historia
+20261203-0652-c1-es-mx-estafas-timos-y-trampas
