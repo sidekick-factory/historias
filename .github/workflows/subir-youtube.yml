@@ -3,7 +3,7 @@ name: Subir a YouTube lo aprobado
 # Arranca al marcar la casilla, y cada hora repasa por si algo quedó pendiente (límite: 4 por canal y día).
 on:
   issues:
-    types: [edited]
+    types: [edited, opened]  # opened: listas nuevas que crea Studio para videos de una carpeta
   schedule:
     - cron: '43 * * * *'
   workflow_dispatch:
