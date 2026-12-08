@@ -102,6 +102,8 @@ def descripcion(txt):
                 saltar = False
             continue
         saltar = False
+        if re.match(r"^\s*(DESCRIPCI[ÓO]N|DESCRIPTION|CR[ÉE]DITOS|CREDITS)\s*:?\s*$", l):
+            continue  # encabezados del archivo de la fábrica: no van en la publicación
         lineas.append(l)
     return re.sub(r"\n?#Shorts\s*$", "", "\n".join(lineas), flags=re.I).strip()
 
@@ -162,6 +164,9 @@ def main():
     plan = plan_studio.leer()
     if not plan_studio.publica_hoy(plan):
         print("hoy no se publica (Plan del día de Studio)")
+        return
+    if not (plan and plan.get("redes")) and not PROBAR:
+        print("TikTok e Instagram automáticos están apagados en Studio (Plan del día): no se programa nada")
         return
     por_dia = 1  # uno por día por canal (lo pidió Stephano)
     hechas = leer_lineas(REG)
