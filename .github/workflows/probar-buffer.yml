@@ -1,0 +1,25 @@
+name: Probar Buffer (solo lee, no publica)
+on: workflow_dispatch
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Leer las cuentas conectadas
+        env:
+          KEY: ${{ secrets.BUFFER_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          def gql(q, v=None):
+              r = urllib.request.Request("https://api.buffer.com", data=json.dumps({"query": q, "variables": v or {}}).encode(),
+                  headers={"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["KEY"]})
+              return json.loads(urllib.request.urlopen(r, timeout=30).read())
+          k = os.environ.get("KEY", "")
+          print("largo de la clave:", len(k), "| tiene puntitos:", "•" in k or "*" in k)
+          d = gql("query { account { organizations { id } } }")
+          if d.get("errors"): raise SystemExit("CLAVE MALA: " + str(d["errors"])[:200])
+          for o in d["data"]["account"]["organizations"]:
+              ch = gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id service name } }", {"o": o["id"]})
+              for c in ch["data"]["channels"]:
+                  print("OK", c["service"], c["name"], c["id"])
+          EOF
