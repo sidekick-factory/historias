@@ -50,15 +50,22 @@ def hueco(nombre):
     return re.sub(r"^\d{8}-\d{4}-", "", nombre)
 
 
-def candidatos_a_retomar(reg, arts, idioma):
-    """Paquetes guardados que vale la pena terminar. Pura (sin red) para poder probarla."""
+def descartados():
+    """7-dic: paquetes cuya HISTORIA ya existe (lo decide canal/temas.py al abrirlos); uno por línea."""
+    f = RAIZ / "canal" / "descartados.txt"
+    return {l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if f.exists() else set()
+
+
+def candidatos_a_retomar(reg, arts, idioma, fuera=frozenset()):
+    """Paquetes guardados que vale la pena terminar. Pura (sin red) para poder probarla.
+    7-dic: ya no se descarta por «hueco» (el lugar en la fila no dice qué historia es: así se perdían historias nuevas);
+    se descarta por la historia, con canal/temas.py, al abrir el paquete. Lo descartado queda en canal/descartados.txt."""
     intentos, ok = {}, set()
     for x in reg:
         n = x.get("nombre") or ""
         intentos[n] = intentos.get(n, 0) + 1
         if x.get("ok"):
             ok.add(n)
-    huecos_hechos = {hueco(n) for n in ok if re.match(r"^\d{8}-\d{4}-c\d+-", n)}
     out = []
     for a in arts:
         n = a["name"][6:] if a["name"].startswith("video-") else ""
@@ -66,8 +73,8 @@ def candidatos_a_retomar(reg, arts, idioma):
             continue
         if re.search(r"^\d{8}-v[0-9a-f]{4}-", n):          # 4-dic: los paquetes de «Convertir idioma» no son videos a medias
             continue
-        if re.match(r"^\d{8}-\d{4}-c\d+-", n) and hueco(n) in huecos_hechos:
-            continue                                           # 5-dic: ese hueco ya dejó su video en otra tanda: sería repetirlo
+        if n in fuera:
+            continue                                           # 7-dic: su historia ya existe (canal/descartados.txt)
         if not (f"-{idioma.lower()}-" in n or (idioma.startswith("es") and "-es-" in n)):
             continue
         out.append((a["created_at"], n, a["id"]))
@@ -76,7 +83,7 @@ def candidatos_a_retomar(reg, arts, idioma):
 
 def elegir(idioma):
     arts = gh_json(f"repos/{REPO}/actions/artifacts?per_page=100").get("artifacts", [])
-    candidatos = candidatos_a_retomar(registro(), arts, idioma)
+    candidatos = candidatos_a_retomar(registro(), arts, idioma, descartados())
     if not candidatos:
         return None
     _, n, art = max(candidatos)
