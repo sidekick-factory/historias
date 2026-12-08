@@ -622,7 +622,8 @@
    "nombre": "calle",
    "archivo": "biblioteca/platos/plato-calle-bec6feaad2.js",
    "origen": [
-    "20261202-2347-c1-es-mx-estafas-timos-y-trampas"
+    "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+    "20261208-ve9ce-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -659,7 +660,8 @@
    "nombre": "juzgado",
    "archivo": "biblioteca/platos/plato-juzgado-25ee53e641.js",
    "origen": [
-    "20261202-2347-c1-es-mx-estafas-timos-y-trampas"
+    "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+    "20261208-ve9ce-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -701,7 +703,8 @@
    "nombre": "opera",
    "archivo": "biblioteca/platos/plato-opera-8b962a0d06.js",
    "origen": [
-    "20261202-2347-c1-es-mx-estafas-timos-y-trampas"
+    "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+    "20261208-ve9ce-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -734,7 +737,8 @@
    "nombre": "patio",
    "archivo": "biblioteca/platos/plato-patio-9243f07796.js",
    "origen": [
-    "20261202-2347-c1-es-mx-estafas-timos-y-trampas"
+    "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+    "20261208-ve9ce-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -783,7 +787,8 @@
    "nombre": "salon",
    "archivo": "biblioteca/platos/plato-salon-afcd6f0928.js",
    "origen": [
-    "20261202-2347-c1-es-mx-estafas-timos-y-trampas"
+    "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+    "20261208-ve9ce-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -825,7 +830,8 @@
    "nombre": "tribunales",
    "archivo": "biblioteca/platos/plato-tribunales-81fa5560b5.js",
    "origen": [
-    "20261202-2347-c1-es-mx-estafas-timos-y-trampas"
+    "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+    "20261208-ve9ce-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -5221,6 +5227,58 @@
    "fallos": [],
    "entro": "2026-12-06",
    "foto": "biblioteca/fotos/escena-20261205-v1141-es-mx-hackers-y-tecnolog--cb74acc109.jpg"
+  },
+  "plato-techo-d05c62cc5d": {
+   "tipo": "plato",
+   "nombre": "techo",
+   "archivo": "biblioteca/platos/plato-techo-d05c62cc5d.js",
+   "origen": [
+    "20261202-2347-c4-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "camino",
+    "ciudad",
+    "entero",
+    "estafas",
+    "farola",
+    "furgoneta",
+    "granja_tuberia",
+    "hormigon",
+    "orilla",
+    "rascacielos",
+    "suelo",
+    "tanque",
+    "techo",
+    "techo_cinta",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 59,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-08"
+  },
+  "escena-20261208-ve9ce-en-estafas-timos-y-trampa-b1ff9b214c": {
+   "tipo": "escena",
+   "nombre": "20261208-ve9ce-en-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261208-ve9ce-en-estafas-timos-y-trampa-b1ff9b214c.js",
+   "origen": [
+    "20261208-ve9ce-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 22,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-08",
+   "foto": "biblioteca/fotos/escena-20261208-ve9ce-en-estafas-timos-y-trampa-b1ff9b214c.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -5230,6 +5288,7 @@
   "video-20261202-2347-c2-en-hackers-y-tecnolog-a@15924006369",
   "video-20261202-2347-c3-es-mx-historia",
   "video-20261202-2347-c4-en-estafas-timos-y-trampas",
+  "video-20261202-2347-c4-en-estafas-timos-y-trampas@16170946476",
   "video-20261202-2347-c5-es-mx-hackers-y-tecnolog-a",
   "video-20261202-2347-c6-en-historia",
   "video-20261202-d-en-estafas-timos-y-trampas",
@@ -5260,7 +5319,8 @@
   "video-20261204-v8c19-en-historia@15881150457",
   "video-20261204-v99a9-en-hackers-y-tecnolog-a@15839041755",
   "video-20261205-v1141-es-mx-hackers-y-tecnolog-a@15925599423",
-  "video-20261205-vacb5-en-hackers-y-tecnolog-a@15919619871"
+  "video-20261205-vacb5-en-hackers-y-tecnolog-a@15919619871",
+  "video-20261208-ve9ce-en-estafas-timos-y-trampas@16157464902"
  ],
- "actualizado": "2026-12-08T08:00Z"
+ "actualizado": "2026-12-08T13:15Z"
 }
