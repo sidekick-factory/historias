@@ -2,11 +2,11 @@ name: TikTok e Instagram (Buffer)
 # Lo que ya salió en YouTube se programa en TikTok e Instagram por Buffer: uno por día por canal, a las 10 (hora Argentina).
 # «probar» muestra lo que haría sin programar nada.
 on:
-  # schedule:            # se enciende después de la primera prueba real
-  #   - cron: '51 * * * *'
+  schedule:   # solo programa si en Studio está encendido «TikTok e Instagram automáticos»
+    - cron: '51 * * * *'
   workflow_dispatch:
     inputs:
-      probar: { description: 'si = solo mostrar, no programar', default: 'si' }
+      probar: { description: 'si = solo mostrar, no programar', default: 'no' }
 permissions:
   contents: write
   issues: read
@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Traer la galería
-        run: git fetch -q origin gh-pages:refs/remotes/origin/gh-pages
+        run: git fetch -q --depth 1 origin gh-pages:refs/remotes/origin/gh-pages
       - name: Programar en Buffer
         env:
           GH_TOKEN: ${{ github.token }}
