@@ -469,7 +469,12 @@ RESPONDE SOLO con este JSON:
     if not f:
         raise RuntimeError("la ficha no vino en JSON")
     errores = validar(f, frases, L)
-    if errores:
+    # 8-dic: solo se paga un arreglo si hay errores GRAVES (un plató que no existe, frases sin plano, actores sin reparto).
+    # Una palabra mal copiada, una pose o una marca inexistentes las corrige el código (limpiar/montar), sin gastar.
+    graves = [x for x in errores if re.search(r"no está en el catálogo|frases sin plano|no está declarado|no está en el reparto", x)]
+    if errores and not graves:
+        print("la ficha tiene detalles que corrige el código (sin otra llamada):\n  " + "\n  ".join(errores[:25]))
+    if graves:
         print("la ficha tiene errores; un arreglo:\n  " + "\n  ".join(errores[:25]))
         arreglo = (prompt + "\n\nTU FICHA ANTERIOR:\n" + json.dumps(f, ensure_ascii=False) + "\n\nTIENE ESTOS ERRORES; "
                    "devuelve la ficha ENTERA corregida (solo el JSON):\n- " + "\n- ".join(errores[:40]))
@@ -582,6 +587,13 @@ def limpiar(f: dict, frases: list[str], L: dict) -> None:
         p = platos[alias]
         if not p.get("nuevo") and p.get("de") not in cat:
             platos[alias] = {"nuevo": f"{alias}: sitio de la historia", "marcas": ["centro", "izq", "der"], "interior": False}
+            continue
+        per = p.get("perillas") or {}
+        if per.get("luz") and per["luz"] not in LUCES:
+            per.pop("luz")
+        if per.get("extras"):
+            # una pieza que no está en el kit tumbaría el plató (pantalla roja): fuera
+            per["extras"] = [x for x in per["extras"] if isinstance(x, dict) and x.get("pieza") in L["kit"]]
     reparto = f.setdefault("reparto", {})
     for r in reparto.values():
         if r.get("sombrero") and r["sombrero"] not in L["sombreros"]:
@@ -610,6 +622,8 @@ def limpiar(f: dict, frases: list[str], L: dict) -> None:
                     a.pop(k)
         pl["efectos"] = [x for x in pl.get("efectos") or [] if x.get("tipo") in L["efectos"]]
         pl["camara"] = [c for c in pl.get("camara") or [] if isinstance(c, dict)] or [{"a": "centro", "plano": "general"}]
+        if pl.get("luz") and pl["luz"] not in LUCES:
+            pl["luz"] = None
         for c in pl["camara"]:
             if c.get("plano") not in PLANOS:
                 c["plano"] = "medio"
