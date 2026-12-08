@@ -25,7 +25,7 @@ def normal(x):
         n = DEF
     dia = lambda v: v if isinstance(v, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", v) else ""
     return {"producir": n if n in OPCIONES else DEF, "activa": x.get("activa") is True,
-            "sinProducir": dia(x.get("sinProducir")), "sinPublicar": dia(x.get("sinPublicar"))}
+            "sinProducir": dia(x.get("sinProducir")), "sinPublicar": dia(x.get("sinPublicar")), "redes": x.get("redes") is True}
 
 
 def leer():
@@ -51,7 +51,7 @@ def publica_hoy(p, dia=None):
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "probar":
-        assert normal(None) == {"producir": 4, "activa": False, "sinProducir": "", "sinPublicar": ""}
+        assert normal(None) == {"producir": 4, "activa": False, "sinProducir": "", "sinPublicar": "", "redes": False}
         assert normal({"producir": 9, "activa": "si"})["producir"] == 4 and normal({"activa": "si"})["activa"] is False
         p = normal({"producir": 2, "activa": True, "sinProducir": "2026-12-08"})
         assert not produce_hoy(p, "2026-12-08") and produce_hoy(p, "2026-12-09")
