@@ -190,6 +190,15 @@ def main():
     print("tope de subidas por canal y por día:", "sin tope" if tope is None else tope)
     import plan_studio  # 8-dic: «Hoy no publicar» en Studio: no sube nada hoy (salvo lo marcado «subir ahora igual»)
     sin_publicar = not plan_studio.publica_hoy(plan_studio.leer())
+    publico = (plan_studio.leer() or {}).get("youtube", "publico") == "publico"
+    yt_buffer = {}
+    if publico:
+        try:
+            import redes_buffer
+            yt_buffer = redes_buffer.canales_youtube()
+        except Exception as e:
+            print("no pude ver los canales de YouTube en Buffer:", e)
+        print("YouTube: público por Buffer en", ", ".join(sorted(yt_buffer)) or "ningún idioma (sin canal en Buffer: va privado por la API)")
     if sin_publicar:
         print("hoy no se publica (Plan del día de Studio); solo lo marcado «subir ahora igual»")
     for it in sorted(listas, key=lambda i: i["number"]):
@@ -215,6 +224,25 @@ def main():
             print(f"#{n}: el canal {idioma} ya tiene {tope} subidas hoy (tope elegido en Studio); queda para mañana")
             continue
         titulo = elegido(it["body"]) or (h.get("titulos") or [h["nombre"]])[0]
+        tx0 = textos_red(it["body"])
+        if tx0.get("titulo"):
+            titulo = tx0["titulo"][:100]
+        if publico and yt_buffer.get(idioma):
+            # 8-dic: «YouTube: Público» en Studio. La API propia (sin auditoría de Google) deja todo bloqueado en privado;
+            # Buffer sí está verificado, así que la sube redes_buffer.py en público, a la hora de siempre.
+            r = {"issue": n, "nombre": h["nombre"], "idioma": idioma, "dia": hoy(), "ok": True, "via": "buffer",
+                 "url": "", "titulo": titulo, "estado": "publico-buffer"}
+            registro.append(r)
+            REG.open("a", encoding="utf-8").write(json.dumps(r, ensure_ascii=False) + "\n")
+            cambios = True
+            print(f"#{n}: aprobado -> sale público en YouTube por Buffer")
+            try:
+                gh("issue", "comment", n, "--body", "✅ Aprobado: sale **público** en YouTube por Buffer (próximo horario libre, 10:00 hora ARG).")
+                gh("issue", "edit", n, "--add-label", "subida-youtube")
+                gh("issue", "close", n)
+            except RuntimeError as e:
+                print(f"#{n}: anotado, pero no pude cerrarlo: {e}")
+            continue
         try:
             tmp = Path(tempfile.mkdtemp())
             if loc:
