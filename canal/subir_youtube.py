@@ -99,6 +99,27 @@ def textos_red(cuerpo):
         return None
 
 
+def video_local(cuerpo):
+    """Marca que deja Studio cuando el video viaja desde una carpeta: <!-- video-local nombre=X partes=N idioma=es|en -->."""
+    m = re.search(r"<!-- video-local nombre=([\w-]+) partes=(\d+) idioma=(es|en) -->", cuerpo or "")
+    return {"nombre": m.group(1), "partes": int(m.group(2)), "idioma": m.group(3)} if m else None
+
+
+def juntar_local(loc, dest):
+    """Baja las partes de la versión «videos-locales» y las junta en orden. Si falta alguna, falla (y se reintenta luego)."""
+    d = Path(tempfile.mkdtemp())
+    subprocess.run(["gh", "release", "download", "videos-locales", "-R", REPO, "-D", str(d), "-p", f"{loc['nombre']}.mp4.parte*"],
+                   check=True, capture_output=True, text=True)
+    partes = sorted(d.glob(f"{loc['nombre']}.mp4.parte*"))
+    if len(partes) != loc["partes"]:
+        raise RuntimeError(f"llegaron {len(partes)} de {loc['partes']} partes del video local")
+    with open(dest, "wb") as f:
+        for p in partes:
+            f.write(p.read_bytes())
+    if Path(dest).stat().st_size < 100_000:
+        raise RuntimeError("el video local quedó demasiado chico")
+
+
 def descripcion(txt):
     """La descripción del vídeo sin la lista de títulos propuestos y sin el guion; los créditos de música se quedan
     (la licencia CC BY los exige)."""
@@ -180,10 +201,13 @@ def main():
         if not re.search(r"- \[[xX]\] Aprobar para publicar", it["body"] or ""):
             continue  # sin su «sí», nunca
         h = por_issue.get(n)
-        if not h:
+        loc = video_local(it["body"])  # 8-dic: video mandado desde la carpeta de Studio (por partes, versión «videos-locales»)
+        if not h and not loc:
             print(f"#{n}: no encuentro su vídeo en el índice; se deja como está")
             continue
-        idioma = "es" if h["idioma"].startswith("es") else "en"
+        if not h:
+            h = {"nombre": loc["nombre"], "idioma": loc["idioma"], "titulos": [], "mp4": None, "fecha": None}
+        idioma = "es" if (loc or h)["idioma"].startswith("es") else "en"
         fuera = "<!-- fuera-de-tope -->" in (it["body"] or "")   # Stephano dijo «subir ahora igual» en Studio
         if sin_publicar and not fuera:
             continue
@@ -193,9 +217,12 @@ def main():
         titulo = elegido(it["body"]) or (h.get("titulos") or [h["nombre"]])[0]
         try:
             tmp = Path(tempfile.mkdtemp())
-            bajar(h["mp4"], tmp / "v.mp4")
+            if loc:
+                juntar_local(loc, tmp / "v.mp4")
+            else:
+                bajar(h["mp4"], tmp / "v.mp4")
             txt = subprocess.run(["git", "show", f"origin/gh-pages:historias/{h['fecha']}/{h['nombre']}.txt"],
-                                 cwd=RAIZ, capture_output=True, text=True).stdout
+                                 cwd=RAIZ, capture_output=True, text=True).stdout if h.get("fecha") else ""
             desc = descripcion(txt)
             tx = textos_red(it["body"])  # 8-dic: lo que Stephano revisó en la vista previa de Studio manda
             if tx:
