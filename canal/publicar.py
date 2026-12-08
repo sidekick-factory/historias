@@ -129,6 +129,18 @@ def main():
                 uso[c] += 1
                 if c != "descartada":
                     uso["platos"] += 1
+    # 8-dic: si el agente no anotó nada, se cuenta desde el reparto del programa (biblioteca-preasignada.json)
+    pre = v / "biblioteca-preasignada.json"
+    if uso["platos"] == 0 and pre.is_file():
+        try:
+            for x in json.loads(pre.read_text(encoding="utf-8")).values():
+                c = {"terminar": "adaptada", "biblioteca": "reutilizada", "nuevo": "nueva"}.get(x.get("hacer"), "")
+                if c:
+                    uso[c] += 1
+                    uso["platos"] += 1
+            uso["fuente"] = "reparto"
+        except (OSError, ValueError, AttributeError):
+            pass
     try:
         uso["piezas_en_biblioteca"] = len(json.loads((RAIZ / "biblioteca" / "indice.json").read_text(encoding="utf-8")).get("piezas", {}))
     except (OSError, ValueError):
