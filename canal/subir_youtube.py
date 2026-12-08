@@ -153,6 +153,10 @@ def main():
     cambios = False
     tope = tope_dia()
     print("tope de subidas por canal y por día:", "sin tope" if tope is None else tope)
+    import plan_studio  # 8-dic: «Hoy no publicar» en Studio: no sube nada hoy (salvo lo marcado «subir ahora igual»)
+    sin_publicar = not plan_studio.publica_hoy(plan_studio.leer())
+    if sin_publicar:
+        print("hoy no se publica (Plan del día de Studio); solo lo marcado «subir ahora igual»")
     for it in sorted(listas, key=lambda i: i["number"]):
         n = str(it["number"])
         if solo and n != solo:
@@ -167,6 +171,8 @@ def main():
             continue
         idioma = "es" if h["idioma"].startswith("es") else "en"
         fuera = "<!-- fuera-de-tope -->" in (it["body"] or "")   # Stephano dijo «subir ahora igual» en Studio
+        if sin_publicar and not fuera:
+            continue
         if tope is not None and not fuera and sum(1 for r in registro if r.get("ok") and r.get("dia") == hoy() and r.get("idioma") == idioma) >= tope:
             print(f"#{n}: el canal {idioma} ya tiene {tope} subidas hoy (tope elegido en Studio); queda para mañana")
             continue
