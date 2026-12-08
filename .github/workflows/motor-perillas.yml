@@ -83,7 +83,7 @@ jobs:
           NOMBRE="$(TZ=America/Argentina/Buenos_Aires date +%Y%m%d)-p$(openssl rand -hex 2)-$(echo $IDI | tr 'A-Z' 'a-z')-$SLUG"
           echo "nombre=$NOMBRE" >> "$GITHUB_OUTPUT"
           echo "nicho=$NICHO" >> "$GITHUB_OUTPUT"
-          cd base && python fabrica.py nuevo "$NOMBRE" --idioma "$IDI" --nicho "$NICHO" --idea "${{ github.event.inputs.idea }}" --duracion-max 65
+          cd base && python fabrica.py nuevo "$NOMBRE" --idioma "$IDI" --nicho "$NICHO" --idea "${{ github.event.inputs.idea }}" --duracion-max 65 --modelo claude-sonnet-5-5
           printf '%s' "${{ github.event.inputs.render }}" > "videos/$NOMBRE/render-en.txt"
       - name: Guion (Sonnet con busqueda web)
         if: github.event.inputs.tarea == 'piloto'
