@@ -1,4 +1,4 @@
-"""Prueba de «retomar» (5-dic-2026): no debe rehacer una historia cuyo hueco ya salió en otra tanda.
+"""Prueba de «retomar» (7-dic-2026): se descarta por la historia (descartados.txt), no por el hueco en la fila.
     python3 canal/probar_retomar.py"""
 import sys
 from pathlib import Path
@@ -24,10 +24,13 @@ def prueba(texto, cond):
     fallos += not cond
 
 
-# el caso real del 5-dic: el hueco c2-en-hackers ya salió el 3-dic; el paquete del 2-dic es la misma historia
-R = reg(("20261202-2347-c2-en-hackers", False), ("20261203-0652-c2-en-hackers", False), ("20261203-0652-c2-en-hackers", True))
-prueba("no retoma el hueco que otra tanda ya terminó",
-       r.candidatos_a_retomar(R, [art("20261202-2347-c2-en-hackers", 1)], "en") == [])
+# 7-dic: el hueco ya usado por otra tanda NO alcanza para descartar (así se perdían Mehmed II y el aceite de ensalada)
+R = reg(("20261202-2347-c3-es-mx-historia", False), ("20261203-0653-c3-es-mx-historia", True))
+prueba("retoma aunque otra tanda haya usado su hueco (la historia puede ser otra)",
+       len(r.candidatos_a_retomar(R, [art("20261202-2347-c3-es-mx-historia", 1)], "es-MX")) == 1)
+prueba("no retoma un paquete descartado por historia repetida",
+       r.candidatos_a_retomar(reg(("20261202-2347-c5-es-mx-hackers", False)), [art("20261202-2347-c5-es-mx-hackers", 7)], "es-MX",
+                              {"20261202-2347-c5-es-mx-hackers"}) == [])
 prueba("sigue retomando un hueco que nadie terminó",
        len(r.candidatos_a_retomar(reg(("20261203-0652-c1-es-mx-estafas", False)), [art("20261203-0652-c1-es-mx-estafas", 2)], "es-MX")) == 1)
 prueba("no retoma lo que ya salió con su mismo nombre",
