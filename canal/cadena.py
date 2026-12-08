@@ -32,8 +32,14 @@ def fila():
         f = json.loads((AQUI / "fila.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         f = {}
-    return {"simultaneas": max(0, min(int(f.get("simultaneas", 6)), 12)), "max_por_dia": int(f.get("max_por_dia", 40)),
-            "pausa": bool(f.get("pausa", False))}
+    out = {"simultaneas": max(0, min(int(f.get("simultaneas", 6)), 12)), "max_por_dia": int(f.get("max_por_dia", 40)),
+           "pausa": bool(f.get("pausa", False)), "fuente": "canal/fila.json"}
+    # 8-dic: si Studio dejó su «Plan del día», manda él: cuántas por día, si produce sola y si hoy no se produce.
+    import plan_studio
+    p = plan_studio.leer()
+    if p is not None:
+        out.update({"max_por_dia": p["producir"], "pausa": not plan_studio.produce_hoy(p), "fuente": "Plan del día de Studio"})
+    return out
 
 
 def registro():
@@ -72,7 +78,7 @@ def lanzar(carril):
 
 def puede(f):
     if f["pausa"]:
-        print("la fila está en pausa (canal/fila.json)")
+        print(f"la fila está en pausa ({f.get('fuente', 'canal/fila.json')})")
         return False
     n = hechas_hoy()
     if n >= f["max_por_dia"]:
