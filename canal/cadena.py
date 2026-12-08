@@ -131,6 +131,16 @@ def traducir(nombre, idioma):
     if hechas:
         print(f"{nombre} ya tiene su traducción ({hechas[-1].get('nombre')})")
         return
+    # 7-dic: si esa historia ya existe en el otro idioma (otra tanda la hizo), no se traduce (canal/temas.py)
+    try:
+        import temas
+        v = AQUI.parent / "base" / "videos" / nombre
+        h = temas.buscar(temas.texto_de(v)) if v.is_dir() else None
+        if h and destino.lower()[:2] in h.get("idiomas", []):
+            print(f"«{h.get('titulo') or h['id']}» ya existe en {destino}: no se traduce")
+            return
+    except Exception as e:  # noqa: BLE001  (el registro nunca frena la cadena)
+        print(f"no pude mirar temas.json: {e}")
     gh("workflow", "run", "convertir.yml", "-R", REPO, "-f", f"origen={nombre}", "-f", f"idioma={destino}")
     print(f"traducción lanzada: {nombre} → {destino}")
 
