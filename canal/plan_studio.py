@@ -1,6 +1,7 @@
 """Plan del día que deja Kresko Studio (issue «studio», campo `plan`). Misma regla que Studio (KS.planNormal):
 - producir: historias nuevas por día (1-6).
 - activa: si la fábrica produce sola. Sin dato = apagada (no gasta sin que lo digas).
+- seguir: true = «Seguir produciendo»: una historia tras otra, sin tope por día (solo frena «Produce sola» apagada u «Hoy no producir»).
 - youtube: «publico» (sale por Buffer, que está verificado: queda público) o «privado» (API propia: YouTube la deja privada). Sin dato = publico.
 - sinProducir / sinPublicar: día (AAAA-MM-DD, hora Argentina) en que NO se produce / NO se publica. Al día siguiente vuelve sola.
 Si no se puede leer, devuelve None y cada quien usa lo suyo de siempre (canal/fila.json, tope de subidas)."""
@@ -27,7 +28,7 @@ def normal(x):
     dia = lambda v: v if isinstance(v, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", v) else ""
     return {"producir": n if n in OPCIONES else DEF, "activa": x.get("activa") is True,
             "sinProducir": dia(x.get("sinProducir")), "sinPublicar": dia(x.get("sinPublicar")), "redes": x.get("redes") is True,
-            "youtube": "privado" if x.get("youtube") == "privado" else "publico"}
+            "youtube": "privado" if x.get("youtube") == "privado" else "publico", "seguir": x.get("seguir") is True}
 
 
 def leer():
@@ -53,7 +54,8 @@ def publica_hoy(p, dia=None):
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "probar":
-        assert normal(None) == {"producir": 4, "activa": False, "sinProducir": "", "sinPublicar": "", "redes": False}
+        assert normal(None) == {"producir": 4, "activa": False, "sinProducir": "", "sinPublicar": "", "redes": False, "youtube": "publico", "seguir": False}
+        assert normal({"seguir": True})["seguir"] is True and normal({"seguir": "si"})["seguir"] is False
         assert normal({"producir": 9, "activa": "si"})["producir"] == 4 and normal({"activa": "si"})["activa"] is False
         p = normal({"producir": 2, "activa": True, "sinProducir": "2026-12-08"})
         assert not produce_hoy(p, "2026-12-08") and produce_hoy(p, "2026-12-09")
