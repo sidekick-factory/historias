@@ -326,8 +326,8 @@ def catalogo() -> dict:
 
 def linea_md(pid: str, x: dict) -> str:
     marcas = ", ".join(list(x.get("marcas", {}))[:10])
-    cart = "; ".join(f"{k}=«{v[:18]}»" for k, v in list(x.get("carteles", {}).items())[:4])
-    return (f"- `{pid}` · {'interior' if x.get('interior') else 'exterior'} · luz {x.get('luz')} · {x.get('desc', '')[:110]}"
+    cart = "; ".join(f"{k}=«{' '.join(v.split())[:18]}»" for k, v in list(x.get("carteles", {}).items())[:4])
+    return (f"- `{pid}` · {'interior' if x.get('interior') else 'exterior'} · luz {x.get('luz')} · {' '.join(x.get('desc', '').split())[:110]}"
             f" · marcas: {marcas or '—'}" + (f" · carteles: {cart}" if cart else "")
             + (f" · sala: {','.join(x['sala'])}" if x.get("sala") else "") + (" · ✔" if x.get("video_ok") else ""))
 
