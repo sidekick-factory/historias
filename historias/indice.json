@@ -3,6 +3,147 @@
   "turno": "",
   "dia": "2026-12-08",
   "fecha": "2026-12-08",
+  "nombre": "20261202-2347-c4-en-estafas-timos-y-trampas",
+  "idioma": "en",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "48020607512",
+  "ok": true,
+  "duracion": 58.436,
+  "palabras": 212,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 22.48,
+  "guion_por": "claude",
+  "kaggle_estado": {
+   "estado": "falló",
+   "url": "https://www.kaggle.com/code/kreskopartners/h-20261202-2347-c4-en-estafas-093853-render",
+   "minutos": 90.1,
+   "detalle": "Kaggle terminó (kreskopartners/h-20261202-2347-c4-en-estafas-093853-render has status \"kernelworkerstatus.queued\") sin render.mp4; se renderiza en GitHub",
+   "cuando": "2026-12-08T11:08:57Z"
+  },
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 0,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 0,
+   "descartada": 0,
+   "piezas_en_biblioteca": 140
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 22.4758,
+   "principal_usd": 6.4161,
+   "por_etapa": {
+    "Decorados": 8.8096,
+    "Animación": 3.8673,
+    "Otros ayudantes": 1.3209,
+    "Crítico": 0.8925,
+    "Sonido": 0.6339,
+    "Verificación de datos": 0.5355
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Platós bolsa y cocina",
+     "usd": 2.8954
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató granja",
+     "usd": 2.239
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Platós corte y techo",
+     "usd": 1.888
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató banco",
+     "usd": 1.7872
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3 (planos 10-15)",
+     "usd": 0.9874
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1 (planos 1-4)",
+     "usd": 0.8475
+    },
+    {
+     "etapa": "Otros ayudantes",
+     "que": "Buscar historias: trampas mentales",
+     "usd": 0.8218
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4 (planos 16-19)",
+     "usd": 0.7717
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5 (planos 20-22)",
+     "usd": 0.6627
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo",
+     "usd": 0.6339
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2 (planos 5-9)",
+     "usd": 0.598
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.5355
+    },
+    {
+     "etapa": "Otros ayudantes",
+     "que": "Buscar historias: fraudes físicos",
+     "usd": 0.4991
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.3904
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.2766
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.2255
+    }
+   ],
+   "n_ayudantes": 16
+  },
+  "render_pedido": "kaggle",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-08/20261202-2347-c4-en-estafas-timos-y-trampas.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-08/20261202-2347-c4-en-estafas-timos-y-trampas.jpg",
+  "titulos": [
+   "He borrowed $180M on tanks of... water",
+   "Who fakes salad dressing? He did.",
+   "The salad oil that was mostly water"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-08",
+  "fecha": "2026-12-08",
   "nombre": "20261208-ve9ce-en-estafas-timos-y-trampas",
   "idioma": "en",
   "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
