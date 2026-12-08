@@ -24,13 +24,11 @@
    "id": "correos-tontos",
    "titulo": "Por qué los correos de estafa son tontos a propósito",
    "claves": [
-    "principe",
-    "prince",
+    "principe nigeriano",
+    "nigerian prince",
     "nigeria",
     "nigerian",
-    "herley",
-    "correo",
-    "email"
+    "herley"
    ],
    "idiomas": [
     "es",
@@ -38,8 +36,7 @@
    ],
    "videos": [
     "20261202-en-estafas-timos-y-trampas",
-    "20261203-v212f-es-mx-estafas-timos-y-trampas",
-    "20261202-2347-c1-es-mx-estafas-timos-y-trampas"
+    "20261203-v212f-es-mx-estafas-timos-y-trampas"
    ]
   },
   {
@@ -87,8 +84,8 @@
    "titulo": "Escribió en el muro de Zuckerberg sin ser su amigo",
    "claves": [
     "zuckerberg",
-    "muro",
-    "wall",
+    "muro de zuckerberg",
+    "zuckerberg's wall",
     "facebook"
    ],
    "idiomas": [
@@ -124,12 +121,12 @@
    "id": "rey-del-hielo",
    "titulo": "Mandó hielo al Caribe y se rieron (Tudor)",
    "claves": [
-    "hielo",
-    "ice",
     "tudor",
-    "caribe",
-    "caribbean",
-    "martinica"
+    "frederic tudor",
+    "rey del hielo",
+    "ice king",
+    "martinica",
+    "martinique"
    ],
    "idiomas": [
     "es",
@@ -163,7 +160,7 @@
   },
   {
    "id": "caja-humbert",
-   "titulo": "La caja fuerte de los cien millones (Humbert, en curso)",
+   "titulo": "La caja fuerte de los cien millones (Humbert)",
    "claves": [
     "humbert",
     "caja fuerte",
@@ -171,8 +168,12 @@
     "crawford",
     "1902"
    ],
-   "idiomas": [],
-   "videos": []
+   "idiomas": [
+    "es"
+   ],
+   "videos": [
+    "20261202-2347-c1-es-mx-estafas-timos-y-trampas"
+   ]
   }
  ]
 }
