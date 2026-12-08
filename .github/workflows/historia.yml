@@ -118,6 +118,8 @@ jobs:
           # buscar antes de crear, para el agente y para el constructor de platos
           sed 's#`biblioteca/#`../biblioteca/#g' biblioteca/CATALOGO.md > base/formato/referencias/biblioteca.md
           cat canal/biblioteca-regla.md >> base/CLAUDE.md
+          # 7-dic: las historias ya hechas (huellas cortas de canal/temas.json, no los guiones): no se repiten
+          python3 canal/temas.py lista >> base/CLAUDE.md || true
           cat canal/biblioteca-regla.md >> base/.claude/agents/constructor-plato.md
           # 4-dic: el cierre manda (guion maestro, mensaje del cierre, tope blando de 65 s, revision con topes)
           python3 canal/aplicar_cierre.py base
@@ -142,8 +144,11 @@ jobs:
           fi
           mkdir -p "base/videos/${{ steps.plan.outputs.nombre }}"
           printf '%s' "${{ steps.plan.outputs.render }}" > "base/videos/${{ steps.plan.outputs.nombre }}/render-en.txt"
-      - name: Historia y guion con Gemini (gratis; si no pasa, los hace Claude)
-        if: steps.ya.outputs.saltar != 'true' && steps.plan.outputs.retoma == ''
+      - name: La biblioteca primero (si el video retomado ya tiene planos, el programa reparte los platos)
+        if: steps.ya.outputs.saltar != 'true' && steps.plan.outputs.retoma != ''
+        run: python3 canal/preparar_platos.py "base/videos/${{ steps.plan.outputs.nombre }}" || true
+      - name: Historia y guion con Gemini (APAGADO 7-dic por pedido de Stephano; lo hace Claude con sus fuentes)
+        if: false && steps.ya.outputs.saltar != 'true' && steps.plan.outputs.retoma == ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 canal/gemini_guion.py "base/videos/${{ steps.plan.outputs.nombre }}" || true
