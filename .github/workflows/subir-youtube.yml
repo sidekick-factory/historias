@@ -31,4 +31,6 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_ES: ${{ secrets.YT_REFRESH_ES }}
           YT_REFRESH_EN: ${{ secrets.YT_REFRESH_EN }}
+          BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
+          BUFFER_TOKEN_SIDEKICK: ${{ secrets.BUFFER_TOKEN_SIDEKICK }}
         run: python3 canal/subir_youtube.py ${{ github.event.inputs.lista || (github.event_name == 'issues' && github.event.issue.number) || '' }}
