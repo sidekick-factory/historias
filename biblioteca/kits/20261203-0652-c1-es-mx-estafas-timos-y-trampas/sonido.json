@@ -1,0 +1,142 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10,
+  "db": 0,
+  "entrada": 0.3,
+  "salida": 1.0
+ },
+ "efectos": [
+  {
+   "archivo": "audio/madera.mp3",
+   "palabra": 2
+  },
+  {
+   "archivo": "audio/registradora.mp3",
+   "palabra": 12,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 20,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 44,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/risa.mp3",
+   "palabra": 53,
+   "db": -3,
+   "recorta": 2.0
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 65,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 66,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 67,
+   "antes": 0.03,
+   "db": 2
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 74,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 0.8
+  },
+  {
+   "archivo": "audio/gulp.mp3",
+   "palabra": 84,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 94,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 107,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 110,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 118,
+   "antes": 0.05,
+   "recorta": 0.6
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 119,
+   "antes": 0.05,
+   "recorta": 0.6
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 120,
+   "antes": 0.05,
+   "db": 2,
+   "recorta": 0.7
+  },
+  {
+   "archivo": "audio/disco.mp3",
+   "palabra": 129,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/moneda.mp3",
+   "palabra": 138,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/metal.mp3",
+   "palabra": 149,
+   "antes": 0.05,
+   "db": 1
+  },
+  {
+   "archivo": "audio/tictac.mp3",
+   "palabra": 160,
+   "db": -4,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/madera.mp3",
+   "palabra": 186,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/registradora.mp3",
+   "palabra": 190,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/fallo.mp3",
+   "palabra": 201,
+   "db": -3,
+   "recorta": 1.9
+  }
+ ]
+}

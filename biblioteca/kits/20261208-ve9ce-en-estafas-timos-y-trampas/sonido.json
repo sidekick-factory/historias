@@ -1,0 +1,185 @@
+{
+ "voz": {
+  "nivelar": true
+ },
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8.0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "palabra": 1,
+   "archivo": "audio/billetes.mp3",
+   "db": -2,
+   "recorta": 1.1,
+   "nota": "llueven billetes"
+  },
+  {
+   "palabra": 10,
+   "archivo": "audio/metal.mp3",
+   "db": 0,
+   "antes": 0.05,
+   "recorta": 0.8,
+   "nota": "el banquero empuja la caja, que tiembla"
+  },
+  {
+   "palabra": 17,
+   "archivo": "audio/silbido.mp3",
+   "db": -3,
+   "antes": 0.12,
+   "nota": "ráfaga al retrato"
+  },
+  {
+   "palabra": 21,
+   "archivo": "audio/brillo.mp3",
+   "db": -4,
+   "nota": "la caja brilla"
+  },
+  {
+   "palabra": 23,
+   "archivo": "audio/moneda.mp3",
+   "db": -2,
+   "nota": "monedas saltan de la caja"
+  },
+  {
+   "palabra": 32,
+   "archivo": "audio/risa.mp3",
+   "db": -3,
+   "nota": "el banquero se ríe (bote)"
+  },
+  {
+   "palabra": 53,
+   "archivo": "audio/silbido.mp3",
+   "db": -2,
+   "antes": 0.12,
+   "nota": "barrido al juzgado"
+  },
+  {
+   "palabra": 57,
+   "archivo": "audio/golpe.mp3",
+   "db": 0,
+   "antes": 0.05,
+   "nota": "los sobrinos golpean la mesa"
+  },
+  {
+   "palabra": 68,
+   "archivo": "audio/golpe.mp3",
+   "db": 2,
+   "antes": 0.05,
+   "nota": "mazazo del juez"
+  },
+  {
+   "palabra": 80,
+   "archivo": "audio/silbido.mp3",
+   "db": -4,
+   "antes": 0.12,
+   "nota": "ráfaga a la sala"
+  },
+  {
+   "palabra": 86,
+   "archivo": "audio/registradora.mp3",
+   "db": 0,
+   "antes": 0.1,
+   "recorta": 1.2,
+   "nota": "le da el maletín: tres millones"
+  },
+  {
+   "palabra": 88,
+   "archivo": "audio/silbido.mp3",
+   "db": -2,
+   "antes": 0.12,
+   "nota": "barrido a la fila de banqueros"
+  },
+  {
+   "palabra": 98,
+   "archivo": "audio/brillo.mp3",
+   "db": 0,
+   "nota": "la mansión brilla"
+  },
+  {
+   "palabra": 115,
+   "archivo": "audio/billetes.mp3",
+   "db": -3,
+   "recorta": 1.0,
+   "nota": "le pasa el maletín del segundo al primero"
+  },
+  {
+   "palabra": 126,
+   "archivo": "audio/tictac.mp3",
+   "db": -5,
+   "antes": 0.3,
+   "recorta": 1.3,
+   "nota": "veinte años de escalinata"
+  },
+  {
+   "palabra": 129,
+   "archivo": "audio/scratch.mp3",
+   "db": 0,
+   "antes": 0.05,
+   "nota": "¿Espera?: el banquero con la lupa"
+  },
+  {
+   "palabra": 143,
+   "archivo": "audio/billetes.mp3",
+   "db": -2,
+   "recorta": 1.0,
+   "nota": "fajos a los abogados"
+  },
+  {
+   "palabra": 149,
+   "archivo": "audio/golpe.mp3",
+   "db": 0,
+   "antes": 0.05,
+   "nota": "golpe sobre la mesa de la caja"
+  },
+  {
+   "palabra": 166,
+   "archivo": "audio/brillo.mp3",
+   "db": -3,
+   "nota": "destellos sobre la mochila"
+  },
+  {
+   "palabra": 173,
+   "archivo": "audio/brillo.mp3",
+   "db": -1,
+   "nota": "bombilla del banquero"
+  },
+  {
+   "palabra": 178,
+   "archivo": "audio/candado.mp3",
+   "db": 3,
+   "antes": 0.05,
+   "nota": "aparece el candado gigante"
+  },
+  {
+   "palabra": 188,
+   "archivo": "audio/metal.mp3",
+   "db": 0,
+   "antes": 0.05,
+   "recorta": 0.8,
+   "nota": "martillazo en la cerradura, chispas"
+  },
+  {
+   "palabra": 190,
+   "archivo": "audio/chirrido.mp3",
+   "db": -1,
+   "nota": "se abre la puerta de la caja"
+  },
+  {
+   "palabra": 196,
+   "archivo": "audio/moneda.mp3",
+   "db": 1,
+   "nota": "la moneda sola en el fondo"
+  },
+  {
+   "palabra": 214,
+   "archivo": "audio/golpe.mp3",
+   "db": 3,
+   "antes": 0.05,
+   "nota": "el banquero se desmaya: remate"
+  }
+ ]
+}

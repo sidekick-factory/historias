@@ -1,0 +1,170 @@
+{
+ "voz": {
+  "nivelar": true
+ },
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8.0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.6
+ },
+ "efectos": [
+  {
+   "archivo": "audio/tecleo.mp3",
+   "palabra": 0,
+   "db": -5,
+   "recorta": 1.5
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 11,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/brillo.mp3",
+   "palabra": 20,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 22,
+   "db": -2,
+   "antes": 0.75
+  },
+  {
+   "archivo": "audio/caida.mp3",
+   "palabra": 49,
+   "db": 3,
+   "antes": 0.2
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 68,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 69,
+   "db": -2,
+   "antes": 0.75
+  },
+  {
+   "archivo": "audio/brillo.mp3",
+   "palabra": 75,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/risa.mp3",
+   "palabra": 81,
+   "db": -4,
+   "antes": 0.05,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/borrar.mp3",
+   "palabra": 85,
+   "db": 0,
+   "antes": 0.9,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/bocina.mp3",
+   "palabra": 92,
+   "db": 3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/correo.mp3",
+   "palabra": 96,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 101,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/disco.mp3",
+   "palabra": 106,
+   "db": 2,
+   "antes": 0.7
+  },
+  {
+   "archivo": "audio/telefono.mp3",
+   "palabra": 135,
+   "db": -2,
+   "antes": 0.1,
+   "recorta": 0.8
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 137,
+   "db": -2,
+   "antes": 0.75
+  },
+  {
+   "archivo": "audio/borrar.mp3",
+   "palabra": 145,
+   "db": 0,
+   "antes": 0.9,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 161,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/timbre.mp3",
+   "palabra": 175,
+   "db": -3,
+   "antes": 0.05,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/brillo.mp3",
+   "palabra": 180,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 185,
+   "db": -2,
+   "antes": 0.75
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 195,
+   "db": 2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/borrar.mp3",
+   "palabra": 205,
+   "db": 0,
+   "antes": 0.9,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 206,
+   "db": -3,
+   "antes": 0.75
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 219,
+   "db": 3,
+   "antes": 0.05
+  }
+ ]
+}

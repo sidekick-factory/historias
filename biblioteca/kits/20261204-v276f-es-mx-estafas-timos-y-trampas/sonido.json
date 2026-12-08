@@ -1,0 +1,154 @@
+{
+ "voz": {
+  "nivelar": true
+ },
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10,
+  "db": 0,
+  "entrada": 0.3,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 0,
+   "antes": 0,
+   "db": 1
+  },
+  {
+   "archivo": "audio/ping.mp3",
+   "palabra": 5,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 10,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/risa.mp3",
+   "palabra": 54,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 1.5
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 63,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/tic.mp3",
+   "palabra": 69,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/tic.mp3",
+   "palabra": 71,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/tic.mp3",
+   "palabra": 73,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 75,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 85,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 86,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 87,
+   "antes": 0.05,
+   "db": 1
+  },
+  {
+   "archivo": "audio/dun.mp3",
+   "palabra": 91,
+   "antes": 0.05,
+   "db": 1
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 103,
+   "antes": 0.05,
+   "db": 1
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 103,
+   "antes": 0.05,
+   "db": 1
+  },
+  {
+   "archivo": "audio/caida.mp3",
+   "palabra": 135,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ping.mp3",
+   "palabra": 147,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/subida.mp3",
+   "t": 44.1,
+   "db": -3
+  },
+  {
+   "archivo": "audio/dun.mp3",
+   "palabra": 168,
+   "antes": 0.05,
+   "db": 3
+  },
+  {
+   "archivo": "audio/reloj.mp3",
+   "palabra": 170,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/reloj.mp3",
+   "t": 49.65,
+   "db": -2
+  },
+  {
+   "archivo": "audio/grillos.mp3",
+   "palabra": 170,
+   "antes": 0.05,
+   "db": -6,
+   "recorta": 5.4
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 187,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 193,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 202,
+   "antes": 0.05,
+   "db": -1
+  }
+ ]
+}

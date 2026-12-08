@@ -1,0 +1,14 @@
+{
+ "nombre": "20261202-2347-c5-es-mx-hackers-y-tecnolog-a",
+ "idioma": "es-MX",
+ "idioma_nombre": "español de Latinoamérica (neutro, voz mexicana)",
+ "nicho": "Hackers y tecnología: un truco ridículamente simple que tumbó algo enorme (un silbato, una errata, una contraseña en un pósit), y la gran empresa que no se lo creía. Sin enseñar a atacar nada.",
+ "idea": "",
+ "fuente_url": "",
+ "fuente_fichero": "",
+ "duracion_objetivo": 58,
+ "duracion_max": 59.5,
+ "voz": "",
+ "modelo": "claude-opus-5-5",
+ "creado": "2026-12-03 02:50"
+}

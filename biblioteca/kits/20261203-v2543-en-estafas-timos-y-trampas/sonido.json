@@ -1,0 +1,163 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8.0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 2,
+   "db": 0,
+   "antes": 0.15
+  },
+  {
+   "archivo": "audio/moneda.mp3",
+   "palabra": 16,
+   "db": 0,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 17,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 26,
+   "db": -4,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 30,
+   "db": -5,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 34,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/campanilla.mp3",
+   "palabra": 43,
+   "db": 0,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/metal.mp3",
+   "palabra": 51,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/boing.mp3",
+   "palabra": 64,
+   "db": 0,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/risa.mp3",
+   "palabra": 82,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/golpe_tension.mp3",
+   "palabra": 90,
+   "db": -1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/moneda.mp3",
+   "palabra": 102,
+   "db": -2,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/campanilla.mp3",
+   "palabra": 107,
+   "db": -3,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/rayon_disco.mp3",
+   "palabra": 113,
+   "db": 1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/campanilla.mp3",
+   "palabra": 134,
+   "db": 0,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 143,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/golpe_tension.mp3",
+   "palabra": 169,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 170,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 172,
+   "db": 0,
+   "antes": 0.15
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 176,
+   "db": -1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ronquido.mp3",
+   "palabra": 185,
+   "db": -3,
+   "antes": 0.1
+  },
+  {
+   "archivo": "audio/fracaso.mp3",
+   "palabra": 188,
+   "db": 1,
+   "antes": 0.12,
+   "recorta": 1.9
+  },
+  {
+   "archivo": "audio/gallo.mp3",
+   "palabra": 200,
+   "db": -8,
+   "antes": 0.1,
+   "recorta": 1.4
+  },
+  {
+   "archivo": "audio/metal.mp3",
+   "palabra": 211,
+   "db": -2,
+   "antes": 0.03
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 215,
+   "db": 0,
+   "antes": 0.15
+  }
+ ]
+}

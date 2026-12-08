@@ -1,0 +1,15 @@
+{
+ "nombre": "20261203-0652-c2-en-hackers-y-tecnolog-a",
+ "idioma": "en",
+ "idioma_nombre": "inglés americano",
+ "nicho": "Hackers y tecnología: un truco ridículamente simple que tumbó algo enorme (un silbato, una errata, una contraseña en un pósit), y la gran empresa que no se lo creía. Sin enseñar a atacar nada.",
+ "idea": "",
+ "fuente_url": "",
+ "fuente_fichero": "",
+ "duracion_objetivo": 58,
+ "duracion_max": 59.5,
+ "voz": "",
+ "modelo": "claude-sonnet-5-5",
+ "creado": "2026-12-03 09:56",
+ "retomado": true
+}

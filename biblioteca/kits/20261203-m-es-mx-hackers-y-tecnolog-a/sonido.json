@@ -1,0 +1,150 @@
+{
+ "duracion": 57.8,
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 5,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/teclas.mp3",
+   "palabra": 17,
+   "db": -3
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 22,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 29,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 38,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/brass.mp3",
+   "palabra": 49,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/papel.mp3",
+   "palabra": 52,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 57,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/error.mp3",
+   "palabra": 71,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 78,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/rotulador.mp3",
+   "palabra": 89,
+   "db": -4
+  },
+  {
+   "archivo": "audio/brass.mp3",
+   "palabra": 95,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/candado.mp3",
+   "palabra": 122,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 130,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/crujido.mp3",
+   "palabra": 138,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 0.6
+  },
+  {
+   "archivo": "audio/candado.mp3",
+   "palabra": 146,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 156,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 161,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/error.mp3",
+   "palabra": 166,
+   "antes": 0.05,
+   "db": -6
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 170,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 173,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/triste.mp3",
+   "palabra": 180,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 196,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 197,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/brass.mp3",
+   "palabra": 205,
+   "antes": 0.05,
+   "db": -3
+  }
+ ]
+}

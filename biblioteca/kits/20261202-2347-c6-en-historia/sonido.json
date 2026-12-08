@@ -1,0 +1,32 @@
+{
+  "duracion": 58.3,
+  "voz": {"nivelar": true},
+  "musica": {"archivo": "audio/musica.mp3", "desde": 10.0, "db": 0, "entrada": 0.3, "salida": 0.8},
+  "efectos": [
+    {"archivo": "audio/salpicadura.mp3", "palabra": 3,   "db": 0,  "nota": "piedra al agua en la punta del dique"},
+    {"archivo": "audio/silbido.mp3",     "palabra": 9,   "antes": 0.05, "db": -2, "nota": "rafaga a cenital del dique"},
+    {"archivo": "audio/silbido.mp3",     "palabra": 15,  "antes": 0.05, "db": -2, "nota": "barrido a Tiro"},
+    {"archivo": "audio/ola.mp3",         "palabra": 19,  "db": -5, "recorta": 3.0, "nota": "ola que crece y rompe contra la muralla (p25)"},
+    {"archivo": "audio/derrumbe.mp3",    "palabra": 45,  "db": 0, "recorta": 2.2, "nota": "crujido y caida de la casa vieja"},
+    {"archivo": "audio/salpicadura.mp3", "palabra": 54,  "db": 3,  "nota": "gran salpicadura: el pueblo al mar"},
+    {"archivo": "audio/risas.mp3",       "palabra": 61,  "db": -3, "recorta": 1.25, "nota": "risas de los tirios en la barca, acaban antes de su frase"},
+    {"archivo": "audio/flechas.mp3",     "palabra": 82,  "antes": 0.05, "db": 0, "nota": "lluvia de flechas"},
+    {"archivo": "audio/golpe.mp3",       "palabra": 90,  "db": 0,  "nota": "aparece la primera torre"},
+    {"archivo": "audio/golpe.mp3",       "palabra": 92,  "db": 0,  "nota": "aparece la segunda torre"},
+    {"archivo": "audio/fuego.mp3",       "palabra": 95,  "db": -2, "nota": "prende el barco incendiario"},
+    {"archivo": "audio/explosion.mp3",   "palabra": 101, "antes": 0.05, "db": 3, "nota": "el brulote choca con el dique"},
+    {"archivo": "audio/salpicadura.mp3", "palabra": 111, "db": -2, "nota": "piedras a los lados: se ensancha"},
+    {"archivo": "audio/pop.mp3",         "palabra": 114, "db": 0,  "nota": "aparece la interrogacion"},
+    {"archivo": "audio/brillo.mp3",      "palabra": 128, "db": 0,  "nota": "destella la isla"},
+    {"archivo": "audio/silbido.mp3",     "palabra": 140, "antes": 0.05, "db": -2, "nota": "barrido al rio"},
+    {"archivo": "audio/pop.mp3",         "palabra": 150, "db": 0,  "nota": "crece el montoncito de arena"},
+    {"archivo": "audio/burbujas.mp3",    "palabra": 153, "db": -4, "nota": "entra el corte bajo el agua"},
+    {"archivo": "audio/pop.mp3",         "palabra": 166, "db": 0,  "nota": "exclamacion del soldado sobre la cresta"},
+    {"archivo": "audio/silbido.mp3",     "palabra": 176, "antes": 0.05, "db": -2, "nota": "rafaga hacia abajo a la cresta"},
+    {"archivo": "audio/brillo.mp3",      "palabra": 181, "db": 0,  "nota": "brillo: sandbar"},
+    {"archivo": "audio/explosion.mp3",   "palabra": 187, "antes": 0.05, "db": 3, "nota": "el ariete embiste el muro"},
+    {"archivo": "audio/derrumbe.mp3",    "palabra": 190, "db": 0, "recorta": 2.2, "nota": "cae el tramo de muralla"},
+    {"archivo": "audio/silbido.mp3",     "palabra": 205, "antes": 0.05, "db": -2, "nota": "rafaga de retroceso a la peninsula"},
+    {"archivo": "audio/golpe.mp3",       "palabra": 211, "db": 3,  "nota": "golpe final seco"}
+  ]
+}

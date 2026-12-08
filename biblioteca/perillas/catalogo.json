@@ -1,0 +1,7109 @@
+{
+ "platos": {
+  "calle-53fa9129": {
+   "nombre": "calle",
+   "desc": "la avenida señorial de París (1890) que acaba en la mansión de Ella. Planos 10, 11 y 13 (planos.md).",
+   "huella": "53fa9129",
+   "origen": "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "puerta": [
+     0,
+     0,
+     -4
+    ],
+    "ella": [
+     0,
+     0,
+     -3.9
+    ],
+    "primero": [
+     1.1,
+     0,
+     -3.5
+    ],
+    "segundo": [
+     2,
+     0,
+     -3
+    ]
+   },
+   "carteles": {
+    "kiosco@1": "JOURNAUX"
+   },
+   "piezas_con_nombre": [
+    "mansion"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "fila"
+   ],
+   "piezas_propias": [
+    "calle-mansion.js",
+    "calle-inmueble.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "juzgado-4460e3c1": {
+   "nombre": "juzgado",
+   "desc": "sala de audiencias del Palacio de Justicia de París, 1890. Sala de 12 × 11 m y 6 de alto (x −6..6,",
+   "huella": "4460e3c1",
+   "origen": "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "juez": [
+     0,
+     0.8,
+     -4.2
+    ],
+    "caja": [
+     0,
+     0.14,
+     -1.6
+    ],
+    "ella": [
+     -2.6,
+     0,
+     -0.6
+    ],
+    "abogado1": [
+     -1.7,
+     0,
+     -0.9
+    ],
+    "abogado2": [
+     1.7,
+     0,
+     -0.9
+    ],
+    "sobrino1": [
+     2.5,
+     0,
+     -0.6
+    ],
+    "sobrino2": [
+     3.3,
+     0,
+     -0.4
+    ],
+    "banquero": [
+     -0.9,
+     0,
+     2.4
+    ],
+    "ella_galeria": [
+     -1.9,
+     0,
+     1.6
+    ]
+   },
+   "carteles": {
+    "cartel@1": "LIBERTÉ · ÉGALITÉ · FRATERNITÉ"
+   },
+   "piezas_con_nombre": [
+    "estrado",
+    "balanza",
+    "pruebas",
+    "caja",
+    "mesa_ella",
+    "mesa_sobrinos",
+    "barandilla_izq",
+    "barandilla_der"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "publico"
+   ],
+   "piezas_propias": [
+    "caja-humbert.js",
+    "juzgado-estrado.js",
+    "juzgado-balanza.js",
+    "juzgado-barandilla.js",
+    "juzgado-pruebas.js",
+    "juzgado-techo.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "opera-93f160c9": {
+   "nombre": "opera",
+   "desc": "el palco de Ella en la Ópera, con la herradura de palcos detrás. Plano 12 (planos.md).",
+   "huella": "93f160c9",
+   "origen": "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "interior_calido",
+   "marcas": {
+    "ella": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "palco"
+   ],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [
+    "piso2",
+    "piso3"
+   ],
+   "piezas_propias": [
+    "opera-palco.js",
+    "opera-teatro.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "patio-05b9c469": {
+   "nombre": "patio",
+   "desc": "el patio de una escuela primaria a mediodía. Escuela amarilla de dos pisos con torre y reloj al fondo",
+   "huella": "05b9c469",
+   "origen": "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "nino1": [
+     -0.65,
+     0,
+     0
+    ],
+    "nino2": [
+     0.65,
+     0,
+     0
+    ],
+    "mochila": [
+     0,
+     0.85,
+     0.05
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ],
+    "escuela": [
+     0,
+     0,
+     -11.5
+    ],
+    "reloj": [
+     0,
+     8.2,
+     -10
+    ]
+   },
+   "carteles": {
+    "kiosco@1": "COOPERATIVA"
+   },
+   "piezas_con_nombre": [
+    "escuela",
+    "asta",
+    "mochila"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [
+    "corro",
+    "corro_izq",
+    "corro_der"
+   ],
+   "piezas_propias": [
+    "patio-mochila.js",
+    "patio-escuela.js",
+    "patio-rayuela.js",
+    "patio-canasta.js",
+    "patio-asta.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "salon-531c9739": {
+   "nombre": "salon",
+   "desc": "el salón de la mansión de Ella (París, 1890). Ficha en planos.md → «salon».",
+   "huella": "531c9739",
+   "origen": "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "caja": [
+     0.6,
+     0,
+     -2.2
+    ],
+    "ella": [
+     -0.7,
+     0,
+     -1.6
+    ],
+    "banquero": [
+     1.9,
+     0,
+     -1.2
+    ],
+    "retrato": [
+     -2.4,
+     2.4,
+     -3.95
+    ],
+    "sobrino1": [
+     -1.9,
+     0,
+     -1.3
+    ],
+    "sobrino2": [
+     -2.8,
+     0,
+     -1
+    ],
+    "juez": [
+     2.4,
+     0,
+     -1
+    ],
+    "cerrajero": [
+     1.3,
+     0,
+     -1.3
+    ],
+    "puerta": [
+     -4.6,
+     0,
+     0.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "caja",
+    "puerta_salon",
+    "retrato"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "fila",
+    "acreedores"
+   ],
+   "piezas_propias": [
+    "caja-humbert.js",
+    "salon-retrato.js",
+    "salon-arana.js",
+    "salon-molduras.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "tribunales-de95cf56": {
+   "nombre": "tribunales",
+   "desc": "la escalinata de todos los tribunales de Francia. Tres tramos de 10 peldaños (huella 0,4 ·",
+   "huella": "de95cf56",
+   "origen": "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "pie": [
+     0,
+     0,
+     2
+    ],
+    "rellano1": [
+     -1.3,
+     2.5,
+     -5.3
+    ],
+    "rellano2": [
+     1.3,
+     5,
+     -13.3
+    ],
+    "cima": [
+     -2.4,
+     7.5,
+     -21
+    ],
+    "juez1": [
+     2.3,
+     2.8,
+     -6.55
+    ],
+    "juez2": [
+     -2.3,
+     5.3,
+     -14.55
+    ],
+    "juez3": [
+     0,
+     7.8,
+     -22.85
+    ]
+   },
+   "carteles": {
+    "cartel@1": "JUSTICIA"
+   },
+   "piezas_con_nombre": [
+    "escalinata",
+    "templo",
+    "reloj",
+    "estrado1",
+    "estrado2",
+    "estrado3"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "tribunales-papeles.js",
+    "tribunales-estrado.js",
+    "tribunales-bandera.js",
+    "tribunales-escalinata.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "base-6c4d29db": {
+   "nombre": "base",
+   "desc": "base militar de EE. UU. de noche (plano 5). El hacker llega por fuera (z > 2), se cuela por el hueco",
+   "huella": "6c4d29db",
+   "origen": "20261202-2347-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "hacker": [
+     -3,
+     0,
+     3.5
+    ],
+    "hueco": [
+     0.6,
+     0,
+     2
+    ],
+    "puerta_base": [
+     0.5,
+     0,
+     -2
+    ],
+    "guardia": [
+     2.6,
+     0,
+     1.2
+    ]
+   },
+   "carteles": {
+    "cartel@1": "RESTRICTED\nAREA",
+    "cartel@2": "NO\nTRESPASSING",
+    "rotulo_base": "U.S. ARMY"
+   },
+   "piezas_con_nombre": [
+    "barracon",
+    "camara_seg",
+    "barrera",
+    "rotulo_base",
+    "garita",
+    "jeep",
+    "torre"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "base-barracon.js",
+    "base-garita.js",
+    "base-alambre.js",
+    "base-sacos.js",
+    "base-bidon.js",
+    "base-jeep.js",
+    "base-torre.js",
+    "base-bandera.js",
+    "base-mastil.js",
+    "base-hangar.js",
+    "base-barrera.js",
+    "base-pilar.js",
+    "base-cono.js",
+    "base-bloque.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "centralita-a9445ee9": {
+   "nombre": "centralita",
+   "desc": "Sala de la compañía de teléfonos (planos 11, 13, 18). Sala 10 × 7 m: fondo en z = −3,5. Mapa del mundo al fondo a la",
+   "huella": "a9445ee9",
+   "origen": "20261202-2347-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "tec1": [
+     -1.6,
+     0,
+     1
+    ],
+    "tec2": [
+     1.2,
+     0,
+     1.4
+    ],
+    "panel_ini": [
+     -4.3,
+     0,
+     -2.4
+    ],
+    "panel_fin": [
+     -1.9,
+     0,
+     -2.4
+    ],
+    "mapa": [
+     1.3,
+     1.9,
+     -3.49
+    ]
+   },
+   "carteles": {
+    "cartel@1": "TRACE ROOM",
+    "laboratorio_terminal@1": "TRACE:\nTYMNET >>\nBREMEN?",
+    "laboratorio_terminal@2": "LINE 7\nHOLDING\n..."
+   },
+   "piezas_con_nombre": [
+    "mapa",
+    "panel",
+    "reloj_central"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "centralita-mapa.js",
+    "centralita-panel.js",
+    "laboratorio-terminal.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "cocina-8a29615d": {
+   "nombre": "cocina",
+   "desc": "Cocina de casa a pleno día (plano 14). Sala 6 × 5 m: fondo en z = −2,5. Mesa con mantel en el centro, el tarro de miel",
+   "huella": "8a29615d",
+   "origen": "20261202-2347-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "astro": [
+     1,
+     0,
+     0.9
+    ],
+    "mesa": [
+     0,
+     0.75,
+     0
+    ],
+    "miel": [
+     0.18,
+     0.75,
+     -0.04
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "mesa_cocina",
+    "miel",
+    "hormigas",
+    "escoba"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cocina-cazos.js",
+    "cocina-encimera.js",
+    "cocina-escoba.js",
+    "cocina-estante.js",
+    "cocina-fogon.js",
+    "cocina-frutero.js",
+    "cocina-hormigas.js",
+    "cocina-mantel.js",
+    "cocina-miel.js",
+    "cocina-nevera.js",
+    "cocina-olla.js",
+    "cocina-taza.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "fbi-07bb11b6": {
+   "nombre": "fbi",
+   "desc": "Despacho del FBI de los 80 (planos 6 y 21). Sala 8 × 7 m: paredes verde oliva con friso de madera, moqueta granate.",
+   "huella": "07bb11b6",
+   "origen": "20261202-2347-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "agente": [
+     -0.9,
+     0,
+     0.7
+    ],
+    "agente2": [
+     0.9,
+     0,
+     0.5
+    ],
+    "astro": [
+     2.3,
+     0,
+     1.3
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "mesa_fbi",
+    "vade",
+    "monedas",
+    "etiqueta",
+    "lampara_mesa",
+    "telefono",
+    "letrero_fbi",
+    "estandarte"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "fbi-monedas.js",
+    "fbi-letrero.js",
+    "fbi-telefono.js",
+    "fbi-bandera.js",
+    "fbi-corcho.js",
+    "fbi-perchero.js",
+    "fbi-carpetas.js",
+    "fbi-secante.js",
+    "fbi-etiqueta.js",
+    "fbi-persiana.js",
+    "fbi-dispensador.js",
+    "fbi-taza.js",
+    "fbi-maquina.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "guarida-14382bfb": {
+   "nombre": "guarida",
+   "desc": "Guarida: el cuarto de un hacker en Alemania, 1986-87, de noche (planos 10, 17 y 19).",
+   "huella": "14382bfb",
+   "origen": "20261202-2347-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "hacker": [
+     -0.4,
+     0,
+     0.8
+    ],
+    "espia": [
+     1.8,
+     0,
+     1
+    ],
+    "entrada": [
+     2,
+     0,
+     -2.15
+    ],
+    "pasillo": [
+     2,
+     0,
+     -3.3
+    ],
+    "mesa": [
+     0.45,
+     0.75,
+     0.6
+    ],
+    "centro": [
+     0.4,
+     0,
+     0.3
+    ]
+   },
+   "carteles": {
+    "pantalla_hacker": "NUCLEAR?",
+    "pantalla_secreta": "TOP SECRET"
+   },
+   "piezas_con_nombre": [
+    "mesa_hacker",
+    "pantalla_hacker",
+    "pantalla_secreta",
+    "modem",
+    "reloj_guarida",
+    "puerta"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "guarida-crt.js",
+    "guarida-pizza.js",
+    "guarida-lata.js",
+    "guarida-poster.js",
+    "guarida-modem.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "laboratorio-79cf1884": {
+   "nombre": "laboratorio",
+   "desc": "Sala de ordenadores de un laboratorio en 1986 (planos 1-4, 7-9, 12, 15, 16, 20). Sala 12 × 9 m: fondo en z = −4,5,",
+   "huella": "79cf1884",
+   "origen": "20261202-2347-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "astro": [
+     -0.7,
+     0,
+     1
+    ],
+    "jefe": [
+     1,
+     0,
+     1.5
+    ],
+    "espia": [
+     -3.4,
+     0,
+     -1.9
+    ],
+    "ventana": [
+     -4.2,
+     0,
+     -0.1
+    ],
+    "impresoras": [
+     3.6,
+     0,
+     0
+    ],
+    "secretaria": [
+     -2.2,
+     0,
+     2.8
+    ]
+   },
+   "carteles": {
+    "cartel@1": "COMPUTER CENTER",
+    "cuenta": "-$0.75",
+    "cartel@2": "LINE MONITORS"
+   },
+   "piezas_con_nombre": [
+    "pantalla_grande",
+    "reloj_lab",
+    "rack_esconde",
+    "mesa_astro",
+    "terminal",
+    "cuenta",
+    "telescopio",
+    "tira1",
+    "tira2",
+    "tira3",
+    "tira4",
+    "tira5",
+    "mesa_secre",
+    "silla_vacia",
+    "carpeta",
+    "memos",
+    "carta",
+    "pizarra"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "laboratorio-carpeta.js",
+    "laboratorio-cintas.js",
+    "laboratorio-memos.js",
+    "laboratorio-pantallon.js",
+    "laboratorio-pizarra.js",
+    "laboratorio-placa.js",
+    "laboratorio-sobre.js",
+    "laboratorio-telescopio.js",
+    "laboratorio-terminal.js",
+    "laboratorio-tira.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "cadena-3112b575": {
+   "nombre": "cadena",
+   "desc": "la boca del puerto de Constantinopla (Cuerno de Oro). Planos 4, 5 (día), 12 (noche), 24, 25 (amanecer).",
+   "huella": "3112b575",
+   "origen": "20261202-2347-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "guardia": [
+     -13.2,
+     0.9,
+     -0.45
+    ],
+    "proa": [
+     0,
+     1.02,
+     4.7
+    ],
+    "sultan_cubierta": [
+     4.4,
+     1.02,
+     -8.25
+    ],
+    "choque": [
+     0,
+     0.4,
+     -1.6
+    ],
+    "antorcha": [
+     -14.6,
+     0.9,
+     -0.45
+    ],
+    "puerto": [
+     0,
+     0,
+     -16
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "cadena",
+    "torre_izq",
+    "torre_der",
+    "galata"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "galera.js",
+    "cadena.js",
+    "cadena-islote.js",
+    "cadena-muelle.js",
+    "cadena-orilla.js",
+    "cadena-iglesia.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "campamento-40d00d8e": {
+   "nombre": "campamento",
+   "desc": "el campamento otomano delante de las murallas de tierra de Constantinopla. Planos 3 y 22 (día),",
+   "huella": "40d00d8e",
+   "origen": "20261202-2347-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "sultan": [
+     0,
+     0,
+     3
+    ],
+    "tropa": [
+     0,
+     0,
+     -6.2
+    ],
+    "sultan_noche": [
+     -5.1,
+     0,
+     7.4
+    ],
+    "paso_obreros": [
+     -10.5,
+     0,
+     5.4
+    ],
+    "paso_obreros_fin": [
+     1,
+     0,
+     5.4
+    ],
+    "almena1": [
+     -2.79,
+     11.35,
+     -13.3
+    ],
+    "almena2": [
+     1.4,
+     11.35,
+     -13.3
+    ],
+    "almena_salida": [
+     6.6,
+     11.35,
+     -13.3
+    ],
+    "boca_canon": [
+     6.15,
+     2.07,
+     -3.4
+    ],
+    "impacto": [
+     2.6,
+     6.5,
+     -12.2
+    ],
+    "porton_frente": [
+     0,
+     0.2,
+     -11.7
+    ],
+    "tienda": [
+     -7,
+     0,
+     1.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "muralla",
+    "porton",
+    "torre_izq",
+    "torre_der",
+    "cupula",
+    "tienda_sultan",
+    "brasero",
+    "canon"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "ejercito"
+   ],
+   "piezas_propias": [
+    "campamento-cupula.js",
+    "campamento-franjas.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "cocina-18cca54c": {
+   "nombre": "cocina",
+   "desc": "una cocina de hoy (sala de 8 × 6 × 3 m, paredes turquesa, piso de baldosa clara). Planos 19 y 20.",
+   "huella": "18cca54c",
+   "origen": "20261202-2347-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "refri": [
+     0,
+     0,
+     -1.6
+    ],
+    "refri_fin": [
+     3.4,
+     0,
+     -1.6
+    ],
+    "tu": [
+     -0.8,
+     0,
+     -1.3
+    ],
+    "espuma": [
+     1.3,
+     0,
+     -1.25
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "refri",
+    "espuma"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cocina-refri.js",
+    "cocina-espuma.js",
+    "cocina-encimera.js",
+    "cocina-muebles.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "colina-eff5b59b": {
+   "nombre": "colina",
+   "desc": "la colina de Gálata de noche, vista de perfil desde +Z (a lo largo de X). Planos 1, 2, 9, 10, 11, 15, 16, 17, 18, 21.",
+   "huella": "eff5b59b",
+   "origen": "20261202-2347-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     -4,
+     3,
+     0
+    ],
+    "sultan": [
+     4,
+     4.86,
+     3.6
+    ],
+    "cubierta1": [
+     -1,
+     6.66,
+     0.5
+    ],
+    "cubierta2": [
+     1.3,
+     6.66,
+     0.5
+    ],
+    "remero_q": [
+     1.9,
+     6.66,
+     0.4
+    ],
+    "obrero1": [
+     -11,
+     1.82,
+     2.2
+    ],
+    "obrero2": [
+     -8,
+     3.18,
+     2.2
+    ],
+    "tirador1": [
+     -4.4,
+     4.76,
+     1.9
+    ],
+    "tirador2": [
+     -3.3,
+     4.98,
+     1.9
+    ],
+    "levanta1": [
+     -20.8,
+     0,
+     6.5
+    ],
+    "levanta2": [
+     -19,
+     0,
+     6.5
+    ],
+    "levanta3": [
+     -17.2,
+     0,
+     6.5
+    ],
+    "quilla_tierra": [
+     -19,
+     0.25,
+     5.9
+    ],
+    "casco_pista": [
+     -21,
+     0.7,
+     1.2
+    ],
+    "agua_der": [
+     17.5,
+     -0.1,
+     0
+    ],
+    "ladera_izq": [
+     -9.5,
+     2.5,
+     0
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "pista",
+    "galera1",
+    "galera2",
+    "galera3",
+    "galera_tierra",
+    "galera_pista",
+    "buey1",
+    "buey2",
+    "cuerda1",
+    "cuerda2",
+    "cubo_grasa"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "galera.js",
+    "colina-loma.js",
+    "colina-pista.js",
+    "colina-buey.js",
+    "colina-cuerda.js",
+    "colina-reflejo.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "muralla_mar-de74fcc4": {
+   "nombre": "muralla_mar",
+   "desc": "lo alto de la muralla del puerto (Cuerno de Oro), planos 6, 7 (día) y 13, 14 (amanecer).",
+   "huella": "de74fcc4",
+   "origen": "20261202-2347-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "capitan": [
+     0,
+     0,
+     1
+    ],
+    "defensor1": [
+     -1.8,
+     0,
+     0.5
+    ],
+    "defensor2": [
+     1.8,
+     0,
+     0.6
+    ],
+    "asomado1": [
+     -2.1,
+     0,
+     -1.4
+    ],
+    "asomado2": [
+     2.1,
+     0,
+     -1.4
+    ],
+    "puerto": [
+     0,
+     -14,
+     -33
+    ],
+    "cadena": [
+     0,
+     -14,
+     -70
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "adarve",
+    "torre",
+    "cadena_lejos",
+    "torre_cadena_izq",
+    "torre_cadena_der",
+    "galata"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "galera.js",
+    "cadena.js",
+    "muralla_mar-adarve.js",
+    "muralla_mar-flota.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "bolsa-4b292312": {
+   "nombre": "bolsa",
+   "desc": "(plano 14): parqué de futuros de los sesenta. Luz interior_frio.",
+   "huella": "4b292312",
+   "origen": "20261202-2347-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "prota": [
+     0,
+     0,
+     -3.6
+    ],
+    "operadores": [
+     0,
+     0,
+     -6.1
+    ],
+    "pantalla": [
+     0,
+     4.3,
+     -7.98
+    ]
+   },
+   "carteles": {
+    "sube": "SOY OIL",
+    "baja": "SOY OIL",
+    "ticker": "SOYBEAN OIL  +3/4  ▲   WHEAT  -1/2  ▼   CORN  +1/4  ▲   COTTON  -1  ▼   LARD  +1/8  ▲",
+    "cartel@1": "FUTURES",
+    "cartel@2": "TRADING FLOOR",
+    "pizarra_cotizaciones@1": "SOY",
+    "pizarra_cotizaciones@2": "LARD"
+   },
+   "piezas_con_nombre": [
+    "sube",
+    "baja",
+    "ticker"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [
+    "operadores"
+   ],
+   "piezas_propias": [
+    "bolsa-foso.js",
+    "bolsa-mesa.js",
+    "bolsa-papeles.js",
+    "bolsa-tablero.js",
+    "bolsa-telefono.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "cocina-3b796e51": {
+   "nombre": "cocina",
+   "desc": "(plano 16): cocina de casa de los sesenta, cálida, con la botella de aliño GIGANTE en la encimera.",
+   "huella": "3b796e51",
+   "origen": "20261202-2347-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "empleado": [
+     -0.55,
+     0,
+     -1.4
+    ],
+    "botella": [
+     0.35,
+     0.92,
+     -2.2
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "botella"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cocina-botella.js",
+    "cocina-mueble.js",
+    "cocina-nevera.js",
+    "cocina-fogon.js",
+    "cocina-alacena.js",
+    "cocina-azulejos.js",
+    "cocina-ensaladera.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "granja-2414659b": {
+   "nombre": "granja",
+   "desc": "la granja de tanques de aceite de Bayonne (Nueva Jersey), junto a la bahía, con Nueva York al fondo.",
+   "huella": "2414659b",
+   "origen": "20261202-2347-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "entrada": [
+     -6,
+     0,
+     12
+    ],
+    "centro": [
+     0,
+     0,
+     6
+    ],
+    "caseta": [
+     6,
+     0,
+     8
+    ],
+    "junto_caseta": [
+     4.6,
+     0,
+     8.6
+    ],
+    "pie_t1": [
+     1.2,
+     0,
+     4.6
+    ],
+    "valvula_t1": [
+     0,
+     0,
+     5.4
+    ],
+    "valvula_t2": [
+     -22,
+     0,
+     4.9
+    ],
+    "tubo": [
+     -16,
+     1.5,
+     1
+    ],
+    "puerta": [
+     0,
+     0,
+     16.5
+    ],
+    "multitud": [
+     -4.4,
+     0,
+     5.9
+    ],
+    "salida": [
+     10,
+     0,
+     12.9
+    ]
+   },
+   "carteles": {
+    "cartel@1": "TANK 2",
+    "cartel@2": "TANK 3",
+    "cartel@3": "TANK 4",
+    "cartel@4": "DANGER",
+    "cartel@5": "NO SMOKING",
+    "senal@1": "10",
+    "cartel@6": "POLICE"
+   },
+   "piezas_con_nombre": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "t7",
+    "t8",
+    "t9",
+    "tubo23",
+    "caseta",
+    "tarjeta",
+    "recibos",
+    "chorro",
+    "porton",
+    "poli",
+    "farola"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "prestamistas",
+    "prestamistas_cubo"
+   ],
+   "piezas_propias": [
+    "tanque.js",
+    "granja-tuberia.js",
+    "granja-recibos.js",
+    "granja-chorro.js",
+    "granja-caseta.js",
+    "granja-porton.js",
+    "granja-bidon.js",
+    "granja-buque.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "techo-6105ec1c": {
+   "nombre": "techo",
+   "desc": "(planos 9 y 18): el techo de un tanque alto (radio 4, alto 9), con la escotilla abierta hacia delante,",
+   "huella": "6105ec1c",
+   "origen": "20261202-2347-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "obrero": [
+     -0.9,
+     9.62,
+     2.5
+    ],
+    "asomado": [
+     0.9,
+     9.9,
+     2.3
+    ],
+    "escotilla": [
+     0,
+     10.1,
+     1.8
+    ],
+    "mano": [
+     -0.55,
+     10.7,
+     2.1
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "t",
+    "cintaT"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "tanque.js",
+    "techo-cinta.js",
+    "granja-tuberia.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "zz_granja_prueba-c218dcd4": {
+   "nombre": "zz_granja_prueba",
+   "desc": "la granja de tanques de aceite de Bayonne (Nueva Jersey), junto a la bahía, con Nueva York al fondo.",
+   "huella": "c218dcd4",
+   "origen": "20261202-2347-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "entrada": [
+     -6,
+     0,
+     12
+    ],
+    "centro": [
+     0,
+     0,
+     6
+    ],
+    "caseta": [
+     6,
+     0,
+     8
+    ],
+    "junto_caseta": [
+     4.6,
+     0,
+     8.6
+    ],
+    "pie_t1": [
+     1.2,
+     0,
+     4.6
+    ],
+    "valvula_t1": [
+     0,
+     0,
+     5.4
+    ],
+    "valvula_t2": [
+     -22,
+     0,
+     4.9
+    ],
+    "tubo": [
+     -16,
+     1.5,
+     1
+    ],
+    "puerta": [
+     0,
+     0,
+     16.5
+    ],
+    "multitud": [
+     -4.4,
+     0,
+     5.9
+    ],
+    "salida": [
+     10,
+     0,
+     12.9
+    ]
+   },
+   "carteles": {
+    "cartel@1": "TANK 2",
+    "cartel@2": "TANK 3",
+    "cartel@3": "TANK 4",
+    "cartel@4": "DANGER",
+    "cartel@5": "NO SMOKING",
+    "senal@1": "10",
+    "cartel@6": "POLICE"
+   },
+   "piezas_con_nombre": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "t7",
+    "t8",
+    "t9",
+    "tubo23",
+    "caseta",
+    "tarjeta",
+    "recibos",
+    "chorro",
+    "porton",
+    "poli",
+    "farola"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "prestamistas",
+    "prestamistas_cubo"
+   ],
+   "piezas_propias": [
+    "tanque.js",
+    "granja-tuberia.js",
+    "granja-recibos.js",
+    "granja-chorro.js",
+    "granja-caseta.js",
+    "granja-porton.js",
+    "granja-bidon.js",
+    "granja-buque.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "bano-3c4e11c9": {
+   "nombre": "bano",
+   "desc": "baño de departamento de noche (plano 17). Azulejos celestes, plato de ducha con la cortina recogida y la",
+   "huella": "3c4e11c9",
+   "origen": "20261202-2347-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "astro_ducha": [
+     -0.32,
+     0.1,
+     -1.3
+    ],
+    "novia_ducha": [
+     0.62,
+     0.1,
+     -1.3
+    ],
+    "regadera": [
+     0.15,
+     1.2,
+     -1.64
+    ],
+    "centro": [
+     0.15,
+     0,
+     -1.3
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "plato_ducha",
+    "regadera",
+    "cortina"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "bano-regadera.js",
+    "bano-plato.js",
+    "bano-lavabo.js",
+    "bano-toalla.js",
+    "bano-botes.js",
+    "bano-vater.js",
+    "bano-cesto.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "cafeteria-89fda3ab": {
+   "nombre": "cafeteria",
+   "desc": "· cafetería de barrio alegre, interior_calido (planos 5, 6 y 19).",
+   "huella": "89fda3ab",
+   "origen": "20261202-2347-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "cajero1": [
+     -1.75,
+     0,
+     -2.85
+    ],
+    "cajero2": [
+     -0.65,
+     0,
+     -2.85
+    ],
+    "espia_entra": [
+     2.2,
+     0,
+     -0.7
+    ],
+    "puerta": [
+     3.6,
+     0,
+     -3.45
+    ],
+    "mesa_pastel": [
+     0.6,
+     0,
+     0.7
+    ],
+    "hambriento": [
+     -0.15,
+     0,
+     1
+    ]
+   },
+   "carteles": {
+    "caja": "$0.75",
+    "cartel@1": "MENÚ\nCAFÉ · PAN DULCE · PASTEL",
+    "cartel@2": "¡PASTELES!",
+    "cartel@3": "SALIDA",
+    "cartel@4": "CAFÉ LA ESQUINA"
+   },
+   "piezas_con_nombre": [
+    "caja",
+    "puerta",
+    "mesa_pastel",
+    "pastel"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cafeteria-pastel.js",
+    "cafeteria-vitrina.js",
+    "cafeteria-cafetera.js",
+    "cafeteria-tazas.js",
+    "cafeteria-azulejos.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "calle-1e29037f": {
+   "nombre": "calle",
+   "desc": "delante del laboratorio al amanecer (plano 22). El astrónomo saca una carta del buzón azul.",
+   "huella": "1e29037f",
+   "origen": "20261202-2347-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "amanecer",
+   "marcas": {
+    "buzon": [
+     -1.3,
+     0,
+     1.3
+    ],
+    "astro": [
+     -0.62,
+     0,
+     1.55
+    ],
+    "portal": [
+     0,
+     0,
+     -2.4
+    ]
+   },
+   "carteles": {
+    "rotulo": "LABORATORIO",
+    "cartel@1": "LABORATORIO",
+    "cartel@2": "LABORATORIO",
+    "senal@1": "P"
+   },
+   "piezas_con_nombre": [
+    "laboratorio",
+    "rotulo",
+    "buzon"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "carta.js",
+    "calle-buzon.js",
+    "calle-hidrante.js",
+    "calle-bordillo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "fbi-b234c7ea": {
+   "nombre": "fbi",
+   "desc": "despacho de agente federal (planos 8 y 10), interior_calido.",
+   "huella": "b234c7ea",
+   "origen": "20261202-2347-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "agente": [
+     0,
+     0,
+     -0.45
+    ],
+    "hucha": [
+     0.45,
+     0.78,
+     0.36
+    ],
+    "telefono": [
+     -0.3,
+     0.78,
+     0.36
+    ],
+    "mesa": [
+     0,
+     0.78,
+     0.2
+    ]
+   },
+   "carteles": {
+    "cartel@1": "SE BUSCA",
+    "cartel@2": "SE BUSCA"
+   },
+   "piezas_con_nombre": [
+    "mesa_fbi",
+    "telefono_fbi",
+    "hucha",
+    "cartel_fbi"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "fbi-telefono.js",
+    "fbi-escudo.js",
+    "fbi-persiana.js",
+    "fbi-perchero.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "laboratorio-2833c980": {
+   "nombre": "laboratorio",
+   "desc": "sala de computadoras de un laboratorio de los ochenta (12 × 9 m, alto 3,4).",
+   "huella": "2833c980",
+   "origen": "20261202-2347-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "entrada": [
+     5.3,
+     0,
+     -1.6
+    ],
+    "astro_mesa": [
+     0.6,
+     0,
+     -0.3
+    ],
+    "jefe": [
+     2.05,
+     0,
+     -0.15
+    ],
+    "rack_espia": [
+     -3.85,
+     0,
+     -3.95
+    ],
+    "moneda": [
+     -2,
+     0,
+     1.7
+    ],
+    "astro_moneda": [
+     -1.1,
+     0,
+     1.95
+    ],
+    "fantasma_mesa": [
+     -3.75,
+     0,
+     0.25
+    ],
+    "impresoras": [
+     3.4,
+     0,
+     3.35
+    ],
+    "bajo_mesa": [
+     0.2,
+     0,
+     -0.68
+    ],
+    "rastreo_mesa": [
+     2.9,
+     0,
+     -3.2
+    ],
+    "centro": [
+     0.3,
+     0,
+     -0.8
+    ]
+   },
+   "carteles": {
+    "monitor_rastreo": "RASTREANDO...",
+    "monitor_cortado": "DESCONECTADO",
+    "pizarra@1": "¿75¢?",
+    "monitor_fantasma": "USUARIO: ???\n9 s",
+    "monitor_a": "1042.50",
+    "monitor_b": "1041.75",
+    "maquina_vending@1": "CAFÉ",
+    "cartel@1": "CENTRO DE CÓMPUTO"
+   },
+   "piezas_con_nombre": [
+    "fluorescentes",
+    "monitor_rastreo",
+    "monitor_cortado",
+    "reloj",
+    "monitor_fantasma",
+    "monitor_a",
+    "monitor_b",
+    "mesa_impresoras",
+    "moneda"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "laboratorio-terminal.js",
+    "laboratorio-moneda.js",
+    "laboratorio-papel.js",
+    "laboratorio-cintas.js",
+    "laboratorio-techo.js",
+    "laboratorio-cables.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "mapa-8ac7bb45": {
+   "nombre": "mapa",
+   "desc": "· el rastro (plano 14), al atardecer. Una tira de mundo de juguete a lo largo de X, vista desde +Z:",
+   "huella": "8ac7bb45",
+   "origen": "20261202-2347-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "lab": [
+     -35,
+     0,
+     2.6
+    ],
+    "costa": [
+     -3,
+     0,
+     2
+    ],
+    "pueblo": [
+     40,
+     0,
+     2.6
+    ],
+    "chispa": [
+     -33.2,
+     4.6,
+     0.55
+    ],
+    "fin": [
+     42.4,
+     4.2,
+     0.55
+    ]
+   },
+   "carteles": {
+    "cartel@1": "BERKELEY LAB",
+    "cartel@2": "CALIFORNIA",
+    "cabina@1": "TELEFONO",
+    "cartel@3": "ALEMANIA"
+   },
+   "piezas_con_nombre": [
+    "faro",
+    "cable",
+    "chispa",
+    "laboratorio",
+    "casa_fin",
+    "iglesia"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "mapa-poste.js",
+    "mapa-boya.js",
+    "mapa-chispa.js",
+    "mapa-cable.js",
+    "mapa-faro.js",
+    "mapa-iglesia.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "oficina-87d81849": {
+   "nombre": "oficina",
+   "desc": "la oficina falsa del «SDInet», un rincón del laboratorio (planos 18 y 23). Cartel «SDInet», torres de",
+   "huella": "87d81849",
+   "origen": "20261202-2347-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "secretaria": [
+     0.25,
+     0,
+     -1.95
+    ],
+    "astro": [
+     -1,
+     0,
+     -0.2
+    ],
+    "archivos": [
+     -2.1,
+     0,
+     -1.3
+    ],
+    "carta": [
+     -0.45,
+     1.12,
+     -0.25
+    ],
+    "silla": [
+     1.05,
+     0,
+     -1.95
+    ],
+    "mesa": [
+     0.5,
+     0.75,
+     -1.2
+    ],
+    "placa": [
+     0.25,
+     0.81,
+     -0.82
+    ],
+    "ventana": [
+     2.95,
+     1.7,
+     -3
+    ],
+    "centro": [
+     0,
+     0,
+     -1.3
+    ]
+   },
+   "carteles": {
+    "cartel_sdinet": "SDInet",
+    "cartel@1": "PROYECTO DE DEFENSA ESTRATÉGICA",
+    "cartel@2": "ACCESO\nRESTRINGIDO"
+   },
+   "piezas_con_nombre": [
+    "cartel_sdinet",
+    "archivos",
+    "mesa_secretaria",
+    "maquina",
+    "placa",
+    "silla",
+    "rayo_sol"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-archivos.js",
+    "oficina-maquina.js",
+    "oficina-placa.js",
+    "oficina-garrafa.js",
+    "oficina-bandeja.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "corte-40c5fdc0": {
+   "nombre": "corte",
+   "desc": "el fondo del mar cortado de lado, como una pecera de libro de texto (planos 18, 19 y 20).",
+   "huella": "40c5fdc0",
+   "origen": "20261202-2347-c6-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "interior_frio",
+   "marcas": {
+    "cresta_cima": [
+     0,
+     0,
+     0
+    ],
+    "dique_arriba": [
+     0,
+     1.6,
+     -0.2
+    ],
+    "fondo": [
+     -5.4,
+     -6,
+     -0.6
+    ],
+    "fondo_der": [
+     5.4,
+     -6,
+     -0.6
+    ],
+    "superficie": [
+     0,
+     0.6,
+     0
+    ],
+    "isla": [
+     4,
+     6,
+     -110
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "cresta",
+    "dique_corte",
+    "peces_cima"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "corte-pecera.js",
+    "corte-cresta.js",
+    "corte-dique.js",
+    "corte-peces.js",
+    "corte-algas.js",
+    "corte-burbujas.js",
+    "corte-coral.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "costa-30949cb2": {
+   "nombre": "costa",
+   "desc": "· la playa de tierra firme frente a Tiro (luz `dia`).",
+   "huella": "30949cb2",
+   "origen": "20261202-2347-c6-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "rey": [
+     0,
+     0,
+     2
+    ],
+    "sold": [
+     -3.4,
+     0,
+     -4.8
+    ],
+    "agua_cerca": [
+     -4.6,
+     -0.15,
+     -8.6
+    ],
+    "casa_vieja": [
+     12.1,
+     0,
+     -1.6
+    ],
+    "punta_dique": [
+     -26.39,
+     -0.15,
+     -50.56
+    ],
+    "punta_arriba": [
+     -24.85,
+     0.69,
+     -47.49
+    ],
+    "agua_dique": [
+     -8.51,
+     -0.15,
+     -16.24
+    ],
+    "orilla": [
+     1.5,
+     0,
+     -4.3
+    ],
+    "isla": [
+     -51,
+     -0.15,
+     -125
+    ],
+    "nave": [
+     24,
+     -0.15,
+     -66
+    ],
+    "tiradores": [
+     5.4,
+     0,
+     0.8
+    ],
+    "rey_casa": [
+     3.4,
+     0,
+     1.8
+    ],
+    "ruina": [
+     5.6,
+     0,
+     -2.6
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "tiro_lejos",
+    "nave_lejos",
+    "dique",
+    "casa_vieja",
+    "casa_ruina"
+   ],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [
+    "obreros",
+    "tiradores"
+   ],
+   "piezas_propias": [
+    "barca.js",
+    "costa-playa.js",
+    "costa-dique.js",
+    "costa-casa.js",
+    "costa-isla.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "dique-670ad4d3": {
+   "nombre": "dique",
+   "desc": "· la punta del camino de piedras en mar abierto, a tiro de las murallas de Tiro.",
+   "huella": "670ad4d3",
+   "origen": "20261202-2347-c6-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "rey": [
+     0,
+     1,
+     12.5
+    ],
+    "sold": [
+     5,
+     1,
+     1.2
+    ],
+    "punta": [
+     0,
+     1,
+     0.6
+    ],
+    "barca_a": [
+     8.1,
+     0.15,
+     -9
+    ],
+    "barca_b": [
+     10.2,
+     0.15,
+     -9
+    ],
+    "torres": [
+     0,
+     1,
+     6
+    ],
+    "agua_izq": [
+     -12.2,
+     0,
+     9
+    ],
+    "agua_der": [
+     12.2,
+     0,
+     9
+    ],
+    "choque": [
+     7.4,
+     1,
+     -0.6
+    ],
+    "brulote_fin": [
+     11.5,
+     0,
+     -3.7
+    ],
+    "obreros": [
+     -3.8,
+     1,
+     17
+    ],
+    "muralla": [
+     0,
+     0,
+     -29
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "dique_punta",
+    "ensanche",
+    "torre_a",
+    "torre_b",
+    "barca",
+    "brulote"
+   ],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [
+    "obreros"
+   ],
+   "piezas_propias": [
+    "barca.js",
+    "dique-camino.js",
+    "dique-torre.js",
+    "dique-brulote.js",
+    "dique-ensanche.js",
+    "dique-acopio.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "mapa-092ab16c": {
+   "nombre": "mapa",
+   "desc": "Tiro desde el cielo, como un mapa vivo en miniatura (planos 14, 15, 16, 23 y 24).",
+   "huella": "092ab16c",
+   "origen": "20261202-2347-c6-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -10
+    ],
+    "isla": [
+     0,
+     1.2,
+     -40
+    ],
+    "calma": [
+     0,
+     0.2,
+     -12
+    ],
+    "mitad_dique": [
+     0,
+     1,
+     2
+    ],
+    "costa": [
+     0,
+     0.15,
+     46
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "calma",
+    "barra",
+    "olas",
+    "isla",
+    "dique",
+    "arena_hoy",
+    "ciudad_hoy",
+    "playa",
+    "pueblo"
+   ],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "barca.js",
+    "mapa-isla.js",
+    "mapa-dique.js",
+    "mapa-calma.js",
+    "mapa-barra.js",
+    "mapa-olas.js",
+    "mapa-arena_hoy.js",
+    "mapa-ciudad_hoy.js",
+    "mapa-costa.js",
+    "mapa-comun.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "rio-31f9937c": {
+   "nombre": "rio",
+   "desc": "Plató `rio`: un río de dibujos con una roca grande en medio. El agua baja alejándose de la cámara y un poco hacia la",
+   "huella": "31f9937c",
+   "origen": "20261202-2347-c6-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "roca": [
+     0,
+     0,
+     0
+    ],
+    "remanso": [
+     1.06,
+     0,
+     -2.27
+    ],
+    "sold": [
+     -3.52,
+     0,
+     -1.2
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "roca_rio",
+    "hojas",
+    "montoncito"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "rio-remanso.js",
+    "rio-hojas.js",
+    "rio-montoncito.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "tiro-34a74db2": {
+   "nombre": "tiro",
+   "desc": "la ciudad-isla vista desde el mar. Murallas de arenisca de 10 m que salen del agua (sin playa), torres",
+   "huella": "34a74db2",
+   "origen": "20261202-2347-c6-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "almena": [
+     0,
+     10.35,
+     -11.5
+    ],
+    "proa1": [
+     31.1,
+     1.07,
+     -5.5
+    ],
+    "proa_flota": [
+     -17.8,
+     1.33,
+     2
+    ],
+    "brecha": [
+     -15,
+     4,
+     -10.4
+    ],
+    "puerto": [
+     34,
+     0,
+     -2
+    ],
+    "agua_frente": [
+     0,
+     0,
+     14
+    ],
+    "adarve_der": [
+     13.5,
+     10.35,
+     -11.5
+    ],
+    "centro": [
+     0,
+     6,
+     -12
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "brecha",
+    "muralla",
+    "bandera1",
+    "bandera2",
+    "bandera3",
+    "bandera4",
+    "nave1",
+    "nave2",
+    "nave3",
+    "flota1",
+    "flota2",
+    "flota3",
+    "flechas"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [
+    "defensores",
+    "arqueros",
+    "vigias"
+   ],
+   "piezas_propias": [
+    "tiro-casa.js",
+    "tiro-galera.js",
+    "tiro-isla.js",
+    "tiro-tramo.js",
+    "tiro-frente.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "banco-074c7489": {
+   "nombre": "banco",
+   "desc": "la ventanilla de un banco de los años veinte. Mármol verde y crema, latón, luz cálida de lámparas.",
+   "huella": "074c7489",
+   "origen": "20261202-d-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "cajero": [
+     0,
+     0,
+     -0.55
+    ],
+    "cliente": [
+     0.6,
+     0,
+     0.6
+    ],
+    "puerta": [
+     2.2,
+     0,
+     0.55
+    ],
+    "agente1": [
+     -0.6,
+     0,
+     0.95
+    ],
+    "agente2": [
+     1.4,
+     0,
+     0.95
+    ],
+    "repisa": [
+     0,
+     1.07,
+     0.15
+    ]
+   },
+   "carteles": {
+    "ventanilla": "TELLER",
+    "ventanilla@1": "SAVINGS",
+    "cartel@1": "PRIVATE",
+    "banco_friso@1": "BANK",
+    "cartel@2": "NEXT WINDOW"
+   },
+   "piezas_con_nombre": [
+    "ventanilla",
+    "reja",
+    "puerta",
+    "reloj",
+    "campanilla"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "banco-tabique.js",
+    "banco-friso.js",
+    "banco-cordon.js",
+    "banco-campanilla.js",
+    "banco-escupidera.js",
+    "banco-reja.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "chicago-ef897b0a": {
+   "nombre": "chicago",
+   "desc": "chicago — una calle de Chicago de noche, años veinte. Planos 11 (general), 12, 13, 14 (bajo la farola) y 18 (los tres",
+   "huella": "ef897b0a",
+   "origen": "20261202-d-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "conde": [
+     0.3,
+     0,
+     -0.4
+    ],
+    "sheriff": [
+     -1.2,
+     0,
+     -0.4
+    ],
+    "entrada": [
+     -5.7,
+     0,
+     -0.3
+    ],
+    "timador1": [
+     -0.65,
+     0,
+     -0.7
+    ],
+    "timador2": [
+     1.25,
+     0,
+     -0.7
+    ],
+    "farola": [
+     0.6,
+     0,
+     0.35
+    ],
+    "hotel": [
+     0,
+     0,
+     -4.2
+    ],
+    "coche": [
+     4.6,
+     0,
+     2
+    ],
+    "centro": [
+     0,
+     0,
+     -0.5
+    ]
+   },
+   "carteles": {
+    "chicago_fachada@1": "DINER",
+    "chicago_fachada@2": "PAWN SHOP",
+    "chicago_fachada@3": "BARBER",
+    "chicago_fachada@4": "JAZZ CLUB",
+    "kiosco@1": "NEWS",
+    "buzon@1": "U.S. MAIL",
+    "cartel@1": "JAZZ TONIGHT",
+    "cartel@2": "ROOMS $2"
+   },
+   "piezas_con_nombre": [
+    "hotel",
+    "farola",
+    "coche"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "paseantes",
+    "esquina"
+   ],
+   "piezas_propias": [
+    "chicago-fachada.js",
+    "chicago-coche.js",
+    "chicago-hidrante.js",
+    "chicago-bordillo.js",
+    "chicago-vias.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "oficina-a7dc87a2": {
+   "nombre": "oficina",
+   "desc": "La oficina del sheriff (Texas, años veinte). Interior cálido de día con sol que entra por la ventana de la derecha;",
+   "huella": "a7dc87a2",
+   "origen": "20261202-d-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "sheriff": [
+     0.8,
+     0,
+     -1.42
+    ],
+    "conde": [
+     -0.95,
+     0,
+     -0.38
+    ],
+    "silla": [
+     1.38,
+     0,
+     -1.02
+    ],
+    "fuerte": [
+     -1.75,
+     0,
+     -1.75
+    ],
+    "ventana": [
+     1.05,
+     0,
+     -2.4
+    ],
+    "ranura": [
+     0.25,
+     0.92,
+     -0.43
+    ],
+    "puerta": [
+     -3.4,
+     0,
+     1.3
+    ]
+   },
+   "carteles": {
+    "cartel": "COUNTY TAX",
+    "tablon@1": "WANTED",
+    "cartel@1": "SHERIFF"
+   },
+   "piezas_con_nombre": [
+    "mesa",
+    "caja",
+    "lampara",
+    "fuerte",
+    "cartel",
+    "reloj",
+    "esposas",
+    "telefono",
+    "escopeta"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "montanas",
+    "dunas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "caja-dinero.js",
+    "oficina-esposas.js",
+    "oficina-telefono.js",
+    "oficina-escopeta.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "pueblo-2a80adb4": {
+   "nombre": "pueblo",
+   "desc": "Pueblo de Texas, años veinte: la estación (andén de tablas, vía y tren) y, a la izquierda, la plaza con la tarima.",
+   "huella": "2a80adb4",
+   "origen": "20261202-d-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "ventanilla": [
+     -5.35,
+     1.3,
+     -4.25
+    ],
+    "anden": [
+     -1.9,
+     0.35,
+     -2
+    ],
+    "tarima": [
+     -32.5,
+     1,
+     -1.4
+    ],
+    "publico": [
+     -32,
+     0,
+     3.6
+    ],
+    "chimenea": [
+     7.35,
+     4.25,
+     -5
+    ],
+    "puerta_vagon": [
+     -1.75,
+     1.3,
+     -4
+    ],
+    "plaza": [
+     -32,
+     0,
+     0.5
+    ],
+    "centro": [
+     -2,
+     0,
+     -3
+    ]
+   },
+   "carteles": {
+    "estacion": "STATION",
+    "pueblo-fachada@1": "HOTEL",
+    "cartel@1": "TEXAS & PACIFIC",
+    "tablon@1": "WANTED",
+    "saloon": "SALOON",
+    "pueblo-fachada@2": "BARBER",
+    "pueblo-fachada@3": "GENERAL STORE"
+   },
+   "piezas_con_nombre": [
+    "tren",
+    "anden_tablas",
+    "estacion",
+    "tarima",
+    "caja",
+    "saloon"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "dunas",
+    "dunas"
+   ],
+   "multitudes": [
+    "vecinos"
+   ],
+   "piezas_propias": [
+    "caja-dinero.js",
+    "pueblo-tren.js",
+    "pueblo-via.js",
+    "pueblo-fachada.js",
+    "pueblo-deposito.js",
+    "pueblo-poste.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "ciudad-53298a99": {
+   "nombre": "ciudad",
+   "desc": "la plaza de la ciudad que recibe el email (planos 3, 10 y 11). Ficha en planos.md.",
+   "huella": "53298a99",
+   "origen": "20261202-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "plaza": [
+     0,
+     0,
+     3
+    ],
+    "pantallon": [
+     0,
+     8.75,
+     -11.6
+    ],
+    "cielo": [
+     0,
+     25,
+     -6
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "kiosco@1": "NEWS",
+    "maquina_vending@1": "SODA",
+    "senal@1": "MAIN ST",
+    "buzon@1": "MAIL"
+   },
+   "piezas_con_nombre": [
+    "edificio_pantalla",
+    "pantallon"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "gente",
+    "gente_risa",
+    "gente_espaldas"
+   ],
+   "piezas_propias": [
+    "ciudad-pantalla.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "cuarto-8391b2e3": {
+   "nombre": "cuarto",
+   "desc": "la guarida del timador. Cuarto pequeño y desordenado de noche (6 × 5 × 3 m), paredes azul petróleo,",
+   "huella": "8391b2e3",
+   "origen": "20261202-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -0.8
+    ],
+    "timador": [
+     -1.2,
+     0,
+     -0.95
+    ],
+    "colega": [
+     1.25,
+     0,
+     -0.5
+    ],
+    "suelo_colega": [
+     1.3,
+     0,
+     0.55
+    ],
+    "pantalla": [
+     0,
+     1.51,
+     -1.71
+    ],
+    "pantalla_mony": [
+     0.12,
+     1.2,
+     -1.71
+    ],
+    "mesa": [
+     0,
+     0.75,
+     -1.55
+    ],
+    "teclado": [
+     0,
+     0.79,
+     -1.33
+    ],
+    "calculadora": [
+     -0.68,
+     0.75,
+     -1.42
+    ],
+    "papeles": [
+     1.35,
+     0,
+     -1.75
+    ]
+   },
+   "carteles": {
+    "cartel@1": "GET\nRICH!",
+    "telefono": "MOM",
+    "calculadora": "$0.00"
+   },
+   "piezas_con_nombre": [
+    "reloj",
+    "mesa",
+    "pantalla",
+    "telefono",
+    "calculadora",
+    "dinero",
+    "papeles",
+    "silla"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "sobre.js",
+    "cuarto-pantalla.js",
+    "cuarto-papeles.js",
+    "cuarto-pizza.js",
+    "cuarto-basura.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "filtro-dc97d493": {
+   "nombre": "filtro",
+   "desc": "la nave-laboratorio azul de noche donde se explica el truco (planos 18, 19, 20 y 22).",
+   "huella": "dc97d493",
+   "origen": "20261202-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -2
+    ],
+    "embudo": [
+     0,
+     0,
+     -2.5
+    ],
+    "boca": [
+     0,
+     5,
+     -2.5
+    ],
+    "salida": [
+     0,
+     1.2,
+     -2.5
+    ],
+    "credulo": [
+     0.6,
+     0,
+     -1.7
+    ],
+    "cola": [
+     -2.5,
+     0,
+     -2.9
+    ],
+    "papelerona": [
+     -4,
+     0,
+     -1.5
+    ],
+    "pizarra": [
+     4.6,
+     0,
+     -2.6
+    ],
+    "investigadora": [
+     3.13,
+     0,
+     -2.4
+    ],
+    "barra_dumb": [
+     4.99,
+     1.45,
+     -2.36
+    ],
+    "barra_smart": [
+     4.17,
+     1,
+     -2.74
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "embudo",
+    "papelerona",
+    "pizarra"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [
+    "dudosos"
+   ],
+   "piezas_propias": [
+    "sobre.js",
+    "filtro-embudo.js",
+    "filtro-papelera.js",
+    "filtro-pizarra.js",
+    "filtro-monton.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "palacio-16d810bd": {
+   "nombre": "palacio",
+   "desc": "el salón del trono de cuento que describe el email del «príncipe» (planos 4, 5 y 9).",
+   "huella": "16d810bd",
+   "origen": "20261202-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "principe": [
+     0,
+     0,
+     -2.25
+    ],
+    "trono": [
+     0,
+     0,
+     -3.95
+    ],
+    "oro": [
+     1.4,
+     0,
+     -1.7
+    ],
+    "cofre": [
+     -1.55,
+     0,
+     -1.05
+    ],
+    "retrato": [
+     -3.4,
+     2.2,
+     -5.48
+    ],
+    "centro": [
+     0,
+     0,
+     -2.4
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "trono",
+    "retrato",
+    "oro1",
+    "oro2",
+    "oro3",
+    "cofre"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "palacio-retrato.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "salon-0b67b7ae": {
+   "nombre": "salon",
+   "desc": "el salón acogedor de alguien normal (planos 17 de noche y 23 al amanecer). Ficha en planos.md.",
+   "huella": "0b67b7ae",
+   "origen": "20261202-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "vecina": [
+     -0.5,
+     0,
+     -1.2
+    ],
+    "papelera": [
+     -1.55,
+     0,
+     -1.6
+    ],
+    "portatil": [
+     0.15,
+     0.45,
+     -0.75
+    ],
+    "sofa": [
+     0,
+     0,
+     -2.45
+    ],
+    "mesa": [
+     0.45,
+     0,
+     -0.75
+    ],
+    "ventana": [
+     -2.05,
+     1.5,
+     -2.9
+    ],
+    "tele": [
+     2.65,
+     0.55,
+     -2.8
+    ],
+    "puerta": [
+     -3.4,
+     0,
+     1.2
+    ]
+   },
+   "carteles": {
+    "portatil": "PRINCE $$$"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "sofa",
+    "lampara",
+    "tele",
+    "mesa",
+    "portatil",
+    "sobre",
+    "papelera"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "sobre.js",
+    "salon-mueble.js",
+    "salon-puf.js",
+    "salon-radiador.js",
+    "salon-bolas.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "calle-2459bf50": {
+   "nombre": "calle",
+   "desc": "Plató `calle`: una calle de París en 1925. Planos 20 (dia), 21 y 22 (noche).",
+   "huella": "2459bf50",
+   "origen": "20261202-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "conde": [
+     0.55,
+     0,
+     0.5
+    ],
+    "chatarrero": [
+     -0.55,
+     0,
+     0.5
+    ],
+    "salida": [
+     3.6,
+     0,
+     -22.2
+    ],
+    "gendarme": [
+     -6.2,
+     0,
+     -7.4
+    ],
+    "esconde": [
+     4.7,
+     0,
+     -14.3
+    ]
+   },
+   "carteles": {
+    "kiosco": "JOURNAUX",
+    "flecha": "VIENA",
+    "cartel@1": "DÉFENSE\nD'AFFICHER"
+   },
+   "piezas_con_nombre": [
+    "comisaria",
+    "torre",
+    "kiosco",
+    "flecha"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "torre-eiffel.js",
+    "calle-fachada.js",
+    "calle-morris.js",
+    "calle-acera.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "chatarreria-9cb610bc": {
+   "nombre": "chatarreria",
+   "desc": "El patio de la chatarrería del comprador (París, 1925), al atardecer. Planos 9 y 10.",
+   "huella": "9cb610bc",
+   "origen": "20261202-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "esposa": [
+     -0.55,
+     0,
+     1.2
+    ],
+    "chatarrero": [
+     0.55,
+     0,
+     1.2
+    ],
+    "caseta": [
+     1.6,
+     0,
+     -2.4
+    ],
+    "carro": [
+     -3.4,
+     0,
+     -0.6
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "torre",
+    "monton_izq",
+    "monton_der",
+    "monton_grande",
+    "caseta",
+    "carro"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "torre-eiffel.js",
+    "chatarreria-monton.js",
+    "chatarreria-caseta.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "hotel-8ead662f": {
+   "nombre": "hotel",
+   "desc": "La suite de lujo de un gran hotel de París (1925): el conde reúne a los chatarreros alrededor de la mesa (planos 5, 6, 8,",
+   "huella": "8ead662f",
+   "origen": "20261202-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "cabecera": [
+     -1,
+     0,
+     -2.6
+    ],
+    "colega1": [
+     -1.85,
+     0,
+     -1.65
+    ],
+    "colega2": [
+     -0.15,
+     0,
+     -1.65
+    ],
+    "colega3": [
+     -2.4,
+     0,
+     0.45
+    ],
+    "chatarrero": [
+     0.4,
+     0,
+     0.5
+    ],
+    "puerta": [
+     -3.85,
+     0,
+     -3.2
+    ],
+    "rincon_conde": [
+     2.15,
+     0,
+     -2.75
+    ],
+    "rincon_chatarrero": [
+     3.25,
+     0,
+     -2.75
+    ],
+    "mesa": [
+     -1,
+     0.75,
+     -0.5
+    ],
+    "maqueta": [
+     -1.35,
+     0.76,
+     -1.75
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "torre_ventana",
+    "ventana",
+    "puerta",
+    "mesa",
+    "maqueta",
+    "arana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "torre-eiffel.js",
+    "hotel-arana.js",
+    "hotel-vista.js",
+    "hotel-aplique.js",
+    "hotel-chimenea.js",
+    "hotel-mesa.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "mecanico-bf4acdd1": {
+   "nombre": "mecanico",
+   "desc": "un taller mecánico de hoy (planos 17, 18 y 19). Luz interior_frio con charcos cálidos de las lámparas.",
+   "huella": "bf4acdd1",
+   "origen": "20261202-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "mecanico": [
+     0.35,
+     0,
+     -2.4
+    ],
+    "cliente": [
+     1.45,
+     0,
+     -2.4
+    ],
+    "camara": [
+     3.7,
+     3.21,
+     -3.74
+    ],
+    "coche": [
+     -1.55,
+     0,
+     -0.3
+    ],
+    "cartel": [
+     0.9,
+     2.55,
+     -3.99
+    ]
+   },
+   "carteles": {
+    "cartel": "SIEMPRE CON FACTURA",
+    "cartel@1": "ZONA VIGILADA",
+    "cartel@2": "REFACCIONES",
+    "cartel@3": "AFINACIÓN · FRENOS",
+    "maquina_vending@1": "REFRESCOS"
+   },
+   "piezas_con_nombre": [
+    "elevador",
+    "coche",
+    "capo",
+    "cartel",
+    "camara"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "mecanico-elevador.js",
+    "mecanico-capo.js",
+    "mecanico-ruedas.js",
+    "mecanico-estanteria.js",
+    "mecanico-panel.js",
+    "mecanico-carro.js",
+    "mecanico-bidon.js",
+    "mecanico-extintor.js",
+    "mecanico-persiana.js",
+    "mecanico-banco.js",
+    "mecanico-gato.js",
+    "mecanico-techo.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "torre-2a7a08a7": {
+   "nombre": "torre",
+   "desc": "El Campo de Marte de París, bajo la Torre Eiffel, 1925.",
+   "huella": "2a7a08a7",
+   "origen": "20261202-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "conde": [
+     -0.8,
+     0,
+     2
+    ],
+    "chatarrero": [
+     0.8,
+     0,
+     2
+    ],
+    "pata": [
+     -11.2,
+     0,
+     -27
+    ],
+    "colegas": [
+     0,
+     0,
+     -27.6
+    ],
+    "cola": [
+     2.6,
+     0,
+     -28.6
+    ],
+    "conde_cartel": [
+     -0.4,
+     0,
+     -28
+    ],
+    "camino": [
+     0,
+     0,
+     -9
+    ],
+    "camino_fin": [
+     0,
+     0,
+     0.5
+    ],
+    "cartel": [
+     0,
+     0,
+     -31
+    ]
+   },
+   "carteles": {
+    "cartel": "SE VENDE\n7.000 t",
+    "kiosco@1": "JOURNAUX"
+   },
+   "piezas_con_nombre": [
+    "torre",
+    "cartel",
+    "cubo"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad",
+    "bosque"
+   ],
+   "multitudes": [
+    "cola"
+   ],
+   "piezas_propias": [
+    "torre-eiffel.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "aula-61897571": {
+   "nombre": "aula",
+   "desc": "",
+   "huella": "61897571",
+   "origen": "20261203-0652-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "profe": [
+     0,
+     0.5,
+     -3
+    ],
+    "atril": [
+     0,
+     0.5,
+     -2.3
+    ],
+    "billete": [
+     -1.5,
+     0.5,
+     -2.6
+    ],
+    "marcador": [
+     2,
+     0.5,
+     -2.6
+    ],
+    "beto": [
+     -1.4,
+     0,
+     0.6
+    ],
+    "lupe": [
+     1.4,
+     0,
+     0.6
+    ],
+    "pila": [
+     0.4,
+     0,
+     -1.1
+    ],
+    "pizarra": [
+     -1.3,
+     2.4,
+     -4.4
+    ]
+   },
+   "carteles": {
+    "atril": "SUBASTA",
+    "pizarra": "1º SE LLEVA EL BILLETE\n2º PAGA… Y NADA",
+    "m204": "$204",
+    "m19": "$19",
+    "m18": "$18",
+    "m20": "$20",
+    "m21": "$21",
+    "m203": "$203",
+    "cartel@1": "NEGOCIOS 101",
+    "cartel@2": "AULA 12"
+   },
+   "piezas_con_nombre": [
+    "tarima",
+    "atril",
+    "pizarra",
+    "billete20",
+    "pila",
+    "m204",
+    "m19",
+    "m18",
+    "m20",
+    "m21",
+    "m203"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "aula-marcador.js",
+    "aula-atril.js",
+    "aula-pupitre.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "campus-4ebd4f84": {
+   "nombre": "campus",
+   "desc": "fachada de la escuela de negocios a pleno día. Ladrillo claro, rótulo «ESCUELA DE NEGOCIOS», escalinata,",
+   "huella": "4ebd4f84",
+   "origen": "20261203-0652-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "beto": [
+     -0.8,
+     0,
+     4
+    ],
+    "lupe": [
+     0.8,
+     0,
+     4
+    ],
+    "puerta": [
+     0,
+     0,
+     -8
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "fachada": [
+     0,
+     6,
+     -14
+    ]
+   },
+   "carteles": {
+    "cartel@1": "MATRÍCULAS",
+    "cartel@2": "MBA"
+   },
+   "piezas_con_nombre": [
+    "facultad"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "alumnos"
+   ],
+   "piezas_propias": [
+    "campus-facultad.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "ejemplo-2a864531": {
+   "nombre": "ejemplo",
+   "desc": "Un plató = un fichero que exporta su declaración. Se prueba solo, sin tocar historia.js:",
+   "huella": "2a864531",
+   "origen": "20261203-0652-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "puerta": [
+     0,
+     0,
+     -6
+    ]
+   },
+   "carteles": {
+    "cartel@1": "PLANTILLA"
+   },
+   "piezas_con_nombre": [],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "gradas-d0a7a48b": {
+   "nombre": "gradas",
+   "desc": "",
+   "huella": "d0a7a48b",
+   "origen": "20261203-0652-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "beto": [
+     -1.2,
+     0,
+     1.4
+    ],
+    "lupe": [
+     1.6,
+     0,
+     1.4
+    ],
+    "alumna": [
+     2.6,
+     0.45,
+     0.2
+    ],
+    "clase": [
+     -0.3,
+     2.2,
+     -1.5
+    ],
+    "marcador": [
+     4.4,
+     4.5,
+     -4.6
+    ]
+   },
+   "carteles": {
+    "g5": "$5",
+    "g10": "$10",
+    "g15": "$15",
+    "cartel@1": "ECONOMIA 101",
+    "pizarra@1": "OFERTA?",
+    "cartel@2": "BUSINESS SCHOOL"
+   },
+   "piezas_con_nombre": [
+    "g5",
+    "g10",
+    "g15",
+    "gradas"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [
+    "clase"
+   ],
+   "piezas_propias": [
+    "gradas-grada.js",
+    "gradas-marcador.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "mente-dce04601": {
+   "nombre": "mente",
+   "desc": "MENTE: el escenario abstracto de la explicación (planos 15, 16 y 19). Balanza gigante a la izquierda, ratonera a la derecha.",
+   "huella": "dce04601",
+   "origen": "20261203-0652-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "beto": [
+     -2.6,
+     0,
+     1
+    ],
+    "balanza": [
+     0,
+     0,
+     -0.5
+    ],
+    "ratonera": [
+     8,
+     0,
+     -0.5
+    ],
+    "beto_trampa": [
+     6.4,
+     0,
+     1.2
+    ],
+    "lupe_trampa": [
+     9.6,
+     0,
+     1.2
+    ],
+    "centro": [
+     4,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "calculadora@1": "19 + 1",
+    "calculadora@2": "21 − 1",
+    "cartel_precio@1": "+$1",
+    "cartel_precio@2": "-$20"
+   },
+   "piezas_con_nombre": [
+    "balanza",
+    "moneda1",
+    "montana",
+    "ratonera",
+    "cebo"
+   ],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "mente-escenario.js",
+    "mente-ratonera.js",
+    "mente-montana.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "parada-994d2859": {
+   "nombre": "parada",
+   "desc": "parada de camión en una calle de ciudad al atardecer (planos 17 y 18). Luz `atardecer`.",
+   "huella": "994d2859",
+   "origen": "20261203-0652-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "centro": [
+     0.5,
+     0,
+     0.3
+    ],
+    "beto": [
+     0,
+     0,
+     0.6
+    ],
+    "beto_sale": [
+     2.2,
+     0,
+     1.2
+    ],
+    "reloj": [
+     1.8,
+     0,
+     -0.4
+    ],
+    "banco": [
+     -0.3,
+     0,
+     -0.25
+    ]
+   },
+   "carteles": {
+    "senal": "BUS 12",
+    "kiosco@1": "PRENSA",
+    "cartel@1": "OFERTAS",
+    "maquina_vending@1": "SNACKS",
+    "cartel@2": "HOTEL",
+    "cartel@3": "CAFÉ 24H"
+   },
+   "piezas_con_nombre": [
+    "marquesina",
+    "asiento",
+    "senal",
+    "poste_reloj",
+    "reloj",
+    "farola"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "parada-marquesina.js",
+    "parada-poste_reloj.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "ring-b11450b6": {
+   "nombre": "ring",
+   "desc": "RING · la subasta como pelea (planos 12 y 13). Cuadrilátero de boxeo bajo cuatro focos en plena noche, marcador",
+   "huella": "b11450b6",
+   "origen": "20261203-0652-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     0,
+     0.8,
+     0
+    ],
+    "ring": [
+     0,
+     0.8,
+     0
+    ],
+    "beto": [
+     -1.8,
+     0.8,
+     0
+    ],
+    "lupe": [
+     1.8,
+     0.8,
+     0
+    ],
+    "marcador": [
+     0,
+     5,
+     -2
+    ],
+    "esquina_roja": [
+     -2.6,
+     0.8,
+     -2.6
+    ],
+    "esquina_azul": [
+     2.6,
+     0.8,
+     -2.6
+    ],
+    "campana": [
+     5.3,
+     0.8,
+     1.5
+    ]
+   },
+   "carteles": {
+    "r50": "$50",
+    "r100": "$100",
+    "r150": "$150",
+    "cartel@1": "GRAN SUBASTA",
+    "cartel@2": "¡PUJA YA!",
+    "cartel@3": "$ $ $",
+    "cartel@4": "ARENA",
+    "cartel@5": "$$$"
+   },
+   "piezas_con_nombre": [
+    "ring",
+    "marcador",
+    "r50",
+    "r100",
+    "r150",
+    "campana",
+    "gradas"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "publico",
+    "publico_izq",
+    "publico_der",
+    "publico_pista"
+   ],
+   "piezas_propias": [
+    "ring-cuadrilatero.js",
+    "ring-truss.js",
+    "ring-marcador.js",
+    "ring-gradas.js",
+    "ring-camaratv.js",
+    "ring-campana.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "fbi-c6814f68": {
+   "nombre": "fbi",
+   "desc": "despacho del FBI de los ochenta (planos 7, 9 y 25). Sala de 6 × 7 m, pared azul acero, zócalo de madera.",
+   "huella": "c6814f68",
+   "origen": "20261203-0652-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "agente": [
+     0,
+     0,
+     -2.9
+    ],
+    "escritorio": [
+     0,
+     0,
+     -2.2
+    ],
+    "puerta": [
+     2.6,
+     0,
+     -0.5
+    ],
+    "moneda_caida": [
+     0,
+     2.4,
+     -2.2
+    ],
+    "telefono": [
+     -0.5,
+     0.76,
+     -2.05
+    ],
+    "centro": [
+     0,
+     0,
+     -1.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "escritorio",
+    "telefono_fbi",
+    "taza",
+    "escudo",
+    "persiana",
+    "puerta_fbi",
+    "moneda_fbi"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "fbi-escudo.js",
+    "fbi-persiana.js",
+    "fbi-telefono.js",
+    "fbi-perchero.js",
+    "fbi-bandera.js",
+    "fbi-corcho.js",
+    "fbi-taza.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "guarida-04fad1bd": {
+   "nombre": "guarida",
+   "desc": "apartamento del espía en Hannover, de noche (planos 12, 13, 20, 21, 22).",
+   "huella": "04fad1bd",
+   "origen": "20261203-0652-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     0.3,
+     0,
+     -1.2
+    ],
+    "escritorio": [
+     -0.6,
+     0,
+     -1.6
+    ],
+    "pantalla": [
+     0.2,
+     1.26,
+     -1.86
+    ],
+    "kgb": [
+     2,
+     0,
+     -0.8
+    ],
+    "puerta_cable": [
+     2.6,
+     0,
+     3
+    ],
+    "modem": [
+     1.05,
+     0.75,
+     -1.75
+    ],
+    "reloj": [
+     -1.15,
+     2.05,
+     -3.3
+    ],
+    "cartel": [
+     0.5,
+     2.5,
+     -3.3
+    ]
+   },
+   "carteles": {
+    "cartel_hannover": "HANOVER · GERMANY",
+    "monitor_pared@1": "U.S. ARMY",
+    "monitor_pared@2": "NAVY",
+    "monitor_pared@3": "AIR FORCE",
+    "monitor_pared@4": "TRACE"
+   },
+   "piezas_con_nombre": [
+    "puerta_guarida",
+    "reloj_guarida",
+    "cartel_hannover",
+    "pantalla_hess",
+    "modem",
+    "cable_telefono"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "guarida-monitor.js",
+    "guarida-cable.js",
+    "guarida-modem.js",
+    "guarida-pizza.js",
+    "guarida-extension.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "lab-774b7192": {
+   "nombre": "lab",
+   "desc": "laboratorio de ordenadores de los años ochenta (12 × 9 m, alto 3,1). Basado en el plató «laboratorio» de la",
+   "huella": "774b7192",
+   "origen": "20261203-0652-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "entrada": [
+     5.3,
+     0,
+     -1.6
+    ],
+    "astro_mesa": [
+     0.6,
+     0,
+     -0.3
+    ],
+    "jefe": [
+     2.05,
+     0,
+     -0.15
+    ],
+    "rack_espia": [
+     -3.85,
+     0,
+     -3.95
+    ],
+    "moneda": [
+     -2,
+     0,
+     1.7
+    ],
+    "astro_moneda": [
+     -0.7,
+     0,
+     2.05
+    ],
+    "espia_moneda": [
+     -2.95,
+     0,
+     2
+    ],
+    "cliff_cables": [
+     -4.9,
+     0,
+     -2.7
+    ],
+    "impresoras": [
+     4.2,
+     0,
+     3.2
+    ],
+    "rastreo_mesa": [
+     2.9,
+     0,
+     -3.2
+    ],
+    "flexo_rastreo": [
+     4.35,
+     0.75,
+     -4
+    ],
+    "corte_rastreo": [
+     3.14,
+     0.67,
+     -3.63
+    ],
+    "centro": [
+     0.3,
+     0,
+     -0.8
+    ]
+   },
+   "carteles": {
+    "cartel_lab": "BERKELEY LAB",
+    "cartel@1": "MACHINE ROOM",
+    "monitor_rastreo": "TRACING...",
+    "pizarra@1": "75¢?",
+    "monitor_a": "1042.50",
+    "monitor_b": "1041.75",
+    "maquina_vending@1": "CAFÉ",
+    "cartel@2": "COMPUTER CENTER",
+    "factura": "$0.75"
+   },
+   "piezas_con_nombre": [
+    "fluorescentes",
+    "cartel_lab",
+    "monitor_rastreo",
+    "reloj",
+    "monitor_a",
+    "monitor_b",
+    "mesa_impresoras",
+    "papel_imp",
+    "moneda",
+    "factura",
+    "cable_rastreo"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "lab-terminal.js",
+    "lab-papel.js",
+    "lab-cintas.js",
+    "lab-techo.js",
+    "lab-cables.js",
+    "lab-cable-rastreo.js",
+    "lab-suelo.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "oficina-531aaa01": {
+   "nombre": "oficina",
+   "desc": "la oficina del proyecto militar falso «SDINET», de noche, con luz de lámpara. Torres de carpetas",
+   "huella": "531aaa01",
+   "origen": "20261203-0652-c2-en-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "escritorio": [
+     0,
+     0,
+     -1.8
+    ],
+    "silla": [
+     1,
+     0,
+     -2.3
+    ],
+    "cliff": [
+     -1.6,
+     0,
+     -0.6
+    ],
+    "carpetas_pila": [
+     -2.3,
+     0,
+     -1.4
+    ],
+    "puerta": [
+     2.95,
+     0,
+     0.4
+    ],
+    "ranura": [
+     2.9,
+     0.3,
+     0.4
+    ],
+    "carta": [
+     0.2,
+     0.8,
+     -1.8
+    ],
+    "carta_suelo": [
+     2,
+     0.03,
+     0.45
+    ],
+    "ventana": [
+     1.95,
+     1.75,
+     -3
+    ],
+    "centro": [
+     0,
+     0,
+     -1.2
+    ]
+   },
+   "carteles": {
+    "cartel_sdinet": "SDINET",
+    "cartel@1": "DEFENSE PROJECT",
+    "cartel@2": "SECRETARY\nOFFICE"
+   },
+   "piezas_con_nombre": [
+    "cartel_sdinet",
+    "carpetas",
+    "escritorio",
+    "silla",
+    "placa",
+    "carta"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-carpetas.js",
+    "oficina-carta.js",
+    "oficina-placa.js",
+    "oficina-taza.js",
+    "oficina-silla.js",
+    "oficina-ranura.js",
+    "oficina-luna.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "bodega-9b973b79": {
+   "nombre": "bodega",
+   "desc": "bodega de madera de un bergantín, de noche. Luna fría desde la izquierda-delante y una lámpara cálida",
+   "huella": "9b973b79",
+   "origen": "20261203-0653-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "bloque": [
+     0,
+     0,
+     0
+    ],
+    "monton": [
+     0,
+     0,
+     0
+    ],
+    "calor": [
+     -3,
+     1,
+     0.3
+    ],
+    "tudor": [
+     1.4,
+     0,
+     1.2
+    ],
+    "cobija": [
+     2.45,
+     0,
+     1.3
+    ],
+    "tudor_cobija": [
+     2.45,
+     0,
+     1.1
+    ],
+    "escotilla": [
+     -2,
+     3.2,
+     -3.3
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "bloque",
+    "monton",
+    "calor",
+    "cobija",
+    "mastil",
+    "escalera",
+    "barril_lampara",
+    "lampara_pie",
+    "charco_fusion"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "hielo.js",
+    "bodega-viga.js",
+    "bodega-mastil.js",
+    "bodega-escotilla.js",
+    "bodega-soga.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "calcuta-db59d272": {
+   "nombre": "calcuta",
+   "desc": "· puerto de Calcuta (India), 1833, atardecer (luz `atardecer`).",
+   "huella": "db59d272",
+   "origen": "20261203-0653-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "centro": [
+     1,
+     0,
+     0
+    ],
+    "mercader": [
+     -0.6,
+     0,
+     2
+    ],
+    "multitud": [
+     1.8,
+     0,
+     0
+    ],
+    "atraque": [
+     3,
+     0,
+     -3
+    ],
+    "hielo": [
+     3,
+     2,
+     -3
+    ]
+   },
+   "carteles": {
+    "cartel@1": "CALCUTA"
+   },
+   "piezas_con_nombre": [
+    "muelle",
+    "templo_lejos",
+    "barco_india"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad",
+    "pueblo"
+   ],
+   "multitudes": [
+    "risa",
+    "quieta"
+   ],
+   "piezas_propias": [
+    "hielo.js",
+    "calcuta-muelle.js",
+    "calcuta-almacen.js",
+    "calcuta-templo.js",
+    "calcuta-orilla.js",
+    "calcuta-fulgor.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "carcel-56cf689c": {
+   "nombre": "carcel",
+   "desc": "Celda de deudores: piedra azulada, luna por la ventana alta, un candil cálido, reja delante con hueco para la cara.",
+   "huella": "56cf689c",
+   "origen": "20261203-0653-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "celda": [
+     0,
+     0,
+     0.5
+    ],
+    "barrotes": [
+     0,
+     0,
+     2
+    ],
+    "catre": [
+     -1,
+     0,
+     -1.95
+    ],
+    "cartel": [
+     0.92,
+     1.8,
+     -2.49
+    ],
+    "ventana": [
+     -0.75,
+     1.75,
+     -2.5
+    ],
+    "candil": [
+     1.62,
+     1.9,
+     -2.49
+    ]
+   },
+   "carteles": {
+    "cartel_deudas": "DEUDAS"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "cartel_deudas",
+    "catre",
+    "candil",
+    "reja"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "carcel-reja.js",
+    "carcel-catre.js",
+    "carcel-candil.js",
+    "carcel-detalles.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "caribe-59f3ee53": {
+   "nombre": "caribe",
+   "desc": "· isla de Martinica (trópico), luz `dia` con el sol alto. Planos 1, 8 y 9.",
+   "huella": "59f3ee53",
+   "origen": "20261203-0653-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "embarcadero": [
+     3,
+     0,
+     -1
+    ],
+    "pila": [
+     -1.5,
+     0,
+     1
+    ],
+    "tudor": [
+     -0.2,
+     0,
+     2
+    ],
+    "comprador": [
+     1.6,
+     0,
+     1.8
+    ],
+    "mar_ini": [
+     -13,
+     0,
+     -19
+    ],
+    "mar_fin": [
+     3,
+     0,
+     -19
+    ],
+    "cam1": [
+     -1.5,
+     0.5,
+     -4.5
+    ],
+    "isla": [
+     4,
+     0,
+     -36
+    ],
+    "muelle": [
+     4.1,
+     0.32,
+     0.95
+    ],
+    "orilla": [
+     -6,
+     0,
+     -3.73
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "isla",
+    "embarcadero",
+    "barco",
+    "pila_caribe",
+    "charco"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "hielo.js",
+    "caribe-playa.js",
+    "caribe-embarcadero.js",
+    "caribe-isla.js",
+    "caribe-canoa.js",
+    "caribe-sombrilla.js",
+    "caribe-cocos.js",
+    "caribe-boya.js",
+    "caribe-estrella.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "finca-10fa5df6": {
+   "nombre": "finca",
+   "desc": "el estanque helado de la familia Tudor (Boston, 1806) y, al otro lado, el aserradero. Invierno, luz de día fría.",
+   "huella": "10fa5df6",
+   "origen": "20261203-0653-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "estanque": [
+     5.8,
+     0.07,
+     -3.2
+    ],
+    "tudor_hielo": [
+     2.2,
+     0.07,
+     -1.8
+    ],
+    "pilas": [
+     3.6,
+     0.1,
+     -2.2
+    ],
+    "cartel_bienvenida": [
+     0.2,
+     0,
+     6.6
+    ],
+    "aserradero": [
+     -4.2,
+     0,
+     -7
+    ],
+    "aserrin": [
+     -2,
+     0,
+     -3.4
+    ],
+    "tudor_aserrin": [
+     0.5,
+     0,
+     0.5
+    ],
+    "aserrador": [
+     -2.4,
+     0,
+     -0.1
+    ],
+    "cartel_gratis": [
+     -0.6,
+     1,
+     -2.3
+    ],
+    "chimenea": [
+     7.9,
+     4.6,
+     -14.3
+    ],
+    "casa": [
+     9.5,
+     0,
+     -13.5
+    ],
+    "tronco_aserrin": [
+     -4,
+     0.2,
+     -0.9
+    ]
+   },
+   "carteles": {
+    "cartel_gratis": "GRATIS",
+    "cartel_boston": "BOSTON 1806"
+   },
+   "piezas_con_nombre": [
+    "estanque",
+    "pilas",
+    "trineo",
+    "cobertizo",
+    "montana_aserrin",
+    "cartel_gratis",
+    "tronco",
+    "sierra",
+    "casa",
+    "cartel_boston"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "hielo.js",
+    "finca-pino.js",
+    "finca-estanque.js",
+    "finca-pilas.js",
+    "finca-troncos.js",
+    "finca-sierra.js",
+    "finca-cobertizo.js",
+    "finca-trineo.js",
+    "finca-muneco.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "taberna-696e02ef": {
+   "nombre": "taberna",
+   "desc": "· taberna de Boston, 1806. Cálida (interior_calido). Planos 11, 12 y 13.",
+   "huella": "696e02ef",
+   "origen": "20261203-0653-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "puerta": [
+     -3,
+     0,
+     2.5
+    ],
+    "mostrador": [
+     0.5,
+     0,
+     -0.5
+    ],
+    "cantinero": [
+     0.8,
+     0,
+     -1.2
+    ],
+    "tudor": [
+     -0.6,
+     0,
+     1
+    ],
+    "copas": [
+     0.9,
+     0.92,
+     -0.3
+    ],
+    "centro": [
+     0.3,
+     0,
+     0.8
+    ]
+   },
+   "carteles": {
+    "taberna_letrero@1": "TABERNA",
+    "cartel@1": "CERVEZA · RON · SIDRA"
+   },
+   "piezas_con_nombre": [
+    "mostrador",
+    "copas",
+    "aparador",
+    "hogar",
+    "puerta"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "hielo.js",
+    "taberna-mostrador.js",
+    "taberna-copas.js",
+    "taberna-hogar.js",
+    "taberna-vigas.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "zz_prueba-c5bedb53": {
+   "nombre": "zz_prueba",
+   "desc": "",
+   "huella": "c5bedb53",
+   "origen": "20261203-0653-c3-es-mx-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {},
+   "carteles": {},
+   "piezas_con_nombre": [],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "hielo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "aula-c6f638d7": {
+   "nombre": "aula",
+   "desc": "",
+   "huella": "c6f638d7",
+   "origen": "20261203-0653-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "prof": [
+     1.2,
+     0.5,
+     -2.6
+    ],
+    "pizarra_sitio": [
+     -1.4,
+     0.5,
+     -2.6
+    ],
+    "ruben": [
+     -1,
+     0,
+     0.3
+    ],
+    "tito": [
+     1,
+     0,
+     0.3
+    ],
+    "entrada": [
+     4.2,
+     0,
+     -0.5
+    ],
+    "botin_sitio": [
+     2.3,
+     0.5,
+     -2.8
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "carteles": {
+    "pizarra": "2nd PLACE PAYS TOO · GETS NOTHING",
+    "cartel204": "$204",
+    "atril@1": "ECON",
+    "calc": "$21"
+   },
+   "piezas_con_nombre": [
+    "tarima",
+    "pizarra",
+    "cartel204",
+    "calc",
+    "saco",
+    "botin"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "aula-pupitre.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "campus-6352ecca": {
+   "nombre": "campus",
+   "desc": "exterior de una facultad de negocios a pleno día. Fachada de ladrillo al fondo con el cartel",
+   "huella": "6352ecca",
+   "origen": "20261203-0653-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "ruben": [
+     -0.7,
+     0,
+     1.5
+    ],
+    "tito": [
+     0.7,
+     0,
+     1.5
+    ],
+    "puerta": [
+     0,
+     0,
+     -5
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "MATRÍCULAS",
+    "cartel@2": "MBA"
+   },
+   "piezas_con_nombre": [
+    "facultad"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "hacia_der",
+    "hacia_izq",
+    "corro",
+    "corro2"
+   ],
+   "piezas_propias": [
+    "campus-facultad.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "gradas-9bf96617": {
+   "nombre": "gradas",
+   "desc": "el aula de la facultad vista desde la tarima del profesor (la cámara mira a los alumnos).",
+   "huella": "9bf96617",
+   "origen": "20261203-0653-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "ruben": [
+     -0.9,
+     0,
+     2.4
+    ],
+    "tito": [
+     0.9,
+     0,
+     2.4
+    ],
+    "dan": [
+     2.3,
+     0,
+     2.8
+    ],
+    "clase": [
+     0,
+     1.3,
+     -0.9
+    ],
+    "fila1": [
+     0,
+     0,
+     0.6
+    ],
+    "fondo": [
+     0,
+     3.2,
+     -4.9
+    ]
+   },
+   "carteles": {
+    "pantalla": "MBA",
+    "cartel@1": "BUSINESS SCHOOL",
+    "pizarra@1": "BID?",
+    "cartel@2": "BIDDING 101"
+   },
+   "piezas_con_nombre": [
+    "pantalla",
+    "gradas"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [
+    "publico",
+    "publico_risa",
+    "publico_vitorea",
+    "publico_miedo"
+   ],
+   "piezas_propias": [
+    "gradas-grada.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "mente-2340f38c": {
+   "nombre": "mente",
+   "desc": "MENTE: el vacío azul de la cabeza de Ruben, donde se toma una decisión (planos 15-19).",
+   "huella": "2340f38c",
+   "origen": "20261203-0653-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "ruben": [
+     -1,
+     0,
+     1
+    ],
+    "tito": [
+     1,
+     0,
+     1
+    ],
+    "balanza_sitio": [
+     0,
+     0,
+     -2.4
+    ],
+    "torre_sitio": [
+     0,
+     0,
+     -1
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "c19": "−$19",
+    "c1": "−$1",
+    "calculadora@1": "19 + 1",
+    "calculadora@2": "21 − 1"
+   },
+   "piezas_con_nombre": [
+    "balanza",
+    "c19",
+    "pila19",
+    "c1",
+    "pila1"
+   ],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "mente-rejilla.js",
+    "mente-charco.js",
+    "mente-monolito.js",
+    "mente-flota.js",
+    "mente-neurona.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "parada-229f27bb": {
+   "nombre": "parada",
+   "desc": "parada de autobús de noche en una calle vacía (planos 20 y 21). Luz `noche`.",
+   "huella": "229f27bb",
+   "origen": "20261203-0653-c4-en-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     0.5,
+     0,
+     0.3
+    ],
+    "ruben": [
+     -0.4,
+     0,
+     0.8
+    ],
+    "reloj_sitio": [
+     0.9,
+     2.3,
+     -0.5
+    ],
+    "banco": [
+     1.4,
+     0,
+     0.1
+    ]
+   },
+   "carteles": {
+    "senal": "BUS 12",
+    "kiosco@1": "PRENSA",
+    "cartel@1": "OFERTAS",
+    "cartel@2": "HOTEL",
+    "cartel@3": "CAFÉ 24H"
+   },
+   "piezas_con_nombre": [
+    "marquesina",
+    "reloj",
+    "asiento",
+    "senal",
+    "farola"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "parada-marquesina.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "casa-f6b7da36": {
+   "nombre": "casa",
+   "desc": "fachada de una casa de barrio al atardecer (plano 21). Fachada en z = −0.4 (mira a +Z, a la cámara).",
+   "huella": "f6b7da36",
+   "origen": "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "astro": [
+     -1.5,
+     0,
+     1.5
+    ],
+    "cable_medio": [
+     1,
+     3.6,
+     0.2
+    ],
+    "medidor_m": [
+     1.8,
+     1.4,
+     -0.2
+    ],
+    "puerta": [
+     -0.55,
+     0,
+     0.4
+    ],
+    "poste": [
+     -3.2,
+     0,
+     0.56
+    ],
+    "mastil": [
+     5.2,
+     4.6,
+     -0.16
+    ],
+    "farola_m": [
+     -5.4,
+     0,
+     3.7
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "casa",
+    "vecina_izq",
+    "vecina_der",
+    "medidor",
+    "acometida",
+    "poste",
+    "poste2",
+    "cable",
+    "buzon",
+    "farola",
+    "arbol"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "casa-fachada.js",
+    "casa-medidor.js",
+    "casa-cable.js",
+    "casa-poste.js",
+    "casa-acometida.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "guarida-a569a5a6": {
+   "nombre": "guarida",
+   "desc": "el cuarto oscuro del intruso en Hannover, de noche (planos 11, 12, 15, 16, 24, 25).",
+   "huella": "a569a5a6",
+   "origen": "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "intruso": [
+     0.2,
+     0,
+     -1.2
+    ],
+    "sovietico": [
+     1.9,
+     0,
+     0
+    ],
+    "caida": [
+     0.2,
+     3,
+     -1.2
+    ],
+    "maletin": [
+     1,
+     0,
+     0.3
+    ],
+    "pantallas": [
+     0.2,
+     1.1,
+     -2.3
+    ],
+    "monitor_mil": [
+     -0.5,
+     2.4,
+     -2.69
+    ],
+    "silla": [
+     -1.05,
+     0,
+     -1
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "ventana_g",
+    "monitor_mil",
+    "reloj_g",
+    "rack_g",
+    "mesa_g",
+    "pc1",
+    "pc2",
+    "pc3",
+    "monitor_busca",
+    "silla_intruso"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "guarida-monitor.js",
+    "guarida-pizza.js",
+    "guarida-latas.js",
+    "guarida-neon.js",
+    "guarida-cables.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "sdinet-f6a427b0": {
+   "nombre": "sdinet",
+   "desc": "la oficina trampa de papeleo aburridísimo que inventa el astrónomo (plano 14).",
+   "huella": "f6a427b0",
+   "origen": "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "astro": [
+     0.6,
+     0,
+     0.6
+    ],
+    "escritorio_sdi": [
+     -0.8,
+     0,
+     -2
+    ],
+    "pilas_m": [
+     -2.5,
+     0,
+     -1.5
+    ],
+    "cartel_m": [
+     0.3,
+     2.45,
+     -2.95
+    ],
+    "pila1_m": [
+     -2,
+     0,
+     -2.55
+    ],
+    "pila2_m": [
+     -3,
+     0,
+     -2.4
+    ],
+    "pila3_m": [
+     2.9,
+     0,
+     -1.6
+    ],
+    "centro": [
+     -0.5,
+     0,
+     -1.2
+    ]
+   },
+   "carteles": {
+    "cartel@1": "FORMULARIO 27-B",
+    "cartel@2": "TOP SECRET",
+    "cartel@3": "SALIDA",
+    "pizarra@1": "PAPELEO"
+   },
+   "piezas_con_nombre": [
+    "cartel_sdinet",
+    "escritorio",
+    "pilas",
+    "pila1",
+    "pila2",
+    "pila3"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "sdinet-pila.js",
+    "sdinet-cartel.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "arena-e2614536": {
+   "nombre": "arena",
+   "desc": "· el CORTE del fondo del mar frente a Tiro, de noche (luz `noche`, con color): la explicación de la barra de arena.",
+   "huella": "e2614536",
+   "origen": "20261203-0653-c6-en-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "agua": [
+     0,
+     0,
+     0
+    ],
+    "empalme": [
+     0,
+     0.4,
+     -2
+    ],
+    "isla_marca": [
+     10,
+     0,
+     -6
+    ],
+    "rey_arena": [
+     0,
+     0.5,
+     -2
+    ],
+    "cresta": [
+     0,
+     -1.3,
+     -2
+    ],
+    "punta": [
+     5,
+     -5.4,
+     -2
+    ],
+    "orilla": [
+     -11.5,
+     0,
+     1
+    ],
+    "sillar_final": [
+     2.05,
+     -0.74,
+     -2
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "barra",
+    "tierra",
+    "isla_castillo",
+    "olas",
+    "bajio",
+    "piedras",
+    "sillar_final"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "arena-perfil.js",
+    "arena-barra.js",
+    "arena-fondo.js",
+    "arena-isla.js",
+    "arena-calzada.js",
+    "arena-vida.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "ciudad-6f591630": {
+   "nombre": "ciudad",
+   "desc": "Tiro (332 a. C.), isla fenicia amurallada. Planos P2 (desde el mar), P6 (sobre la muralla) y P21 (la calzada, el ariete y la brecha). Luz: d",
+   "huella": "6f591630",
+   "origen": "20261203-0653-c6-en-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "almena": [
+     0,
+     6,
+     -9
+    ],
+    "pie_muralla": [
+     0,
+     0.5,
+     3
+    ],
+    "ariete_pos": [
+     0,
+     0.5,
+     1
+    ],
+    "brecha_pos": [
+     4,
+     0,
+     -9
+    ],
+    "mar_p2": [
+     0,
+     0,
+     20
+    ],
+    "estatua_pos": [
+     0,
+     6,
+     -12.5
+    ],
+    "muralla_alta": [
+     -14,
+     9.35,
+     -9
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "muralla_tiro",
+    "lienzo_almena",
+    "brecha",
+    "muralla_der",
+    "torre_a",
+    "torre_b",
+    "torre_c",
+    "torre_d",
+    "poseidon",
+    "calzada_llega",
+    "torre1",
+    "torre2",
+    "ariete"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [
+    "ciudadanos",
+    "ciudadanos_der"
+   ],
+   "piezas_propias": [
+    "tiro-piezas.js",
+    "ciudad-ariete.js",
+    "ciudad-extras.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "costa-15154d45": {
+   "nombre": "costa",
+   "desc": "· la orilla frente a Tiro (P1 y P3 de día, P11 al atardecer).",
+   "huella": "15154d45",
+   "origen": "20261203-0653-c6-en-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "rey_orilla": [
+     -1.2,
+     0,
+     1
+    ],
+    "borde_calzada": [
+     0,
+     0.5,
+     -12
+    ],
+    "capitan_marca": [
+     2,
+     0,
+     1.6
+    ],
+    "casas": [
+     -6,
+     0,
+     -4
+    ],
+    "campamento": [
+     4,
+     0,
+     2
+    ],
+    "martillo1": [
+     -4.4,
+     0,
+     -0.9
+    ],
+    "martillo2": [
+     -7.9,
+     0,
+     -0.8
+    ],
+    "punta_isla": [
+     0,
+     0,
+     -58
+    ],
+    "obreros_calzada": [
+     0.9,
+     0.5,
+     -7
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "ciudad_lejos",
+    "barco_tiro1",
+    "calzada",
+    "carro",
+    "carro2",
+    "casa3",
+    "casa1",
+    "casa2",
+    "tienda1",
+    "tienda2",
+    "hoguera"
+   ],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [
+    "obreros",
+    "obreros_vuelta",
+    "campamento_tropa"
+   ],
+   "piezas_propias": [
+    "tiro-piezas.js",
+    "costa-playa.js",
+    "costa-escombro.js",
+    "costa-casaruina.js",
+    "costa-isla.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "espigon-8ee1d662": {
+   "nombre": "espigon",
+   "desc": "el mar abierto con la calzada de escombros que avanza desde la orilla (z = +) hacia la isla de Tiro (z = −65).",
+   "huella": "8ee1d662",
+   "origen": "20261203-0653-c6-en-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "punta_calzada": [
+     0,
+     0.62,
+     -26
+    ],
+    "borde_calzada": [
+     0,
+     0.62,
+     -10
+    ],
+    "borde_dcha": [
+     3.2,
+     0.62,
+     -10
+    ],
+    "bote1_pos": [
+     7,
+     0,
+     -12
+    ],
+    "bote1_cubierta": [
+     5.7,
+     0.43,
+     -12
+    ],
+    "bote1_popa": [
+     7.7,
+     0.43,
+     -12
+    ],
+    "bote2_pos": [
+     -7,
+     0,
+     -18
+    ],
+    "bote2_cubierta": [
+     -5.6,
+     0.43,
+     -18
+    ],
+    "bote2_popa": [
+     -7.8,
+     0.43,
+     -18
+    ],
+    "rey_calzada": [
+     0,
+     0.62,
+     -8
+    ],
+    "obreros": [
+     0,
+     0.62,
+     -14
+    ],
+    "tramo_roto_pos": [
+     0,
+     0.62,
+     -20
+    ],
+    "orilla": [
+     0,
+     0.45,
+     3
+    ],
+    "isla": [
+     0,
+     0,
+     -65
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "muralla_isla",
+    "poseidon_lejos",
+    "calzada",
+    "tramo_roto",
+    "calzada_lejos",
+    "ensanche",
+    "torre1",
+    "torre2",
+    "torre3",
+    "torre4",
+    "bote1",
+    "bote2",
+    "brulote",
+    "carro"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [
+    "obreros"
+   ],
+   "piezas_propias": [
+    "tiro-piezas.js",
+    "espigon-orilla.js",
+    "espigon-monton.js",
+    "espigon-islote.js",
+    "espigon-brulote.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "hoy-a062cfe2": {
+   "nombre": "hoy",
+   "desc": "· P22 y P23 (luz `amanecer`): el istmo de arena que une Tiro con tierra firme.",
+   "huella": "a062cfe2",
+   "origen": "20261203-0653-c6-en-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "amanecer",
+   "marcas": {
+    "inicio_istmo": [
+     0,
+     0,
+     8
+    ],
+    "mitad_istmo": [
+     0,
+     0,
+     -12
+    ],
+    "ciudad_hoy": [
+     0,
+     0,
+     -45
+    ],
+    "tirio_hoy": [
+     0,
+     0,
+     -3
+    ],
+    "puerta_tiro": [
+     0,
+     0,
+     -45
+    ],
+    "centro": [
+     0,
+     0,
+     -18
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "istmo",
+    "nivel_arena",
+    "barco_varado",
+    "muralla",
+    "torre",
+    "estatua"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "hoy-arena.js",
+    "hoy-duna.js",
+    "hoy-nivel_arena.js",
+    "hoy-sillares.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "nieve-38bf6d66": {
+   "nombre": "nieve",
+   "desc": "· P17: campo nevado de noche, valla de madera y el ventisquero que crece detrás; copos al viento.",
+   "huella": "38bf6d66",
+   "origen": "20261203-0653-c6-en-historia",
+   "video_ok": true,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "valla_pos": [
+     0,
+     0,
+     -2
+    ],
+    "viento": [
+     -6,
+     2,
+     -2
+    ],
+    "ventisquero_pos": [
+     0,
+     0,
+     -2.35
+    ],
+    "centro": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "cartel@1": "→"
+   },
+   "piezas_con_nombre": [
+    "luna",
+    "valla",
+    "ventisquero",
+    "copos"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "nieve-campo.js",
+    "nieve-ventisquero.js",
+    "nieve-pino.js",
+    "nieve-copos.js",
+    "nieve-luna.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "centralita-dc734512": {
+   "nombre": "centralita",
+   "desc": "Sala del rastreo de la compañía de teléfonos (planos 14 y 22). Sala 10 × 7 m: fondo en z = −3,5.",
+   "huella": "dc734512",
+   "origen": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "tec1": [
+     -1.6,
+     0,
+     1
+    ],
+    "tec2": [
+     1.2,
+     0,
+     1.4
+    ],
+    "panel_ini": [
+     -4.3,
+     0,
+     -2.4
+    ],
+    "panel_fin": [
+     -1.9,
+     0,
+     -2.4
+    ],
+    "mapa": [
+     1.3,
+     1.9,
+     -3.49
+    ],
+    "terminal": [
+     -0.2,
+     0.75,
+     0.15
+    ],
+    "hannover": [
+     1.4,
+     2.46,
+     -3.39
+    ],
+    "centro": [
+     0,
+     0,
+     -0.8
+    ]
+   },
+   "carteles": {
+    "cartel_trace": "TRACE ROOM",
+    "cartel@1": "BERKELEY",
+    "cartel@2": "NEW YORK",
+    "cartel@3": "HANNOVER",
+    "cartel@4": "TOKYO",
+    "pizarra@1": "TYMNET >> BREMEN?",
+    "terminal": "TRACE:\nLINE 7 >>\nBREMEN?",
+    "centralita_terminal@1": "LINE 3\nOPEN\n...",
+    "centralita_terminal@2": "LINE 7\nHOLDING\n..."
+   },
+   "piezas_con_nombre": [
+    "mapa",
+    "panel",
+    "reloj_central",
+    "cartel_trace",
+    "terminal"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "centralita-mapa.js",
+    "centralita-panel.js",
+    "centralita-terminal.js",
+    "centralita-telefono.js",
+    "centralita-cables.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "cuarto-c6dc7284": {
+   "nombre": "cuarto",
+   "desc": "el cuarto de Khalil, un cuarto pequeño de estudiante (6 × 6 × 3 m). Paredes verde azulado oscuro, escritorio",
+   "huella": "c6dc7284",
+   "origen": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "khalil": [
+     0.3,
+     0,
+     -1.2
+    ],
+    "escritorio": [
+     -0.6,
+     0,
+     -2.4
+    ],
+    "ventana": [
+     2.2,
+     1.6,
+     -3
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "pantalla": [
+     -0.15,
+     1,
+     -2.38
+    ],
+    "cama": [
+     2.3,
+     0,
+     -1.9
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "ventana",
+    "reloj",
+    "escritorio",
+    "portatil",
+    "cama"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cuarto-portatil.js",
+    "cuarto-poster.js",
+    "cuarto-taza.js",
+    "cuarto-led.js",
+    "cuarto-cables.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "fbi-4b1cbc5f": {
+   "nombre": "fbi",
+   "desc": "despacho de agente federal (planos 6 y 7 del vídeo), interior_calido.",
+   "huella": "4b1cbc5f",
+   "origen": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "agente": [
+     0,
+     0,
+     -0.45
+    ],
+    "hucha": [
+     0.45,
+     0.78,
+     0.36
+    ],
+    "telefono": [
+     -0.3,
+     0.78,
+     0.36
+    ],
+    "mesa": [
+     0,
+     0.78,
+     0.2
+    ]
+   },
+   "carteles": {
+    "cartel@1": "SE BUSCA",
+    "cartel@2": "SE BUSCA"
+   },
+   "piezas_con_nombre": [
+    "mesa_fbi",
+    "telefono_fbi",
+    "hucha",
+    "cartel_fbi"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "fbi-telefono.js",
+    "fbi-escudo.js",
+    "fbi-persiana.js",
+    "fbi-perchero.js",
+    "fbi-hucha.js",
+    "fbi-rayas.js",
+    "fbi-sobremesa.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "guarida-93ef529f": {
+   "nombre": "guarida",
+   "desc": "apartamento del espía en Hannover, de noche (planos 11, 20 y 21 del vídeo de hackers).",
+   "huella": "93ef529f",
+   "origen": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     0.3,
+     0,
+     -1.2
+    ],
+    "escritorio": [
+     -0.6,
+     0,
+     -1.6
+    ],
+    "pantalla": [
+     0.2,
+     1.26,
+     -1.86
+    ],
+    "kgb": [
+     2,
+     0,
+     -0.8
+    ],
+    "puerta_cable": [
+     2.6,
+     0,
+     3
+    ],
+    "modem": [
+     1.05,
+     0.75,
+     -1.75
+    ],
+    "reloj": [
+     -1.15,
+     2.05,
+     -3.38
+    ],
+    "cartel": [
+     0.5,
+     2.5,
+     -3.38
+    ]
+   },
+   "carteles": {
+    "cartel_hannover": "HANNOVER · GERMANY",
+    "monitor_pared@1": "U.S. ARMY",
+    "monitor_pared@2": "NAVY",
+    "monitor_pared@3": "AIR FORCE",
+    "monitor_pared@4": "TRACE"
+   },
+   "piezas_con_nombre": [
+    "puerta_guarida",
+    "reloj_guarida",
+    "cartel_hannover",
+    "pantalla_hess",
+    "pantalla_sdinet",
+    "modem",
+    "cable_telefono"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "guarida-monitor.js",
+    "guarida-cable.js",
+    "guarida-modem.js",
+    "guarida-pizza.js",
+    "guarida-extension.js",
+    "guarida-teclado.js",
+    "guarida-taza.js",
+    "guarida-led.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "lab-cec65720": {
+   "nombre": "lab",
+   "desc": "laboratorio de ordenadores de los años ochenta (12 × 9 m, alto 3,1). Basado en el plató «laboratorio» de la",
+   "huella": "cec65720",
+   "origen": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "entrada": [
+     5.3,
+     0,
+     -1.6
+    ],
+    "astro_mesa": [
+     0.6,
+     0,
+     -0.3
+    ],
+    "jefe": [
+     2.05,
+     0,
+     -0.15
+    ],
+    "rack_espia": [
+     -3.85,
+     0,
+     -3.95
+    ],
+    "moneda": [
+     -2,
+     0,
+     1.7
+    ],
+    "astro_moneda": [
+     -0.7,
+     0,
+     2.05
+    ],
+    "espia_moneda": [
+     -2.95,
+     0,
+     2
+    ],
+    "cliff_cables": [
+     -4.9,
+     0,
+     -2.7
+    ],
+    "impresoras": [
+     4.2,
+     0,
+     3.2
+    ],
+    "rastreo_mesa": [
+     2.9,
+     0,
+     -3.2
+    ],
+    "flexo_rastreo": [
+     4.35,
+     0.75,
+     -4
+    ],
+    "corte_rastreo": [
+     3.14,
+     0.63,
+     -3.63
+    ],
+    "centro": [
+     0.3,
+     0,
+     -0.8
+    ]
+   },
+   "carteles": {
+    "cartel_lab": "BERKELEY LAB",
+    "cartel@1": "SALA DE MÁQUINAS",
+    "monitor_rastreo": "RASTREANDO...",
+    "pizarra@1": "75¢?",
+    "monitor_a": "1042.50",
+    "monitor_b": "1041.75",
+    "maquina_vending@1": "CAFÉ",
+    "cartel@2": "CENTRO DE CÓMPUTO",
+    "factura": "$0.75"
+   },
+   "piezas_con_nombre": [
+    "fluorescentes",
+    "rack_hueco",
+    "hueco_espia",
+    "cartel_lab",
+    "monitor_rastreo",
+    "reloj",
+    "monitor_a",
+    "monitor_b",
+    "mesa_impresoras",
+    "papel_imp",
+    "moneda",
+    "factura",
+    "cable_rastreo"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "lab-terminal.js",
+    "lab-papel.js",
+    "lab-cintas.js",
+    "lab-techo.js",
+    "lab-cables.js",
+    "lab-cable-rastreo.js",
+    "lab-hueco.js",
+    "lab-suelo.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "muro-985a203b": {
+   "nombre": "muro",
+   "desc": "la plaza con los dos muros de ladrillo que son los «muros» de la red social.",
+   "huella": "985a203b",
+   "origen": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "jefe_muro": [
+     3,
+     0,
+     -6
+    ],
+    "amiga_muro": [
+     -5,
+     0,
+     -6
+    ],
+    "khalil_jefe": [
+     2.2,
+     0,
+     -4.4
+    ],
+    "khalil_amiga": [
+     -4.2,
+     0,
+     -4.4
+    ],
+    "jefe": [
+     4.6,
+     0,
+     -4.2
+    ],
+    "lucia": [
+     -5.9,
+     0,
+     -4.2
+    ],
+    "grupo_a": [
+     -0.4,
+     0,
+     -3.4
+    ],
+    "grupo_b": [
+     0.8,
+     0,
+     -3.4
+    ],
+    "grupo_c": [
+     2,
+     0,
+     -3.4
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "carteles": {
+    "nota_jefe": "PERDÓN POR\nROMPER TU\nPRIVACIDAD",
+    "nota_amiga": "HOLA\nLUCÍA",
+    "kiosco@1": "PRENSA",
+    "cartel@1": "PLAZA\nDEL MURO",
+    "buzon@1": "CORREO"
+   },
+   "piezas_con_nombre": [
+    "muro_jefe",
+    "muro_amiga",
+    "nota_jefe",
+    "nota_amiga"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "publico",
+    "publico_duda"
+   ],
+   "piezas_propias": [
+    "muro-pared.js",
+    "muro-nota.js",
+    "muro-macetero.js",
+    "muro-paloma.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "oficina-2cfba0ad": {
+   "nombre": "oficina",
+   "desc": "Seguridad de Facebook (planos 6, 8, 16, 18, 21, 22, 23). Oficina abierta de paredes blancas con una",
+   "huella": "2cfba0ad",
+   "origen": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "gerardo": [
+     0.4,
+     0,
+     -2
+    ],
+    "ines": [
+     2.7,
+     0,
+     -2.2
+    ],
+    "sullivan": [
+     -2.3,
+     0,
+     -1.8
+    ],
+    "mesa_g": [
+     0.4,
+     0.78,
+     -2
+    ],
+    "mesa_i": [
+     2.7,
+     0.78,
+     -2.2
+    ],
+    "atril": [
+     -2.3,
+     0,
+     -1.45
+    ],
+    "papelera": [
+     1.45,
+     0,
+     -1.7
+    ],
+    "monitor_pared": [
+     1,
+     1.4,
+     -3.5
+    ],
+    "ventanal": [
+     3.4,
+     1.6,
+     -3.5
+    ],
+    "hojas": [
+     0.4,
+     0.78,
+     -1.75
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "SEGURIDAD",
+    "cartel@2": "f",
+    "cartel@3": "REPORTA\nUN FALLO",
+    "atril": "SEGURIDAD"
+   },
+   "piezas_con_nombre": [
+    "monitor_pared",
+    "ventanal",
+    "mesa_g",
+    "mesa_i",
+    "papelera",
+    "atril",
+    "rayo_sol",
+    "hoja_1",
+    "hoja_2"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-monitor.js",
+    "oficina-hoja.js",
+    "oficina-mesa.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "plaza-1d3648f7": {
+   "nombre": "plaza",
+   "desc": "La plaza de internet: ventanilla CAJA cerrada a la izquierda, la gente lanzando monedas a un cofre ante Khalil.",
+   "huella": "1d3648f7",
+   "origen": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "ventanilla": [
+     -4.5,
+     0,
+     -3
+    ],
+    "gerardo_caja": [
+     -4.5,
+     0,
+     -3.8
+    ],
+    "khalil_plaza": [
+     1.8,
+     0,
+     -2.2
+    ],
+    "cofre": [
+     2.6,
+     0,
+     -3.4
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "ventanilla": "CAJA",
+    "buzon@1": "WEB",
+    "pancarta": "¡TENÍAS RAZÓN!",
+    "kiosco@1": "LIKES"
+   },
+   "piezas_con_nombre": [
+    "caseta",
+    "ventanilla",
+    "cartel_cerrado",
+    "cofre",
+    "pancarta"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "gente",
+    "gente_der",
+    "gente_izq"
+   ],
+   "piezas_propias": [
+    "plaza-cartel.js",
+    "plaza-caseta.js",
+    "plaza-lluvia.js",
+    "plaza-globos.js",
+    "plaza-fuente.js",
+    "plaza-poste.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "porteria-7c53d96a": {
+   "nombre": "porteria",
+   "desc": "El vestíbulo del mecanismo: mostrador del portero, fila de cinco puertas con placa (la del jefe con SOLO AMIGOS),",
+   "huella": "7c53d96a",
+   "origen": "20261203-m-es-mx-hackers-y-tecnolog-a",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "portero": [
+     -3.4,
+     0,
+     -3.2
+    ],
+    "khalil_entrada": [
+     0,
+     0,
+     2.5
+    ],
+    "khalil_puerta": [
+     1.1,
+     0,
+     -3.4
+    ],
+    "khalil_mostrador": [
+     -2.8,
+     0,
+     -1.5
+    ],
+    "ver": [
+     5.4,
+     0,
+     -4.1
+    ],
+    "escribir": [
+     6.7,
+     0,
+     -4.1
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ],
+    "porteria_general": [
+     -0.4,
+     1.5,
+     -3
+    ]
+   },
+   "carteles": {
+    "porteria_fila@1": "LECTURA Y ESCRITURA",
+    "puerta_fotos": "FOTOS",
+    "puerta_chat": "CHAT",
+    "puerta_jefe": "EL JEFE",
+    "puerta_eventos": "EVENTOS",
+    "puerta_notas": "NOTAS",
+    "puerta_ver": "VER",
+    "rotulo_amigos": "SOLO AMIGOS",
+    "rotulo_ver": "VER",
+    "rotulo_escribir": "ESCRIBIR",
+    "cartel_credencial": "PRESENTE SU CREDENCIAL",
+    "monitor_pared@1": "ACCESOS",
+    "maquina_vending@1": "SNACKS"
+   },
+   "piezas_con_nombre": [
+    "fila_puertas",
+    "puerta_fotos",
+    "puerta_chat",
+    "puerta_jefe",
+    "puerta_eventos",
+    "puerta_notas",
+    "puerta_ver",
+    "puerta_escribir",
+    "rotulo_amigos",
+    "rotulo_ver",
+    "rotulo_escribir",
+    "cartel_credencial",
+    "mostrador"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "porteria-puerta.js",
+    "porteria-mostrador.js",
+    "porteria-cordon.js",
+    "porteria-fila.js",
+    "porteria-charco.js",
+    "porteria-techo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "bolsa-88c4a843": {
+   "nombre": "bolsa",
+   "desc": "(plano 14): parqué de futuros de los sesenta. Luz interior_frio.",
+   "huella": "88c4a843",
+   "origen": "20261208-v60d6-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "prota": [
+     0,
+     0,
+     -3.6
+    ],
+    "operadores": [
+     0,
+     0,
+     -6.1
+    ],
+    "pantalla": [
+     0,
+     4.3,
+     -7.98
+    ]
+   },
+   "carteles": {
+    "sube": "SOY OIL",
+    "baja": "SOY OIL",
+    "ticker": "SOYBEAN OIL  +3/4  ▲   WHEAT  -1/2  ▼   CORN  +1/4  ▲   COTTON  -1  ▼   LARD  +1/8  ▲",
+    "cartel@1": "FUTURES",
+    "cartel@2": "TRADING FLOOR",
+    "pizarra_cotizaciones@1": "SOY",
+    "pizarra_cotizaciones@2": "LARD"
+   },
+   "piezas_con_nombre": [
+    "sube",
+    "baja",
+    "ticker"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [
+    "operadores"
+   ],
+   "piezas_propias": [
+    "bolsa-foso.js",
+    "bolsa-mesa.js",
+    "bolsa-papeles.js",
+    "bolsa-tablero.js",
+    "bolsa-telefono.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  },
+  "cocina-d6fe5d18": {
+   "nombre": "cocina",
+   "desc": "(plano 16): cocina de casa de los sesenta, cálida, con la botella de aliño GIGANTE en la encimera.",
+   "huella": "d6fe5d18",
+   "origen": "20261208-v60d6-es-mx-estafas-timos-y-trampas",
+   "video_ok": true,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "empleado": [
+     -0.55,
+     0,
+     -1.4
+    ],
+    "botella": [
+     0.35,
+     0.92,
+     -2.2
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "botella"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cocina-botella.js",
+    "cocina-mueble.js",
+    "cocina-nevera.js",
+    "cocina-fogon.js",
+    "cocina-alacena.js",
+    "cocina-azulejos.js",
+    "cocina-ensaladera.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-08"
+  }
+ }
+}

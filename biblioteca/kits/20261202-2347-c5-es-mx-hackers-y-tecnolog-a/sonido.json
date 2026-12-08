@@ -1,0 +1,32 @@
+{
+ "duracion": 56.74,
+ "voz": {"nivelar": true},
+ "musica": {"archivo": "audio/musica.mp3", "desde": 10.0, "db": 0, "entrada": 0.2, "salida": 0.8},
+ "efectos": [
+  {"archivo": "audio/golpe.mp3",    "palabra": 5,   "antes": 0.05, "db": 2},
+  {"archivo": "audio/silbido.mp3",  "palabra": 9,   "antes": 0.1,  "db": 0},
+  {"archivo": "audio/caja.mp3",     "palabra": 10,  "antes": 0.1,  "db": -1},
+  {"archivo": "audio/bip.mp3",      "palabra": 27,  "antes": 0.1,  "db": -3, "recorta": 0.3},
+  {"archivo": "audio/error.mp3",    "palabra": 34,  "db": -1},
+  {"archivo": "audio/caja.mp3",     "palabra": 42,  "antes": 0.1,  "db": -2},
+  {"archivo": "audio/silbido.mp3",  "palabra": 49,  "antes": 0.1,  "db": -3},
+  {"archivo": "audio/silbido.mp3",  "palabra": 52,  "antes": 0.1,  "db": 0},
+  {"archivo": "audio/fantasma.mp3", "palabra": 54,  "antes": 0.2,  "db": -1},
+  {"archivo": "audio/telefono.mp3", "palabra": 60,  "db": 0, "recorta": 1.15},
+  {"archivo": "audio/silbido.mp3",  "palabra": 77,  "antes": 0.1,  "db": 0},
+  {"archivo": "audio/tecleo.mp3",   "palabra": 78,  "db": -5, "recorta": 1.5},
+  {"archivo": "audio/golpe.mp3",    "palabra": 83,  "db": -2},
+  {"archivo": "audio/tecleo.mp3",   "palabra": 88,  "db": -6, "recorta": 1.6},
+  {"archivo": "audio/bip.mp3",      "palabra": 101, "antes": 0.1,  "db": 0, "recorta": 0.6},
+  {"archivo": "audio/golpe.mp3",    "palabra": 104, "antes": 0.05, "db": 2},
+  {"archivo": "audio/silbido.mp3",  "palabra": 107, "antes": 0.1,  "db": -2},
+  {"archivo": "audio/error.mp3",    "palabra": 123, "db": -1},
+  {"archivo": "audio/silbido.mp3",  "palabra": 125, "antes": 0.1,  "db": 0},
+  {"archivo": "audio/ding.mp3",     "palabra": 141, "antes": 0.05, "db": 1},
+  {"archivo": "audio/puf.mp3",      "palabra": 155, "antes": 0.05, "db": 2},
+  {"archivo": "audio/sirena.mp3",   "palabra": 176, "antes": 0.05, "db": 0},
+  {"archivo": "audio/golpe.mp3",    "palabra": 181, "antes": 0.05, "db": 1},
+  {"archivo": "audio/silbido.mp3",  "palabra": 185, "antes": 0.1,  "db": -2},
+  {"archivo": "audio/tada.mp3",     "palabra": 198, "antes": 0.15, "db": 1}
+ ]
+}

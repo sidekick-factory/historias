@@ -1,0 +1,169 @@
+{
+ "voz": {
+  "nivelar": true
+ },
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8.0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/caja_registradora.mp3",
+   "palabra": 1,
+   "db": 0
+  },
+  {
+   "archivo": "audio/billetes.mp3",
+   "palabra": 11,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 15,
+   "antes": 0.15,
+   "db": -3
+  },
+  {
+   "archivo": "audio/clic_mecanico.mp3",
+   "palabra": 25,
+   "db": -2,
+   "recorta": 0.6,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 35,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 37,
+   "antes": 0.15,
+   "db": 0
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 60,
+   "antes": 0.35,
+   "db": -2
+  },
+  {
+   "archivo": "audio/clic_mecanico.mp3",
+   "palabra": 70,
+   "antes": 0.05,
+   "db": 0,
+   "recorta": 0.6
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 74,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/trombon_triste.mp3",
+   "palabra": 79,
+   "db": 1,
+   "recorta": 1.45
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 83,
+   "antes": 0.15,
+   "db": -3
+  },
+  {
+   "archivo": "audio/silbato_tren.mp3",
+   "palabra": 88,
+   "db": -3,
+   "recorta": 2.0
+  },
+  {
+   "archivo": "audio/golpe_metal.mp3",
+   "palabra": 103,
+   "antes": 0.05,
+   "db": -2,
+   "recorta": 0.5
+  },
+  {
+   "archivo": "audio/billetes.mp3",
+   "palabra": 116,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/billetes.mp3",
+   "palabra": 122,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 124,
+   "antes": 0.15,
+   "db": -3
+  },
+  {
+   "archivo": "audio/tada.mp3",
+   "palabra": 134,
+   "db": 1,
+   "recorta": 0.9
+  },
+  {
+   "archivo": "audio/disco_rayado.mp3",
+   "palabra": 136,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/gasp.mp3",
+   "palabra": 155,
+   "antes": 0.05,
+   "db": -2,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/guino.mp3",
+   "palabra": 165,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 174,
+   "antes": 0.35,
+   "db": -3
+  },
+  {
+   "archivo": "audio/telefono.mp3",
+   "palabra": 181,
+   "db": -2,
+   "recorta": 1.4
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 187,
+   "antes": 0.15,
+   "db": 0
+  },
+  {
+   "archivo": "audio/boing.mp3",
+   "palabra": 197,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/golpe_metal.mp3",
+   "palabra": 214,
+   "antes": 0.05,
+   "db": 3,
+   "recorta": 0.7
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "duracion": 58.79,
+ "voz": {
+  "nivelar": true
+ },
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8.0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 5,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/gota.mp3",
+   "palabra": 14,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 15,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 26,
+   "db": -3
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 31,
+   "db": -2
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 38,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 44,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 47,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 54,
+   "db": -2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 68,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/cinta.mp3",
+   "palabra": 81,
+   "db": -1,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/chirrido.mp3",
+   "palabra": 93,
+   "db": -3
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 105,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 121,
+   "db": 0
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 125,
+   "db": -1
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 132,
+   "db": 3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/toc.mp3",
+   "palabra": 136,
+   "db": -1,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 139,
+   "db": -2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 161,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/chirrido.mp3",
+   "palabra": 175,
+   "db": -3
+  },
+  {
+   "archivo": "audio/cinta.mp3",
+   "palabra": 183,
+   "db": -4,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/gota.mp3",
+   "palabra": 187,
+   "db": 0
+  },
+  {
+   "archivo": "audio/chorro.mp3",
+   "palabra": 195,
+   "db": 2,
+   "antes": 0.05,
+   "recorta": 1.8
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 202,
+   "db": 0
+  },
+  {
+   "archivo": "audio/trombon.mp3",
+   "palabra": 206,
+   "db": -3
+  }
+ ]
+}

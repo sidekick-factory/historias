@@ -1,0 +1,163 @@
+{
+ "duracion": 58.28,
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 0,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 2,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/sting.mp3",
+   "palabra": 8,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/brillo.mp3",
+   "palabra": 12,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/moneda.mp3",
+   "palabra": 15,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 28,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/teclas.mp3",
+   "palabra": 36,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/telefono.mp3",
+   "palabra": 45,
+   "antes": 0.05,
+   "db": -5,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 46,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 58,
+   "antes": 0.05,
+   "db": -5
+  },
+  {
+   "archivo": "audio/papel.mp3",
+   "palabra": 71,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 86,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 92,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 96,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/papel.mp3",
+   "palabra": 101,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 114,
+   "antes": 0.05,
+   "db": 1
+  },
+  {
+   "archivo": "audio/moneda.mp3",
+   "palabra": 119,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/brillo.mp3",
+   "palabra": 127,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 141,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 151,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/caida.mp3",
+   "palabra": 165,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/sting.mp3",
+   "palabra": 187,
+   "antes": 0.05,
+   "db": 1
+  },
+  {
+   "archivo": "audio/caida.mp3",
+   "palabra": 204,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 206,
+   "antes": 0.05,
+   "db": 3
+  },
+  {
+   "archivo": "audio/sting.mp3",
+   "palabra": 208,
+   "antes": 0.05,
+   "db": 1
+  }
+ ]
+}
