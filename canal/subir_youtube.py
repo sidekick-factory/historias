@@ -85,6 +85,20 @@ def elegido(cuerpo):
     return t[:100].strip()
 
 
+def textos_red(cuerpo):
+    """Textos por red que deja la vista previa de Studio (comentario <!-- textos-red BASE64 -->). Devuelve los de YouTube o None."""
+    m = re.search(r"<!-- textos-red ([A-Za-z0-9+/=]+) -->", cuerpo or "")
+    if not m:
+        return None
+    try:
+        import base64
+        yt = json.loads(base64.b64decode(m.group(1)).decode("utf-8")).get("youtube") or {}
+        t = re.sub(r"\s+", " ", re.sub(r"[\x00-\x1f\x7f<>]", " ", str(yt.get("titulo") or ""))).strip()
+        return {"titulo": t, "texto": str(yt.get("texto") or "").strip()}
+    except Exception:
+        return None
+
+
 def descripcion(txt):
     """La descripción del vídeo sin la lista de títulos propuestos y sin el guion; los créditos de música se quedan
     (la licencia CC BY los exige)."""
@@ -182,7 +196,12 @@ def main():
             bajar(h["mp4"], tmp / "v.mp4")
             txt = subprocess.run(["git", "show", f"origin/gh-pages:historias/{h['fecha']}/{h['nombre']}.txt"],
                                  cwd=RAIZ, capture_output=True, text=True).stdout
-            vid = subir(idioma, tmp / "v.mp4", titulo, descripcion(txt))
+            desc = descripcion(txt)
+            tx = textos_red(it["body"])  # 8-dic: lo que Stephano revisó en la vista previa de Studio manda
+            if tx:
+                titulo = (tx.get("titulo") or titulo)[:100]
+                desc = (tx.get("texto") or desc)[:4900]
+            vid = subir(idioma, tmp / "v.mp4", titulo, desc)
         except Exception as e:
             det = e.read().decode()[:300] if isinstance(e, urllib.error.HTTPError) else ""
             fallos = sum(1 for r in registro if str(r.get("issue")) == n and not r.get("ok")) + 1
