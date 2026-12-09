@@ -62,6 +62,7 @@ def entorno():
         env.setdefault("PRODUCER_HEADLESS_SHELL_PATH", chrome)
     env.setdefault("NODE_OPTIONS", "--max-old-space-size=6144")
     env["HF_GL_LIBRE"] = "1"   # todas las maquinas usan el mismo GL por software del runner
+    env.setdefault("HF_CHUNK_WORKERS", str(max(2, min(4, os.cpu_count() or 2))))  # 4 por maquina de GitHub (antes 2)
     return env
 
 
@@ -77,6 +78,12 @@ def preparar(version: str) -> Path:
         if r.returncode or not dist.is_file():
             raise RuntimeError("no pude instalar @hyperframes/producer: " + (r.stdout + r.stderr)[-1500:])
     s = dist.read_text(encoding="utf-8")
+    w_viejo = "const chunkWorkerCount = calculateOptimalWorkers(framesInChunk, void 0, cfg);"
+    w_nuevo = ("const chunkWorkerCount = calculateOptimalWorkers(framesInChunk, process.env.HF_CHUNK_WORKERS ? "
+               "Number(process.env.HF_CHUNK_WORKERS) : void 0, cfg);")
+    s0 = dist.read_text(encoding="utf-8")
+    if w_viejo in s0:
+        dist.write_text(s0.replace(w_viejo, w_nuevo), encoding="utf-8")
     viejo = "if (shouldVerifyWorkerGpu(task.workerId, workerConfig)) {"
     nuevo = 'if (shouldVerifyWorkerGpu(task.workerId, workerConfig) && process.env.HF_GL_LIBRE !== "1") {'
     if viejo in s:
@@ -149,6 +156,13 @@ def _corridas(clave: str) -> dict:
             if i not in vistos or r["databaseId"] > vistos[i]["databaseId"]:
                 vistos[i] = r
     return vistos
+
+
+def contar_cuadros(f: Path) -> int:
+    r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
+                        "stream=nb_read_packets", "-of", "default=nw=1:nk=1", str(f)], capture_output=True, text=True)
+    num = "".join(ch for ch in r.stdout.split("\n")[0] if ch.isdigit())
+    return int(num or 0)
 
 
 def _gris(f: Path, i: int) -> bytes:
@@ -235,9 +249,7 @@ def pegar(video: Path, clave: str, n: int) -> int:
         pegado = renders / "render-paralelo.mp4"
         r = node(d, "pegar", Path(p["planDir"]), pegado, *[listos[i] for i in range(n)], timeout=1800)
         # uniones: donde termina cada pedazo
-        cuadros = [int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries",
-                                        "stream=nb_read_packets", "-of", "csv=p=0", str(listos[i])], capture_output=True,
-                                       text=True).stdout.strip() or 0) for i in range(n)]
+        cuadros = [contar_cuadros(listos[i]) for i in range(n)]
         cortes, acu = [], 0
         for c in cuadros[:-1]:
             acu += c
@@ -288,6 +300,7 @@ def probar() -> int:
     b = bytes([12] * 100)
     assert _dif(a, b) == 2.0 and _dif(a, a) == 0.0 and _dif(b"", a) == -1.0
     assert (AQUI / "paralelo_dist.mjs").is_file(), "falta paralelo_dist.mjs"
+    assert contar_cuadros(Path("/no/existe.mp4")) == 0
     print("paralelo: pruebas de la logica OK")
     return 0
 
