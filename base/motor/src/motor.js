@@ -75,7 +75,12 @@ class Corto {
     // tipografía (para subtítulos, carteles y letras de la ropa)
     // con las letras de este guion: así se cargan también los alfabetos que no son el latino (fuentes.css los reparte por letras)
     const letras = 'Añoñí ¿¡' + [...new Set(this.palabras.map((w) => w.texto + w.texto.toUpperCase()).join(''))].join('');
-    try { await Promise.race([document.fonts.load('900 72px Nunito', letras), new Promise((r) => setTimeout(r, 4000))]); } catch (e) { /* sin tipografía: sans del sistema */ }
+    try {
+      // 9-dic: si la tipografía llega A MITAD del video, los subtítulos cambian de letra y eso se ve como un salto.
+      // Se espera de verdad (y a que el navegador termine con todas las fuentes) antes de grabar.
+      await Promise.race([document.fonts.load('900 72px Nunito', letras), new Promise((r) => setTimeout(r, 15000))]);
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]);
+    } catch (e) { /* sin tipografía: sans del sistema */ }
     if (!document.fonts.check('900 72px Nunito')) console.warn('[motor] no está cargada la tipografía Nunito: falta <link rel="stylesheet" href="./motor/fuentes/fuentes.css"> en el index.html');
 
     // three
@@ -109,13 +114,28 @@ class Corto {
     this.subtitulos = new Subtitulos(this.lienzoSub, this.ancho, this.alto, this.palabras, { ...(def.subtitulos === false ? { activo: false } : def.subtitulos || {}) });
 
     this.montado = true;
-    // calentar: compila programas y sube texturas (un fotograma de cada plató)
-    const vistos = new Set();
-    for (const pl of this.planos) if (!vistos.has(pl.plato)) { vistos.add(pl.plato); this.render(pl.de + 0.001); }
+    // Calentar: compilar programas y subir texturas ANTES de grabar. Antes se calentaba un fotograma por PLATÓ; todo lo
+    // que aparecía más tarde (un efecto, un objeto, una multitud, otra luz) se construía en pleno video y su primer
+    // fotograma salía sin pintar: eso es el parpadeo. Ahora se calienta cada momento en el que aparece algo nuevo.
+    const momentos = new Set();
+    const fin = this.duracion || this.planos[this.planos.length - 1].a;
+    const pon = (t) => { if (typeof t === 'number' && isFinite(t) && t >= 0 && t <= fin) momentos.add(+t.toFixed(3)); };
+    for (const pl of this.planos) {
+      pon(pl.de + 0.001);
+      pon((pl.de + pl.a) / 2);
+      for (const e of pl.efectos || []) pon(e.t + 0.05);
+      for (const s of pl.sacudidas || []) pon(s.t);
+      for (const c of pl.camara || []) pon(c.t);
+      if (pl.luz && pl.luz.de) { pon(pl.luz.desde + 0.001); pon(pl.luz.hasta); }
+      for (const f of Object.values(pl.actores || {})) for (const a of f.acciones || []) pon(a.t + 0.02);
+    }
+    for (const t of [...momentos].sort((a, b) => a - b)) this.render(t);
+    this.tiempos.calentados = momentos.size;
     { const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }   // que la tarjeta termine: el montaje medido es el de verdad
     this.tiempos.montaje = Math.round(performance.now() - t0);
     this.render(this.pendiente ?? window.__hfThreeTime ?? 0);
-    console.info(`[motor] montado en ${this.tiempos.montaje} ms · calidad ${this.calidad} · ${this.gpu}`);
+    console.info(`[motor] montado en ${this.tiempos.montaje} ms · calidad ${this.calidad} · ${this.gpu} · `
+      + `${this.tiempos.calentados} momentos calentados`);
     return this;
   }
 
