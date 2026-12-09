@@ -67,6 +67,8 @@ jobs:
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code
           python3 canal/perillas/contexto.py probar
           python3 canal/perillas/calidad.py probar
+          # la prueba de las capas duras necesita el catalogo fichado: se ficha antes de probar
+          python3 canal/perillas/contexto.py fichar
           python3 canal/perillas/fabrica.py probar
       - name: Cosecha completa (platos con sus piezas) y catalogo
         run: |
