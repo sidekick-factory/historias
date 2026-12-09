@@ -194,6 +194,20 @@
     "20261202-2347-c3-es-mx-historia",
     "20261208-v5f82-en-historia"
    ]
+  },
+  {
+   "id": "20261208-2037-c1-en-historia",
+   "titulo": "20261208-2037-c1-en-historia",
+   "claves": [
+    "midway",
+    "1942"
+   ],
+   "idiomas": [
+    "en"
+   ],
+   "videos": [
+    "20261208-2037-c1-en-historia"
+   ]
   }
  ]
 }
