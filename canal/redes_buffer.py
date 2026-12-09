@@ -223,7 +223,16 @@ def main():
             print("YouTube público: todavía no hay canal de YouTube conectado en Buffer")
     nuevas = []
     # de la más nueva a la más vieja: sale primero lo último que subiste
-    for n, s in sorted(ultimo.items(), key=lambda kv: (kv[1].get("dia", ""), int(kv[0])), reverse=True):
+    # 8-dic: los «otro ángulo» (historia ya hecha en ese idioma) van al final de la fila, nunca se descartan
+    try:
+        import temas
+        _t = temas.leer()
+        _otro = lambda s0: temas.es_otro_angulo(s0.get("nombre", ""), _t)
+    except Exception:  # noqa: BLE001
+        _otro = lambda s0: False
+    orden = sorted(ultimo.items(), key=lambda kv: (kv[1].get("dia", ""), int(kv[0])), reverse=True)
+    orden = [kv for kv in orden if not _otro(kv[1])] + [kv for kv in orden if _otro(kv[1])]
+    for n, s in orden:
         idioma = "en" if s.get("idioma") == "en" else "es"
         if re.match(r"^\s*(sound|sonido|music|m[uú]sica)\s*:", s.get("titulo") or "", re.I):
             continue  # salió con un título roto (una línea de créditos): no se repite en otras redes
