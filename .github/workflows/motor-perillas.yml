@@ -2,7 +2,7 @@ name: Motor con perillas
 # Rama motor-perillas (8-dic-2026): la IA escribe guion + ficha; el video lo arma codigo con platos del catalogo
 # (biblioteca/perillas), girando sus perillas. Lo que falta se crea en el momento y queda en el catalogo.
 # Lanzar SIEMPRE eligiendo la rama motor-perillas. Nunca empuja codigo a main: solo la linea del registro (como cualquier video).
-run-name: Perillas ${{ github.event.inputs.tarea }} ${{ github.event.inputs.idioma }}
+run-name: Perillas ${{ github.event.inputs.tarea }} ${{ github.event.inputs.idioma }}${{ github.event.inputs.carril && format(' carril {0}', github.event.inputs.carril) || '' }}
 on:
   workflow_dispatch:
     inputs:
@@ -12,7 +12,8 @@ on:
       idea: { description: 'Idea (vacio: la elige el guionista)', default: '' }
       render: { description: 'kaggle o github', default: 'kaggle' }
       traducir: { description: 'si = al terminar, su version en el otro idioma', default: 'si' }
-      motor: { description: 'plan (suscripcion) o api (clave API: gasto real medido)', default: 'plan' }
+      motor: { description: 'plan, api, o studio (lo que diga Studio: API hasta el 17-dic, luego plan)', default: 'studio' }
+      carril: { description: 'Carril de la cadena (lo pone canal/cadena.py). Vacio: video suelto', default: '' }
 permissions:
   contents: write
   issues: write
@@ -32,10 +33,8 @@ jobs:
       FOTOS_EN_GPU: '0'
       VOZ_MOTOR: edge
       FABRICA_SONIDOS: /home/runner/sonidos
-      FABRICA_MOTOR: ${{ github.event.inputs.motor || 'plan' }}
+      MOTOR_PEDIDO: ${{ github.event.inputs.motor || 'studio' }}   # 9-dic: FABRICA_MOTOR se fija en el primer paso (GITHUB_ENV)
       KRESKO_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # solo con motor=api (canal/claude-motor.sh deja una sola cuenta)
-      FABRICA_CLAUDE_BIN: ${{ github.workspace }}/canal/claude-motor.sh
-      FABRICA_MODELO: perillas/claude-sonnet-5-5
     steps:
       - uses: actions/checkout@v4
       - name: Galeria e indice
@@ -44,6 +43,14 @@ jobs:
           # 9-dic: el registro de historias es UNO solo, el de main (la rama tenia uno viejo: por eso repitio el aceite)
           git checkout origin/main -- canal/temas.json canal/temas.py
           chmod +x canal/claude-motor.sh
+          # 9-dic: motor=studio -> plan o API segun Studio (canal/ia.py de main, misma regla que Studio)
+          FABRICA_MOTOR="$MOTOR_PEDIDO"
+          if [ "$MOTOR_PEDIDO" = "studio" ]; then
+            mkdir -p /tmp/iam && git show origin/main:canal/ia.py > /tmp/iam/ia.py && git show origin/main:canal/registro.jsonl > /tmp/iam/registro.jsonl && GITHUB_ENV=/tmp/ia.env python3 /tmp/iam/ia.py || true
+            FABRICA_MOTOR=$(grep '^FABRICA_MOTOR=' /tmp/ia.env 2>/dev/null | tail -1 | cut -d= -f2); FABRICA_MOTOR="${FABRICA_MOTOR:-plan}"
+          fi
+          { echo "FABRICA_MOTOR=$FABRICA_MOTOR"; echo "FABRICA_MODELO=perillas/claude-sonnet-5-5"; echo "FABRICA_CLAUDE_BIN=$GITHUB_WORKSPACE/canal/claude-motor.sh"; } >> "$GITHUB_ENV"
+          echo "Motor de IA de esta vuelta: $FABRICA_MOTOR"
           if [ "$FABRICA_MOTOR" = "api" ]; then [ -n "$KRESKO_API_KEY" ] && echo "Motor API: gasto real por la clave API" || { echo "::error::falta el secreto ANTHROPIC_API_KEY"; exit 1; }; fi
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
@@ -119,8 +126,9 @@ jobs:
           V=$(cat version-hyperframes.txt)
           npx --yes hyperframes@$V check . || echo "::warning::la puerta dio avisos"
           D=$(python3 -c "import json;print(json.load(open('palabras.json'))[-1]['fin'])")
-          AT=$(python3 -c "d=$D;print(','.join(f'{d*k/8:.2f}' for k in (1,3,5,7)))")
-          npx --yes hyperframes@$V snapshot . --at $AT --no-end --timeout 120000 --no-browser-gpu || true
+          # 9-dic: 2 fotos (inicio y final) con tope de 10 min; el control fino lo hace la hoja de fotos del video terminado
+          AT=$(python3 -c "d=$D;print(','.join(f'{d*k:.2f}' for k in (0.25,0.8)))")
+          timeout 600 npx --yes hyperframes@$V snapshot . --at $AT --no-end --timeout 120000 --no-browser-gpu || echo "::warning::fotos de control sin terminar (sigue: la hoja de fotos final revisa)"
       - name: Kaggle - credenciales
         if: github.event.inputs.tarea == 'piloto'
         env:
@@ -173,10 +181,15 @@ jobs:
             !base/videos/${{ steps.n.outputs.nombre }}/escena/motor
             !base/videos/${{ steps.n.outputs.nombre }}/escena/node_modules
           retention-days: 7
-      - name: Su version en el otro idioma
-        if: success() && github.event.inputs.tarea == 'piloto' && github.event.inputs.traducir == 'si'
+      - name: Su version en el otro idioma y la siguiente del carril
+        if: always() && github.event.inputs.tarea == 'piloto'
         run: |
+          [ -d /tmp/main ] || git worktree add -q /tmp/main origin/main
+          git -C /tmp/main fetch -q origin main && git -C /tmp/main checkout -q --detach origin/main || true
           if [ -f "base/videos/${{ steps.n.outputs.nombre }}/renders/${{ steps.n.outputs.nombre }}.mp4" ]; then
-            OTRO=$([ "${{ github.event.inputs.idioma }}" = "en" ] && echo es-MX || echo en)
-            gh workflow run convertir.yml -R "${{ github.repository }}" --ref main -f origen="${{ steps.n.outputs.nombre }}" -f idioma="$OTRO"
+            # 9-dic: por cadena.py (mira el registro unico de historias: si ya existe en el otro idioma, no se traduce)
+            [ "${{ github.event.inputs.traducir }}" = "si" ] && python3 /tmp/main/canal/cadena.py traducir "${{ steps.n.outputs.nombre }}" "${{ github.event.inputs.idioma }}" || true
+            [ -n "${{ github.event.inputs.carril }}" ] && python3 /tmp/main/canal/cadena.py siguiente "${{ github.event.inputs.carril }}" || true
+          else
+            echo "Esta no dejo video: no se encadena enseguida; el vigia reintenta el carril en un rato."
           fi
