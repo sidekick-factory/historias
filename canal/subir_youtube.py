@@ -21,7 +21,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "sidekick-factory/historias")
@@ -201,7 +201,27 @@ def main():
         print("YouTube: público por Buffer en", ", ".join(sorted(yt_buffer)) or "ningún idioma (sin canal en Buffer: va privado por la API)")
     if sin_publicar:
         print("hoy no se publica (Plan del día de Studio); solo lo marcado «subir ahora igual»")
-    for it in sorted(listas, key=lambda i: i["number"]):
+    # 8-dic: los «otro ángulo» (historia ya hecha en ese idioma) no se borran: van al final de la fila y solo salen si su
+    # historia no se publicó en los últimos 14 días en ese canal.
+    try:
+        import temas
+        _t = temas.leer()
+    except Exception:  # noqa: BLE001
+        temas, _t = None, {"historias": []}
+
+    def _otro(it):
+        h0 = por_issue.get(str(it["number"])) or {}
+        return any(l.get("name") == "otro-angulo" for l in it.get("labels") or []) or bool(temas and temas.es_otro_angulo(h0.get("nombre", ""), _t))
+
+    def _historia_reciente(nombre, idioma):
+        h1 = temas.historia_de_video(nombre, _t) if temas else None
+        if not h1:
+            return False
+        desde = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%d")
+        return any(r.get("ok") and r.get("nombre") in h1.get("videos", []) and r.get("idioma") == idioma and (r.get("dia") or "") >= desde
+                   for r in registro)
+
+    for it in sorted(listas, key=lambda i: (_otro(i), i["number"])):
         n = str(it["number"])
         if solo and n != solo:
             continue
@@ -218,6 +238,9 @@ def main():
             h = {"nombre": loc["nombre"], "idioma": loc["idioma"], "titulos": [], "mp4": None, "fecha": None}
         idioma = "es" if (loc or h)["idioma"].startswith("es") else "en"
         fuera = "<!-- fuera-de-tope -->" in (it["body"] or "")   # Stephano dijo «subir ahora igual» en Studio
+        if not fuera and _otro(it) and _historia_reciente(h["nombre"], idioma):
+            print(f"#{n}: otro ángulo de una historia publicada hace menos de 14 días en {idioma}; espera al final de la fila")
+            continue
         if sin_publicar and not fuera:
             continue
         if tope is not None and not fuera and sum(1 for r in registro if r.get("ok") and r.get("dia") == hoy() and r.get("idioma") == idioma) >= tope:
