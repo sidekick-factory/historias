@@ -172,7 +172,16 @@ def cosechar() -> None:
     """Guarda en biblioteca/kits/<video>/ la escena completa de cada paquete vivo: los platós CON sus piezas propias (antes
     solo se guardaba el plató, y 103 de 106 no podían cargar sin sus piezas: por eso la IA siempre los reescribía)."""
     KITS.mkdir(parents=True, exist_ok=True)
-    arts = gh_json(f"repos/{REPO}/actions/artifacts?per_page=100").get("artifacts", [])
+    # 9-dic: el dibujo en paralelo sube ~10 artefactos por video, así que con una sola página de 100 los paquetes
+    # «video-…» quedaban fuera de la lista y no se cosechaba nada. Se recorren varias páginas hasta encontrarlos.
+    arts = []
+    for pagina in range(1, 8):
+        lote = gh_json(f"repos/{REPO}/actions/artifacts?per_page=100&page={pagina}").get("artifacts", [])
+        arts += lote
+        if len(lote) < 100:
+            break
+    print(f"artefactos mirados: {len(arts)} · paquetes de video: "
+          f"{sum(1 for a in arts if a['name'].startswith('video-') and not a.get('expired'))}")
     hechos = 0
     for a in sorted(arts, key=lambda x: x.get("created_at", "")):
         if not a["name"].startswith("video-") or a.get("expired"):
@@ -1257,9 +1266,12 @@ def probar() -> None:
 
     # capas duras: un plató del catálogo solo vale si calza en época, lugar e institución
     cat = leer_json(CAT / "catalogo.json", {"platos": {}})["platos"]
+    if not any((v.get("contexto") or {}).get("anio") is not None for v in cat.values()):
+        contexto.fichar()                     # la prueba se ficha sola: no depende del orden de los pasos del taller
+        cat = leer_json(CAT / "catalogo.json", {"platos": {}})["platos"]
     fichados = {k: v for k, v in cat.items() if (v.get("contexto") or {}).get("anio") is not None
                 and (v.get("contexto") or {}).get("institucion")}
-    assert fichados, "el catálogo no está fichado: ejecuta canal/perillas/contexto.py fichar"
+    assert fichados, "el catálogo no tiene ningún plató con época e institución"
     pid, x = sorted(fichados.items())[0]
     c = x["contexto"]
     bien = {"contexto": {"epoca": c["anio"], "lugar": c["pais"], "institucion": c["institucion"]}, "de": pid}
