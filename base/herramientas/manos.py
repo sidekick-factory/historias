@@ -1556,11 +1556,17 @@ def render_kaggle(video: Path) -> Path | None:
             _kaggle_estado(video, "en cola", meta["id"], t0)
             estado = ""
             visto = ""
+            corrio = False
             while time.time() - t0 < 90 * 60:
+                # 9-dic: si Kaggle no empezó a los 30 min (cola de GPU), no se espera más: se dibuja en GitHub
+                if not corrio and time.time() - t0 > 30 * 60:
+                    _di("Kaggle sigue en cola a los 30 min: se dibuja en GitHub")
+                    break
                 time.sleep(45)
                 r = subprocess.run(["kaggle", "kernels", "status", meta["id"]], capture_output=True, text=True)
                 estado = (r.stdout + r.stderr).lower()
                 ahora = "armando" if "running" in estado else ("en cola" if "queued" in estado else "")
+                corrio = corrio or ahora == "armando"
                 if ahora and ahora != visto:
                     visto = ahora
                     _kaggle_estado(video, ahora, meta["id"], t0)
