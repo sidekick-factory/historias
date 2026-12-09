@@ -1,6 +1,140 @@
 [
  {
   "turno": "",
+  "dia": "2026-12-09",
+  "fecha": "2026-12-09",
+  "nombre": "20261208-2037-c1-en-historia",
+  "idioma": "en",
+  "nicho": "Historia: un invento o una jugada que parecía de loco y deci",
+  "render": "github",
+  "run": "48188523095",
+  "ok": true,
+  "duracion": 59.674,
+  "palabras": 214,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 1.82,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 6,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 6,
+   "descartada": 0,
+   "piezas_en_biblioteca": 142
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 1.8211,
+   "principal_usd": 0.4931,
+   "por_etapa": {
+    "Decorados": 0.7285,
+    "Animación": 0.3644,
+    "Crítico": 0.1567,
+    "Verificación de datos": 0.043,
+    "Sonido": 0.0355
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató sotano",
+     "usd": 0.2353
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató washington",
+     "usd": 0.1931
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató buque",
+     "usd": 0.1128
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2",
+     "usd": 0.0905
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató mar",
+     "usd": 0.0846
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1",
+     "usd": 0.0815
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5",
+     "usd": 0.0796
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.0771
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató midway",
+     "usd": 0.0738
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4",
+     "usd": 0.0657
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3",
+     "usd": 0.047
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.043
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.0421
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.0374
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo",
+     "usd": 0.0355
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató parque",
+     "usd": 0.0288
+    }
+   ],
+   "n_ayudantes": 16
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-09/20261208-2037-c1-en-historia.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-09/20261208-2037-c1-en-historia.jpg",
+  "titulos": [
+   "He told the enemy his island was thirsty",
+   "The fake water shortage that won Midway",
+   "AF is short of water\": the lie that sank 4 carriers"
+  ]
+ },
+ {
+  "turno": "",
   "dia": "2026-12-08",
   "fecha": "2026-12-08",
   "nombre": "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
