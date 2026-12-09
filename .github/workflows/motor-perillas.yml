@@ -46,6 +46,8 @@ jobs:
           # 9-dic: motor=studio -> plan o API segun Studio (canal/ia.py de main, misma regla que Studio)
           FABRICA_MOTOR="$MOTOR_PEDIDO"
           if [ "$MOTOR_PEDIDO" = "studio" ]; then
+            # 9-dic: el checkout es solo de esta rama: sin traer main, ia.py no existía y caía siempre a «plan»
+            git fetch -q --depth 1 origin main:refs/remotes/origin/main || echo "::warning::no pude traer main para leer el motor de Studio"
             mkdir -p /tmp/iam && git show origin/main:canal/ia.py > /tmp/iam/ia.py && git show origin/main:canal/registro.jsonl > /tmp/iam/registro.jsonl && GITHUB_ENV=/tmp/ia.env python3 /tmp/iam/ia.py || true
             FABRICA_MOTOR=$(grep '^FABRICA_MOTOR=' /tmp/ia.env 2>/dev/null | tail -1 | cut -d= -f2); FABRICA_MOTOR="${FABRICA_MOTOR:-plan}"
           fi
