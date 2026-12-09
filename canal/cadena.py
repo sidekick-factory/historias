@@ -63,10 +63,16 @@ def hechas_hoy(reg=None):
                if (x.get("dia") or x.get("fecha")) == hoy and x.get("ok") and not x.get("conversion_de"))
 
 
+WORKFLOWS = ("historia.yml", "motor-perillas.yml")   # 9-dic: los dos motores cuentan como carril vivo
+
+
 def corridas():
-    """Las corridas de historia.yml, las más nuevas primero (solo lo que hace falta)."""
-    r = json.loads(gh("api", f"repos/{REPO}/actions/workflows/historia.yml/runs?per_page=60", ok=True) or "{}")
-    return r.get("workflow_runs", [])
+    """Las corridas de los dos motores (historia.yml y motor-perillas.yml), las más nuevas primero."""
+    out = []
+    for w in WORKFLOWS:
+        r = json.loads(gh("api", f"repos/{REPO}/actions/workflows/{w}/runs?per_page=40", ok=True) or "{}")
+        out += r.get("workflow_runs", [])
+    return sorted(out, key=lambda r: r.get("created_at") or "", reverse=True)
 
 
 def carril_de(run):
@@ -74,9 +80,35 @@ def carril_de(run):
     return t.rsplit("carril ", 1)[1].split()[0] if "carril " in t else None
 
 
+def motor_video():
+    """9-dic: qué motor hace los videos (Studio, Plan del día → «Motor»). Sin dato o sin plan = perillas."""
+    try:
+        import plan_studio
+        p = plan_studio.leer()
+        return (p or {}).get("motorVideo", "perillas")
+    except Exception:  # noqa: BLE001
+        return "perillas"
+
+
+def idioma_siguiente(reg):
+    """Alterna idiomas: el contrario del último original con video (las traducciones no cuentan). Pura."""
+    for x in reversed(reg):
+        if x.get("ok") and not x.get("conversion_de") and x.get("idioma"):
+            return otro_idioma(x["idioma"])
+    return "es-MX"
+
+
 def lanzar(carril):
-    gh("workflow", "run", "historia.yml", "-R", REPO, "-f", f"carril={carril}")
-    print(f"carril {carril}: arrancado")
+    if motor_video() == "actual":
+        gh("workflow", "run", "historia.yml", "-R", REPO, "-f", f"carril={carril}")
+        print(f"carril {carril}: arrancado (motor actual)")
+        return
+    idioma = idioma_siguiente(registro())
+    # el motor con perillas vive en su rama: Kaggle con GPU (si no responde, GitHub), IA plan o API según Studio,
+    # y al terminar su traducción y la siguiente del carril
+    gh("workflow", "run", "motor-perillas.yml", "-R", REPO, "--ref", "motor-perillas", "-f", "tarea=piloto",
+       "-f", f"idioma={idioma}", "-f", "render=kaggle", "-f", "traducir=si", "-f", "motor=studio", "-f", f"carril={carril}")
+    print(f"carril {carril}: arrancado (motor con perillas, {idioma})")
 
 
 def puede(f):
@@ -238,6 +270,9 @@ if __name__ == "__main__":
         assert ya_en_el_otro_idioma("20261202-2347-c2-en-hackers-y-tecnolog-a", "en")       # la KGB ya está en español
         assert ya_en_el_otro_idioma("20261208-p18b0-es-mx-estafas-timos-y-tram", "es-MX")   # el aceite ya está en inglés
         assert not ya_en_el_otro_idioma("video-que-no-existe", "en")
-        print("cadena: 3 pruebas ok (no relanza traducciones repetidas)")
+        assert idioma_siguiente([{"ok": True, "idioma": "en"}, {"ok": True, "idioma": "es-MX", "conversion_de": "x"}]) == "es-MX"
+        assert idioma_siguiente([{"ok": True, "idioma": "es-MX"}]) == "en" and idioma_siguiente([]) == "es-MX"
+        assert carril_de({"display_title": "Perillas piloto en carril 1"}) == "1" and carril_de({"display_title": "Historia carril 2"}) == "2"
+        print("cadena: 6 pruebas ok (no relanza traducciones repetidas; alterna idiomas; ve los dos motores)")
     else:
         print(__doc__)
