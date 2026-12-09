@@ -28,6 +28,19 @@ def limpiar(t: str) -> str:
     return t.strip().strip('"«»“”\'').strip()
 
 
+def valido(t: str) -> bool:
+    """8-dic: un título de verdad. Salió «a- -t-o-d-a- -u-n-a-» (letras sueltas separadas por guiones): no sirve.
+    Pide al menos 3 palabras reales (2+ letras), y que la mayoría de las «palabras» no sean letras sueltas."""
+    t = (t or "").strip()
+    if not t or len(t) > 100 or CREDITO.match(t):
+        return False
+    if re.search(r"(\b\w-\s*){3,}", t):                     # a- -t-o-d-a-  /  t-o-d-a
+        return False
+    pal = re.findall(r"[^\W\d_]+|\d+", t)
+    reales = [p for p in pal if len(p) >= 2 or p.isdigit()]
+    return len(reales) >= 3 and len(reales) >= 0.6 * len(pal)
+
+
 def titulos_reales(desc: str) -> list[str]:
     """Los títulos que el agente escribió arriba, antes de los créditos. Si no hay, lista vacía."""
     out = []
@@ -38,7 +51,7 @@ def titulos_reales(desc: str) -> list[str]:
             continue
         t = re.sub(r"^\s*(t[ií]tulos?|titles?)\s*:\s*", "", linea, flags=re.I)
         t = limpiar(t)
-        if t and len(t) <= 100:
+        if valido(t):
             out.append(t)
         if len(out) == 3:
             break
@@ -112,10 +125,27 @@ def main():
         return 0
     bloque = ("Títulos:\n" if es else "Titles:\n") + "\n".join(f"{i}. {t}" for i, t in enumerate(tit, 1)) + "\n\n" + cuerpo
     fd.parent.mkdir(parents=True, exist_ok=True)
-    fd.write_text(bloque.strip() + "\n\n" + desc.lstrip("\n"), encoding="utf-8")
+    # 8-dic: si arriba había títulos rotos, se sacan (todo lo de antes de los créditos); los créditos quedan intactos
+    lineas = desc.splitlines()
+    corte = next((i for i, ln in enumerate(lineas) if CREDITO.match(ln) or ln.strip() == "---"), len(lineas))
+    resto = "\n".join(lineas[corte:]) if any(CABECERA.match(ln) for ln in lineas[:corte]) else desc
+    fd.write_text(bloque.strip() + "\n\n" + resto.lstrip("\n"), encoding="utf-8")
     print(f"títulos: el agente no los dejó; escritos por {quien}: {tit[0]}")
     return 0
 
 
+def probar():
+    assert not valido("a- -t-o-d-a- -u-n-a-") and not valido("t-o-d-a") and not valido("s wall.")
+    assert not valido('Sound: "Coins Dropping" by f4ngy, CC BY 4.0')
+    for t in ("Atrapó a un espía de la KGB por 75 centavos", "He borrowed $180M on tanks of... water",
+              "A cereal-box whistle beat America's phone network", "Vendió un billete de 20 por 204"):
+        assert valido(t), t
+    assert titulos_reales("Títulos:\n1. a- -t-o-d-a- -u-n-a-\n\nMusic: x") == []
+    print("titulos: 4 pruebas ok")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["probar"]:
+        probar()
+        sys.exit(0)
     sys.exit(main())
