@@ -89,10 +89,18 @@ def listas_api() -> dict:
     return out
 
 
-def gasto(video: Path, etapa: str, usd: float, detalle: str = "") -> None:
+def gasto(video: Path, etapa: str, usd: float, detalle: str = "", tokens: dict | None = None) -> None:
     g = leer_json(video / "perillas-gasto.json", {"etapas": {}, "llamadas": []})
     g["etapas"][etapa] = round(g["etapas"].get(etapa, 0) + usd, 4)
-    g["llamadas"].append({"etapa": etapa, "usd": round(usd, 4), "que": detalle[:80],
+    t = {k: int((tokens or {}).get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")}
+    tot = g.setdefault("tokens", {})
+    for k, n in t.items():
+        tot[k] = tot.get(k, 0) + n
+    g.setdefault("tokens_por_etapa", {}).setdefault(etapa, {})
+    for k, n in t.items():
+        g["tokens_por_etapa"][etapa][k] = g["tokens_por_etapa"][etapa].get(k, 0) + n
+    g["motor"] = os.environ.get("FABRICA_MOTOR") or "plan"
+    g["llamadas"].append({"etapa": etapa, "usd": round(usd, 4), "que": detalle[:80], "tokens": t,
                           "cuando": datetime.now(timezone.utc).strftime("%H:%M:%S")})
     g["total_usd"] = round(sum(g["etapas"].values()), 4)
     escribir_json(video / "perillas-gasto.json", g)
@@ -133,7 +141,7 @@ def llamar(video: Path, etapa: str, prompt: str, herramientas: list[str] | None 
     except ValueError:
         raise RuntimeError(f"respuesta ilegible ({r.returncode}): {(r.stderr or r.stdout)[:300]}")
     usd = float(sobre.get("total_cost_usd") or sobre.get("cost_usd") or 0)
-    gasto(video, etapa, usd, prompt[:60].replace("\n", " "))
+    gasto(video, etapa, usd, prompt[:60].replace("\n", " "), sobre.get("usage") or {})
     if r.returncode or sobre.get("is_error"):
         raise RuntimeError(f"Claude falló en {etapa}: {str(sobre.get('result'))[:300]}")
     print(f"[{etapa}] {usd:.3f} USD")
@@ -394,6 +402,8 @@ Las frases SIN el prefijo «F1» (solo el texto)."""
         print(f"historia repetida ({repetida.get('titulo') or repetida.get('id')}): se pide otra")
         return guion(video, 2, str(repetida.get("titulo") or repetida.get("id")))
     (video / "guion.txt").write_text("\n".join(frases) + "\n", encoding="utf-8")
+    # 9-dic: la huella de la historia, para que el registro unico (canal/temas.py, al publicar) la anote apenas se produce
+    escribir_json(video / "huella.json", {"titulo": str(d.get("historia") or ""), "claves": [str(c) for c in (d.get("claves") or [])]})
     (video / "mensaje-cierre.txt").write_text(str(d.get("mensaje_cierre", "")).strip() + "\n", encoding="utf-8")
     (video / "investigacion.md").write_text(str(d.get("investigacion", "")) + "\n", encoding="utf-8")
     (video / "guion.md").write_text("## Reparto y lugares\n\n" + str(d.get("reparto_y_lugares", "")) + "\n\n## Frases\n\n" +
@@ -998,7 +1008,9 @@ def informe(video: Path) -> dict:
     nuevos = sum(1 for p in (f.get("platos") or {}).values() if p.get("creado_ahora"))
     r = {"motor_tipo": "perillas", "video": video.name, "total_usd": round(sum(g["etapas"].values()), 3), "por_etapa": g["etapas"],
          "platos_reutilizados": reus, "platos_nuevos": nuevos, "planos": len(f.get("planos") or []),
-         "catalogo": len(leer_json(CAT / "catalogo.json", {"platos": {}})["platos"])}
+         "catalogo": len(leer_json(CAT / "catalogo.json", {"platos": {}})["platos"]),
+         "motor": g.get("motor") or os.environ.get("FABRICA_MOTOR") or "plan", "tokens": g.get("tokens", {}),
+         "tokens_por_etapa": g.get("tokens_por_etapa", {})}
     escribir_json(video / "perillas.json", r)
     print(json.dumps(r, ensure_ascii=False))
     return r
