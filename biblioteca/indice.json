@@ -324,7 +324,8 @@
    "nombre": "banco",
    "archivo": "biblioteca/platos/plato-banco-7ea40ebfd8.js",
    "origen": [
-    "20261202-2347-c4-en-estafas-timos-y-trampas"
+    "20261202-2347-c4-en-estafas-timos-y-trampas",
+    "20261208-v60d6-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -450,7 +451,8 @@
    "nombre": "corte",
    "archivo": "biblioteca/platos/plato-corte-52889d64ae.js",
    "origen": [
-    "20261202-2347-c4-en-estafas-timos-y-trampas"
+    "20261202-2347-c4-en-estafas-timos-y-trampas",
+    "20261208-v60d6-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -492,7 +494,8 @@
    "nombre": "granja",
    "archivo": "biblioteca/platos/plato-granja-c7f1a7ad82.js",
    "origen": [
-    "20261202-2347-c4-en-estafas-timos-y-trampas"
+    "20261202-2347-c4-en-estafas-timos-y-trampas",
+    "20261208-v60d6-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -651,7 +654,10 @@
    "lineas": 36,
    "estado": "en prueba",
    "usos": [],
-   "fallos": [],
+   "fallos": [
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a: Avenida señorial de París de día con mansión; no es una calle de noche con cabinas y depende de piezas propias de otro vídeo.",
+    "20261208-1528-c1-en-hackers-y-tecnolog-a: Avenida señorial de París de día con mansión; no es una calle de noche con cabinas y depende de piezas propias de otro vídeo."
+   ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-calle-bec6feaad2.jpg"
   },
@@ -888,7 +894,8 @@
    "archivo": "biblioteca/platos/plato-base-d3471dc038.js",
    "origen": [
     "20261202-2347-c2-en-hackers-y-tecnolog-a",
-    "20261205-v1141-es-mx-hackers-y-tecnolog-a"
+    "20261205-v1141-es-mx-hackers-y-tecnolog-a",
+    "20261208-v1141-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -931,7 +938,8 @@
    "archivo": "biblioteca/platos/plato-centralita-5b3caf7db7.js",
    "origen": [
     "20261202-2347-c2-en-hackers-y-tecnolog-a",
-    "20261205-v1141-es-mx-hackers-y-tecnolog-a"
+    "20261205-v1141-es-mx-hackers-y-tecnolog-a",
+    "20261208-v1141-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -966,7 +974,10 @@
    "usos": [
     "20261203-m-es-mx-hackers-y-tecnolog-a"
    ],
-   "fallos": [],
+   "fallos": [
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a: Sala de rastreo de 10 x 7 m con mapa del mundo y mesas de técnicos: sin racks ni pasillo; sus piezas (centralita_mapa, panel, terminal) no existen en la biblioteca.",
+    "20261208-1528-c1-en-hackers-y-tecnolog-a: Sala de rastreo de 10 x 7 m con mapa del mundo y mesas de técnicos: sin racks ni pasillo; sus piezas (centralita_mapa, panel, terminal) no existen en la biblioteca."
+   ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-centralita-5b3caf7db7.jpg",
    "nota": 5,
@@ -978,7 +989,8 @@
    "archivo": "biblioteca/platos/plato-cocina-92409b5883.js",
    "origen": [
     "20261202-2347-c2-en-hackers-y-tecnolog-a",
-    "20261205-v1141-es-mx-hackers-y-tecnolog-a"
+    "20261205-v1141-es-mx-hackers-y-tecnolog-a",
+    "20261208-v1141-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -1021,7 +1033,8 @@
    "archivo": "biblioteca/platos/plato-fbi-5b7ebe94b1.js",
    "origen": [
     "20261202-2347-c2-en-hackers-y-tecnolog-a",
-    "20261205-v1141-es-mx-hackers-y-tecnolog-a"
+    "20261205-v1141-es-mx-hackers-y-tecnolog-a",
+    "20261208-v1141-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -1055,7 +1068,8 @@
    "estado": "en prueba",
    "usos": [
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
-    "20261205-vacb5-en-hackers-y-tecnolog-a"
+    "20261205-vacb5-en-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -1067,7 +1081,8 @@
    "archivo": "biblioteca/platos/plato-guarida-017d6110ee.js",
    "origen": [
     "20261202-2347-c2-en-hackers-y-tecnolog-a",
-    "20261205-v1141-es-mx-hackers-y-tecnolog-a"
+    "20261205-v1141-es-mx-hackers-y-tecnolog-a",
+    "20261208-v1141-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -1110,7 +1125,8 @@
    "archivo": "biblioteca/platos/plato-laboratorio-4d4a693582.js",
    "origen": [
     "20261202-2347-c2-en-hackers-y-tecnolog-a",
-    "20261205-v1141-es-mx-hackers-y-tecnolog-a"
+    "20261205-v1141-es-mx-hackers-y-tecnolog-a",
+    "20261208-v1141-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -1170,7 +1186,8 @@
    "nombre": "cadena",
    "archivo": "biblioteca/platos/plato-cadena-2ffc10c213.js",
    "origen": [
-    "20261202-2347-c3-es-mx-historia"
+    "20261202-2347-c3-es-mx-historia",
+    "20261208-v5f82-en-historia"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -1212,7 +1229,8 @@
    "nombre": "campamento",
    "archivo": "biblioteca/platos/plato-campamento-45f65e4e22.js",
    "origen": [
-    "20261202-2347-c3-es-mx-historia"
+    "20261202-2347-c3-es-mx-historia",
+    "20261208-v5f82-en-historia"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -1254,7 +1272,8 @@
    "nombre": "cocina",
    "archivo": "biblioteca/platos/plato-cocina-8e7d256281.js",
    "origen": [
-    "20261202-2347-c3-es-mx-historia"
+    "20261202-2347-c3-es-mx-historia",
+    "20261208-v5f82-en-historia"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -1296,7 +1315,8 @@
    "nombre": "colina",
    "archivo": "biblioteca/platos/plato-colina-22f96796e5.js",
    "origen": [
-    "20261202-2347-c3-es-mx-historia"
+    "20261202-2347-c3-es-mx-historia",
+    "20261208-v5f82-en-historia"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -1340,7 +1360,8 @@
    "nombre": "muralla_mar",
    "archivo": "biblioteca/platos/plato-muralla-mar-45e69ff468.js",
    "origen": [
-    "20261202-2347-c3-es-mx-historia"
+    "20261202-2347-c3-es-mx-historia",
+    "20261208-v5f82-en-historia"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -1973,7 +1994,8 @@
    "usos": [
     "20261203-0652-c2-en-hackers-y-tecnolog-a",
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
-    "20261205-vacb5-en-hackers-y-tecnolog-a"
+    "20261205-vacb5-en-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -2021,7 +2043,8 @@
    ],
    "fallos": [
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a: La foto de esa entrada era una pastelería (mostrador y tarta), no un laboratorio de computadoras.",
-    "20261205-vacb5-en-hackers-y-tecnolog-a: La foto de esa entrada era una pastelería (mostrador y tarta), no un laboratorio de computadoras."
+    "20261205-vacb5-en-hackers-y-tecnolog-a: La foto de esa entrada era una pastelería (mostrador y tarta), no un laboratorio de computadoras.",
+    "20261208-vacb5-en-hackers-y-tecnolog-a: La foto de esa entrada era una pastelería (mostrador y tarta), no un laboratorio de computadoras."
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-laboratorio-6a1185fb71.jpg",
@@ -2109,7 +2132,9 @@
    "usos": [
     "20261203-0652-c2-en-hackers-y-tecnolog-a",
     "20261203-m-es-mx-hackers-y-tecnolog-a",
-    "20261204-v99a9-en-hackers-y-tecnolog-a"
+    "20261204-v99a9-en-hackers-y-tecnolog-a",
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
+    "20261208-1528-c1-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -2435,7 +2460,9 @@
    "estado": "en prueba",
    "usos": [
     "20261203-m-es-mx-hackers-y-tecnolog-a",
-    "20261204-v99a9-en-hackers-y-tecnolog-a"
+    "20261204-v99a9-en-hackers-y-tecnolog-a",
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
+    "20261208-1528-c1-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-03",
@@ -3404,7 +3431,8 @@
    "estado": "en prueba",
    "usos": [
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
-    "20261205-vacb5-en-hackers-y-tecnolog-a"
+    "20261205-vacb5-en-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-04"
@@ -3448,7 +3476,8 @@
    "estado": "en prueba",
    "usos": [
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
-    "20261205-vacb5-en-hackers-y-tecnolog-a"
+    "20261205-vacb5-en-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
    ],
    "fallos": [],
    "entro": "2026-12-04",
@@ -4695,7 +4724,8 @@
    "archivo": "biblioteca/platos/plato-casa-5dcfefcaaf.js",
    "origen": [
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
-    "20261205-vacb5-en-hackers-y-tecnolog-a"
+    "20261205-vacb5-en-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -4738,7 +4768,8 @@
    "archivo": "biblioteca/platos/plato-fbi-49992dc50f.js",
    "origen": [
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
-    "20261205-vacb5-en-hackers-y-tecnolog-a"
+    "20261205-vacb5-en-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -4781,7 +4812,8 @@
    "archivo": "biblioteca/platos/plato-guarida-b12f1332de.js",
    "origen": [
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
-    "20261205-vacb5-en-hackers-y-tecnolog-a"
+    "20261205-vacb5-en-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -4823,7 +4855,8 @@
    "archivo": "biblioteca/platos/plato-lab-3f782fc615.js",
    "origen": [
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
-    "20261205-vacb5-en-hackers-y-tecnolog-a"
+    "20261205-vacb5-en-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -4866,7 +4899,8 @@
    "archivo": "biblioteca/platos/plato-sdinet-c1c4f95eb7.js",
    "origen": [
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
-    "20261205-vacb5-en-hackers-y-tecnolog-a"
+    "20261205-vacb5-en-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -5233,7 +5267,8 @@
    "nombre": "techo",
    "archivo": "biblioteca/platos/plato-techo-d05c62cc5d.js",
    "origen": [
-    "20261202-2347-c4-en-estafas-timos-y-trampas"
+    "20261202-2347-c4-en-estafas-timos-y-trampas",
+    "20261208-v60d6-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -5279,6 +5314,1096 @@
    "fallos": [],
    "entro": "2026-12-08",
    "foto": "biblioteca/fotos/escena-20261208-ve9ce-en-estafas-timos-y-trampa-b1ff9b214c.jpg"
+  },
+  "escena-20261209-v4e8d-es-mx-historia-e068d57c63": {
+   "tipo": "escena",
+   "nombre": "20261209-v4e8d-es-mx-historia",
+   "archivo": "biblioteca/escenas/escena-20261209-v4e8d-es-mx-historia-e068d57c63.js",
+   "origen": [
+    "20261209-v4e8d-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "historia"
+   ],
+   "lineas": 22,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/escena-20261209-v4e8d-es-mx-historia-e068d57c63.jpg"
+  },
+  "plato-mar-feb1bbcc83": {
+   "tipo": "plato",
+   "nombre": "mar",
+   "archivo": "biblioteca/platos/plato-mar-feb1bbcc83.js",
+   "origen": [
+    "20261209-v4e8d-es-mx-historia",
+    "20261208-2037-c1-en-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "agua",
+    "atardecer",
+    "bote",
+    "gran_general",
+    "historia",
+    "islote",
+    "mar_bote",
+    "mar_espuma",
+    "mar_islote",
+    "portaaviones"
+   ],
+   "lineas": 42,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/plato-mar-feb1bbcc83.jpg"
+  },
+  "plato-midway-8592b7ab6b": {
+   "tipo": "plato",
+   "nombre": "midway",
+   "archivo": "biblioteca/platos/plato-midway-8592b7ab6b.js",
+   "origen": [
+    "20261209-v4e8d-es-mx-historia",
+    "20261208-2037-c1-en-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "americano",
+    "antena_radio",
+    "arbol",
+    "arbusto",
+    "barco_jap",
+    "barril",
+    "caja",
+    "cartel",
+    "cartel_agua",
+    "colinas",
+    "historia",
+    "isla",
+    "jefe_radio",
+    "maquina",
+    "mesa",
+    "mesa_radio",
+    "microfono",
+    "midway",
+    "midway_desalinizadora",
+    "midway_isla",
+    "midway_microfono",
+    "midway_torre",
+    "palmera",
+    "portaaviones",
+    "roca"
+   ],
+   "lineas": 78,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-buque-fa3925487d": {
+   "tipo": "plato",
+   "nombre": "buque",
+   "archivo": "biblioteca/platos/plato-buque-fa3925487d.js",
+   "origen": [
+    "20261209-v4e8d-es-mx-historia",
+    "20261208-2037-c1-en-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "antena",
+    "antena_buque",
+    "archivador",
+    "bandera",
+    "buque",
+    "buque_antena",
+    "buque_bandera_sol",
+    "buque_cubierta",
+    "buque_escotilla",
+    "buque_estructura",
+    "buque_mesa",
+    "buque_ojo_buey",
+    "buque_radio",
+    "caja",
+    "carton",
+    "chapa",
+    "cuadro",
+    "cubierta",
+    "escotilla",
+    "fondo",
+    "general",
+    "historia",
+    "japones",
+    "lampara",
+    "lampara_flexo"
+   ],
+   "lineas": 94,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/plato-buque-fa3925487d.jpg"
+  },
+  "plato-parque-626b64aa36": {
+   "tipo": "plato",
+   "nombre": "parque",
+   "archivo": "biblioteca/platos/plato-parque-626b64aa36.js",
+   "origen": [
+    "20261209-v4e8d-es-mx-historia",
+    "20261208-2037-c1-en-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "adoquin",
+    "americano",
+    "arbol",
+    "arbol_banco",
+    "arbusto",
+    "banco",
+    "banco_calle",
+    "bosque",
+    "camino",
+    "cartel",
+    "ciudad",
+    "colinas",
+    "estacas",
+    "farola",
+    "flores",
+    "general",
+    "gran_general",
+    "hierba",
+    "historia",
+    "parque",
+    "poste",
+    "seto_banco",
+    "valla"
+   ],
+   "lineas": 83,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/plato-parque-626b64aa36.jpg"
+  },
+  "plato-sotano-925804a75e": {
+   "tipo": "plato",
+   "nombre": "sotano",
+   "archivo": "biblioteca/platos/plato-sotano-925804a75e.js",
+   "origen": [
+    "20261209-v4e8d-es-mx-historia",
+    "20261208-2037-c1-en-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "americano",
+    "archivador",
+    "baldosa",
+    "bandeja",
+    "caja",
+    "caja_fuerte",
+    "cartel",
+    "carton",
+    "corcho",
+    "cuadro",
+    "cubo",
+    "detalle",
+    "estante",
+    "estanteria",
+    "general",
+    "historia",
+    "interior_calido",
+    "jarra",
+    "ladrillo",
+    "lampara",
+    "libros",
+    "madera",
+    "mapa",
+    "mesa"
+   ],
+   "lineas": 135,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-washington-a65475d8a1": {
+   "tipo": "plato",
+   "nombre": "washington",
+   "archivo": "biblioteca/platos/plato-washington-a65475d8a1.js",
+   "origen": [
+    "20261209-v4e8d-es-mx-historia",
+    "20261208-2037-c1-en-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "americano",
+    "bandera_w",
+    "ciudad",
+    "colinas",
+    "contrato",
+    "cuadro",
+    "escritorio",
+    "estanteria",
+    "fondo",
+    "historia",
+    "jarron",
+    "lampara",
+    "libros",
+    "maceta",
+    "madera",
+    "mapa_w",
+    "mesa",
+    "mesa_simple",
+    "paisaje",
+    "papelera",
+    "primer",
+    "reloj_pared",
+    "retrato",
+    "silla"
+   ],
+   "lineas": 85,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/plato-washington-a65475d8a1.jpg"
+  },
+  "escena-20261208-2037-c1-en-historia-0cb7c6ff11": {
+   "tipo": "escena",
+   "nombre": "20261208-2037-c1-en-historia",
+   "archivo": "biblioteca/escenas/escena-20261208-2037-c1-en-historia-0cb7c6ff11.js",
+   "origen": [
+    "20261208-2037-c1-en-historia"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "historia"
+   ],
+   "lineas": 22,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/escena-20261208-2037-c1-en-historia-0cb7c6ff11.jpg"
+  },
+  "escena-20261208-vb2f7-es-mx-hackers-y-tecnolog--e61563bdd1": {
+   "tipo": "escena",
+   "nombre": "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261208-vb2f7-es-mx-hackers-y-tecnolog--e61563bdd1.js",
+   "origen": [
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 20,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/escena-20261208-vb2f7-es-mx-hackers-y-tecnolog--e61563bdd1.jpg"
+  },
+  "plato-calle-3902d9ef9f": {
+   "tipo": "plato",
+   "nombre": "calle",
+   "archivo": "biblioteca/platos/plato-calle-3902d9ef9f.js",
+   "origen": [
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
+    "20261208-1528-c1-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "adoquin",
+    "americano",
+    "arbol",
+    "baldosa",
+    "banco_calle",
+    "buzon",
+    "cabina",
+    "calle",
+    "calle_alcantarilla",
+    "calle_paso",
+    "calle_poste",
+    "calle_tienda",
+    "camino",
+    "carretera",
+    "cartel",
+    "charco",
+    "ciudad",
+    "coche",
+    "contenedor",
+    "cubo",
+    "edificio",
+    "entero",
+    "farola",
+    "general",
+    "hackers"
+   ],
+   "lineas": 97,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/plato-calle-3902d9ef9f.jpg"
+  },
+  "plato-centralita-d5645560fb": {
+   "tipo": "plato",
+   "nombre": "centralita",
+   "archivo": "biblioteca/platos/plato-centralita-d5645560fb.js",
+   "origen": [
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
+    "20261208-1528-c1-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "archivador",
+    "baldosa",
+    "cable",
+    "caja",
+    "carrete",
+    "cartel",
+    "carton",
+    "centralita",
+    "centralita_bandeja",
+    "centralita_cable",
+    "centralita_cablesdos",
+    "centralita_carrete",
+    "centralita_consola",
+    "centralita_filtros",
+    "centralita_hilos",
+    "centralita_mapa",
+    "centralita_pantallafin",
+    "centralita_rack",
+    "centralita_racklibre",
+    "centralita_tambor",
+    "centralita_techo",
+    "centralita_telefono",
+    "escritorio",
+    "filtros"
+   ],
+   "lineas": 113,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-cuarto-c5cdef5130": {
+   "tipo": "plato",
+   "nombre": "cuarto",
+   "archivo": "biblioteca/platos/plato-cuarto-c5cdef5130.js",
+   "origen": [
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
+    "20261208-1528-c1-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abstracto",
+    "alfombra",
+    "atardecer",
+    "banderines",
+    "cactus",
+    "caja",
+    "cama",
+    "cartel",
+    "carton",
+    "ciudad",
+    "cuadro",
+    "cuarto",
+    "cuarto_banderin",
+    "cuarto_caja_azul",
+    "cubo",
+    "escritorio",
+    "estante",
+    "estanteria",
+    "fondo",
+    "hackers",
+    "hojas",
+    "jarron",
+    "lampara",
+    "lampara_flexo",
+    "libros"
+   ],
+   "lineas": 101,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/plato-cuarto-c5cdef5130.jpg"
+  },
+  "plato-oficina-536151f48d": {
+   "tipo": "plato",
+   "nombre": "oficina",
+   "archivo": "biblioteca/platos/plato-oficina-536151f48d.js",
+   "origen": [
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
+    "20261208-1528-c1-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "americano",
+    "archivador",
+    "baldosa",
+    "caja",
+    "calendario",
+    "cartel",
+    "carton",
+    "ciudad",
+    "colinas",
+    "cuadro",
+    "cubo",
+    "edificio",
+    "enlucido",
+    "escritorio",
+    "estante",
+    "estanteria",
+    "fluorescente",
+    "fondo",
+    "hackers",
+    "impresora",
+    "lampara_flexo",
+    "libros",
+    "maceta",
+    "madera"
+   ],
+   "lineas": 156,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/plato-oficina-536151f48d.jpg"
+  },
+  "plato-tienda-82ab1b8e7e": {
+   "tipo": "plato",
+   "nombre": "tienda",
+   "archivo": "biblioteca/platos/plato-tienda-82ab1b8e7e.js",
+   "origen": [
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
+    "20261208-1528-c1-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "altavoz",
+    "archivador",
+    "baldosa",
+    "banderines",
+    "bolsa",
+    "caja",
+    "cartel_precio",
+    "carton",
+    "ciudad",
+    "cliente",
+    "colinas",
+    "compradores",
+    "conjunto",
+    "contento",
+    "cuadro",
+    "escritorio",
+    "fondo",
+    "gerente",
+    "grupo",
+    "hackers",
+    "kiosco",
+    "lampara_flexo",
+    "madera",
+    "maquina_vending"
+   ],
+   "lineas": 115,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "escena-20261208-vd12b-en-mx-estafas-timos-y-tra-e5f5dfadd2": {
+   "tipo": "escena",
+   "nombre": "20261208-vd12b-en-mx-estafas-timos-y-tram",
+   "archivo": "biblioteca/escenas/escena-20261208-vd12b-en-mx-estafas-timos-y-tra-e5f5dfadd2.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 17,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-banco-e12ed996e6": {
+   "tipo": "plato",
+   "nombre": "banco",
+   "archivo": "biblioteca/platos/plato-banco-e12ed996e6.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "banco",
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 11,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-banco-base-6c12a6f1f3": {
+   "tipo": "plato",
+   "nombre": "banco__base",
+   "archivo": "biblioteca/platos/plato-banco-base-6c12a6f1f3.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "alfombra",
+    "americano",
+    "archivador",
+    "baldosa",
+    "banco",
+    "banco_campanilla",
+    "banco_cordon",
+    "banco_escupidera",
+    "banco_friso",
+    "banco_madera",
+    "banco_reja",
+    "banco_tabique",
+    "base",
+    "billete",
+    "cajas_seguridad",
+    "cajero",
+    "calvo",
+    "camara_acorazada",
+    "campanilla",
+    "cartel",
+    "chaleco",
+    "cliente",
+    "columna",
+    "conjunto",
+    "contrato"
+   ],
+   "lineas": 110,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-bolsa-a0460796a1": {
+   "tipo": "plato",
+   "nombre": "bolsa",
+   "archivo": "biblioteca/platos/plato-bolsa-a0460796a1.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "bolsa",
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 12,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-cocina-be3dc64dbd": {
+   "tipo": "plato",
+   "nombre": "cocina",
+   "archivo": "biblioteca/platos/plato-cocina-be3dc64dbd.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "cocina",
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 18,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-cocina-base-92409b5883": {
+   "tipo": "plato",
+   "nombre": "cocina__base",
+   "archivo": "biblioteca/platos/plato-cocina-base-92409b5883.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "alfombra",
+    "baldosa",
+    "base",
+    "cocina",
+    "cocina_cazos",
+    "cocina_encimera",
+    "cocina_escoba",
+    "cocina_estante",
+    "cocina_fogon",
+    "cocina_frutero",
+    "cocina_hormigas",
+    "cocina_mantel",
+    "cocina_miel",
+    "cocina_nevera",
+    "cocina_olla",
+    "cocina_taza",
+    "colinas",
+    "cuadro",
+    "cubo",
+    "detalle",
+    "escoba",
+    "estafas",
+    "fondo",
+    "hormigas",
+    "interior_calido"
+   ],
+   "lineas": 62,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-granja-3f409f3e33": {
+   "tipo": "plato",
+   "nombre": "granja",
+   "archivo": "biblioteca/platos/plato-granja-3f409f3e33.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "granja",
+    "timos",
+    "tram"
+   ],
+   "lineas": 11,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-bolsa-base-8f0b6ce8a8": {
+   "tipo": "plato",
+   "nombre": "bolsa__base",
+   "archivo": "biblioteca/platos/plato-bolsa-base-8f0b6ce8a8.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "americano",
+    "archivador",
+    "baja",
+    "base",
+    "bolsa",
+    "cartel",
+    "chaleco",
+    "columna",
+    "contento",
+    "estafas",
+    "formacion",
+    "interior_frio",
+    "lampara",
+    "mezcla",
+    "monitor_pared",
+    "operadores",
+    "pantalla_cotizaciones",
+    "papelera",
+    "pared",
+    "pizarra_cotizaciones",
+    "primer",
+    "reloj_pared",
+    "sube",
+    "tabla",
+    "tablones"
+   ],
+   "lineas": 91,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-granja-base-c7f1a7ad82": {
+   "tipo": "plato",
+   "nombre": "granja__base",
+   "archivo": "biblioteca/platos/plato-granja-base-c7f1a7ad82.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "americano",
+    "arbol",
+    "arbusto",
+    "banco",
+    "barril",
+    "base",
+    "caja",
+    "camino",
+    "cartel",
+    "carton",
+    "caseta",
+    "charco",
+    "chistera",
+    "chorro",
+    "ciudad",
+    "coche",
+    "contento",
+    "cubo",
+    "edificio",
+    "estafas",
+    "farola",
+    "formacion",
+    "furgoneta",
+    "granja",
+    "granja_bidon"
+   ],
+   "lineas": 184,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-techo-20cf988172": {
+   "tipo": "plato",
+   "nombre": "techo",
+   "archivo": "biblioteca/platos/plato-techo-20cf988172.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "techo",
+    "timos",
+    "tram"
+   ],
+   "lineas": 5,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-techo-base-d05c62cc5d": {
+   "tipo": "plato",
+   "nombre": "techo__base",
+   "archivo": "biblioteca/platos/plato-techo-base-d05c62cc5d.js",
+   "origen": [
+    "20261208-vd12b-en-mx-estafas-timos-y-tram",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "base",
+    "camino",
+    "ciudad",
+    "entero",
+    "estafas",
+    "farola",
+    "furgoneta",
+    "granja_tuberia",
+    "hormigon",
+    "orilla",
+    "rascacielos",
+    "suelo",
+    "tanque",
+    "techo",
+    "techo_cinta",
+    "timos",
+    "tram"
+   ],
+   "lineas": 59,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "escena-20261208-p18b0-es-mx-estafas-timos-y-tra-5ceb8e2def": {
+   "tipo": "escena",
+   "nombre": "20261208-p18b0-es-mx-estafas-timos-y-tram",
+   "archivo": "biblioteca/escenas/escena-20261208-p18b0-es-mx-estafas-timos-y-tra-5ceb8e2def.js",
+   "origen": [
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 17,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "plato-bolsa-base-46879821bf": {
+   "tipo": "plato",
+   "nombre": "bolsa__base",
+   "archivo": "biblioteca/platos/plato-bolsa-base-46879821bf.js",
+   "origen": [
+    "20261208-p18b0-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "americano",
+    "archivador",
+    "baja",
+    "base",
+    "bolsa",
+    "cartel",
+    "chaleco",
+    "columna",
+    "contento",
+    "estafas",
+    "formacion",
+    "interior_frio",
+    "lampara",
+    "mezcla",
+    "monitor_pared",
+    "operadores",
+    "pantalla_cotizaciones",
+    "papelera",
+    "pared",
+    "pizarra_cotizaciones",
+    "primer",
+    "reloj_pared",
+    "sube",
+    "tabla",
+    "tablones"
+   ],
+   "lineas": 91,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "escena-20261208-vb2f7-es-mx-hackers-y-tecnolog--8c1080d01b": {
+   "tipo": "escena",
+   "nombre": "20261208-vb2f7-es-mx-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261208-vb2f7-es-mx-hackers-y-tecnolog--8c1080d01b.js",
+   "origen": [
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 20,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/escena-20261208-vb2f7-es-mx-hackers-y-tecnolog--8c1080d01b.jpg"
+  },
+  "escena-20261208-vacb5-en-hackers-y-tecnolog-a-276ee570f0": {
+   "tipo": "escena",
+   "nombre": "20261208-vacb5-en-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261208-vacb5-en-hackers-y-tecnolog-a-276ee570f0.js",
+   "origen": [
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "hackers",
+    "tecnolog",
+    "vacb"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/escena-20261208-vacb5-en-hackers-y-tecnolog-a-276ee570f0.jpg"
+  },
+  "escena-20261208-1528-c1-en-hackers-y-tecnolog-a-8c1080d01b": {
+   "tipo": "escena",
+   "nombre": "20261208-1528-c1-en-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261208-1528-c1-en-hackers-y-tecnolog-a-8c1080d01b.js",
+   "origen": [
+    "20261208-1528-c1-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 20,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/escena-20261208-1528-c1-en-hackers-y-tecnolog-a-8c1080d01b.jpg"
+  },
+  "escena-20261208-v1141-es-mx-hackers-y-tecnolog--f8088b8256": {
+   "tipo": "escena",
+   "nombre": "20261208-v1141-es-mx-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261208-v1141-es-mx-hackers-y-tecnolog--f8088b8256.js",
+   "origen": [
+    "20261208-v1141-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 22,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/escena-20261208-v1141-es-mx-hackers-y-tecnolog--f8088b8256.jpg"
+  },
+  "escena-20261208-v5f82-en-historia-228843db52": {
+   "tipo": "escena",
+   "nombre": "20261208-v5f82-en-historia",
+   "archivo": "biblioteca/escenas/escena-20261208-v5f82-en-historia-228843db52.js",
+   "origen": [
+    "20261208-v5f82-en-historia"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "historia"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09"
+  },
+  "escena-20261208-v60d6-es-mx-estafas-timos-y-tra-ea769d0b7a": {
+   "tipo": "escena",
+   "nombre": "20261208-v60d6-es-mx-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261208-v60d6-es-mx-estafas-timos-y-tra-ea769d0b7a.js",
+   "origen": [
+    "20261208-v60d6-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 22,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/escena-20261208-v60d6-es-mx-estafas-timos-y-tra-ea769d0b7a.jpg"
+  },
+  "plato-bolsa-d4a52676d8": {
+   "tipo": "plato",
+   "nombre": "bolsa",
+   "archivo": "biblioteca/platos/plato-bolsa-d4a52676d8.js",
+   "origen": [
+    "20261208-v60d6-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "americano",
+    "archivador",
+    "baja",
+    "bolsa",
+    "cartel",
+    "chaleco",
+    "columna",
+    "contento",
+    "estafas",
+    "formacion",
+    "interior_frio",
+    "lampara",
+    "mezcla",
+    "monitor_pared",
+    "operadores",
+    "pantalla_cotizaciones",
+    "papelera",
+    "pared",
+    "pizarra_cotizaciones",
+    "primer",
+    "reloj_pared",
+    "sube",
+    "tabla",
+    "tablones",
+    "taburete"
+   ],
+   "lineas": 91,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/plato-bolsa-d4a52676d8.jpg"
+  },
+  "plato-cocina-cb82f57e4a": {
+   "tipo": "plato",
+   "nombre": "cocina",
+   "archivo": "biblioteca/platos/plato-cocina-cb82f57e4a.js",
+   "origen": [
+    "20261208-v60d6-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "baldosa",
+    "botella",
+    "cocina",
+    "colinas",
+    "cuadro",
+    "cubo",
+    "estafas",
+    "estante",
+    "fondo",
+    "interior_calido",
+    "jarra",
+    "jarron",
+    "lampara",
+    "libros",
+    "maceta",
+    "mesa_simple",
+    "paisaje",
+    "papelera",
+    "planta",
+    "pueblo",
+    "puerta_interior",
+    "reloj_pared",
+    "silla",
+    "techo"
+   ],
+   "lineas": 84,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-09",
+   "foto": "biblioteca/fotos/plato-cocina-cb82f57e4a.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -5321,7 +6446,21 @@
   "video-20261204-v99a9-en-hackers-y-tecnolog-a@15839041755",
   "video-20261205-v1141-es-mx-hackers-y-tecnolog-a@15925599423",
   "video-20261205-vacb5-en-hackers-y-tecnolog-a@15919619871",
-  "video-20261208-ve9ce-en-estafas-timos-y-trampas@16157464902"
+  "video-20261208-1528-c1-en-hackers-y-tecnolog-a@16225124076",
+  "video-20261208-2037-c1-en-historia@16245444220",
+  "video-20261208-p18b0-es-mx-estafas-timos-y-tram@16226999820",
+  "video-20261208-p6c31-es-mx-estafas-timos-y-tram@16209960948",
+  "video-20261208-p96cd-es-mx-estafas-timos-y-trampas-de-d@16206338634",
+  "video-20261208-p96cd-es-mx-estafas-timos-y-trampas-de-d@16226179107",
+  "video-20261208-v1141-es-mx-hackers-y-tecnolog-a@16224684094",
+  "video-20261208-v5f82-en-historia@16194600364",
+  "video-20261208-v60d6-es-mx-estafas-timos-y-trampas@16182823841",
+  "video-20261208-vacb5-en-hackers-y-tecnolog-a@16226469465",
+  "video-20261208-vb2f7-es-mx-hackers-y-tecnolog-a@16226981337",
+  "video-20261208-vb2f7-es-mx-hackers-y-tecnolog-a@16239326297",
+  "video-20261208-vd12b-en-mx-estafas-timos-y-tram@16235591480",
+  "video-20261208-ve9ce-en-estafas-timos-y-trampas@16157464902",
+  "video-20261209-v4e8d-es-mx-historia@16248879494"
  ],
- "actualizado": "2026-12-08T15:40Z"
+ "actualizado": "2026-12-09T08:47Z"
 }
