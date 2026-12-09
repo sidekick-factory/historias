@@ -118,9 +118,20 @@ def traducciones_pendientes(reg, vivos, ahora=None):
         if (not x.get("ok") or x.get("conversion_de") or re.match(r"^\d{8}-v[0-9a-f]{4}-", n)
                 or (x.get("dia") or x.get("fecha") or "") < desde or n in hechas or n in vivos or fallos.get(n, 0) >= 2):
             continue
+        if ya_en_el_otro_idioma(n, x.get("idioma")):
+            continue        # 8-dic: esa historia ya existe en el otro idioma (registro único): no se repite
         if (n, x.get("idioma")) not in out:
             out.append((n, x.get("idioma")))
     return out
+
+
+def ya_en_el_otro_idioma(nombre, idioma, temas_d=None):
+    try:
+        import temas
+        h = temas.historia_de_video(nombre, temas_d)
+        return bool(h) and otro_idioma(idioma)[:2].lower() in h.get("idiomas", [])
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def conversiones_vivas():
@@ -183,10 +194,12 @@ def traducir(nombre, idioma):
         print(f"{nombre} ya tiene su traducción ({hechas[-1].get('nombre')})")
         return
     # 7-dic: si esa historia ya existe en el otro idioma (otra tanda la hizo), no se traduce (canal/temas.py)
+    # 8-dic: se mira por el NOMBRE del video (anotado al producir), no por su carpeta: en el vigía la carpeta no existe
+    # y por eso se relanzó la KGB. Si el video no está anotado, se mira el texto de su carpeta (si la hay).
     try:
         import temas
         v = AQUI.parent / "base" / "videos" / nombre
-        h = temas.buscar(temas.texto_de(v)) if v.is_dir() else None
+        h = temas.historia_de_video(nombre) or (temas.buscar(temas.texto_de(v)) if v.is_dir() else None)
         if h and destino.lower()[:2] in h.get("idiomas", []):
             print(f"«{h.get('titulo') or h['id']}» ya existe en {destino}: no se traduce")
             return
@@ -213,5 +226,18 @@ if __name__ == "__main__":
             print(f"no pude lanzar la traducción: {e}")
     elif len(sys.argv) > 1 and sys.argv[1] == "vigia":
         vigia()
+    elif len(sys.argv) > 1 and sys.argv[1] == "probar":
+        # 8-dic: con el registro real, el vigía no relanza ninguna traducción de una historia que ya existe en el otro idioma
+        import temas
+        reg = [json.loads(l) for l in (AQUI / "registro.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        for dia in ("2026-12-08T20:00:00", "2026-12-09T02:00:00"):
+            pend = traducciones_pendientes(reg, set(), datetime.fromisoformat(dia).replace(tzinfo=timezone.utc))
+            for n, idioma in pend:
+                h = temas.historia_de_video(n)
+                assert not (h and otro_idioma(idioma)[:2] in h.get("idiomas", [])), f"relanzaría una repetida: {n}"
+        assert ya_en_el_otro_idioma("20261202-2347-c2-en-hackers-y-tecnolog-a", "en")       # la KGB ya está en español
+        assert ya_en_el_otro_idioma("20261208-p18b0-es-mx-estafas-timos-y-tram", "es-MX")   # el aceite ya está en inglés
+        assert not ya_en_el_otro_idioma("video-que-no-existe", "en")
+        print("cadena: 3 pruebas ok (no relanza traducciones repetidas)")
     else:
         print(__doc__)
