@@ -1,0 +1,38 @@
+name: Dibujo en paralelo (un pedazo)
+# 9-dic-2026: una maquina ayudante dibuja UN pedazo del video y lo devuelve (artefacto de 1 dia). No usa IA, no escribe
+# en el registro ni publica nada: solo dibuja. La pide canal/paralelo.py desde la corrida principal, que despues pega.
+run-name: Pedazo ${{ github.event.inputs.clave }} ${{ github.event.inputs.indice }}
+on:
+  workflow_dispatch:
+    inputs:
+      clave: { description: 'Clave del plan (la pone canal/paralelo.py)', required: true }
+      indice: { description: 'Numero de pedazo (desde 0)', required: true }
+      n: { description: 'Cuantos pedazos tiene el video', required: true }
+      origen: { description: 'Corrida principal que guardo el plan', required: true }
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pedazo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: canal }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Herramientas (las mismas que la corrida principal)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Dibujar el pedazo
+        run: python3 canal/paralelo.py pedazo "${{ github.event.inputs.clave }}" "${{ github.event.inputs.indice }}" "${{ github.event.inputs.origen }}"
+      - name: Devolver el pedazo
+        uses: actions/upload-artifact@v4
+        with:
+          name: pedazo-${{ github.event.inputs.clave }}-${{ github.event.inputs.indice }}
+          path: /tmp/hfpedazo/*.mp4
+          retention-days: 1
+          if-no-files-found: error
