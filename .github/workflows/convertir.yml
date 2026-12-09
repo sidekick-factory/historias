@@ -16,7 +16,24 @@ concurrency:
   group: convertir-${{ github.event.inputs.origen }}-${{ github.event.inputs.idioma }}
   cancel-in-progress: false
 jobs:
+  # 8-dic: antes de gastar, el registro único de historias (canal/temas.py) dice si esa historia ya existe en ese idioma.
+  # Si existe, no se traduce (así no se repite la KGB). No depende de la carpeta del video: mira la lista de videos.
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      seguir: ${{ steps.r.outputs.seguir }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: canal }
+      - id: r
+        run: |
+          python3 canal/temas.py probar
+          set +e; python3 canal/temas.py revisar-video "${{ github.event.inputs.origen }}" "${{ github.event.inputs.idioma }}"; R=$?; set -e
+          if [ "$R" = "3" ]; then echo "seguir=no" >> "$GITHUB_OUTPUT"; echo "::notice::Esa historia ya existe en ${{ github.event.inputs.idioma }}: no se traduce"; else echo "seguir=si" >> "$GITHUB_OUTPUT"; fi
   convertir:
+    needs: revisar
+    if: needs.revisar.outputs.seguir == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
