@@ -475,8 +475,15 @@ REGLAS DEL DECORADO (la calidad manda; el ahorro sale de reutilizar BIEN, no de 
   (eso es coherencia, y está bien). Si son dos lugares distintos, pide variante o nuevo.
 - Los platós de explicación (la mente, un mapa vivo, un corte de libro de texto) no tienen época ni país: se reutilizan
   siempre.
-- 15 a 25 planos en 5 a 8 sitios. Ninguna imagen quieta más de 3 s. Cada frase, su imagen literal.
-- La luz cuenta el tiempo: cambia 2 a 4 veces en el video (perilla luz).
+- RITMO (medido en los canales que funcionan): **9 a 14 planos** en 5 a 8 sitios, no más. Cortan MENOS que nosotros,
+  pero dentro de cada toma la cámara NO se queda quieta nunca. Mejor pocas tomas vivas que muchas tomas tiesas.
+- Cada frase, su imagen literal. Ninguna imagen quieta: todo plano de más de 1,5 s lleva movimiento de cámara.
+- TRES TOMAS OBLIGATORIAS en cada video, al menos una de cada una:
+  · un `detalle` del objeto del que se habla, ocupando la pantalla (el freno, la moneda, la carta);
+  · un `primer` plano de la cara del protagonista reaccionando;
+  · un `general` o `gran_general` que muestre el tamaño de lo que pasa.
+- La luz cuenta el tiempo: cambia 2 a 4 veces, y el video tiene que tener un momento OSCURO (noche, interior_frio) y
+  otro LUMINOSO (dia, amanecer). Sin eso, todo queda a media luz y se ve plano.
 - Los personajes reaccionan a todo (pose, expresión, efecto). El protagonista lleva un color que nadie más lleva.
   El vestuario va con la época y con la institución: un agente federal de los 80 no se viste como un policía de 1890.
 - CÁMARA: no repitas el mismo encuadre. Cada plano, 1 a 3 claves:
@@ -685,6 +692,23 @@ def validar(f: dict, frases: list[str], L: dict) -> list[str]:
     faltan = [n for n in range(1, len(frases) + 1) if n not in cubiertas]
     if faltan:
         e.append(f"frases sin plano: {faltan}")
+    # ritmo: pocas tomas pero vivas, las tres tomas obligatorias y rango de luz
+    planos_l = f.get("planos") or []
+    if len(planos_l) > 16:
+        e.append(f"ritmo: {len(planos_l)} planos es picar demasiado (van 9 a 14): junta tomas y mueve la cámara dentro")
+    if 0 < len(planos_l) < 8:
+        e.append(f"ritmo: solo {len(planos_l)} planos (van 9 a 14)")
+    usados = {c.get("plano") for pl in planos_l for c in (pl.get("camara") or [])}
+    for falta, nombre in ((("detalle",), "un `detalle` del objeto del que se habla"),
+                          (("primer",), "un `primer` plano de reacción"),
+                          (("general", "gran_general"), "un `general` que muestre el tamaño")):
+        if not usados & set(falta):
+            e.append(f"ritmo: falta {nombre}")
+    luces = {pl.get("luz") if isinstance(pl.get("luz"), str) else (pl.get("luz") or {}).get("base")
+             for pl in planos_l} - {None}
+    if luces and not (luces & {"noche", "interior_frio"} and luces & {"dia", "amanecer"}):
+        e.append("ritmo: el video no tiene un momento oscuro y otro luminoso (luces: "
+                 + (", ".join(sorted(luces)) or "ninguna") + ")")
     return e
 
 
@@ -1102,7 +1126,7 @@ def montar(video: Path) -> None:
                 key["t"] = t_de(n, c.get("en")) if c.get("en") else f"p{(a + b) // 2}"
                 key["mov"] = c["mov"] if c.get("mov") in MODOS_CAM else ["rafaga", "suave", "lineal"][k % 3]
             camara.append(key)
-        if len(camara) == 1 and b - a > 6:
+        if len(camara) == 1 and b - a > 3:        # 9-dic: antes solo se movía en frases muy largas; ahora casi siempre
             # ninguna imagen quieta más de 3 s: un movimiento a mitad de la frase, y que no sea siempre el mismo
             orden = PLANOS.index(camara[0]["plano"]) if camara[0]["plano"] in PLANOS else 2
             segunda = dict(camara[0])
@@ -1256,7 +1280,24 @@ def probar() -> None:
     f3 = {"platos": {"a": mal_epoca}, "reparto": {}, "planos": [uno]}
     limpiar(f3, frases, L)
     assert f3["platos"]["a"].get("nuevo") or f3["platos"]["a"].get("variante"), f3["platos"]["a"]
-    print("pruebas del motor con perillas: ok (capas duras incluidas)")
+    # ritmo: pocas tomas pero vivas, las tres obligatorias y rango de luz
+    def plano_de(n, pl, luz=None):
+        d = {"frase": n, "plato": "a", "actores": {}, "camara": [{"a": "x", "plano": pl}]}
+        if luz:
+            d["luz"] = luz
+        return d
+    base_pl = [plano_de(1, "medio"), plano_de(2, "medio")]
+    e3 = validar({"platos": {"a": bien}, "planos": base_pl}, frases, L)
+    assert any("falta un `detalle`" in z for z in e3), e3
+    assert any("falta un `primer`" in z for z in e3) and any("falta un `general`" in z for z in e3), e3
+    assert any("momento oscuro" not in z for z in e3)
+    completo = [plano_de(1, "detalle", "noche"), plano_de(2, "primer", "dia"),
+                plano_de(1, "gran_general"), plano_de(2, "medio")]
+    e4 = [z for z in validar({"platos": {"a": bien}, "planos": completo}, frases, L) if z.startswith("ritmo:")]
+    assert not [z for z in e4 if "falta" in z or "oscuro" in z], e4
+    e5 = [z for z in validar({"platos": {"a": bien}, "planos": completo * 5}, frases, L) if "picar demasiado" in z]
+    assert e5, "no avisa cuando pica demasiado"
+    print("pruebas del motor con perillas: ok (capas duras y ritmo incluidos)")
 
 
 def main() -> None:
