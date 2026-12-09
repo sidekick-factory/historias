@@ -143,6 +143,32 @@ jobs:
             case "$K_KEY" in KGAT_*) printf '%s' "$K_KEY" > ~/.kaggle/access_token ;; *) printf '{"username":"%s","key":"%s"}' "$K_USER" "$K_KEY" > ~/.kaggle/kaggle.json ;; esac
             chmod 600 ~/.kaggle/* || true
           fi
+      # 9-dic: dibujo en paralelo (canal/paralelo.py de main). El video se reparte en pedazos que dibujan varias maquinas a
+      # la vez y se pegan cuadro por cuadro. Si algo falla, el paso siguiente lo dibuja entero como siempre (Kaggle o GitHub).
+      - name: Dibujo en paralelo - plan
+        id: pp
+        if: github.event.inputs.tarea == 'piloto'
+        continue-on-error: true
+        run: |
+          git fetch -q origin main
+          git show origin/main:canal/paralelo.py > /tmp/paralelo.py
+          git show origin/main:canal/paralelo_dist.mjs > /tmp/paralelo_dist.mjs
+          (cd base && python herramientas/mezcla.py "videos/${{ steps.n.outputs.nombre }}" --solo-audio)
+          mkdir -p "base/videos/${{ steps.n.outputs.nombre }}/renders" && touch "base/videos/${{ steps.n.outputs.nombre }}/renders/.audio-listo"
+          python3 /tmp/paralelo.py plan "base/videos/${{ steps.n.outputs.nombre }}"
+      - name: Dibujo en paralelo - guardar el plan para las ayudantes
+        if: github.event.inputs.tarea == 'piloto' && steps.pp.outputs.ok == '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: plan-${{ steps.pp.outputs.clave }}
+          path: /tmp/hfplan.tgz
+          retention-days: 1
+      - name: Dibujo en paralelo - pedir pedazos, esperar y pegar
+        if: github.event.inputs.tarea == 'piloto' && steps.pp.outputs.ok == '1'
+        continue-on-error: true
+        timeout-minutes: 70
+        run: python3 /tmp/paralelo.py pegar "base/videos/${{ steps.n.outputs.nombre }}" "${{ steps.pp.outputs.clave }}" "${{ steps.pp.outputs.n }}"
       - name: Mezcla, render y master
         if: github.event.inputs.tarea == 'piloto'
         working-directory: base
@@ -152,8 +178,12 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
         run: |
           V="videos/${{ steps.n.outputs.nombre }}"
-          python herramientas/mezcla.py "$V" --solo-audio
-          python herramientas/manos.py render "$V" || echo "::error::el render fallo"
+          if [ -f "$V/renders/.paralelo-ok" ]; then
+            echo "dibujado en paralelo: $(cat "$V/renders/.paralelo-ok")"
+          else
+            [ -f "$V/renders/.audio-listo" ] || python herramientas/mezcla.py "$V" --solo-audio
+            python herramientas/manos.py render "$V" || echo "::error::el render fallo"
+          fi
           python herramientas/mezcla.py "$V" || true
           python herramientas/hoja.py qa "$V/renders/${{ steps.n.outputs.nombre }}.mp4" || echo "QC con avisos"
           python herramientas/hoja.py "$V/renders/${{ steps.n.outputs.nombre }}.mp4" --fps 2 -o "$V/renders/hojas" || true
