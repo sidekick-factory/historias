@@ -40,11 +40,18 @@ KITS = BIB / "kits"
 REPO = os.environ.get("GITHUB_REPOSITORY", "sidekick-factory/historias")
 MODELO = os.environ.get("PERILLAS_MODELO", "claude-sonnet-5-5")
 sys.path.insert(0, str(RAIZ / "canal"))
+sys.path.insert(0, str(AQUI))
+
+import contexto                                   # noqa: E402  (capas duras: época, lugar, institución)
 
 LUCES = ["dia", "amanecer", "atardecer", "noche", "interior_calido", "interior_frio"]
 PLANOS = ["detalle", "primer", "medio", "americano", "entero", "conjunto", "general", "gran_general"]
 TRANSICIONES = ["corte", "destello", "fundido", "barrido"]
 MODOS_CAM = ["rafaga", "suave", "lineal", "corte"]
+LUZ_INTERIOR = ["interior_calido", "interior_frio"]
+LUZ_EXTERIOR = ["dia", "amanecer", "atardecer", "noche"]
+PISOS = ["sillares", "ladrillo", "tablones", "madera", "tejas", "paja", "enlucido", "hierba", "tierra", "adoquin",
+         "baldosa", "chapa", "hormigon", "papel", "marmol", "agua", "roca", "tela", "alfombra"]
 
 
 # ------------------------------------------------------------------ utilidades
@@ -332,10 +339,22 @@ def catalogo() -> dict:
     return cat
 
 
+def ctx_txt(c: dict | None) -> str:
+    """Las capas duras de un plató en una línea, para que la ficha las vea: [época · lugar · institución]."""
+    if not c:
+        return "sin fichar: NO se reutiliza"
+    if c.get("abstracto"):
+        return "explicación · sin época ni país · se reutiliza siempre"
+    epoca = "?" if c.get("anio") is None else (f"{c['anio']} (supuesto)" if c.get("supuesto") else str(c["anio"]))
+    lugar = "cualquier país" if c.get("pais_libre") else (c.get("ciudad") or c.get("pais") or "?")
+    return f"{epoca} · {lugar} · {c.get('institucion') or 'sitio común'}"
+
+
 def linea_md(pid: str, x: dict) -> str:
     marcas = ", ".join(list(x.get("marcas", {}))[:10])
     cart = "; ".join(f"{k}=«{' '.join(v.split())[:18]}»" for k, v in list(x.get("carteles", {}).items())[:4])
-    return (f"- `{pid}` · {'interior' if x.get('interior') else 'exterior'} · luz {x.get('luz')} · {' '.join(x.get('desc', '').split())[:110]}"
+    return (f"- `{pid}` · [{ctx_txt(x.get('contexto'))}] · {'interior' if x.get('interior') else 'exterior'} · "
+            f"luz {x.get('luz')} · {' '.join(x.get('desc', '').split())[:110]}"
             f" · marcas: {marcas or '—'}" + (f" · carteles: {cart}" if cart else "")
             + (f" · sala: {','.join(x['sala'])}" if x.get("sala") else "") + (" · ✔" if x.get("video_ok") else ""))
 
@@ -343,8 +362,12 @@ def linea_md(pid: str, x: dict) -> str:
 def escribir_md() -> None:
     cat = leer_json(CAT / "catalogo.json", {"platos": {}})
     lineas = ["# Catálogo de platós con perillas", "",
-              "Cada línea: id · interior/exterior · luz de serie · de qué va · sus marcas (donde se paran los personajes) · "
-              "carteles que se pueden reescribir · colores de sala que se pueden cambiar · ✔ = salió en un video terminado.", ""]
+              "Cada línea: id · [CAPAS DURAS: época · lugar · institución] · interior/exterior · luz de serie · de qué va · "
+              "sus marcas (donde se paran los personajes) · carteles que se pueden reescribir · colores de sala · "
+              "✔ = salió en un video terminado.", "",
+              "Un plató se reutiliza SOLO si sus tres capas duras calzan con el sitio que pide la historia. Si no calza "
+              "una sola, se pide una variante del más cercano o uno nuevo: la época y el lugar no se negocian; la luz, la "
+              "hora, los carteles, los colores, el suelo, la gente y la cámara sí (son perillas).", ""]
     for pid, x in sorted(cat["platos"].items(), key=lambda kv: (not kv[1].get("video_ok"), kv[0])):
         lineas.append(linea_md(pid, x))
     (CAT / "CATALOGO.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
@@ -432,22 +455,48 @@ GUION (una frase por número; la voz dura ~58 s):
 Reparto y lugares que pensó el guionista: {g.get('reparto_y_lugares', '')}
 Mensaje del cierre: {leer(video / 'mensaje-cierre.txt').strip()}
 
-CATÁLOGO DE PLATÓS (decorados ya hechos; se usan TAL CUAL y solo se giran sus perillas):
+CATÁLOGO DE PLATÓS (decorados ya hechos; se cargan TAL CUAL y solo se les giran las perillas). Cada línea lleva entre
+corchetes sus CAPAS DURAS: [época · lugar · institución].
 {catalogo_md}
 
-REGLAS DE LA IMAGEN:
+REGLAS DEL DECORADO (la calidad manda; el ahorro sale de reutilizar BIEN, no de reutilizar a la fuerza):
+- Para CADA sitio de la historia declara primero su contexto: "contexto": {{"epoca": <año, o "hoy">, "lugar": "<país>",
+  "institucion": "<fbi|kgb|policia|juzgado|carcel|banco|bolsa|laboratorio|escuela|militar|telefonica|hospital|iglesia|
+  hotel|oficina_empresa|taller|teatro>" o null si es un sitio común (calle, cocina, plaza, casa…)}}.
+- Reutiliza un plató del catálogo SOLO si sus TRES capas duras calzan con ese contexto. Si falla una sola, NO lo uses
+  aunque se parezca: un despacho del FBI no hace de oficina de la KGB, una comisaría no es el FBI, y una calle de hoy no
+  hace de calle de 1890. Un plató «sin fichar» no se reutiliza nunca.
+- Si ninguno calza pero hay uno del MISMO tipo de sitio en otra época o país, pide una VARIANTE de ese:
+  {{"variante": "<id del catálogo>", "cambia": "<qué hay que cambiar: época, país, institución, qué objetos>",
+  "marcas": [...], "carteles": [...]}}. Sale más barata y más fina que crear de cero.
+- Si no hay ni eso, pide uno NUEVO. NO hay tope de nuevos: pide los que la historia necesite. Cada uno queda en el
+  catálogo para siempre, así que el próximo video que pase por esa época y ese lugar ya no gasta nada.
+- Dos sitios DISTINTOS de la historia nunca comparten plató. Si la historia vuelve al mismo lugar, usa el MISMO alias
+  (eso es coherencia, y está bien). Si son dos lugares distintos, pide variante o nuevo.
+- Los platós de explicación (la mente, un mapa vivo, un corte de libro de texto) no tienen época ni país: se reutilizan
+  siempre.
 - 15 a 25 planos en 5 a 8 sitios. Ninguna imagen quieta más de 3 s. Cada frase, su imagen literal.
-- Usa SIEMPRE un plató del catálogo si sirve, aunque no sea exacto (un banco sirve de oficina con otro cartel y otra luz).
-  Solo si NINGUNO sirve para un sitio clave, pide uno nuevo (como mucho 2 nuevos por video): se construye en el momento y
-  queda en el catálogo para siempre.
 - La luz cuenta el tiempo: cambia 2 a 4 veces en el video (perilla luz).
 - Los personajes reaccionan a todo (pose, expresión, efecto). El protagonista lleva un color que nadie más lleva.
-- Cámara: plano de la lista, `lado` en grados (-35..35), `altura` (-10..25). Primeros planos para reacciones, generales
-  para el tamaño de algo.
+  El vestuario va con la época y con la institución: un agente federal de los 80 no se viste como un policía de 1890.
+- CÁMARA: no repitas el mismo encuadre. Cada plano, 1 a 3 claves:
+  `plano` de la lista, `lado` (-35..35), `altura` (-10..25), `focal` (24 angular · 35 normal · 50-85 tele),
+  `empuje` (0 quieta · 0,045 normal · 0,1 en una palabra fuerte), `sigue` true para acompañar a alguien que anda,
+  `balanceo` grados (inclinar la cámara en un momento de tensión), `desenfoque` px (0 = todo nítido).
+  Con 2 o 3 claves, la 2ª y la 3ª llevan `en` (una palabra de esa frase) y `mov` (rafaga|suave|lineal|corte): así la
+  cámara se mueve DENTRO del plano. Primeros planos para reacciones, generales para el tamaño de algo, detalle para un
+  objeto que importa. Varía lado y focal entre planos seguidos.
 
-PERILLAS de cada plató (todas opcionales): luz ({', '.join(LUCES)}); carteles {{"<clave del catálogo>": "TEXTO CORTO EN MAYÚSCULAS"}};
-pared/suelo/techo/zocalo "#rrggbb" (solo si el catálogo dice «sala»); nubes 0-20; quitar ["<clave>"];
+PERILLAS de cada plató (todas opcionales; son lo que hace que un mismo decorado no se vea dos veces igual):
+luz ({', '.join(LUCES)}); sol {{"az": 0-360, "el": 5-70}} (de dónde viene la luz); grado {{"exposicion","saturacion","contraste",
+"vineta"}} (el tono de la imagen); niebla {{"cerca","lejos"}}; carteles {{"<clave del catálogo>": "TEXTO CORTO EN MAYÚSCULAS"}}
+(aquí va el idioma y la época de los rótulos); colores {{"<clave>": "#rrggbb"}};
+pared/suelo/techo/zocalo "#rrggbb" (solo si el catálogo dice «sala»); piso ({', '.join(PISOS[:12])}…)
+(en exteriores: el empedrado de 1890 no es el asfalto de hoy); nubes 0-20; fondo {{"bruma": 0-1, "luces": true,
+"encendidas": 0-1}} (el horizonte: ventanas encendidas = ciudad moderna de noche); gente 0-2 (multiplica las multitudes del
+plató: 0 lo deja vacío, 2 lo llena); quitar ["<clave>"] (fuera lo que no es de la época);
 extras [{{"pieza": "<del kit>", "en": "<marca>", "mueve": [x,y,z] en metros, "gira": grados, "escala": 1, "texto": "..."}}].
+Si reutilizas un plató que ya salió en otro video, cambia al menos luz y carteles, y mira el sitio desde otro lado.
 Piezas del kit para extras: {kit}
 
 LISTAS (usa solo estos nombres):
@@ -456,15 +505,22 @@ LISTAS (usa solo estos nombres):
 - transiciones: {', '.join(TRANSICIONES)}
 
 RESPONDE SOLO con este JSON:
-{{"platos": {{"<alias corto>": {{"de": "<id del catálogo>", "perillas": {{...}}}},
-             "<alias>": {{"nuevo": "<qué sitio es, en 2 frases: qué se ve, colores, objetos clave>", "interior": true,
+{{"platos": {{"<alias corto>": {{"contexto": {{"epoca": 1985, "lugar": "eeuu", "institucion": "fbi"}},
+                              "de": "<id del catálogo que calza>", "perillas": {{...}}}},
+             "<alias>": {{"contexto": {{"epoca": 1985, "lugar": "urss", "institucion": "kgb"}},
+                          "variante": "<id del catálogo del mismo tipo de sitio>", "cambia": "<qué cambia>",
+                          "marcas": ["<3 a 6>"], "carteles": ["<id si hace falta>"]}},
+             "<alias>": {{"contexto": {{"epoca": "hoy", "lugar": "mexico", "institucion": null}},
+                          "nuevo": "<qué sitio es, en 2 frases: qué se ve, colores, objetos clave>", "interior": true,
                           "marcas": ["<3 a 6 nombres de sitios donde se paran personajes>"], "carteles": ["<id de un cartel si hace falta>"]}}}},
  "reparto": {{"<nombre sin tildes>": {{"cuerpo": "tubo|tunica", "altura": 1.7, "ropa": {{"color": "#rrggbb", "color2": "#rrggbb", "patron": "<lista>"}},
               "sombrero": "<lista o null>", "pelo": "<lista o null>", "colorPelo": "#rrggbb", "barba": null, "bigote": null, "gafas": null}}}},
  "planos": [
    {{"frase": 1, "desde": null, "plato": "<alias>", "luz": null, "transicion": "corte",
-     "camara": [{{"a": "<actor, marca o [actor1, actor2]>", "plano": "medio", "lado": 10, "altura": 5}},
-                {{"en": "<una palabra de esa frase>", "a": "...", "plano": "primer", "lado": -12}}],
+     "camara": [{{"a": "<actor, marca o [actor1, actor2]>", "plano": "medio", "lado": 10, "altura": 5, "focal": 35,
+                 "empuje": 0.045}},
+                {{"en": "<una palabra de esa frase>", "a": "...", "plano": "primer", "lado": -12, "focal": 65,
+                 "mov": "rafaga", "sigue": false}}],
      "actores": {{"<nombre>": {{"en": "<marca del plató>", "mira": "der|izq", "pose": "...", "expresion": "...", "objeto": null, "habla": false}}}},
      "acciones": [{{"en": "<palabra de la frase>", "actor": "<nombre>", "pose": "...", "expresion": "...", "anda": "<marca>", "salta": 0.4, "cae": true, "tiembla": true}}],
      "efectos": [{{"en": "<palabra>", "tipo": "<lista>", "sobre": "<actor>"}}]}}
@@ -481,7 +537,8 @@ RESPONDE SOLO con este JSON:
     errores = validar(f, frases, L)
     # 8-dic: solo se paga un arreglo si hay errores GRAVES (un plató que no existe, frases sin plano, actores sin reparto).
     # Una palabra mal copiada, una pose o una marca inexistentes las corrige el código (limpiar/montar), sin gastar.
-    graves = [x for x in errores if re.search(r"no está en el catálogo|frases sin plano|no está declarado|no está en el reparto", x)]
+    graves = [x for x in errores if re.search(r"no está en el catálogo|frases sin plano|no está declarado|"
+                                              r"no está en el reparto|no calza con lo que pide|usa el mismo plató", x)]
     if errores and not graves:
         print("la ficha tiene detalles que corrige el código (sin otra llamada):\n  " + "\n  ".join(errores[:25]))
     if graves:
@@ -507,19 +564,49 @@ def _palabra_en(frase: str, palabra) -> bool:
     return norm(palabra) in [norm(w) for w in frase.split()] or norm(palabra) in norm(frase)
 
 
+def pedido_de(p: dict) -> dict:
+    """Las capas duras que pide la historia para un sitio (lo que declaró la ficha), normalizadas."""
+    c = p.get("contexto") or {}
+    anio = c.get("epoca")
+    if isinstance(anio, str):
+        anio = contexto.anio_de(anio)
+    elif isinstance(anio, float):
+        anio = int(anio)
+    lugar = str(c.get("lugar") or "")
+    pais, _ciudad = contexto.lugar_de(lugar)
+    pais = pais or (contexto.norm(lugar) or None)
+    inst = c.get("institucion")
+    if isinstance(inst, str) and inst.strip().lower() in ("", "null", "none", "ninguna", "ninguno"):
+        inst = None
+    return {"anio": anio if isinstance(anio, int) else None, "pais": pais, "institucion": inst or None,
+            "ambito": None, "abstracto": anio is None and pais is None and not inst}
+
+
 def validar(f: dict, frases: list[str], L: dict) -> list[str]:
     cat = leer_json(CAT / "catalogo.json", {"platos": {}})["platos"]
     e = []
     platos = f.get("platos") or {}
     marcas = {}
+    usados = {}
     for alias, p in platos.items():
-        if p.get("nuevo"):
+        if p.get("nuevo") or p.get("variante"):
             marcas[alias] = set(p.get("marcas") or [])
+            if p.get("variante") and p["variante"] not in cat:
+                e.append(f"plató {alias}: la variante parte de «{p['variante']}», que no está en el catálogo")
+            if not (p.get("contexto") or {}):
+                e.append(f"plató {alias}: no declaró su contexto (época, lugar, institución)")
             continue
         x = cat.get(p.get("de"))
         if not x:
             e.append(f"plató {alias}: «{p.get('de')}» no está en el catálogo")
             continue
+        if p["de"] in usados:
+            e.append(f"plató {alias}: usa el mismo plató «{p['de']}» que «{usados[p['de']]}»; si son dos sitios "
+                     f"distintos no calza: pide una variante o uno nuevo (si es el mismo lugar, usa un solo alias)")
+        usados[p["de"]] = alias
+        sirve, motivo = contexto.calza(pedido_de(p), x.get("contexto") or {})
+        if not sirve:
+            e.append(f"plató {alias}: «{p['de']}» no calza con lo que pide la historia: {motivo}")
         marcas[alias] = set(x.get("marcas", {}))
         per = p.get("perillas") or {}
         if per.get("luz") and per["luz"] not in LUCES:
@@ -530,6 +617,18 @@ def validar(f: dict, frases: list[str], L: dict) -> list[str]:
         for k in ("pared", "suelo", "techo", "zocalo"):
             if per.get(k) and k not in x.get("sala", []):
                 e.append(f"plató {alias}: no tiene «{k}» que recolorear")
+        if x.get("usos") and per and per == (x.get("ultimas_perillas") or {}):
+            e.append(f"plató {alias}: «{p['de']}» sale con EXACTAMENTE las mismas perillas que la última vez "
+                     f"(se vería reciclado): cambia al menos la luz y los carteles")
+        elif x.get("usos") and not per:
+            e.append(f"plató {alias}: «{p['de']}» ya salió en {len(x['usos'])} video(s) y no le giras ninguna perilla: "
+                     f"cambia al menos la luz")
+        if per.get("gente") is not None and not isinstance(per.get("gente"), (int, float)):
+            e.append(f"plató {alias}: «gente» va de 0 a 2")
+        if per.get("piso") and x.get("interior"):
+            e.append(f"plató {alias}: «piso» es solo para exteriores (en interiores es «suelo»)")
+        if per.get("piso") and not str(per["piso"]).startswith("#") and per["piso"] not in PISOS:
+            e.append(f"plató {alias}: el piso «{per['piso']}» no es una textura del motor (hay: {', '.join(PISOS)})")
         for ex in per.get("extras") or []:
             if ex.get("pieza") not in L["kit"]:
                 e.append(f"plató {alias}: la pieza «{ex.get('pieza')}» no está en el kit")
@@ -595,12 +694,42 @@ def limpiar(f: dict, frases: list[str], L: dict) -> None:
     platos = f.setdefault("platos", {})
     for alias in list(platos):
         p = platos[alias]
-        if not p.get("nuevo") and p.get("de") not in cat:
-            platos[alias] = {"nuevo": f"{alias}: sitio de la historia", "marcas": ["centro", "izq", "der"], "interior": False}
+        if p.get("nuevo") or p.get("variante"):
+            continue
+        ctx = p.get("contexto") or {}
+        if p.get("de") not in cat:
+            platos[alias] = {"contexto": ctx, "nuevo": f"{alias}: sitio de la historia",
+                             "marcas": ["centro", "izq", "der"], "interior": False}
+            continue
+        sirve, motivo = contexto.calza(pedido_de(p), (cat[p["de"]].get("contexto") or {}))
+        if not sirve:
+            # la IA insistió con un plató que rompe la época, el lugar o la institución: se construye el que toca
+            cerca = [q for q, y in cat.items()
+                     if contexto.cercano(pedido_de(p), y.get("contexto") or {}) and y.get("video_ok")]
+            print(f"plató {alias}: «{p['de']}» descartado ({motivo})"
+                  + (f"; se hace una variante de {cerca[0]}" if cerca else "; se hace nuevo"))
+            nuevo = {"contexto": ctx, "marcas": sorted(cat[p["de"]].get("marcas", {}))[:6] or ["centro", "izq", "der"],
+                     "interior": bool(cat[p["de"]].get("interior")),
+                     "cambia": f"la época y el lugar: {motivo}"}
+            if cerca:
+                nuevo["variante"] = cerca[0]
+            else:
+                nuevo["nuevo"] = f"{alias}: {(cat[p['de']].get('desc') or alias)[:90]} — pero {motivo}"
+            platos[alias] = nuevo
             continue
         per = p.get("perillas") or {}
         if per.get("luz") and per["luz"] not in LUCES:
             per.pop("luz")
+        if per.get("piso") and not str(per["piso"]).startswith("#") and per["piso"] not in PISOS:
+            per.pop("piso")
+        x = cat.get(p.get("de")) or {}
+        if x.get("usos") and (not per or per == (x.get("ultimas_perillas") or {})):
+            # mismo decorado y misma luz que la última vez: se gira la luz para que no se vea reciclado
+            opciones = LUZ_INTERIOR if x.get("interior") else LUZ_EXTERIOR
+            actual = per.get("luz") or x.get("luz")
+            per["luz"] = opciones[(opciones.index(actual) + 1) % len(opciones)] if actual in opciones else opciones[0]
+            p["perillas"] = per
+            print(f"plató {alias}: ya salió igual antes; se le cambia la luz a «{per['luz']}» para que no se repita")
         if per.get("extras"):
             # una pieza que no está en el kit tumbaría el plató (pantalla roja): fuera
             per["extras"] = [x for x in per["extras"] if isinstance(x, dict) and x.get("pieza") in L["kit"]]
@@ -657,16 +786,38 @@ def construir(video: Path) -> None:
     kit = "\n".join(f"- {n}: {d}" for n, d in L["kit_desc"].items())
     cambio = False
     for alias, p in (f.get("platos") or {}).items():
-        if not p.get("nuevo"):
+        if not (p.get("nuevo") or p.get("variante")):
             continue
         taller = escena_de_prueba()
         marcas = p.get("marcas") or ["centro", "izq", "der"]
         carteles = p.get("carteles") or []
+        base_pid = p.get("variante")
+        de_donde = ""
+        if base_pid:
+            origen_dir = CAT / base_pid
+            if (origen_dir / "plato.js").is_file():
+                (taller / "piezas").mkdir(parents=True, exist_ok=True)
+                (taller / "platos").mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(origen_dir / "plato.js", taller / "platos" / f"{alias}.js")
+                for pz in sorted((origen_dir / "piezas").glob("*.js")):
+                    shutil.copyfile(pz, taller / "piezas" / pz.name)
+                cat0 = leer_json(CAT / "catalogo.json", {"platos": {}})["platos"].get(base_pid, {})
+                de_donde = (f"""
+PARTES DE UN PLATÓ QUE YA FUNCIONA: platos/{alias}.js ya está escrito (es «{base_pid}»: {(cat0.get('desc') or '')[:140]}).
+NO lo rehagas de cero: cámbiale solo lo que pide el nuevo contexto → {p.get('cambia') or 'otra época o otro país'}.
+Mantén la estructura, la calidad, los nombres de las marcas y los id de los carteles que ya tenga; cambia materiales,
+colores, rótulos (idioma incluido), vehículos, aparatos y todo lo que delate la otra época o el otro país. Quita lo que
+no existía entonces y pon lo que sí.""")
+            else:
+                base_pid = None
         prompt = f"""Construye UN plató (decorado 3D) para el motor de dibujos de la fábrica. Escribe el archivo platos/{alias}.js
 (y, solo si de verdad hace falta una pieza que el kit no tiene, piezas/<nombre>.js importado desde el plató con
 `import '../piezas/<nombre>.js';`). Nada más.
 
-QUÉ SITIO ES: {p['nuevo']}
+QUÉ SITIO ES: {p.get('nuevo') or ((p.get('cambia') or '') + ' (variante de ' + str(base_pid) + ')')}
+ÉPOCA, LUGAR E INSTITUCIÓN (manda sobre todo lo demás; que se reconozca a la primera):
+{json.dumps(p.get('contexto') or {}, ensure_ascii=False)}
+{de_donde}
 {'Es un INTERIOR: usa `sala`.' if p.get('interior') else 'Es un EXTERIOR.'}
 MARCAS OBLIGATORIAS (puntos donde se paran los personajes, con estos nombres exactos, separadas al menos 1,2 m, en y = 0,
 dentro de lo que se ve desde +Z): {', '.join(marcas)}
@@ -691,8 +842,24 @@ PIEZAS DEL KIT (úsalas antes que crear piezas nuevas):
         archivo = taller / "platos" / f"{alias}.js"
         info = leer_plato(taller, f"platos/{alias}.js") if archivo.is_file() else {"ok": False, "error": "no escribió el plató"}
         if not info.get("ok"):
-            print(f"plató nuevo {alias}: no carga ({info.get('error') or info.get('faltan')}); se usa el más parecido del catálogo")
-            p.clear(); p.update({"de": parecido(p_desc := alias + " " + str(p.get("nuevo", ""))), "perillas": {}})
+            ped = pedido_de(p)
+            ctx_pedido = dict(p.get("contexto") or {})
+            texto_busca = alias + " " + str(p.get("nuevo") or p.get("cambia") or "")
+            sustituto = parecido(texto_busca, ped)
+            revisar = False
+            if not sustituto:
+                # nada que calce: antes que un video a medias, el más cercano del mismo tipo de sitio, MARCADO para revisar
+                cat_todo = leer_json(CAT / "catalogo.json", {"platos": {}})["platos"]
+                cercanos = {k: v for k, v in cat_todo.items()
+                            if contexto.cercano(ped, v.get("contexto") or {})}
+                sustituto = parecido(texto_busca, None) if not cercanos else sorted(cercanos)[0]
+                revisar = True
+            print(f"plató nuevo {alias}: no carga ({info.get('error') or info.get('faltan')}); se usa {sustituto}"
+                  + (" (NO calza del todo: queda marcado para la revisión final)" if revisar
+                     else " (el más parecido de los que calzan)"))
+            p.clear(); p.update({"de": sustituto, "perillas": {}, "contexto": ctx_pedido})
+            if revisar:
+                p["revisar"] = "el plató nuevo no cargó y el sustituto no calza en época/lugar"
             cambio = True
             continue
         txt = leer(archivo)
@@ -714,6 +881,15 @@ PIEZAS DEL KIT (úsalas antes que crear piezas nuevas):
             "sala": info["salaColores"], "fondos": info["fondos"], "multitudes": info["multitudes"],
             "piezas_propias": [d.name for d in deps], "foto": None, "usos": [], "creado_en": video.name,
             "entro": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+        ped = pedido_de(p)
+        cat["platos"][pid]["contexto"] = {
+            "anio": ped["anio"], "supuesto": False, "pais": ped["pais"], "pais_libre": False, "ciudad": None,
+            "institucion": ped["institucion"], "abstracto": bool(ped["abstracto"]),
+            "ambito": "interior" if info["sala"] else "exterior", "comun": not ped["institucion"],
+            "fuente": "ficha", "falta": [k for k, v in (("epoca", ped["anio"]), ("lugar", ped["pais"]))
+                                         if v is None and not ped["abstracto"]]}
+        if base_pid:
+            cat["platos"][pid]["variante_de"] = base_pid
         escribir_json(CAT / "catalogo.json", cat)
         escribir_md()
         textos = {k: v for k, v in cat["platos"][pid]["carteles"].items()}
@@ -726,9 +902,17 @@ PIEZAS DEL KIT (úsalas antes que crear piezas nuevas):
         escribir_json(video / "ficha.json", f)
 
 
-def parecido(texto: str) -> str:
-    """El plató del catálogo que más palabras comparte con una descripción (respaldo cuando uno nuevo no carga)."""
+def parecido(texto: str, pedido: dict | None = None) -> str:
+    """El plató del catálogo que más palabras comparte con una descripción (respaldo cuando uno nuevo no carga).
+
+    Solo entre los que CALZAN en época, lugar e institución: antes que un decorado fuera de contexto, es mejor el más
+    parecido de los que sí calzan; si no calza ninguno, devuelve None y el video se queda sin ese plató (lo avisa).
+    """
     cat = leer_json(CAT / "catalogo.json", {"platos": {}})["platos"]
+    if pedido:
+        cat = {k: v for k, v in cat.items() if contexto.calza(pedido, v.get("contexto") or {})[0]}
+        if not cat:
+            return None
     pal = set(re.findall(r"[a-záéíóúñ]{4,}", texto.lower()))
     mejor, n = None, -1
     for pid, x in cat.items():
@@ -813,6 +997,7 @@ def montar(video: Path) -> None:
         uso.append({"plato": alias, "pieza": pid, "como": "nueva" if p.get("creado_ahora") else "reutilizada",
                     "motivo": "creado en este video" if p.get("creado_ahora") else "del catálogo, con perillas"})
         x.setdefault("usos", []).append(video.name)
+        x["ultimas_perillas"] = per
     (video / "biblioteca-uso").mkdir(exist_ok=True)
     for u in uso:
         escribir_json(video / "biblioteca-uso" / f"{u['plato']}.json", u)
@@ -820,6 +1005,8 @@ def montar(video: Path) -> None:
     for pid, x in cat.items():
         if pid in cat_todo["platos"]:
             cat_todo["platos"][pid]["usos"] = sorted(set(x.get("usos", [])))
+            if x.get("ultimas_perillas") is not None:    # con qué perillas salió: la próxima vez tiene que ir distinto
+                cat_todo["platos"][pid]["ultimas_perillas"] = x["ultimas_perillas"]
     escribir_json(CAT / "catalogo.json", cat_todo)
 
     # reparto
@@ -903,22 +1090,39 @@ def montar(video: Path) -> None:
             for cc in ("lado", "altura"):
                 if isinstance(c.get(cc), (int, float)):
                     key[cc] = max(-45, min(45, c[cc]))
+            for cc, lo, hi in (("focal", 18, 85), ("empuje", 0, 0.12), ("balanceo", -12, 12),
+                               ("desenfoque", 0, 25), ("apunta", 0, 1)):
+                if isinstance(c.get(cc), (int, float)) and not isinstance(c.get(cc), bool):
+                    key[cc] = max(lo, min(hi, c[cc]))
+            if c.get("sigue") is True:
+                key["sigue"] = True
+            if "focal" not in key:
+                key["focal"] = [35, 40, 28, 50][(k + j) % 4]        # que no sea todo el video el mismo objetivo
             if j > 0:
                 key["t"] = t_de(n, c.get("en")) if c.get("en") else f"p{(a + b) // 2}"
-                if c.get("mov") in MODOS_CAM:
-                    key["mov"] = c["mov"]
+                key["mov"] = c["mov"] if c.get("mov") in MODOS_CAM else ["rafaga", "suave", "lineal"][k % 3]
             camara.append(key)
         if len(camara) == 1 and b - a > 6:
-            # ninguna imagen quieta más de 3 s: una ráfaga a mitad de la frase, un paso más cerca y desde el otro lado
+            # ninguna imagen quieta más de 3 s: un movimiento a mitad de la frase, y que no sea siempre el mismo
             orden = PLANOS.index(camara[0]["plano"]) if camara[0]["plano"] in PLANOS else 2
             segunda = dict(camara[0])
-            segunda["plano"] = PLANOS[max(0, orden - 1)]
-            segunda["lado"] = -(camara[0].get("lado") or 12)
+            paso = -1 if k % 2 == 0 else 1                           # un paso más cerca, o uno más abierto
+            segunda["plano"] = PLANOS[max(0, min(len(PLANOS) - 1, orden + paso))]
+            segunda["lado"] = max(-35, min(35, -(camara[0].get("lado") or 12) + (6 if k % 3 == 0 else -6)))
+            segunda["focal"] = [28, 35, 50, 65][k % 4]
+            segunda["mov"] = ["rafaga", "suave", "rafaga", "lineal"][k % 4]
             segunda["t"] = f"p{a + (b - a) * 3 // 5}"
             camara.append(segunda)
         plano = {"plato": pl["plato"], "de": ini, "camara": camara, "actores": actores}
-        if pl.get("luz") in LUCES:
-            plano["luz"] = pl["luz"]
+        luz = pl.get("luz")
+        if isinstance(luz, str) and luz in LUCES:
+            plano["luz"] = luz
+        elif isinstance(luz, dict) and luz.get("base") in LUCES:
+            d = {"base": luz["base"]}
+            for cc in ("sol", "grado", "niebla", "ambiente", "cielo"):
+                if isinstance(luz.get(cc), dict):
+                    d[cc] = luz[cc]
+            plano["luz"] = d
         if k > 0 and pl.get("transicion") in TRANSICIONES and pl["transicion"] != "corte":
             plano["transicion"] = pl["transicion"]
         efectos = []
@@ -1026,7 +1230,33 @@ def probar() -> None:
          "planos": [{"frase": 1, "plato": "x", "actores": {"ana": {"en": "nada", "pose": "bailar"}}}]}
     e = validar(f, frases, L)
     assert any("no está en el catálogo" in x for x in e) and any("tiara" in x for x in e) and any("frases sin plano" in x for x in e), e
-    print("pruebas del motor con perillas: ok")
+
+    # capas duras: un plató del catálogo solo vale si calza en época, lugar e institución
+    cat = leer_json(CAT / "catalogo.json", {"platos": {}})["platos"]
+    fichados = {k: v for k, v in cat.items() if (v.get("contexto") or {}).get("anio") is not None
+                and (v.get("contexto") or {}).get("institucion")}
+    assert fichados, "el catálogo no está fichado: ejecuta canal/perillas/contexto.py fichar"
+    pid, x = sorted(fichados.items())[0]
+    c = x["contexto"]
+    bien = {"contexto": {"epoca": c["anio"], "lugar": c["pais"], "institucion": c["institucion"]}, "de": pid}
+    mal_epoca = {"contexto": {"epoca": c["anio"] - 60, "lugar": c["pais"], "institucion": c["institucion"]}, "de": pid}
+    mal_inst = {"contexto": {"epoca": c["anio"], "lugar": c["pais"], "institucion": "hospital"}, "de": pid}
+    uno = {"frase": 1, "plato": "a", "actores": {}}
+    dos = {"frase": 2, "plato": "b", "actores": {}}
+    assert not [z for z in validar({"platos": {"a": bien}, "planos": [uno, {**dos, "plato": "a"}]}, frases, L)
+                if "no calza" in z]
+    assert [z for z in validar({"platos": {"a": mal_epoca}, "planos": [uno, {**dos, "plato": "a"}]}, frases, L)
+            if "otra época" in z]
+    assert [z for z in validar({"platos": {"a": mal_inst}, "planos": [uno, {**dos, "plato": "a"}]}, frases, L)
+            if "otra institución" in z]
+    # dos sitios distintos con el mismo plató: no
+    e2 = validar({"platos": {"a": bien, "b": dict(bien)}, "planos": [uno, dos]}, frases, L)
+    assert any("usa el mismo plató" in z for z in e2), e2
+    # y el código lo arregla solo si la IA insiste
+    f3 = {"platos": {"a": mal_epoca}, "reparto": {}, "planos": [uno]}
+    limpiar(f3, frases, L)
+    assert f3["platos"]["a"].get("nuevo") or f3["platos"]["a"].get("variante"), f3["platos"]["a"]
+    print("pruebas del motor con perillas: ok (capas duras incluidas)")
 
 
 def main() -> None:
