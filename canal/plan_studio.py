@@ -3,6 +3,7 @@
 - activa: si la fábrica produce sola. Sin dato = apagada (no gasta sin que lo digas).
 - seguir: true = «Seguir produciendo»: una historia tras otra, sin tope por día (solo frena «Produce sola» apagada u «Hoy no producir»).
 - youtube: «publico» (sale por Buffer, que está verificado: queda público) o «privado» (API propia: YouTube la deja privada). Sin dato = publico.
+- motorVideo: «perillas» (motor nuevo: guion + ficha, decorados del catálogo) o «actual» (historia.yml). Sin dato = perillas (9-dic).
 - sinProducir / sinPublicar: día (AAAA-MM-DD, hora Argentina) en que NO se produce / NO se publica. Al día siguiente vuelve sola.
 Si no se puede leer, devuelve None y cada quien usa lo suyo de siempre (canal/fila.json, tope de subidas)."""
 import json
@@ -28,7 +29,8 @@ def normal(x):
     dia = lambda v: v if isinstance(v, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", v) else ""
     return {"producir": n if n in OPCIONES else DEF, "activa": x.get("activa") is True,
             "sinProducir": dia(x.get("sinProducir")), "sinPublicar": dia(x.get("sinPublicar")), "redes": x.get("redes") is True,
-            "youtube": "privado" if x.get("youtube") == "privado" else "publico", "seguir": x.get("seguir") is True}
+            "youtube": "privado" if x.get("youtube") == "privado" else "publico", "seguir": x.get("seguir") is True,
+            "motorVideo": "actual" if x.get("motorVideo") == "actual" else "perillas"}
 
 
 def leer():
@@ -54,13 +56,14 @@ def publica_hoy(p, dia=None):
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "probar":
-        assert normal(None) == {"producir": 4, "activa": False, "sinProducir": "", "sinPublicar": "", "redes": False, "youtube": "publico", "seguir": False}
+        assert normal(None) == {"producir": 4, "activa": False, "sinProducir": "", "sinPublicar": "", "redes": False, "youtube": "publico", "seguir": False, "motorVideo": "perillas"}
         assert normal({"seguir": True})["seguir"] is True and normal({"seguir": "si"})["seguir"] is False
         assert normal({"producir": 9, "activa": "si"})["producir"] == 4 and normal({"activa": "si"})["activa"] is False
         p = normal({"producir": 2, "activa": True, "sinProducir": "2026-12-08"})
         assert not produce_hoy(p, "2026-12-08") and produce_hoy(p, "2026-12-09")
         assert publica_hoy(None) and not publica_hoy(normal({"sinPublicar": "2026-12-08"}), "2026-12-08")
         assert not produce_hoy(None)
+        assert normal({"motorVideo": "actual"})["motorVideo"] == "actual" and normal({"motorVideo": "x"})["motorVideo"] == "perillas"
         print("plan_studio: pruebas ok")
     else:
         print(json.dumps(leer(), ensure_ascii=False))
