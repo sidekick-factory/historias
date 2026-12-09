@@ -1,15 +1,21 @@
 {
- "nota": "Huellas de las historias ya hechas (canal/temas.py). 2 claves en común = misma historia. Se anota sola al publicar.",
+ "nota": "Registro único de historias (canal/temas.py). Se anota al PRODUCIR (historia, traducción y motor-perillas) y al publicar. 2 claves en común = misma historia. «otro_angulo»: videos repetidos que no se borran: se publican al final de la fila.",
  "historias": [
   {
    "id": "torre-eiffel",
-   "titulo": "Vendió la Torre Eiffel como chatarra (Lustig, 1925)",
+   "titulo": "Vendió la Torre Eiffel como chatarra (Victor Lustig, 1925)",
    "claves": [
     "eiffel",
     "lustig",
-    "chatarra",
-    "scrap",
-    "1925"
+    "chatarrero",
+    "scrap dealer",
+    "1925",
+    "mil novecientos veinticinco",
+    "nineteen twenty five",
+    "siete mil toneladas",
+    "seven thousand tons",
+    "torre eiffel",
+    "eiffel tower"
    ],
    "idiomas": [
     "es",
@@ -18,17 +24,22 @@
    "videos": [
     "20261202-es-mx-estafas-timos-y-trampas",
     "20261204-v2543-en-estafas-timos-y-trampas"
-   ]
+   ],
+   "otro_angulo": []
   },
   {
    "id": "correos-tontos",
-   "titulo": "Por qué los correos de estafa son tontos a propósito",
+   "titulo": "Por qué los correos de estafa son tontos a propósito (príncipe nigeriano)",
    "claves": [
     "principe nigeriano",
     "nigerian prince",
     "nigeria",
     "nigerian",
-    "herley"
+    "herley",
+    "treinta millones",
+    "thirty million",
+    "correo de estafa",
+    "scam email"
    ],
    "idiomas": [
     "es",
@@ -37,17 +48,22 @@
    "videos": [
     "20261202-en-estafas-timos-y-trampas",
     "20261203-v212f-es-mx-estafas-timos-y-trampas"
-   ]
+   ],
+   "otro_angulo": []
   },
   {
    "id": "caja-sheriff",
-   "titulo": "La caja mágica que engañó a un sheriff",
+   "titulo": "La caja de caoba que imprimía billetes y engañó a un sheriff de Texas",
    "claves": [
     "caja magica",
     "money box",
     "sheriff",
-    "billetes falsos",
-    "counterfeit"
+    "caoba",
+    "mahogany",
+    "dos ranuras",
+    "two slots",
+    "imprime billetes",
+    "prints hundred dollar"
    ],
    "idiomas": [
     "es",
@@ -56,39 +72,54 @@
    "videos": [
     "20261202-d-en-estafas-timos-y-trampas",
     "20261203-v131d-es-mx-estafas-timos-y-trampas"
-   ]
+   ],
+   "otro_angulo": []
   },
   {
    "id": "kgb-75-centavos",
-   "titulo": "Atrapó a un espía de la KGB por 75 centavos",
+   "titulo": "Atrapó a un espía de la KGB por 75 centavos (Cliff Stoll)",
    "claves": [
     "75 centavos",
     "75 cents",
+    "setenta y cinco centavos",
+    "seventy five cents",
     "kgb",
     "stoll",
     "hess",
-    "fbi"
+    "astronomo",
+    "astronomer",
+    "nueve segundos",
+    "nine seconds",
+    "berkeley",
+    "cuckoo"
    ],
    "idiomas": [
     "es",
     "en"
    ],
    "videos": [
-    "20261202-2347-c2-en-hackers-y-tecnolog-a",
     "20261203-0652-c2-en-hackers-y-tecnolog-a",
+    "20261202-2347-c2-en-hackers-y-tecnolog-a",
     "20261203-0653-c5-es-mx-hackers-y-tecnolog-a",
+    "20261208-v1141-es-mx-hackers-y-tecnolog-a",
+    "20261208-vacb5-en-hackers-y-tecnolog-a"
+   ],
+   "otro_angulo": [
+    "20261202-2347-c2-en-hackers-y-tecnolog-a",
     "20261208-v1141-es-mx-hackers-y-tecnolog-a",
     "20261208-vacb5-en-hackers-y-tecnolog-a"
    ]
   },
   {
    "id": "muro-zuckerberg",
-   "titulo": "Escribió en el muro de Zuckerberg sin ser su amigo",
+   "titulo": "Escribió en el muro de Zuckerberg sin ser su amigo (Khalil Shreateh)",
    "claves": [
     "zuckerberg",
     "muro de zuckerberg",
-    "zuckerberg's wall",
-    "facebook"
+    "zuckerberg s wall",
+    "shreateh",
+    "sin ser su amigo",
+    "without being his friend"
    ],
    "idiomas": [
     "es",
@@ -97,18 +128,23 @@
    "videos": [
     "20261203-m-es-mx-hackers-y-tecnolog-a",
     "20261204-v99a9-en-hackers-y-tecnolog-a"
-   ]
+   ],
+   "otro_angulo": []
   },
   {
    "id": "billete-20",
-   "titulo": "Vendió un billete de 20 por 204 (subasta del dólar)",
+   "titulo": "Vendió un billete de 20 por 204 dólares (subasta del dólar, Shubik)",
    "claves": [
+    "billete de veinte",
     "billete de 20",
+    "twenty dollar bill",
     "20 bill",
+    "doscientos cuatro",
+    "two hundred and four",
     "204",
-    "subasta",
-    "auction",
-    "shubik"
+    "shubik",
+    "segundo mejor postor",
+    "second highest bidder"
    ],
    "idiomas": [
     "es",
@@ -117,18 +153,24 @@
    "videos": [
     "20261203-0653-c4-en-estafas-timos-y-trampas",
     "20261204-v276f-es-mx-estafas-timos-y-trampas"
-   ]
+   ],
+   "otro_angulo": []
   },
   {
    "id": "rey-del-hielo",
-   "titulo": "Mandó hielo al Caribe y se rieron (Tudor)",
+   "titulo": "Mandó hielo al Caribe y se rieron (Frederic Tudor, 1806)",
    "claves": [
     "tudor",
     "frederic tudor",
     "rey del hielo",
     "ice king",
     "martinica",
-    "martinique"
+    "martinique",
+    "ochenta toneladas de hielo",
+    "eighty tons of ice",
+    "1806",
+    "mil ochocientos seis",
+    "eighteen oh six"
    ],
    "idiomas": [
     "es",
@@ -137,19 +179,26 @@
    "videos": [
     "20261203-0653-c3-es-mx-historia",
     "20261204-v8c19-en-historia"
-   ]
+   ],
+   "otro_angulo": []
   },
   {
    "id": "pavimento-el-mar",
-   "titulo": "Pavimentó el mar para conquistar una isla (Tiro)",
+   "titulo": "Pavimentó el mar para conquistar una isla (Alejandro Magno en Tiro)",
    "claves": [
+    "pavimentar el mar",
     "pavimento el mar",
+    "paving the sea",
     "paved the sea",
-    "tiro",
     "tyre",
-    "alejandro",
-    "alexander",
-    "isla imposible"
+    "media milla",
+    "half a mile",
+    "isla de tiro",
+    "ciudad de tiro",
+    "alejandro magno",
+    "alexander the great",
+    "derriba el viejo pueblo",
+    "tears down the old beach town"
    ],
    "idiomas": [
     "es",
@@ -158,16 +207,22 @@
    "videos": [
     "20261203-0653-c6-en-historia",
     "20261204-v4d34-es-mx-historia"
-   ]
+   ],
+   "otro_angulo": []
   },
   {
    "id": "caja-humbert",
-   "titulo": "La caja fuerte de los cien millones (Humbert)",
+   "titulo": "La caja fuerte de los cien millones (Thérèse Humbert, París)",
    "claves": [
     "humbert",
     "caja fuerte",
     "cien millones",
+    "hundred million",
     "crawford",
+    "banqueros de paris",
+    "paris bankers",
+    "millonario americano",
+    "american millionaire",
     "1902"
    ],
    "idiomas": [
@@ -177,14 +232,23 @@
    "videos": [
     "20261202-2347-c1-es-mx-estafas-timos-y-trampas",
     "20261208-ve9ce-en-estafas-timos-y-trampas"
-   ]
+   ],
+   "otro_angulo": []
   },
   {
-   "id": "20261202-2347-c3-es-mx-historia",
-   "titulo": "20261202-2347-c3-es-mx-historia",
+   "id": "barcos-colina-constantinopla",
+   "titulo": "Cruzó 70 barcos sobre una colina en una noche (Mehmed II, Constantinopla 1453)",
    "claves": [
     "constantinopla",
-    "1453"
+    "constantinople",
+    "mehmed",
+    "1453",
+    "setenta barcos",
+    "seventy warships",
+    "cadena de hierro",
+    "iron chain",
+    "cuerno de oro",
+    "golden horn"
    ],
    "idiomas": [
     "es",
@@ -193,14 +257,87 @@
    "videos": [
     "20261202-2347-c3-es-mx-historia",
     "20261208-v5f82-en-historia"
+   ],
+   "otro_angulo": []
+  },
+  {
+   "id": "aceite-ensalada-de-angelis",
+   "titulo": "El fraude del aceite de ensalada: tanques llenos de agua (Tino De Angelis, 1963)",
+   "claves": [
+    "de angelis",
+    "aceite de ensalada",
+    "salad oil",
+    "aceite para ensalada",
+    "nueva jersey",
+    "new jersey",
+    "allied crude",
+    "american express",
+    "ciento ochenta millones",
+    "hundred and eighty million"
+   ],
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "videos": [
+    "20261202-2347-c4-en-estafas-timos-y-trampas",
+    "20261208-v60d6-es-mx-estafas-timos-y-trampas",
+    "20261208-p18b0-es-mx-estafas-timos-y-tram",
+    "20261208-vd12b-en-mx-estafas-timos-y-tram"
+   ],
+   "otro_angulo": [
+    "20261208-p18b0-es-mx-estafas-timos-y-tram",
+    "20261208-vd12b-en-mx-estafas-timos-y-tram"
    ]
   },
   {
-   "id": "20261208-2037-c1-en-historia",
-   "titulo": "20261208-2037-c1-en-historia",
+   "id": "silbato-cereal-captain-crunch",
+   "titulo": "El silbato de cereal que dio llamadas gratis (Captain Crunch, 2600 Hz, 1969)",
+   "claves": [
+    "captain crunch",
+    "draper",
+    "2600",
+    "larga distancia",
+    "long distance",
+    "phone booth",
+    "phreak",
+    "mil novecientos sesenta y nueve",
+    "nineteen sixty nine",
+    "silbato de cereal",
+    "cereal box whistle",
+    "cereal-box whistle",
+    "cereal whistle"
+   ],
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "videos": [
+    "20261208-1528-c1-en-hackers-y-tecnolog-a",
+    "20261208-vb2f7-es-mx-hackers-y-tecnolog-a"
+   ],
+   "otro_angulo": []
+  },
+  {
+   "id": "midway-agua-af",
+   "titulo": "El mensaje falso del agua que ganó Midway (AF, 1942)",
    "claves": [
     "midway",
-    "1942"
+    "1942",
+    "af",
+    "yamamoto",
+    "nimitz",
+    "rochefort",
+    "agua dulce",
+    "fresh water",
+    "short of water",
+    "escasez de agua",
+    "water shortage",
+    "codigo japones",
+    "japanese code",
+    "codebreakers",
+    "portaaviones",
+    "carriers"
    ],
    "idiomas": [
     "en",
@@ -209,7 +346,8 @@
    "videos": [
     "20261208-2037-c1-en-historia",
     "20261209-v4e8d-es-mx-historia"
-   ]
+   ],
+   "otro_angulo": []
   }
  ]
 }
