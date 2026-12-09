@@ -1,0 +1,64 @@
+name: Probar dibujo en paralelo
+# 9-dic-2026: prueba del dibujo en paralelo con la escena de demostracion del motor (20 s). No publica ni registra nada:
+# dibuja la demo entera y en pedazos, y compara. Sirve para comprobar el mecanismo sin tocar ningun video real.
+on:
+  workflow_dispatch:
+    inputs:
+      pedazos: { description: 'Cuantos pedazos', default: '4' }
+      entero: { description: 'si = tambien dibujarla entera para comparar', default: 'si' }
+permissions:
+  contents: read
+  actions: write
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          mkdir -p /tmp/prueba/demo && cp -r base/motor/demo /tmp/prueba/demo/escena
+      - name: Plan
+        id: pp
+        run: python3 canal/paralelo.py plan /tmp/prueba/demo "${{ github.event.inputs.pedazos }}"
+      - name: Guardar el plan
+        if: steps.pp.outputs.ok == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: plan-${{ steps.pp.outputs.clave }}
+          path: /tmp/hfplan.tgz
+          retention-days: 1
+      - name: Pedir pedazos, esperar y pegar
+        id: pg
+        if: steps.pp.outputs.ok == '1'
+        run: python3 canal/paralelo.py pegar /tmp/prueba/demo "${{ steps.pp.outputs.clave }}" "${{ steps.pp.outputs.n }}"
+      - name: Dibujarla entera para comparar
+        if: github.event.inputs.entero == 'si'
+        working-directory: /tmp/prueba/demo/escena
+        run: |
+          T0=$(date +%s)
+          npx --yes hyperframes@$(cat version-hyperframes.txt) render . --quality looks --fps 30 --workers 4 -o /tmp/prueba/entero.mp4 > /tmp/prueba/entero.log 2>&1 || tail -20 /tmp/prueba/entero.log
+          echo "entero: $(( $(date +%s) - T0 )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Comparar
+        if: github.event.inputs.entero == 'si' && steps.pg.outputs.listo == '1'
+        run: |
+          ffmpeg -v error -i /tmp/prueba/entero.mp4 -i /tmp/prueba/demo/renders/render.mp4 -lavfi "psnr=stats_file=/tmp/prueba/psnr.txt" -f null - || true
+          python3 -c "
+          v=[float(dict(x.split(':') for x in l.split() if ':' in x)['psnr_avg'].replace('inf','99')) for l in open('/tmp/prueba/psnr.txt')]
+          print(f'parecido entero vs pedazos: {sum(v)/len(v):.1f} dB promedio, minimo {min(v):.1f} dB ({len(v)} cuadros)')" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar los dos videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-paralelo-${{ github.run_id }}
+          path: |
+            /tmp/prueba/entero.mp4
+            /tmp/prueba/demo/renders/render.mp4
+          retention-days: 3
+          if-no-files-found: ignore
