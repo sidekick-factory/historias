@@ -124,7 +124,8 @@ jobs:
         working-directory: base/videos/${{ steps.n.outputs.nombre }}/escena
         run: |
           V=$(cat version-hyperframes.txt)
-          npx --yes hyperframes@$V check . || echo "::warning::la puerta dio avisos"
+          # 9-dic: la puerta con tope de 5 min (antes podía pasar 30 min); si no termina, sigue: la hoja de fotos final revisa
+          timeout 300 npx --yes hyperframes@$V check . || echo "::warning::la puerta dio avisos o no terminó en 5 min"
           D=$(python3 -c "import json;print(json.load(open('palabras.json'))[-1]['fin'])")
           # 9-dic: 2 fotos (inicio y final) con tope de 10 min; el control fino lo hace la hoja de fotos del video terminado
           AT=$(python3 -c "d=$D;print(','.join(f'{d*k:.2f}' for k in (0.25,0.8)))")
