@@ -3,6 +3,91 @@
   "turno": "",
   "dia": "2026-12-09",
   "fecha": "2026-12-09",
+  "nombre": "20261209-pef55-en-estafas-timos-y-tram",
+  "idioma": "en",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "48305645241",
+  "ok": true,
+  "duracion": 56.603,
+  "palabras": 203,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "perillas/claude-sonnet-5-5",
+  "coste_claude_usd": 0.48,
+  "guion_por": "claude",
+  "kaggle_estado": {
+   "estado": "falló",
+   "url": "https://www.kaggle.com/code/kreskopartners/h-20261209-pef55-en-estafas-ti-133159-render",
+   "minutos": 30.1,
+   "detalle": "Kaggle terminó (kreskopartners/h-20261209-pef55-en-estafas-ti-133159-render has status \"kernelworkerstatus.queued\") sin render.mp4; se renderiza en GitHub",
+   "cuando": "2026-12-09T14:02:03Z"
+  },
+  "cierre": "claro",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0338,
+  "biblioteca_uso": {
+   "platos": 4,
+   "reutilizada": 3,
+   "adaptada": 0,
+   "nueva": 1,
+   "descartada": 0,
+   "piezas_en_biblioteca": 177
+  },
+  "kaggle_horas": 0,
+  "motor_tipo": "perillas",
+  "perillas": {
+   "total_usd": 0.51,
+   "por_etapa": {
+    "guion": 0.1259,
+    "ficha": 0.168,
+    "plato_nuevo": 0.1824,
+    "cierre": 0.0338
+   },
+   "platos_reutilizados": 3,
+   "platos_nuevos": 1,
+   "planos": 18,
+   "catalogo": 106,
+   "motor": "plan",
+   "tokens": {
+    "input_tokens": 22,
+    "output_tokens": 17165,
+    "cache_read_input_tokens": 241066,
+    "cache_creation_input_tokens": 67120
+   },
+   "tokens_por_etapa": {
+    "guion": {
+     "input_tokens": 10,
+     "output_tokens": 3751,
+     "cache_read_input_tokens": 91780,
+     "cache_creation_input_tokens": 16778
+    },
+    "ficha": {
+     "input_tokens": 2,
+     "output_tokens": 6765,
+     "cache_read_input_tokens": 11837,
+     "cache_creation_input_tokens": 24797
+    },
+    "plato_nuevo": {
+     "input_tokens": 10,
+     "output_tokens": 6649,
+     "cache_read_input_tokens": 137449,
+     "cache_creation_input_tokens": 25545
+    }
+   }
+  },
+  "render_pedido": "kaggle",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-09/20261209-pef55-en-estafas-timos-y-tram.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-09/20261209-pef55-en-estafas-timos-y-tram.jpg",
+  "titulos": [
+   "The city paid a bounty for every rat tail, so people…"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-09",
+  "fecha": "2026-12-09",
   "nombre": "20261209-vd096-en-mx-estafas-timos-y-tram",
   "idioma": "en",
   "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
