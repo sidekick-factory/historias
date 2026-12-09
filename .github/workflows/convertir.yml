@@ -57,7 +57,9 @@ jobs:
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code
           claude --version
       - name: Prueba de la logica (sin red)
-        run: python3 canal/convertir.py probar
+        run: |
+          python3 canal/convertir.py probar
+          python3 canal/paralelo.py probar
       - name: Nombre del video nuevo
         id: n
         run: python3 canal/convertir.py nombre "${{ github.event.inputs.origen }}" "${{ github.event.inputs.idioma }}" | tee -a "$GITHUB_OUTPUT"
@@ -75,7 +77,28 @@ jobs:
       - name: Mezcla de audio
         working-directory: base
         run: python herramientas/mezcla.py "videos/${{ steps.n.outputs.nombre }}" --solo-audio
+      # 9-dic: dibujo en paralelo. El video se reparte en pedazos que dibujan varias maquinas a la vez y se pegan
+      # cuadro por cuadro (canal/paralelo.py). Si algo falla, el paso «Render» de siempre lo dibuja entero.
+      - name: Dibujo en paralelo - plan
+        id: pp
+        continue-on-error: true
+        run: python3 canal/paralelo.py plan "base/videos/${{ steps.n.outputs.nombre }}"
+      - name: Dibujo en paralelo - guardar el plan para las ayudantes
+        if: steps.pp.outputs.ok == '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: plan-${{ steps.pp.outputs.clave }}
+          path: /tmp/hfplan.tgz
+          retention-days: 1
+      - name: Dibujo en paralelo - pedir pedazos, esperar y pegar
+        id: pg
+        if: steps.pp.outputs.ok == '1'
+        continue-on-error: true
+        timeout-minutes: 70
+        run: python3 canal/paralelo.py pegar "base/videos/${{ steps.n.outputs.nombre }}" "${{ steps.pp.outputs.clave }}" "${{ steps.pp.outputs.n }}"
       - name: Render
+        if: steps.pg.outputs.listo != '1'
         working-directory: base
         run: python herramientas/manos.py render "videos/${{ steps.n.outputs.nombre }}"
       - name: Master y control de calidad
