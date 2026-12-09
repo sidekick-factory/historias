@@ -177,6 +177,15 @@ def main():
                                  "escenas": g["escenas"][:24], "n_ayudantes": g["n_ayudantes"]}
     except Exception as e:
         print(f"no pude medir el gasto por escenas: {e}")
+    pj = v / "perillas.json"           # 9-dic: el motor con perillas se marca para que Studio lo compare con el actual
+    if pj.is_file() or "perillas" in (os.environ.get("FABRICA_MODELO") or ""):
+        registro["motor_tipo"] = "perillas"
+        try:
+            pr = json.loads(pj.read_text(encoding="utf-8"))
+            registro["perillas"] = {k: pr.get(k) for k in ("total_usd", "por_etapa", "platos_reutilizados", "platos_nuevos", "planos",
+                                                            "catalogo", "motor", "tokens", "tokens_por_etapa")}
+        except (OSError, ValueError):
+            pass
     if conv_de:
         registro["conversion_de"] = conv_de
         registro["conversion_coste_usd"] = round(conv_coste, 4)
