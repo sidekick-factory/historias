@@ -65,11 +65,17 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
           pip install -q edge-tts numpy 'kaggle>=1.8' six python-slugify
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code
+          python3 canal/perillas/contexto.py probar
+          python3 canal/perillas/calidad.py probar
           python3 canal/perillas/fabrica.py probar
       - name: Cosecha completa (platos con sus piezas) y catalogo
         run: |
           python3 canal/perillas/fabrica.py cosechar
           python3 canal/perillas/fabrica.py catalogo
+          # Las capas duras de cada plato (epoca, lugar, institucion): sin esto, el catalogo se reutiliza a ciegas
+          python3 canal/perillas/contexto.py fichar
+          python3 -c "import sys;sys.path.insert(0,'canal/perillas');sys.path.insert(0,'canal');import fabrica;fabrica.escribir_md()"
+          python3 canal/perillas/contexto.py revisar | head -40 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Guardar el catalogo en la rama
         run: |
           git config user.name fabrica-bot; git config user.email fabrica-bot
@@ -185,8 +191,13 @@ jobs:
             python herramientas/manos.py render "$V" || echo "::error::el render fallo"
           fi
           python herramientas/mezcla.py "$V" || true
-          python herramientas/hoja.py qa "$V/renders/${{ steps.n.outputs.nombre }}.mp4" || echo "QC con avisos"
           python herramientas/hoja.py "$V/renders/${{ steps.n.outputs.nombre }}.mp4" --fps 2 -o "$V/renders/hojas" || true
+          cd ..
+          python3 canal/perillas/calidad.py "base/$V" || true
+          if [ -f "base/$V/calidad.json" ]; then
+            python3 -c "import json,sys;d=json.load(open('base/$V/calidad.json'));print('## Control de calidad: '+('pasa' if d['ok'] else 'NO pasa'+(' (PARPADEO)' if d.get('parpadeo') else ''))); [print('- fallo: '+x) for x in d['fallos']]; [print('- aviso: '+x) for x in d['avisos']]" | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 -c "import json;d=json.load(open('base/$V/calidad.json'));exit(1) if d.get('parpadeo') else exit(0)" || echo "::warning::parpadeo detectado: el video queda MARCADO para revisar (calidad.json), no se da por bueno"
+          fi
       - name: Informe del gasto
         if: always() && github.event.inputs.tarea == 'piloto'
         run: |
