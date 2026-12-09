@@ -272,7 +272,12 @@ def main():
             try:
                 sys.path.insert(0, str(RAIZ / "canal"))
                 import temas
-                temas.registrar(str(v), idioma, nombre)
+                temas.registrar(str(v), idioma, nombre, conv_de or "")   # 8-dic: también traducciones (van a la historia del original)
+                # 8-dic: una historia repetida en un idioma que ya tenía no se borra: queda como «otro ángulo», al final de la fila
+                if intento == 0 and temas.es_otro_angulo(nombre) and registro.get("issue"):
+                    sh("gh", "label", "create", "otro-angulo", "-R", REPO, "--color", "c9a227",
+                       "--description", "Historia ya hecha en este idioma: se publica al final de la fila", check=False)
+                    sh("gh", "issue", "edit", registro["issue"], "-R", REPO, "--add-label", "otro-angulo", check=False)
             except Exception as e:  # noqa: BLE001  (nunca frena la publicación)
                 print(f"temas: no se pudo anotar ({e})")
         hay = reg.read_text(encoding="utf-8") if reg.exists() else ""
