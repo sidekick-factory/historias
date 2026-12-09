@@ -3,6 +3,81 @@
   "turno": "",
   "dia": "2026-12-09",
   "fecha": "2026-12-09",
+  "nombre": "20261209-vb43c-en-mx-estafas-timos-y-tram",
+  "idioma": "en",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "48379880889",
+  "ok": true,
+  "duracion": 59.796,
+  "palabras": 216,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "",
+  "coste_claude_usd": 0.04,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "claro",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0338,
+  "biblioteca_uso": {
+   "platos": 0,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 0,
+   "descartada": 0,
+   "piezas_en_biblioteca": 177
+  },
+  "kaggle_horas": 0,
+  "motor_tipo": "perillas",
+  "perillas": {
+   "total_usd": 0.324,
+   "por_etapa": {
+    "guion": 0.1256,
+    "ficha": 0.1642,
+    "cierre": 0.0346
+   },
+   "platos_reutilizados": 6,
+   "platos_nuevos": 0,
+   "planos": 17,
+   "catalogo": 106,
+   "motor": "plan",
+   "tokens": {
+    "input_tokens": 12,
+    "output_tokens": 11531,
+    "cache_read_input_tokens": 128369,
+    "cache_creation_input_tokens": 40411
+   },
+   "tokens_por_etapa": {
+    "guion": {
+     "input_tokens": 10,
+     "output_tokens": 5264,
+     "cache_read_input_tokens": 116532,
+     "cache_creation_input_tokens": 15328
+    },
+    "ficha": {
+     "input_tokens": 2,
+     "output_tokens": 6267,
+     "cache_read_input_tokens": 11837,
+     "cache_creation_input_tokens": 25083
+    }
+   }
+  },
+  "conversion_de": "20261209-p6be8-es-mx-estafas-timos-y-tram",
+  "conversion_coste_usd": 0.0435,
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-09/20261209-vb43c-en-mx-estafas-timos-y-tram.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-09/20261209-vb43c-en-mx-estafas-timos-y-tram.jpg",
+  "titulos": [
+   "He Faked a Vermeer to Escape the Death Penalty",
+   "The Art Forger Who Scammed the"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-09",
+  "fecha": "2026-12-09",
   "nombre": "20261209-p6be8-es-mx-estafas-timos-y-tram",
   "idioma": "es-MX",
   "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
