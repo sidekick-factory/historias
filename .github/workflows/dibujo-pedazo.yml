@@ -18,6 +18,9 @@ jobs:
     timeout-minutes: 150
     env:
       GH_TOKEN: ${{ github.token }}
+      # 10-dic: el calentamiento del motor ocurre dentro de UNA sola orden del navegador. Con 5 min (lo de fabrica)
+      # los pedazos morian antes de dibujar el primer cuadro. 30 min es holgura, no cambia lo que tarda de verdad.
+      PRODUCER_PUPPETEER_PROTOCOL_TIMEOUT_MS: '1800000'
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: canal }
