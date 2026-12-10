@@ -821,6 +821,7 @@ def construir(video: Path) -> None:
     cambio = False
     for alias, p in (f.get("platos") or {}).items():
         if not (p.get("nuevo") or p.get("variante")):
+            ojos.repasar(p, alias, llamar, video, escena_de_prueba)   # 10-dic: la biblioteca se mejora al usarse
             continue
         taller = escena_de_prueba()
         marcas = p.get("marcas") or ["centro", "izq", "der"]
