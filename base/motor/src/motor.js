@@ -120,22 +120,36 @@ class Corto {
     const momentos = new Set();
     const fin = this.duracion || this.planos[this.planos.length - 1].a;
     const pon = (t) => { if (typeof t === 'number' && isFinite(t) && t >= 0 && t <= fin) momentos.add(+t.toFixed(3)); };
+    const luego = new Set();
+    const ponLuego = (t) => { if (typeof t === 'number' && isFinite(t) && t >= 0 && t <= fin) luego.add(+t.toFixed(3)); };
     for (const pl of this.planos) {
-      pon(pl.de + 0.001);
+      pon(pl.de + 0.001);              // el plato entero: es donde aparece casi todo lo nuevo
       pon((pl.de + pl.a) / 2);
-      for (const e of pl.efectos || []) pon(e.t + 0.05);
-      for (const s of pl.sacudidas || []) pon(s.t);
-      for (const c of pl.camara || []) pon(c.t);
-      if (pl.luz && pl.luz.de) { pon(pl.luz.desde + 0.001); pon(pl.luz.hasta); }
-      for (const f of Object.values(pl.actores || {})) for (const a of f.acciones || []) pon(a.t + 0.02);
+      for (const e of pl.efectos || []) ponLuego(e.t + 0.05);
+      for (const s of pl.sacudidas || []) ponLuego(s.t);
+      for (const c of pl.camara || []) ponLuego(c.t);
+      if (pl.luz && pl.luz.de) { ponLuego(pl.luz.desde + 0.001); ponLuego(pl.luz.hasta); }
+      for (const f of Object.values(pl.actores || {})) for (const a of f.acciones || []) ponLuego(a.t + 0.02);
     }
+    // El calentamiento ocurre dentro de UNA sola orden del navegador, que tiene paciencia limitada (protocolTimeout).
+    // Por eso lleva presupuesto: primero los platos (obligatorio), despues el resto mientras quede tiempo.
+    const t1 = performance.now();
+    const presupuesto = Number(window.__hfCalentarMs ?? 45000);
     for (const t of [...momentos].sort((a, b) => a - b)) this.render(t);
+    let omitidos = 0;
+    for (const t of [...luego].sort((a, b) => a - b)) {
+      if (performance.now() - t1 > presupuesto) { omitidos++; continue; }
+      this.render(t); momentos.add(t);
+    }
     this.tiempos.calentados = momentos.size;
+    this.tiempos.calentar_ms = Math.round(performance.now() - t1);
+    this.tiempos.calentar_omitidos = omitidos;
     { const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }   // que la tarjeta termine: el montaje medido es el de verdad
     this.tiempos.montaje = Math.round(performance.now() - t0);
     this.render(this.pendiente ?? window.__hfThreeTime ?? 0);
     console.info(`[motor] montado en ${this.tiempos.montaje} ms · calidad ${this.calidad} · ${this.gpu} · `
-      + `${this.tiempos.calentados} momentos calentados`);
+      + `${this.tiempos.calentados} momentos calentados en ${this.tiempos.calentar_ms} ms`
+      + (this.tiempos.calentar_omitidos ? ` \u00b7 ${this.tiempos.calentar_omitidos} sin calentar por tiempo` : ''));
     return this;
   }
 
