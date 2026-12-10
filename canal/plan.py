@@ -73,8 +73,13 @@ if not idea:
         if i.get("idioma") in (None, "", idioma, idioma[:2]):
             idea, nicho = i["idea"], nicho or i.get("nicho", "")
             break
-# 8-dic: una idea pedida (o de la cola) que ya es una historia hecha en este idioma no se usa: la fábrica elige otra
-if idea:
+# 8-dic: una idea de la COLA que ya es una historia hecha en este idioma no se usa: la fábrica elige otra.
+# 10-dic: una idea pedida A MANO sí se usa aunque ya exista: es un rehacer a propósito (antes se descartaba en silencio
+# y salía otra historia distinta de la pedida).
+_pedida = bool(o.idea.strip())
+if idea and _pedida:
+    print("idea pedida a mano: se hace esa, aunque ya exista (rehacer)", file=__import__('sys').stderr)
+if idea and not _pedida:
     try:
         import temas
         _h = temas.buscar(idea)
