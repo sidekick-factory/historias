@@ -36,6 +36,8 @@ jobs:
       MOTOR_PEDIDO: ${{ github.event.inputs.motor || 'studio' }}   # 9-dic: FABRICA_MOTOR se fija en el primer paso (GITHUB_ENV)
       KRESKO_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # solo con motor=api (canal/claude-motor.sh deja una sola cuenta)
       PRODUCER_PUPPETEER_PROTOCOL_TIMEOUT_MS: '1800000'   # 10-dic: paciencia del navegador; el calentamiento entra en una sola orden
+      PRODUCER_PLAYER_READY_TIMEOUT_MS: '300000'   # 10-dic: con calidad alta el montaje pasa de los 45 s de serie
+      PRODUCER_RENDER_READY_TIMEOUT_MS: '300000'
     steps:
       - uses: actions/checkout@v4
       - name: Galeria e indice
