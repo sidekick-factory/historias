@@ -1,0 +1,186 @@
+{
+ "efectos": [
+  {
+   "archivo": "audio/efecto_240780.mp3",
+   "palabra": 11,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 14,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_578788.mp3",
+   "palabra": 18,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 29,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_215162.mp3",
+   "palabra": 35,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_512471.mp3",
+   "palabra": 43,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_110393.mp3",
+   "palabra": 48,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_332602.mp3",
+   "palabra": 48,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 49,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_340876.mp3",
+   "palabra": 57,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 60,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_215162.mp3",
+   "palabra": 68,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_215162.mp3",
+   "palabra": 70,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_245645.mp3",
+   "palabra": 78,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_140867.mp3",
+   "palabra": 82,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 94,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_240780.mp3",
+   "palabra": 97,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_522711.mp3",
+   "palabra": 102,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_240780.mp3",
+   "palabra": 114,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_406243.mp3",
+   "palabra": 123,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 124,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_578788.mp3",
+   "palabra": 126,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 136,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_140867.mp3",
+   "palabra": 143,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_406243.mp3",
+   "palabra": 163,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 165,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_140867.mp3",
+   "palabra": 173,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 178,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_273870.mp3",
+   "palabra": 182,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_209771.mp3",
+   "palabra": 201,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_12658.mp3",
+   "palabra": 213,
+   "antes": 0.08,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efecto_60013.mp3",
+   "palabra": 226,
+   "db": -2
+  },
+  {
+   "archivo": "audio/efecto_511485.mp3",
+   "palabra": 223,
+   "db": -2
+  }
+ ],
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.6
+ }
+}

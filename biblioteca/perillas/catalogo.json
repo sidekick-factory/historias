@@ -50,7 +50,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1890,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "juzgado-4460e3c1": {
    "nombre": "juzgado",
@@ -142,7 +155,20 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1890,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": "juzgado",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "opera-93f160c9": {
    "nombre": "opera",
@@ -176,7 +202,22 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": "teatro",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "patio-05b9c469": {
    "nombre": "patio",
@@ -247,7 +288,22 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "salon-531c9739": {
    "nombre": "salon",
@@ -332,7 +388,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1890,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "tribunales-de95cf56": {
    "nombre": "tribunales",
@@ -406,7 +475,22 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "juzgado",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "base-6c4d29db": {
    "nombre": "base",
@@ -477,7 +561,22 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "militar",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "centralita-a9445ee9": {
    "nombre": "centralita",
@@ -540,7 +639,22 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "hanover",
+    "institucion": "telefonica",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "cocina-8a29615d": {
    "nombre": "cocina",
@@ -604,7 +718,20 @@
     "20261208-p18b0-es-mx-estafas-timos-y-tram"
    ],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "hanover",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "fbi-07bb11b6": {
    "nombre": "fbi",
@@ -676,7 +803,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1980,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "fbi",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "guarida-14382bfb": {
    "nombre": "guarida",
@@ -751,7 +891,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1986,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "laboratorio-79cf1884": {
    "nombre": "laboratorio",
@@ -848,7 +1001,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1986,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "hanover",
+    "institucion": "laboratorio",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "cadena-3112b575": {
    "nombre": "cadena",
@@ -915,7 +1081,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "turquia",
+    "pais_libre": false,
+    "ciudad": "constantinopla",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "campamento-40d00d8e": {
    "nombre": "campamento",
@@ -1013,7 +1192,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "turquia",
+    "pais_libre": false,
+    "ciudad": "constantinopla",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "cocina-18cca54c": {
    "nombre": "cocina",
@@ -1070,7 +1262,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "turquia",
+    "pais_libre": false,
+    "ciudad": "constantinopla",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "colina-eff5b59b": {
    "nombre": "colina",
@@ -1193,7 +1398,20 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "turquia",
+    "pais_libre": false,
+    "ciudad": "constantinopla",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "muralla_mar-de74fcc4": {
    "nombre": "muralla_mar",
@@ -1264,7 +1482,20 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "turquia",
+    "pais_libre": false,
+    "ciudad": "constantinopla",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "bolsa-4b292312": {
    "nombre": "bolsa",
@@ -1327,7 +1558,20 @@
     "20261208-p18b0-es-mx-estafas-timos-y-tram"
    ],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1960,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": "bolsa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "cocina-3b796e51": {
    "nombre": "cocina",
@@ -1376,7 +1620,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1960,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "granja-2414659b": {
    "nombre": "granja",
@@ -1494,7 +1751,20 @@
     "20261208-p18b0-es-mx-estafas-timos-y-tram"
    ],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "techo-6105ec1c": {
    "nombre": "techo",
@@ -1546,7 +1816,20 @@
     "20261208-p18b0-es-mx-estafas-timos-y-tram"
    ],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "zz_granja_prueba-c218dcd4": {
    "nombre": "zz_granja_prueba",
@@ -1662,7 +1945,22 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "bano-3c4e11c9": {
    "nombre": "bano",
@@ -1722,7 +2020,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1042,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "cafeteria-89fda3ab": {
    "nombre": "cafeteria",
@@ -1797,7 +2108,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1042,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "calle-1e29037f": {
    "nombre": "calle",
@@ -1851,7 +2175,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1042,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "laboratorio",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "fbi-b234c7ea": {
    "nombre": "fbi",
@@ -1913,7 +2250,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1042,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "fbi",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "laboratorio-2833c980": {
    "nombre": "laboratorio",
@@ -2023,7 +2373,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1042,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "laboratorio",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "mapa-8ac7bb45": {
    "nombre": "mapa",
@@ -2090,7 +2453,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "berkeley",
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "oficina-87d81849": {
    "nombre": "oficina",
@@ -2182,7 +2558,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1042,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "laboratorio",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "corte-40c5fdc0": {
    "nombre": "corte",
@@ -2247,7 +2636,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "costa-30949cb2": {
    "nombre": "costa",
@@ -2348,7 +2750,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "dique-670ad4d3": {
    "nombre": "dique",
@@ -2445,7 +2860,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "mapa-092ab16c": {
    "nombre": "mapa",
@@ -2512,7 +2940,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "rio-31f9937c": {
    "nombre": "rio",
@@ -2560,7 +3001,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "tiro-34a74db2": {
    "nombre": "tiro",
@@ -2647,7 +3101,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "banco-074c7489": {
    "nombre": "banco",
@@ -2724,7 +3191,20 @@
     "20261208-p18b0-es-mx-estafas-timos-y-tram"
    ],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "chicago",
+    "institucion": "banco",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "chicago-ef897b0a": {
    "nombre": "chicago",
@@ -2815,7 +3295,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "chicago",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "oficina-a7dc87a2": {
    "nombre": "oficina",
@@ -2898,7 +3391,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "texas",
+    "institucion": "policia",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "pueblo-2a80adb4": {
    "nombre": "pueblo",
@@ -2987,7 +3493,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "texas",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "ciudad-53298a99": {
    "nombre": "ciudad",
@@ -3046,7 +3565,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": null,
+    "pais_libre": true,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "cuarto-8391b2e3": {
    "nombre": "cuarto",
@@ -3144,7 +3676,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": null,
+    "pais_libre": true,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "filtro-dc97d493": {
    "nombre": "filtro",
@@ -3237,7 +3782,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "laboratorio",
+    "abstracto": true,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "palacio-16d810bd": {
    "nombre": "palacio",
@@ -3302,7 +3860,20 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "salon-0b67b7ae": {
    "nombre": "salon",
@@ -3388,7 +3959,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": null,
+    "pais_libre": true,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "calle-2459bf50": {
    "nombre": "calle",
@@ -3450,7 +4034,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1925,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "chatarreria-9cb610bc": {
    "nombre": "chatarreria",
@@ -3505,7 +4102,20 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1925,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": "taller",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "hotel-8ead662f": {
    "nombre": "hotel",
@@ -3598,7 +4208,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1925,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": "hotel",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "mecanico-bf4acdd1": {
    "nombre": "mecanico",
@@ -3674,7 +4297,20 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": "taller",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "torre-2a7a08a7": {
    "nombre": "torre",
@@ -3755,7 +4391,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1925,
+    "supuesto": false,
+    "pais": "francia",
+    "pais_libre": false,
+    "ciudad": "paris",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "aula-61897571": {
    "nombre": "aula",
@@ -3851,7 +4500,22 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "campus-4ebd4f84": {
    "nombre": "campus",
@@ -3909,7 +4573,22 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "ejemplo-2a864531": {
    "nombre": "ejemplo",
@@ -3945,7 +4624,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "gradas-d0a7a48b": {
    "nombre": "gradas",
@@ -4016,7 +4708,20 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "mente-dce04601": {
    "nombre": "mente",
@@ -4082,7 +4787,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "parada-994d2859": {
    "nombre": "parada",
@@ -4148,7 +4866,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "ring-b11450b6": {
    "nombre": "ring",
@@ -4241,7 +4972,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "fbi-c6814f68": {
    "nombre": "fbi",
@@ -4316,7 +5060,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1980,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "fbi",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "guarida-04fad1bd": {
    "nombre": "guarida",
@@ -4404,7 +5161,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1975,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "hannover",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "lab-774b7192": {
    "nombre": "lab",
@@ -4528,7 +5298,20 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1042,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "berkeley",
+    "institucion": "laboratorio",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "oficina-531aaa01": {
    "nombre": "oficina",
@@ -4626,7 +5409,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1975,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "berkeley",
+    "institucion": "militar",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "bodega-9b973b79": {
    "nombre": "bodega",
@@ -4707,7 +5503,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1806,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "calcuta-db59d272": {
    "nombre": "calcuta",
@@ -4773,7 +5582,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1833,
+    "supuesto": false,
+    "pais": "india",
+    "pais_libre": false,
+    "ciudad": "calcuta",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "carcel-56cf689c": {
    "nombre": "carcel",
@@ -4842,7 +5664,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1806,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": "carcel",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "caribe-59f3ee53": {
    "nombre": "caribe",
@@ -4932,7 +5767,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1806,
+    "supuesto": false,
+    "pais": "caribe",
+    "pais_libre": false,
+    "ciudad": "martinica",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "finca-10fa5df6": {
    "nombre": "finca",
@@ -5041,7 +5889,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1806,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": "taller",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "taberna-696e02ef": {
    "nombre": "taberna",
@@ -5114,7 +5975,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1806,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "zz_prueba-c5bedb53": {
    "nombre": "zz_prueba",
@@ -5136,7 +6010,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1806,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "aula-c6f638d7": {
    "nombre": "aula",
@@ -5214,7 +6101,23 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": [
+     "epoca",
+     "lugar"
+    ]
+   }
   },
   "campus-6352ecca": {
    "nombre": "campus",
@@ -5270,7 +6173,23 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": [
+     "epoca",
+     "lugar"
+    ]
+   }
   },
   "gradas-9bf96617": {
    "nombre": "gradas",
@@ -5344,7 +6263,23 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": [
+     "epoca",
+     "lugar"
+    ]
+   }
   },
   "mente-2340f38c": {
    "nombre": "mente",
@@ -5407,7 +6342,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "parada-229f27bb": {
    "nombre": "parada",
@@ -5465,7 +6413,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": null,
+    "pais_libre": true,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "casa-f6b7da36": {
    "nombre": "casa",
@@ -5543,7 +6504,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "guarida-a569a5a6": {
    "nombre": "guarida",
@@ -5624,7 +6598,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": "hannover",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "sdinet-f6a427b0": {
    "nombre": "sdinet",
@@ -5708,7 +6695,22 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "arena-e2614536": {
    "nombre": "arena",
@@ -5786,7 +6788,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "ciudad-6f591630": {
    "nombre": "ciudad",
@@ -5865,7 +6880,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": -332,
+    "supuesto": false,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "costa-15154d45": {
    "nombre": "costa",
@@ -5953,7 +6981,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": -332,
+    "supuesto": false,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "espigon-8ee1d662": {
    "nombre": "espigon",
@@ -6069,7 +7110,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": -332,
+    "supuesto": false,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "hoy-a062cfe2": {
    "nombre": "hoy",
@@ -6134,7 +7188,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": -332,
+    "supuesto": false,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "nieve-38bf6d66": {
    "nombre": "nieve",
@@ -6191,7 +7258,20 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": -332,
+    "supuesto": false,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "centralita-dc734512": {
    "nombre": "centralita",
@@ -6279,7 +7359,22 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "berkeley",
+    "institucion": "telefonica",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "cuarto-c6dc7284": {
    "nombre": "cuarto",
@@ -6350,7 +7445,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "fbi-4b1cbc5f": {
    "nombre": "fbi",
@@ -6415,7 +7523,22 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "fbi",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "guarida-93ef529f": {
    "nombre": "guarida",
@@ -6507,7 +7630,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "hannover",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "lab-cec65720": {
    "nombre": "lab",
@@ -6634,7 +7770,20 @@
    "foto": "foto.png",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1042,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "berkeley",
+    "institucion": "laboratorio",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "muro-985a203b": {
    "nombre": "muro",
@@ -6728,7 +7877,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "oficina-2cfba0ad": {
    "nombre": "oficina",
@@ -6831,7 +7993,22 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
   },
   "plaza-1d3648f7": {
    "nombre": "plaza",
@@ -6902,7 +8079,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "porteria-7c53d96a": {
    "nombre": "porteria",
@@ -7003,7 +8193,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
   },
   "bolsa-88c4a843": {
    "nombre": "bolsa",
@@ -7064,7 +8267,20 @@
    "foto": null,
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1960,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": "bolsa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   },
   "cocina-d6fe5d18": {
    "nombre": "cocina",
@@ -7113,7 +8329,2039 @@
    "foto": "foto.jpg",
    "usos": [],
    "creado_en": "cosecha",
-   "entro": "2026-12-08"
+   "entro": "2026-12-08",
+   "contexto": {
+    "anio": 1960,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "calle-74fc904e": {
+   "nombre": "calle",
+   "desc": "una calle de ciudad de los años 60, de noche (planos 1, 5, 8, 12) y con otra cabina muy lejos al amanecer (plano 9).",
+   "huella": "74fc904e",
+   "origen": "20261208-1528-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "hacker": [
+     -2.2,
+     0,
+     1.2
+    ],
+    "cabinaA": [
+     -2.4,
+     0,
+     0
+    ],
+    "cabinaB": [
+     9,
+     0,
+     -9
+    ],
+    "llegada": [
+     -9,
+     0,
+     1.2
+    ],
+    "calle": [
+     0,
+     0,
+     3
+    ]
+   },
+   "carteles": {
+    "calle_tienda@1": "BAR",
+    "calle_tienda@2": "DINER",
+    "calle_tienda@3": "HOTEL",
+    "cartel@1": "HOTEL",
+    "cartel@2": "BAR",
+    "cartel@3": "COFFEE",
+    "cabinaA": "PHONE",
+    "kiosco@1": "NEWS",
+    "senal@1": "P",
+    "cabinaB": "PHONE",
+    "calle_tienda@4": "COFFEE"
+   },
+   "piezas_con_nombre": [
+    "cabinaA",
+    "farolaA",
+    "cabinaB",
+    "farolaB"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "calle-poste.js",
+    "calle-tienda.js",
+    "calle-suelo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1960,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "centralita-cfcff7c2": {
+   "nombre": "centralita",
+   "desc": "Central telefónica de los años 60 (planos 2, 3, 11, 13–17 y 20). Sala 16 × 12,2 m, techo a 5 m, fondo en z = −6,1.",
+   "huella": "cfcff7c2",
+   "origen": "20261208-1528-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "mapa": [
+     0,
+     2.4,
+     -6
+    ],
+    "colega": [
+     2.2,
+     0,
+     -1.5
+    ],
+    "cable": [
+     0,
+     1.2,
+     -2
+    ],
+    "cartel": [
+     0,
+     1.6,
+     -3
+    ],
+    "silbato": [
+     0.5,
+     0.9,
+     1.5
+    ],
+    "cablesDos": [
+     -5.3,
+     0,
+     -1
+    ],
+    "carrete": [
+     3.3,
+     0.75,
+     -1.5
+    ],
+    "rackLibre": [
+     -3.3,
+     0,
+     0.2
+    ]
+   },
+   "carteles": {
+    "cartel@1": "LONG DISTANCE",
+    "cartel1969": "1969",
+    "cartel@2": "TRUNK LINES",
+    "ordenador@1": "LINE 4A\nOK"
+   },
+   "piezas_con_nombre": [
+    "mapa",
+    "cartel1969",
+    "pantallaFin",
+    "rack0",
+    "rack1",
+    "rack2",
+    "rack3",
+    "rack4",
+    "rack5",
+    "rack6",
+    "rack7",
+    "rack8",
+    "rack9",
+    "rack10",
+    "rack11",
+    "rack12",
+    "rack13",
+    "rack14",
+    "rack15",
+    "rack16"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "centralita-mapa.js",
+    "centralita-rack.js",
+    "centralita-cable.js",
+    "centralita-cartel2600.js",
+    "centralita-carrete.js",
+    "centralita-fin.js",
+    "centralita-consola.js",
+    "centralita-bandeja.js",
+    "centralita-suelo.js",
+    "centralita-tambor.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1969,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "telefonica",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "cuarto-52ef5e20": {
+   "nombre": "cuarto",
+   "desc": "cuarto de estudiante universitario de los años 60, atardecer (6 × 6 × 3 m). Cama a lo largo de la pared del",
+   "huella": "52ef5e20",
+   "origen": "20261208-1528-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "atardecer",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -0.8
+    ],
+    "hacker": [
+     -0.8,
+     0,
+     -0.3
+    ],
+    "estudiante": [
+     0.8,
+     0,
+     -0.3
+    ],
+    "cama": [
+     -0.3,
+     0,
+     -2
+    ],
+    "cajaMano": [
+     -0.4,
+     1,
+     -0.3
+    ],
+    "billetes": [
+     0.45,
+     1,
+     -0.3
+    ],
+    "escritorio": [
+     2,
+     0,
+     -2.6
+    ],
+    "ventana": [
+     -1.5,
+     1,
+     -2.95
+    ]
+   },
+   "carteles": {
+    "cartel@1": "PEACE\nLOVE",
+    "cuarto_banderin@1": "STATE U"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "cama",
+    "caja1",
+    "caja2",
+    "caja3",
+    "caja4",
+    "caja5",
+    "caja6",
+    "escritorio",
+    "cajaMano"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cuarto-caja-azul.js",
+    "cuarto-banderin.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1960,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "oficina-e1e2a063": {
+   "nombre": "oficina",
+   "desc": "oficina de ingeniería de la compañía de teléfonos, 1969. Paredes verde menta, ventanas grandes con cortinas",
+   "huella": "e1e2a063",
+   "origen": "20261208-1528-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "ingeniero": [
+     0.8,
+     0,
+     -0.5
+    ],
+    "colega": [
+     -2,
+     0,
+     -1.5
+    ],
+    "mesa": [
+     0.8,
+     0.75,
+     -1
+    ],
+    "peana": [
+     1.2,
+     0,
+     -0.8
+    ],
+    "cimaPeana": [
+     1.2,
+     0.92,
+     -0.8
+    ],
+    "silla_ingeniero": [
+     1.75,
+     0,
+     -0.35
+    ],
+    "ventana": [
+     2.95,
+     1.75,
+     -3
+    ],
+    "calendario": [
+     0.15,
+     1.85,
+     -2.99
+    ],
+    "centro": [
+     0,
+     0,
+     -1.2
+    ]
+   },
+   "carteles": {
+    "calendario": "1969",
+    "cartel@1": "ENGINEERING DEPT.",
+    "cartel@2": "QUIET\nPLEASE"
+   },
+   "piezas_con_nombre": [
+    "calendario",
+    "mesa_ingeniero",
+    "telefono_mesa",
+    "revista",
+    "revistaCartel",
+    "peana",
+    "silbatoPeana",
+    "silla_ingeniero",
+    "mesa_colega",
+    "silla_colega",
+    "rayo_sol"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "silbato.js",
+    "revista.js",
+    "oficina-telefono.js",
+    "oficina-peana.js",
+    "oficina-papeles.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1969,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "telefonica",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "tienda-e880521f": {
+   "nombre": "tienda",
+   "desc": "Supermercado de los años 60, de día: ventanales altos, fluorescentes, góndolas de latas, máquinas, quiosco y,",
+   "huella": "e880521f",
+   "origen": "20261208-1528-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "gerente": [
+     -3,
+     0,
+     -1.8
+    ],
+    "cliente": [
+     1.2,
+     0,
+     -1
+    ],
+    "compradores": [
+     -1,
+     0,
+     0.5
+    ],
+    "micro": [
+     0.6,
+     0,
+     -1.1
+    ],
+    "altavoz": [
+     0.4,
+     3.55,
+     -1.35
+    ]
+   },
+   "carteles": {
+    "maquina_vending@1": "SODA",
+    "maquina_vending@2": "SNACKS",
+    "kiosco@1": "FRUIT",
+    "tienda_pila@1": "3 for 1",
+    "tienda_pila@2": "SALE",
+    "cartel_precio@1": "-30%",
+    "cartel_precio@2": "2 for 1"
+   },
+   "piezas_con_nombre": [
+    "altavoz",
+    "ventanilla",
+    "micro"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [
+    "compradores",
+    "compradores_marcha"
+   ],
+   "piezas_propias": [
+    "tienda-altavoz.js",
+    "tienda-micro.js",
+    "tienda-gondola.js",
+    "tienda-carro.js",
+    "tienda-pila.js",
+    "tienda-fluor.js",
+    "tienda-viga.js",
+    "tienda-ventanilla.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1960,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "buque-ade0ad42": {
+   "nombre": "buque",
+   "desc": "sala de radio del buque insignia japonés, de noche. Sala de acero de 7 × 5,5 × 2,8 m con luz azul violeta,",
+   "huella": "ade0ad42",
+   "origen": "20261208-2037-c1-en-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "japones": [
+     0,
+     0,
+     0.6
+    ],
+    "rack": [
+     2,
+     0,
+     -2.2
+    ],
+    "antena": [
+     0.2,
+     4,
+     -3.4
+    ],
+    "radio": [
+     -0.65,
+     0.8,
+     -1.05
+    ],
+    "mesa": [
+     -0.55,
+     0,
+     -0.85
+    ],
+    "mapa": [
+     -2.65,
+     1.65,
+     -2.75
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "cubierta",
+    "antena_buque",
+    "mapa",
+    "ojo1",
+    "ojo2",
+    "bandera",
+    "rack",
+    "mesa",
+    "radio_buque",
+    "escotilla"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "buque-ojo-buey.js",
+    "buque-bandera-sol.js",
+    "buque-radio.js",
+    "buque-mesa.js",
+    "buque-antena.js",
+    "buque-cubierta.js",
+    "buque-estructura.js",
+    "buque-escotilla.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "japon",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
+  },
+  "mar-4686dce3": {
+   "nombre": "mar",
+   "desc": "Pacífico abierto con flota. Luz declarada: atardecer (cada plano elige la suya: dia, amanecer, atardecer).",
+   "huella": "4686dce3",
+   "origen": "20261208-2037-c1-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "jap1": [
+     -9,
+     0,
+     -6
+    ],
+    "jap2": [
+     -3,
+     0,
+     -6
+    ],
+    "jap3": [
+     3,
+     0,
+     -6
+    ],
+    "jap4": [
+     9,
+     0,
+     -6
+    ],
+    "usa1": [
+     -7,
+     0,
+     -14
+    ],
+    "usa2": [
+     0,
+     0,
+     -14
+    ],
+    "usa3": [
+     7,
+     0,
+     -14
+    ],
+    "bote": [
+     0,
+     0,
+     0.4
+    ],
+    "islote": [
+     14,
+     0,
+     -30
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "islote",
+    "jap1",
+    "jap2",
+    "jap3",
+    "jap4",
+    "jap1f",
+    "jap2f",
+    "jap3f",
+    "jap4f",
+    "usa1",
+    "usa2",
+    "usa3",
+    "bote"
+   ],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "portaaviones.js",
+    "mar-bote.js",
+    "mar-islote.js",
+    "mar-espuma.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "california",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
+  },
+  "midway-f075f835": {
+   "nombre": "midway",
+   "desc": "Midway: atolón de arena (14 x 10 m) en mitad del Pacífico. Mediodía (dia); el plano 24 lo usa en amanecer.",
+   "huella": "f075f835",
+   "origen": "20261208-2037-c1-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "cripto1": [
+     -1.2,
+     0,
+     1.5
+    ],
+    "jefe_radio": [
+     1.2,
+     0,
+     0.8
+    ],
+    "mesa_radio": [
+     1.2,
+     0,
+     -0.3
+    ],
+    "maquina": [
+     -2.6,
+     0,
+     -1.6
+    ],
+    "barriles": [
+     2.6,
+     0,
+     -1.2
+    ],
+    "cartel": [
+     0.5,
+     0,
+     -1.2
+    ],
+    "horizonte": [
+     0,
+     0,
+     -60
+    ]
+   },
+   "carteles": {
+    "cartel_agua": "NO WATER"
+   },
+   "piezas_con_nombre": [
+    "isla",
+    "barco_jap",
+    "palmera_1",
+    "palmera_2",
+    "palmera_3",
+    "antena_radio",
+    "mesa_radio",
+    "microfono",
+    "maquina",
+    "cartel_agua",
+    "barril_1",
+    "barril_2",
+    "barril_3",
+    "barril_4"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "midway-isla.js",
+    "midway-microfono.js",
+    "midway-torre.js",
+    "midway-desalinizadora.js",
+    "portaaviones.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "california",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
+  },
+  "parque-626b64aa": {
+   "nombre": "parque",
+   "desc": "parque de ciudad en una tarde soleada. Banco al centro-izquierda (ana y luis), pasillo libre de",
+   "huella": "626b64aa",
+   "origen": "20261208-2037-c1-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "banco": [
+     -1,
+     0,
+     0
+    ],
+    "ana": [
+     -1.6,
+     0,
+     0.2
+    ],
+    "luis": [
+     -0.6,
+     0,
+     0.2
+    ],
+    "pepe": [
+     4.5,
+     0,
+     -1.5
+    ],
+    "centro": [
+     1.5,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel": "CITY PARK"
+   },
+   "piezas_con_nombre": [
+    "banco",
+    "seto_banco",
+    "farola",
+    "cartel",
+    "arbol_banco"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "california",
+    "institucion": "banco",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
+  },
+  "sotano-3e65d0b5": {
+   "nombre": "sotano",
+   "desc": "Sótano de criptoanálisis de Pearl Harbor, 1942. Sala pequeña de ladrillo sin ventanas, una sola bombilla colgante,",
+   "huella": "3e65d0b5",
+   "origen": "20261208-2037-c1-en-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "mesa": [
+     0,
+     0,
+     -1.5
+    ],
+    "mapa": [
+     0,
+     2,
+     -3
+    ],
+    "cripto": [
+     0.6,
+     0,
+     0.6
+    ],
+    "tubo": [
+     2.1,
+     0.9,
+     -1.8
+    ],
+    "midway_mapa": [
+     -0.26,
+     2.11,
+     -2.9
+    ],
+    "papel_af": [
+     1.72,
+     1.75,
+     -2.94
+    ],
+    "lampara": [
+     0.45,
+     2.05,
+     0.5
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "papel_af": "AF",
+    "cartel@1": "TOP SECRET",
+    "cartel@2": "SILENCE"
+   },
+   "piezas_con_nombre": [
+    "mapa",
+    "corcho",
+    "papel_af",
+    "lampara",
+    "mesa",
+    "radio",
+    "tubo_neumatico",
+    "bandeja",
+    "papel_agua",
+    "pizarra",
+    "tira1",
+    "tira2",
+    "tira3",
+    "tira4",
+    "tira5"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "sotano-tuberias.js",
+    "sotano-mapa-flechas.js",
+    "sotano-radio.js",
+    "sotano-tubo.js",
+    "sotano-papel.js",
+    "sotano-tira.js",
+    "sotano-corcho.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1942,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "california",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "washington-993ab481": {
+   "nombre": "washington",
+   "desc": "Despacho de un almirante en Washington, 1942, de día. Sala de 8 × 6,5 × 3,4 m de madera cálida, alfombra roja, ventana con",
+   "huella": "993ab481",
+   "origen": "20261208-2037-c1-en-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "almirante": [
+     -0.8,
+     0,
+     0.4
+    ],
+    "visita": [
+     1.2,
+     0,
+     0.5
+    ],
+    "mapa_w": [
+     0.9,
+     1.6,
+     -3.2
+    ],
+    "escritorio": [
+     -0.8,
+     0,
+     -0.45
+    ],
+    "chin_hawai": [
+     0.38,
+     1.35,
+     -3.1
+    ],
+    "chin_california": [
+     1.34,
+     1.57,
+     -3.1
+    ],
+    "chin_alaska": [
+     1.2,
+     2.3,
+     -3.1
+    ],
+    "chin_midway": [
+     -0.07,
+     1.6,
+     -3.1
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "ventana_w",
+    "bandera_w",
+    "mapa_w",
+    "escritorio",
+    "sillon_w"
+   ],
+   "sala": [
+    "pared",
+    "suelo"
+   ],
+   "fondos": [
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "washington-bandera.js",
+    "washington-chinchetas.js",
+    "washington-globo.js",
+    "washington-sillon.js",
+    "washington-barco.js",
+    "washington-paneles.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1942,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "washington",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "bolsa_base-e745b295": {
+   "nombre": "bolsa_base",
+   "desc": "(plano 14): parqué de futuros de los sesenta. Luz interior_frio.",
+   "huella": "e745b295",
+   "origen": "20261208-vd12b-en-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "prota": [
+     0,
+     0,
+     -3.6
+    ],
+    "operadores": [
+     0,
+     0,
+     -6.1
+    ],
+    "pantalla": [
+     0,
+     4.3,
+     -7.98
+    ]
+   },
+   "carteles": {
+    "sube": "SOY OIL",
+    "baja": "SOY OIL",
+    "ticker": "SOYBEAN OIL  +3/4  ▲   WHEAT  -1/2  ▼   CORN  +1/4  ▲   COTTON  -1  ▼   LARD  +1/8  ▲",
+    "cartel@1": "FUTURES",
+    "cartel@2": "TRADING FLOOR",
+    "pizarra_cotizaciones@1": "SOY",
+    "pizarra_cotizaciones@2": "LARD"
+   },
+   "piezas_con_nombre": [
+    "sube",
+    "baja",
+    "ticker"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [
+    "operadores"
+   ],
+   "piezas_propias": [
+    "bolsa-foso.js",
+    "bolsa-mesa.js",
+    "bolsa-papeles.js",
+    "bolsa-tablero.js",
+    "bolsa-telefono.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1960,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "bolsa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "calle_base-0c98ea99": {
+   "nombre": "calle_base",
+   "desc": "boston — una calle de Boston de día, 1920: fachadas de ladrillo rojo, tranvía y farolas de gas. Planos 11, 12, 13, 14 y 18.",
+   "huella": "0c98ea99",
+   "origen": "20261209-pbf11-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -0.5
+    ],
+    "entrada": [
+     -5.7,
+     0,
+     -0.3
+    ],
+    "farola": [
+     0.6,
+     0,
+     0.35
+    ],
+    "sheriff": [
+     -1.2,
+     0,
+     -0.4
+    ],
+    "coche": [
+     4.6,
+     0,
+     2
+    ],
+    "puerta": [
+     0,
+     0,
+     -4.2
+    ],
+    "derecha": [
+     1.9,
+     0,
+     -0.5
+    ]
+   },
+   "carteles": {
+    "chicago_fachada@1": "LUNCH",
+    "chicago_fachada@2": "LOANS",
+    "chicago_fachada@3": "BARBER",
+    "chicago_fachada@4": "TAVERN",
+    "kiosco@1": "NEWS",
+    "buzon@1": "U.S. MAIL",
+    "cartel@1": "LAW OFFICE",
+    "cartel@2": "ROOMS"
+   },
+   "piezas_con_nombre": [
+    "hotel",
+    "farola",
+    "tranvia",
+    "coche"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "paseantes",
+    "esquina"
+   ],
+   "piezas_propias": [
+    "chicago-fachada.js",
+    "chicago-coche.js",
+    "chicago-hidrante.js",
+    "chicago-bordillo.js",
+    "chicago-vias.js",
+    "tranvia.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "oficina_base-7531809a": {
+   "nombre": "oficina_base",
+   "desc": "ventanilla de madera de un local diminuto en Boston, 1920. Sobres, cupones y lámpara cálida.",
+   "huella": "7531809a",
+   "origen": "20261209-pbf11-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "cajero": [
+     0,
+     0,
+     -0.55
+    ],
+    "cliente": [
+     0.6,
+     0,
+     0.6
+    ],
+    "puerta": [
+     2.2,
+     0,
+     0.55
+    ],
+    "repisa": [
+     0,
+     1.07,
+     0.15
+    ]
+   },
+   "carteles": {
+    "ventanilla": "WINDOW",
+    "cartel@1": "BOSTON 1920"
+   },
+   "piezas_con_nombre": [
+    "ventanilla",
+    "reja",
+    "puerta",
+    "campanilla"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "banco-tabique.js",
+    "banco-campanilla.js",
+    "banco-reja.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "redaccion_base-93705750": {
+   "nombre": "redaccion_base",
+   "desc": "",
+   "huella": "93705750",
+   "origen": "20261209-pbf11-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "escritorio": [
+     -1.8,
+     0,
+     -0.6
+    ],
+    "maquina": [
+     0.6,
+     0,
+     -1
+    ],
+    "puerta": [
+     -3,
+     0,
+     -2.4
+    ],
+    "centro": [
+     0.6,
+     0,
+     0.8
+    ]
+   },
+   "carteles": {
+    "cartel@1": "LA BOLSA"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "puerta",
+    "escritorio",
+    "mesa_maquina",
+    "maquina_escribir",
+    "archivadores"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "maquina_escribir.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "carpa_base-6b3f704d": {
+   "nombre": "carpa_base",
+   "desc": "",
+   "huella": "6b3f704d",
+   "origen": "20261209-pe5be-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "entrada": [
+     4.6,
+     0,
+     -3.8
+    ],
+    "taquilla": [
+     -3.2,
+     0,
+     -1.3
+    ],
+    "fila": [
+     2.6,
+     0,
+     0.2
+    ],
+    "centro": [
+     -0.3,
+     0,
+     2.6
+    ],
+    "plataforma": [
+     0.2,
+     0,
+     -2.8
+    ]
+   },
+   "carteles": {
+    "cartel_precio": "2 €"
+   },
+   "piezas_con_nombre": [
+    "plataforma",
+    "taquilla",
+    "cartel_precio",
+    "alfombra_fila",
+    "banderines"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": [
+     "epoca",
+     "lugar"
+    ]
+   }
+  },
+  "alcantarilla_base-7ab09237": {
+   "nombre": "alcantarilla_base",
+   "desc": "",
+   "huella": "7ab09237",
+   "origen": "20261209-pef55-en-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "tunel": [
+     0,
+     0,
+     -5
+    ],
+    "pasarela": [
+     -3.3,
+     0,
+     0.5
+    ],
+    "reja": [
+     3.3,
+     0,
+     -3.5
+    ],
+    "canal": [
+     0,
+     0,
+     2.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "canal",
+    "reja_alta",
+    "reja_fondo",
+    "rata1"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "alcantarilla_extra.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1902,
+    "supuesto": false,
+    "pais": "vietnam",
+    "pais_libre": false,
+    "ciudad": "hanoi",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "banco_base-1a825f6a": {
+   "nombre": "banco_base",
+   "desc": "ventanilla de un banco de Londres, 1822. Madera oscura, latón, lámparas de aceite.",
+   "huella": "1a825f6a",
+   "origen": "20261210-p329c-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "cajero": [
+     0,
+     0,
+     -0.55
+    ],
+    "cliente": [
+     0.6,
+     0,
+     0.6
+    ],
+    "puerta": [
+     2.2,
+     0,
+     0.55
+    ],
+    "agente1": [
+     -0.6,
+     0,
+     0.95
+    ],
+    "agente2": [
+     1.4,
+     0,
+     0.95
+    ],
+    "repisa": [
+     0,
+     1.07,
+     0.15
+    ]
+   },
+   "carteles": {
+    "ventanilla": "CASHIER",
+    "ventanilla@1": "ACCOUNTS",
+    "cartel@1": "PRIVATE",
+    "banco_friso@1": "BANK OF LONDON",
+    "cartel@2": "NEXT WINDOW"
+   },
+   "piezas_con_nombre": [
+    "ventanilla",
+    "reja",
+    "puerta",
+    "reloj",
+    "campanilla"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "banco-tabique.js",
+    "banco-friso.js",
+    "banco-cordon.js",
+    "banco-campanilla.js",
+    "banco-escupidera.js",
+    "banco-reja.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1822,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": "banco",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "costa_base-06a56719": {
+   "nombre": "costa_base",
+   "desc": "Costa tropical de Honduras, 1823: playa sucia, pantano, selva oscura. Sin construcciones.",
+   "huella": "06a56719",
+   "origen": "20261210-p329c-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "orilla": [
+     -4.2,
+     0,
+     4
+    ],
+    "playa": [
+     -1.6,
+     0,
+     2
+    ],
+    "pantano": [
+     3.2,
+     0,
+     1.5
+    ],
+    "selva": [
+     0.6,
+     0,
+     -4
+    ],
+    "centro": [
+     0.8,
+     0,
+     0.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "mar",
+    "pantano",
+    "tronco",
+    "palmeras",
+    "palmera",
+    "selva"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1823,
+    "supuesto": false,
+    "pais": "honduras",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "londres_base-560771d9": {
+   "nombre": "londres_base",
+   "desc": "",
+   "huella": "560771d9",
+   "origen": "20261210-p329c-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     2
+    ],
+    "farola": [
+     -3.6,
+     0,
+     1
+    ],
+    "esquina": [
+     -6.5,
+     0,
+     -2.5
+    ],
+    "puesto": [
+     4.2,
+     0,
+     0.5
+    ]
+   },
+   "carteles": {
+    "puesto": "PERIODICOS",
+    "cartel_poyais": "POYAIS"
+   },
+   "piezas_con_nombre": [
+    "fachada_izq",
+    "fachada_centro",
+    "farola",
+    "puesto",
+    "cartel_poyais"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1822,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "mente_base-32347ac3": {
+   "nombre": "mente_base",
+   "desc": "estudio de explicación abstracto, sin país ni época. Suelo liso, podios, balanza y torre de atrezo.",
+   "huella": "32347ac3",
+   "origen": "20261210-p329c-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "ruben": [
+     -2,
+     0,
+     0.8
+    ],
+    "tito": [
+     2,
+     0,
+     0.8
+    ],
+    "balanza_sitio": [
+     -4.2,
+     0,
+     -2.5
+    ],
+    "torre_sitio": [
+     4.2,
+     0,
+     -2.5
+    ]
+   },
+   "carteles": {
+    "pizarra": "?"
+   },
+   "piezas_con_nombre": [
+    "pizarra",
+    "balanza",
+    "torre",
+    "podio",
+    "diamante"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "muelle_base-39579b25": {
+   "nombre": "muelle_base",
+   "desc": "",
+   "huella": "39579b25",
+   "origen": "20261210-p329c-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     1.5
+    ],
+    "pasarela": [
+     -3,
+     0,
+     -2
+    ],
+    "barco": [
+     3.5,
+     0,
+     -2.5
+    ],
+    "baules": [
+     -6,
+     0,
+     1.5
+    ]
+   },
+   "carteles": {
+    "cartel_muelle": "MUELLE"
+   },
+   "piezas_con_nombre": [
+    "velero",
+    "muelle",
+    "barriles",
+    "baules",
+    "cartel_muelle"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "velero_dos_mastiles.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1822,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "auditoria_base-2745171c": {
+   "nombre": "auditoria_base",
+   "desc": "sala de auditoría de 1920 (EEUU, oficina de empresa). Oscura, un solo escritorio con lámpara verde,",
+   "huella": "2745171c",
+   "origen": "20261210-pf4c9-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "auditor1": [
+     -1.3,
+     0,
+     -0.6
+    ],
+    "mesa": [
+     0.5,
+     0,
+     -1.6
+    ],
+    "puerta": [
+     3.3,
+     0,
+     1.1
+    ]
+   },
+   "carteles": {
+    "cartel@1": "AUDITORÍA"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "escritorio",
+    "lampara_verde",
+    "mayores"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "mansion_base-4269da19": {
+   "nombre": "mansion_base",
+   "desc": "salón de mansión de nuevo rico, Boston 1920 (madera oscura, alfombra roja, araña déco, trofeos y dinero).",
+   "huella": "4269da19",
+   "origen": "20261210-pf4c9-es-mx-estafas-timos-y-tram",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "centro": [
+     0.3,
+     0,
+     -0.8
+    ],
+    "ventana": [
+     2.8,
+     0,
+     -3
+    ],
+    "puerta": [
+     -4.3,
+     0,
+     0.6
+    ],
+    "sofa": [
+     -2.4,
+     0,
+     -2.6
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "ventanal",
+    "sofa",
+    "caja",
+    "trofeos",
+    "arana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "salon-arana.js",
+    "salon-molduras.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-10",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }

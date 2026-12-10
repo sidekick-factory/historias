@@ -1,0 +1,175 @@
+{
+ "duracion": 61.18,
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8,
+  "db": 0,
+  "entrada": 0.3,
+  "salida": 1.0
+ },
+ "efectos": [
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 4,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 10,
+   "db": -2
+  },
+  {
+   "archivo": "audio/whoosh.mp3",
+   "palabra": 13,
+   "antes": 0.1,
+   "db": -2
+  },
+  {
+   "archivo": "audio/zumbido.mp3",
+   "palabra": 18,
+   "db": -5
+  },
+  {
+   "archivo": "audio/risa.mp3",
+   "palabra": 46,
+   "db": -2
+  },
+  {
+   "archivo": "audio/remate.mp3",
+   "t": 17.6,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 66,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/pitidos.mp3",
+   "palabra": 69,
+   "db": -1
+  },
+  {
+   "archivo": "audio/telefono.mp3",
+   "palabra": 75,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 79,
+   "db": 0
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 84,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/billetes.mp3",
+   "palabra": 88,
+   "db": -3,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/carrete.mp3",
+   "palabra": 97,
+   "db": -2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 101,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/whoosh.mp3",
+   "palabra": 108,
+   "antes": 0.1,
+   "db": -6
+  },
+  {
+   "archivo": "audio/zumbido.mp3",
+   "palabra": 116,
+   "db": -6
+  },
+  {
+   "archivo": "audio/tono.mp3",
+   "palabra": 134,
+   "db": -5,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 146,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/pitidos.mp3",
+   "palabra": 152,
+   "db": -3
+  },
+  {
+   "archivo": "audio/clic.mp3",
+   "palabra": 165,
+   "db": -3
+  },
+  {
+   "archivo": "audio/clic.mp3",
+   "palabra": 183,
+   "db": -2
+  },
+  {
+   "archivo": "audio/susto.mp3",
+   "palabra": 190,
+   "db": 0
+  },
+  {
+   "archivo": "audio/pagina.mp3",
+   "palabra": 197,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/fanfarria.mp3",
+   "palabra": 208,
+   "db": -3
+  },
+  {
+   "archivo": "audio/remate.mp3",
+   "palabra": 219,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/whoosh.mp3",
+   "palabra": 71,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 104,
+   "db": -5
+  },
+  {
+   "archivo": "audio/zumbido.mp3",
+   "palabra": 29,
+   "db": -9
+  },
+  {
+   "archivo": "audio/pagina.mp3",
+   "palabra": 35,
+   "db": -8
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 203,
+   "db": -7
+  }
+ ]
+}

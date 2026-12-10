@@ -1,0 +1,14 @@
+{
+ "nombre": "20261209-pbf11-es-mx-estafas-timos-y-tram",
+ "idioma": "es-MX",
+ "idioma_nombre": "español de Latinoamérica (neutro, voz mexicana)",
+ "nicho": "estafas, timos y trampas",
+ "idea": "Han van Meegeren, el falsificador holandes que confeso que su Vermeer era falso y eso lo salvo de la carcel por traicion. Holanda, 1945-1947: vendio Cristo",
+ "fuente_url": "",
+ "fuente_fichero": "",
+ "duracion_objetivo": 58,
+ "duracion_max": 65.0,
+ "voz": "",
+ "modelo": "claude-sonnet-5-5",
+ "creado": "2026-12-10 00:13"
+}

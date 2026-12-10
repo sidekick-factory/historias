@@ -1,0 +1,167 @@
+{
+ "voz": {
+  "nivelar": true
+ },
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10.0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.6
+ },
+ "efectos": [
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 3,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/caja_registradora.mp3",
+   "palabra": 14,
+   "antes": 0.1,
+   "db": 2,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 23,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 30,
+   "antes": 0.03,
+   "db": -1
+  },
+  {
+   "archivo": "audio/tictac.mp3",
+   "palabra": 41,
+   "antes": 0.42,
+   "db": -4,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/pitido_error.mp3",
+   "palabra": 48,
+   "db": -3
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 52,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/telefono.mp3",
+   "palabra": 64,
+   "antes": 0.05,
+   "db": -1,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/carcajada.mp3",
+   "t": 17.35,
+   "db": -5
+  },
+  {
+   "archivo": "audio/tecleo.mp3",
+   "palabra": 88,
+   "db": -3,
+   "recorta": 1.4
+  },
+  {
+   "archivo": "audio/pitido_error.mp3",
+   "palabra": 99,
+   "db": 0
+  },
+  {
+   "archivo": "audio/tecleo.mp3",
+   "palabra": 104,
+   "db": -3,
+   "recorta": 1.4
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 110,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/tictac.mp3",
+   "palabra": 143,
+   "antes": 0.42,
+   "db": -3,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 156,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 164,
+   "antes": 0.03,
+   "db": 2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 171,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/tictac.mp3",
+   "palabra": 182,
+   "antes": 0.42,
+   "db": -3,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 189,
+   "antes": 0.03,
+   "db": 1
+  },
+  {
+   "archivo": "audio/caja_registradora.mp3",
+   "palabra": 198,
+   "antes": 0.1,
+   "db": -1,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/boing.mp3",
+   "palabra": 210,
+   "antes": 0.03,
+   "db": 1,
+   "recorta": 0.8
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 214,
+   "antes": 0.03,
+   "db": 0
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 224,
+   "db": 3
+  },
+  {
+   "archivo": "audio/pitido_error.mp3",
+   "palabra": 117,
+   "db": -3
+  },
+  {
+   "archivo": "audio/tictac.mp3",
+   "palabra": 124,
+   "antes": 0.1,
+   "db": -4,
+   "recorta": 1.6
+  }
+ ]
+}

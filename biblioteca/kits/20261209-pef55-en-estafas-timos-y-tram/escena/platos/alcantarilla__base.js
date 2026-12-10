@@ -1,0 +1,35 @@
+import '../piezas/alcantarilla_extra.js';
+
+export default {
+  luz: { base: 'interior_frio', sol: { az: 95, el: 72, color: [0.7, 0.9, 1.0], fuerza: 1.3 }, ambiente: { cielo: [0.55, 0.75, 0.65], suelo: [0.5, 0.55, 0.4] }, grado: { vineta: 0.3, saturacion: 1.1 } },
+  cielo: { nubes: 0 },
+  suelo: false,
+  sala: {
+    ancho: 10, fondo: 16, alto: 4.8,
+    pared: { tipo: 'ladrillo', color: '#e0b46a' },
+    suelo: { tipo: 'adoquin', color: '#d9b878' },
+    techo: { tipo: 'ladrillo', color: '#c9a35a' },
+    zocalo: '#5fae6a', zocaloAlto: 0.5,
+    sombra: true,
+  },
+  marcas: { tunel: [0, 0, -5], pasarela: [-3.3, 0, 0.5], reja: [3.3, 0, -3.5], canal: [0, 0, 2.5] },
+  piezas: [
+    ['charco', { en: [0, 0.02, -2], ancho: 2.6, fondo: 15, color: '#3fbf8a', id: 'canal' }],
+    ['reja_hierro', { en: [4.92, 3.0, 0], gira: -90, ancho: 3, alto: 1.4, id: 'reja_alta' }],
+    ['reja_hierro', { en: [0, 0, -7.85], ancho: 3.6, alto: 3.2, id: 'reja_fondo' }],
+    ['reja_hierro', { en: [-4.92, 0.3, -2], gira: 90, ancho: 1.6, alto: 2.2 }],
+    ['reja_hierro', { en: [4.92, 0.3, -4.5], gira: -90, ancho: 1.6, alto: 2.2 }],
+    ['caja', { en: [-1.4, 0, -2], tam: [0.3, 0.15, 15], color: '#f0d08a' }],
+    ['caja', { en: [1.4, 0, -2], tam: [0.3, 0.15, 15], color: '#f0d08a' }],
+    ['caja', { en: [-4.7, 0, -1], tam: [0.5, 4.8, 0.5], color: '#cfa05a' }],
+    ['caja', { en: [4.7, 0, -1], tam: [0.5, 4.8, 0.5], color: '#cfa05a' }],
+    ['caja', { en: [-4.7, 0, -5.5], tam: [0.5, 4.8, 0.5], color: '#cfa05a' }],
+    ['caja', { en: [4.7, 0, -5.5], tam: [0.5, 4.8, 0.5], color: '#cfa05a' }],
+    ['rata', { en: [-3.8, 0, 2], recorrido: 7, vel: 1.4, id: 'rata1' }],
+    ['rata', { en: [-2.4, 0, -4], recorrido: 5, vel: 1.0 }],
+    ['rata', { en: [2.4, 0, 3], recorrido: 6, vel: 1.7 }],
+    ['rata', { en: [3.2, 0, -2], recorrido: 4, vel: 1.2 }],
+    ['barril', { en: [-4.1, 0, -6.5], escala: 0.8 }],
+  ],
+  banco: { centro: [0, 1.5, -3], amplitud: 12 },
+};

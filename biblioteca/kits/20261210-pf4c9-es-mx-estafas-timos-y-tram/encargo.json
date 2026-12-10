@@ -1,0 +1,14 @@
+{
+ "nombre": "20261210-pf4c9-es-mx-estafas-timos-y-tram",
+ "idioma": "es-MX",
+ "idioma_nombre": "español de Latinoamérica (neutro, voz mexicana)",
+ "nicho": "estafas, timos y trampas",
+ "idea": "Han van Meegeren, el falsificador holandes que confeso que su Vermeer era falso y eso lo salvo de la carcel por traicion. Holanda 1945-1947. Vendio un cuadro falso de Vermeer a Hermann Goring durante la ocupacion. Al terminar la guerra lo acusaron de vender un tesoro nacional al enemigo, delito de traicion. Para salvarse confeso que el cuadro lo habia pintado el mismo, y pinto otro Vermeer falso delante de los peritos para demostrarlo. En 1947 lo condenaron por falsificacion, no por traicion, y el publico holandes lo tomo como un heroe por haber estafado a un jerarca nazi.",
+ "fuente_url": "",
+ "fuente_fichero": "",
+ "duracion_objetivo": 58,
+ "duracion_max": 65.0,
+ "voz": "",
+ "modelo": "claude-sonnet-5-5",
+ "creado": "2026-12-10 13:24"
+}
