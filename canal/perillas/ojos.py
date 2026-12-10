@@ -180,3 +180,15 @@ def repasar(p: dict, alias: str, llamar, video, escena_de_prueba) -> bool:
         print(f"ojos: «{pid}» mejorado al reutilizarlo (mejora {n} de {TOPE_MEJORAS}; la anterior queda en plato-v{n}.js)")
     _guardar_cat(cat)
     return True
+
+
+def veredicto(alias: str, texto: str) -> str:
+    """Saca al registro lo que el constructor opinó de su propio decorado. Antes ese veredicto se quedaba dentro de su
+    conversación y desde fuera no había forma de saber si lo había mirado: solo se deducía por el costo."""
+    linea = ""
+    for l in reversed((texto or "").splitlines()):
+        if "VEREDICTO" in l.upper():
+            linea = l.strip()[:200]
+            break
+    print(f"ojos: {alias} → {linea or 'sin veredicto escrito (¿lo miró?)'}")
+    return linea
