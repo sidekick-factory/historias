@@ -397,6 +397,7 @@ def guion(video: Path, intento: int = 1, evitar: str = "") -> None:
     prompt = f"""Eres el guionista de un canal de shorts animados de historias con truco. Escribe UN guion nuevo.
 
 ENCARGO: idioma {enc.get('idioma')} ({enc.get('idioma_nombre', '')}) · nicho: {enc.get('nicho')} · idea: {enc.get('idea') or '(elígela tú dentro del nicho)'}
+{('LA IDEA DE ARRIBA ES UNA ORDEN, no una sugerencia: escribe ESA historia y ninguna otra, aunque aparezca en la lista de ya hechas (seria un rehacer a proposito y NO cuenta como repeticion). Si de verdad no sirve para el formato, empieza "historia" con NO SIRVE: y explica por que; lo que no puedes es cambiarla por otra historia distinta.') if enc.get('idea') else ''}
 
 HISTORIAS YA HECHAS (prohibido repetirlas, ni con otro nombre):
 {temas_txt.strip()}
