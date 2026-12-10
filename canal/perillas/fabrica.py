@@ -43,6 +43,7 @@ sys.path.insert(0, str(RAIZ / "canal"))
 sys.path.insert(0, str(AQUI))
 
 import contexto                                   # noqa: E402  (capas duras: época, lugar, institución)
+import ojos                                       # noqa: E402  (los ojos del constructor: fotos del plato y reglas)
 
 LUCES = ["dia", "amanecer", "atardecer", "noche", "interior_calido", "interior_frio"]
 PLANOS = ["detalle", "primer", "medio", "americano", "entero", "conjunto", "general", "gran_general"]
