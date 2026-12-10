@@ -861,7 +861,8 @@ ni actos), y con `banco: {{ centro, amplitud }}`.
 
 COMPRUEBA antes de terminar (tiene que salir "ok":true):
   node {AQUI / 'leer.mjs'} . platos/{alias}.js
-Si sale un error, arréglalo. Máximo 3 vueltas. No hagas fotos ni nada más.
+Si sale un error, arréglalo antes de seguir.
+{ojos.mirar(taller, alias, str(p.get('nuevo') or p.get('cambia') or alias)[:90], bool(base_pid))}
 
 REFERENCIA DEL MOTOR (lo justo):
 {guia}
