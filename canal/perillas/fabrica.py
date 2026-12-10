@@ -1178,7 +1178,7 @@ def montar(video: Path) -> None:
     (esc / "historia.js").write_text(
         f"// {leer_json(video / 'guion.json', {}).get('historia', video.name)}. Motor con perillas (ficha.json).\n"
         "import { crearCorto } from './motor/src/motor.js';\nimport reparto from './reparto.js';\n"
-        f"{imports}\nimport acto1 from './actos/acto1.js';\n\ncrearCorto({{\n  duracion: {dur},\n  palabras: './palabras.json',\n"
+                f"{imports}\nimport acto1 from './actos/acto1.js';\n\ncrearCorto({{\n  duracion: {dur},\n  calidad: 'alta',\n  palabras: './palabras.json',\n"
         f"  platos: {{ {', '.join(f.get('platos') or {})} }},\n  reparto,\n  planos: [...acto1],\n}});\n", encoding="utf-8")
     idx = esc / "index.html"
     idx.write_text(re.sub(r'data-duration="[^"]*"', f'data-duration="{dur}"', leer(idx)), encoding="utf-8")
