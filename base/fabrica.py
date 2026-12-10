@@ -223,7 +223,11 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
         f" (`{e['idioma']}`), del nicho «{e['nicho'] or 'libre'}»."
         + (f" **Nunca pasa de {e['duracion_max']:g} s**: se escribe para que quepa (unas {int((e['duracion_max'] - 2) * 3.7)} "
            "palabras como mucho), y `voz.py` lo comprueba." if e.get("duracion_max") else "")
-        + (f" La idea: «{e['idea']}»." if e["idea"] else " No hay idea dada: la historia la eliges tú dentro del nicho.")
+        + (f" La idea: «{e['idea']}». **Esa idea es una ORDEN, no una sugerencia**: la historia es esa y ninguna otra, aunque"
+           " aparezca en la lista de historias ya hechas (entonces es un rehacer a propósito y NO cuenta como repetición) y"
+           " aunque encuentres otra que te guste más (10-dic: dos veces se pidió una historia y salió otra). Si de verdad no"
+           " sirve para el formato, dilo en el INFORME.md en vez de cambiarla." if e["idea"]
+           else " No hay idea dada: la historia la eliges tú dentro del nicho.")
         + (f" La fuente de partida: {e['fuente_url']}." if e["fuente_url"] else "")
         + (f" La fuente de partida está en `{rel}/{e['fuente_fichero']}`." if e["fuente_fichero"] else ""),
         "",
