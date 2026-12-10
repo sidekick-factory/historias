@@ -82,11 +82,11 @@ jobs:
           python3 -c "import sys;sys.path.insert(0,'canal/perillas');sys.path.insert(0,'canal');import fabrica;fabrica.escribir_md()"
           python3 canal/perillas/contexto.py revisar | head -40 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Guardar el catalogo en la rama
+        # 10-dic: el guardado anterior fallaba en silencio (desde el 9-dic no se guardo NINGUN decorado nuevo). Ahora parte
+        # de la punta de la rama, une el catalogo sin pisar y, si no puede, marca el paso en rojo (sin frenar el video).
+        continue-on-error: true
         run: |
-          git config user.name fabrica-bot; git config user.email fabrica-bot
-          git add biblioteca/kits biblioteca/perillas
-          git commit -qm "Perillas: catalogo" || true
-          for i in 1 2 3 4; do git pull -q --rebase origin motor-perillas && git push -q origin HEAD:motor-perillas && break; sleep 5; done
+          python3 canal/perillas/guardar.py "Perillas: catalogo" biblioteca/perillas biblioteca/kits
       - name: Biblioteca de sonido (cache)
         if: github.event.inputs.tarea == 'piloto'
         id: cache-sonidos
@@ -219,11 +219,10 @@ jobs:
           python3 /tmp/main/canal/publicar.py "$PWD/base/videos/${{ steps.n.outputs.nombre }}" "${{ github.event.inputs.idioma }}" "${{ steps.n.outputs.nicho }}" "${{ github.event.inputs.render }}"
       - name: Guardar el catalogo (platos nuevos y usos) en la rama
         if: always() && github.event.inputs.tarea == 'piloto'
+        continue-on-error: true
         run: |
           cp "base/videos/${{ steps.n.outputs.nombre }}/perillas.json" "biblioteca/perillas/pruebas-${{ steps.n.outputs.nombre }}.json" 2>/dev/null || true
-          git add biblioteca/perillas
-          git commit -qm "Perillas: piloto ${{ steps.n.outputs.nombre }}" || true
-          for i in 1 2 3 4; do git pull -q --rebase origin motor-perillas && git push -q origin HEAD:motor-perillas && break; sleep 5; done
+          python3 canal/perillas/guardar.py "Perillas: piloto ${{ steps.n.outputs.nombre }}" biblioteca/perillas
       - name: Guardar todo lo del video
         if: always() && github.event.inputs.tarea == 'piloto'
         uses: actions/upload-artifact@v4
