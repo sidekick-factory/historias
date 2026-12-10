@@ -48,6 +48,64 @@ LUGARES = {
     "china": "china", "pekin": "china", "brasil": "brasil", "argentina": "argentina",
 }
 
+# 10-dic: el diccionario de arriba solo conocía los países de la biblioteca inicial, y una historia de Ámsterdam o de
+# Buenos Aires quedaba «sin lugar»: su decorado no se podía reutilizar NUNCA. Esto cubre el mundo (país, capitales y
+# ciudades grandes, y el gentilicio), escrito sin tildes porque se compara con norm().
+_MUNDO = {
+    "paises bajos": ["holanda", "holandes", "neerlandes", "amsterdam", "la haya", "rotterdam", "utrecht"],
+    "belgica": ["belgica", "belga", "bruselas", "amberes", "brujas"],
+    "suiza": ["suiza", "suizo", "zurich", "ginebra", "berna", "basilea"],
+    "austria": ["austria", "austriaco", "viena", "salzburgo"],
+    "italia": ["italia", "italiano", "roma", "milan", "venecia", "napoles", "florencia", "turin", "sicilia"],
+    "portugal": ["portugal", "portugues", "lisboa", "oporto"],
+    "irlanda": ["irlanda", "irlandes", "dublin"],
+    "escocia": ["escocia", "escoces", "edimburgo", "glasgow"],
+    "suecia": ["suecia", "sueco", "estocolmo"], "noruega": ["noruega", "noruego", "oslo"],
+    "dinamarca": ["dinamarca", "danes", "copenhague"], "finlandia": ["finlandia", "finlandes", "helsinki"],
+    "polonia": ["polonia", "polaco", "varsovia", "cracovia"], "hungria": ["hungria", "hungaro", "budapest"],
+    "chequia": ["checoslovaquia", "chequia", "checo", "praga"], "rumania": ["rumania", "rumano", "bucarest"],
+    "grecia": ["grecia", "griego", "atenas"], "rusia": ["rusia", "ruso", "san petersburgo", "zar "],
+    "ucrania": ["ucrania", "ucraniano", "kiev"], "israel": ["israel", "israeli", "jerusalen", "tel aviv"],
+    "egipto": ["egipto", "egipcio", "el cairo", "alejandria"], "marruecos": ["marruecos", "marroqui", "casablanca"],
+    "sudafrica": ["sudafrica", "sudafricano", "johannesburgo", "ciudad del cabo"],
+    "nigeria": ["nigeria", "nigeriano", "lagos"], "kenia": ["kenia", "keniano", "nairobi"],
+    "iran": ["iran", "irani", "persia", "persa", "teheran"], "irak": ["irak", "iraqui", "bagdad"],
+    "arabia": ["arabia saudi", "saudi", "riad", "la meca", "dubai", "emiratos"],
+    "pakistan": ["pakistan", "pakistani", "karachi"], "corea": ["corea", "coreano", "seul", "pyongyang"],
+    "tailandia": ["tailandia", "tailandes", "bangkok", "siam"], "filipinas": ["filipinas", "filipino", "manila"],
+    "indonesia": ["indonesia", "indonesio", "yakarta", "bali"], "singapur": ["singapur"],
+    "australia": ["australia", "australiano", "sidney", "sydney", "melbourne"],
+    "nueva zelanda": ["nueva zelanda", "neozelandes"], "canada": ["canada", "canadiense", "toronto", "montreal",
+                                                                "vancouver", "quebec"],
+    "cuba": ["cuba", "cubano", "la habana"], "colombia": ["colombia", "colombiano", "bogota", "medellin", "cali"],
+    "venezuela": ["venezuela", "venezolano", "caracas"], "peru": ["peru", "peruano", "lima", "cusco"],
+    "chile": ["chile", "chileno", "santiago de chile", "valparaiso"],
+    "argentina": ["buenos aires", "argentino", "rosario", "cordoba argentina"],
+    "uruguay": ["uruguay", "uruguayo", "montevideo"], "paraguay": ["paraguay", "paraguayo", "asuncion"],
+    "bolivia": ["bolivia", "boliviano", "la paz"], "ecuador": ["ecuador", "ecuatoriano", "quito", "guayaquil"],
+    "panama": ["panama", "panameno"], "puerto rico": ["puerto rico", "puertorriqueno", "san juan"],
+    "honduras": ["honduras", "hondureno", "tegucigalpa", "poyais"], "guatemala": ["guatemala", "guatemalteco"],
+    "republica dominicana": ["dominicana", "santo domingo"], "haiti": ["haiti", "haitiano"],
+    "mexico": ["mexicano", "guadalajara", "monterrey", "cancun"],
+    "brasil": ["brasileno", "rio de janeiro", "sao paulo", "brasilia"],
+    "espana": ["espanol", "barcelona", "sevilla", "valencia", "bilbao"],
+    "alemania": ["berlin", "munich", "hamburgo", "frankfurt", "nazi", "reich"],
+    "reino unido": ["britanico", "ingles", "manchester", "liverpool", "oxford", "cambridge", "escotland yard"],
+    "eeuu": ["estadounidense", "norteamericano", "los angeles", "san francisco", "las vegas", "miami", "detroit",
+             "filadelfia", "nueva jersey", "wall street", "hollywood", "florida", "nueva orleans", "seattle"],
+    "francia": ["marsella", "lyon", "niza", "versalles"], "japon": ["japones", "osaka", "kioto", "hiroshima"],
+    "china": ["chino", "shanghai", "hong kong", "canton"], "india": ["indio", "bombay", "mumbai", "delhi"],
+    "turquia": ["estambul", "ankara", "turco"],
+}
+# palabras que también son palabras comunes en castellano (calidad, la paz, limas, quitó, brujas, romántica, zarpar…):
+# como la búsqueda es por comienzo de palabra, darían lugares falsos. Fuera.
+_AMBIGUAS = {"cali", "lagos", "la paz", "lima", "rosario", "bali", "zar", "berna", "quito", "florida", "san juan",
+             "ginebra", "brujas", "roma", "canton", "escotland yard", "indio", "chile"}
+for _pais, _palabras in _MUNDO.items():
+    for _w in _palabras:
+        if _w.strip() not in _AMBIGUAS:
+            LUGARES.setdefault(_w.strip(), _pais)
+
 # institución o función del sitio -> etiqueta (lo que NO se puede confundir)
 INSTITUCIONES = {
     "fbi": ["fbi", "agente federal", "oficina federal"],
