@@ -44,10 +44,11 @@ jobs:
         id: plan
         env:
           GH_TOKEN: ${{ github.token }}  # 7: para buscar un video a medias que retomar
+          IDEA_PEDIDA: ${{ github.event.inputs.idea }}   # 10-dic: en variable; pegada en la orden, una comilla la partia
         run: |
           python3 canal/plan.py \
             --evento "${{ github.event_name }}" --cron "${{ github.event.schedule }}" \
-            --idioma "${{ github.event.inputs.idioma }}" --idea "${{ github.event.inputs.idea }}" \
+            --idioma "${{ github.event.inputs.idioma }}" --idea "$IDEA_PEDIDA" \
             --nicho "${{ github.event.inputs.nicho }}" --render "${{ github.event.inputs.render }}" \
             --carril "${{ github.event.inputs.carril }}" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
@@ -122,6 +123,19 @@ jobs:
           # el tar puede traer una carpeta sonidos/ dentro
           [ -f /home/runner/sonidos/sonido.db ] || { [ -d /home/runner/sonidos/sonidos ] && mv /home/runner/sonidos/sonidos/* /home/runner/sonidos/; }
           ls /home/runner/sonidos | head; du -sh /home/runner/sonidos
+      - name: Almacen de decorados (la biblioteca que aprende vive en la rama motor-perillas)
+        if: steps.ya.outputs.saltar != 'true'
+        run: |
+          # 10-dic: decorados guardados CON sus piezas y fichados por epoca, lugar e institucion (canal/preparar_platos.py
+          # elige de aqui). Se traen con git archive, sin tocar el indice: nunca entran a main. Si no se puede, la fabrica
+          # sigue como antes con su biblioteca vieja, y queda el aviso.
+          if git fetch -q --depth 1 origin motor-perillas \
+             && git archive FETCH_HEAD biblioteca/perillas biblioteca/kits canal/perillas/contexto.py | tar -x \
+             && python3 canal/perillas/contexto.py fichar > /dev/null; then
+            echo "almacen: $(find biblioteca/perillas -mindepth 2 -maxdepth 2 -name plato.js | wc -l) decorados listos"
+          else
+            echo "::warning title=Sin almacen de decorados::esta vuelta usa la biblioteca vieja"
+          fi
       - name: Lo aprendido (cuaderno compartido) al alcance del agente
         if: steps.ya.outputs.saltar != 'true'
         run: |
@@ -140,9 +154,11 @@ jobs:
       - name: Encargo
         if: steps.ya.outputs.saltar != 'true' && steps.plan.outputs.retoma == ''
         working-directory: base
+        env:
+          IDEA_PLAN: ${{ steps.plan.outputs.idea }}   # 10-dic: en variable, por lo mismo
         run: |
           python fabrica.py nuevo "${{ steps.plan.outputs.nombre }}" --idioma "${{ steps.plan.outputs.idioma }}" \
-            --nicho "${{ steps.plan.outputs.nicho }}" --idea "${{ steps.plan.outputs.idea }}" --duracion-max 65
+            --nicho "${{ steps.plan.outputs.nicho }}" --idea "$IDEA_PLAN" --duracion-max 65
       - name: Kaggle - credenciales en archivo y destino del render (8)
         if: steps.ya.outputs.saltar != 'true'
         env:
@@ -203,6 +219,15 @@ jobs:
             !base/videos/${{ steps.plan.outputs.nombre }}/escena/motor
             !base/videos/${{ steps.plan.outputs.nombre }}/escena/node_modules
           retention-days: 7
+      - name: El almacen cosecha este video (sus decorados nuevos quedan para los que vengan)
+        if: always() && steps.ya.outputs.saltar != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f "base/videos/${{ steps.plan.outputs.nombre }}/renders/${{ steps.plan.outputs.nombre }}.mp4" ]; then
+            gh workflow run motor-perillas.yml -R "${{ github.repository }}" --ref motor-perillas -f tarea=cosechar -f idioma=es-MX \
+              && echo "cosecha del almacen pedida" || echo "::warning::no se pudo pedir la cosecha del almacen"
+          fi
       - name: Siguiente en la cadena
         if: always() && github.event.inputs.carril != ''
         env:
