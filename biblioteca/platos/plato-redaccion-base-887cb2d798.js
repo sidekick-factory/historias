@@ -1,0 +1,30 @@
+import '../piezas/maquina_escribir.js';
+export default {
+  luz: { base: 'interior_calido', grado: { vineta: 0.25 } },
+  cielo: { nubes: 0 },
+  suelo: false,
+  sala: {
+    ancho: 9, fondo: 7, alto: 3.4, pared: '#1f7a4d', suelo: 'tablones', techo: '#2b4a3a',
+    zocalo: '#5a3a1e', zocaloAlto: 0.9,
+    huecos: [{ pared: 'fondo', x: 2.3, y: 1.0, ancho: 1.6, alto: 1.5 }, { pared: 'fondo', x: -3, y: 0, ancho: 1.1, alto: 2.2 }],
+  },
+  fondos: [{ tipo: 'ciudad', distancia: 60, alto: 25, base: 0, color: '#8fa7c8' }],
+  marcas: { escritorio: [-1.8, 0, -0.6], maquina: [0.6, 0, -1.0], puerta: [-3, 0, -2.4], centro: [0.6, 0, 0.8] },
+  piezas: [
+    ['ventana', { en: [2.3, 1.0, -3.5], ancho: 1.6, alto: 1.5, id: 'ventana' }],
+    ['puerta_oficina', { en: [-3, 0, -3.5], id: 'puerta' }],
+    ['cartel', { en: [0, 2.3, -3.4], texto: 'LA BOLSA', id: 'cartel@1' }],
+    ['escritorio', { en: [-1.8, 0, -1.6], escala: 1.3, id: 'escritorio' }],
+    ['escritorio', { en: [0.6, 0, -2.5], escala: 1.3, id: 'mesa_maquina' }],
+    ['maquina_escribir', { en: [0.6, 0.98, -2.5], escala: 1.3, id: 'maquina_escribir' }],
+    ['lampara_flexo', { en: [-2.3, 0.98, -1.7], escala: 1.3 }],
+    ['libros', { en: [-1.4, 0.98, -1.6], n: 5 }],
+    ['libros', { en: [1.1, 0.98, -2.5], n: 4 }],
+    ['archivador', { fila: { desde: [-1.5, 0, -3.2], hasta: [-0.3, 0, -3.2], n: 3 }, id: 'archivadores' }],
+    ['silla_oficina', { en: [-1.8, 0, -0.7] }],
+    ['papelera', { en: [-0.6, 0, -1.7] }],
+    ['planta', { en: [4, 0, -3] }],
+    ['archivador', { en: [4.0, 0, -1.5], gira: -90 }],
+  ],
+  banco: { centro: [0, 1, -2], amplitud: 8 },
+};
