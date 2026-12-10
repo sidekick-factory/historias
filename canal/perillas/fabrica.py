@@ -872,7 +872,7 @@ REFERENCIA DEL MOTOR (lo justo):
 PIEZAS DEL KIT (úsalas antes que crear piezas nuevas):
 {kit}"""
         try:
-            llamar(video, "plato_nuevo", prompt, herramientas=["Read", "Write", "Edit", f"Bash(node:*)"], cwd=taller, timeout=1500)
+            ojos.veredicto(alias, llamar(video, "plato_nuevo", prompt, herramientas=["Read", "Write", "Edit", f"Bash(node:*)"], cwd=taller, timeout=2400))
         except Exception as e:  # noqa: BLE001
             print(f"plató nuevo {alias}: {e}")
         archivo = taller / "platos" / f"{alias}.js"
