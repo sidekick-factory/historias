@@ -247,7 +247,7 @@ def main():
             print(f"#{n}: el canal {idioma} ya tiene {tope} subidas hoy (tope elegido en Studio); queda para mañana")
             continue
         titulo = elegido(it["body"]) or (h.get("titulos") or [h["nombre"]])[0]
-        tx0 = textos_red(it["body"])
+        tx0 = textos_red(it["body"]) or {}  # 11-dic: sin textos de la vista previa de Studio, se usa el titulo de siempre
         if tx0.get("titulo"):
             titulo = tx0["titulo"][:100]
         if publico and yt_buffer.get(idioma):

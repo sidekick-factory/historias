@@ -550,7 +550,14 @@ def probar() -> int:
     assert _dif(a, b) == 2.0 and _dif(a, a) == 0.0 and _dif(b"", a) == -1.0
     assert (AQUI / "paralelo_dist.mjs").is_file(), "falta paralelo_dist.mjs"
     assert contar_cuadros(Path("/no/existe.mp4")) == 0
-    _probar_espera()
+    # 11-dic: los avisos de la simulacion no salen como avisos reales de GitHub (confundian al leer el resumen)
+    global di
+    _di = di
+    di = lambda t: _di("  (simulado) " + str(t).replace("::warning::", ""))
+    try:
+        _probar_espera()
+    finally:
+        di = _di
     print("paralelo: pruebas de la logica OK")
     return 0
 
