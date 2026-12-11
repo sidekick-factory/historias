@@ -8,6 +8,7 @@ on:
     inputs:
       origen: { description: 'Nombre del video terminado (su paquete es video-<nombre>)', required: true }
       idioma: { description: 'es-MX o en', required: true }
+      forzar: { description: 'si = traducir aunque esa historia ya exista en ese idioma (rehacer a proposito)', required: false, default: '' }
 permissions:
   contents: write
   issues: write
@@ -28,6 +29,7 @@ jobs:
         with: { sparse-checkout: canal }
       - id: r
         run: |
+          if [ "${{ github.event.inputs.forzar }}" = "si" ]; then echo "seguir=si" >> "$GITHUB_OUTPUT"; echo "::notice::Forzado: se traduce aunque ya exista"; exit 0; fi
           python3 canal/temas.py probar
           set +e; python3 canal/temas.py revisar-video "${{ github.event.inputs.origen }}" "${{ github.event.inputs.idioma }}"; R=$?; set -e
           if [ "$R" = "3" ]; then echo "seguir=no" >> "$GITHUB_OUTPUT"; echo "::notice::Esa historia ya existe en ${{ github.event.inputs.idioma }}: no se traduce"; else echo "seguir=si" >> "$GITHUB_OUTPUT"; fi
@@ -109,6 +111,8 @@ jobs:
           python herramientas/hoja.py "videos/${{ steps.n.outputs.nombre }}/renders/${{ steps.n.outputs.nombre }}.mp4" --fps 2 -o "videos/${{ steps.n.outputs.nombre }}/renders/hojas" || true
       - name: Publicar para aprobar
         if: always()
+        env:
+          REHACER: ${{ github.event.inputs.forzar == 'si' && '1' || '' }}  # 11-dic: rehacer pedido = no es «otro angulo»
         run: python3 canal/publicar.py "base/videos/${{ steps.n.outputs.nombre }}" "${{ github.event.inputs.idioma }}" "${{ steps.n.outputs.nicho }}" github
       - name: Guardar todo lo del video
         if: always()

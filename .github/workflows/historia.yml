@@ -208,6 +208,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TURNO: ${{ steps.plan.outputs.turno }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # 9: respaldo de titulos con Gemini gratis
+          REHACER: ${{ github.event.inputs.idea != '' && '1' || '' }}  # 11-dic: idea pedida a mano = no es «otro angulo»
         run: python3 canal/publicar.py "base/videos/${{ steps.plan.outputs.nombre }}" "${{ steps.plan.outputs.idioma }}" "${{ steps.plan.outputs.nicho }}" "${{ steps.plan.outputs.render }}"
       - name: Guardar todo lo del video (para revisar o retomar)
         if: always() && steps.ya.outputs.saltar != 'true'
