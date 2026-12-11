@@ -1,0 +1,165 @@
+{
+ "duracion": 62.0,
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 1.0
+ },
+ "efectos": [
+  {
+   "archivo": "audio/llamada.mp3",
+   "palabra": 6,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/vibracion.mp3",
+   "palabra": 9,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/ronquido.mp3",
+   "palabra": 12,
+   "antes": 0.05,
+   "db": -5
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 15,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/campanilla.mp3",
+   "palabra": 28,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 53,
+   "antes": 0.05,
+   "db": 3
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 64,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/llamada.mp3",
+   "palabra": 73,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/tictac.mp3",
+   "palabra": 77,
+   "antes": 0.05,
+   "db": -4,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 84,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/campanilla.mp3",
+   "palabra": 95,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 107,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/teclas.mp3",
+   "palabra": 116,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 121,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/clic.mp3",
+   "palabra": 183,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/clic.mp3",
+   "palabra": 148,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/magia.mp3",
+   "palabra": 153,
+   "antes": 0.05,
+   "db": -2,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/clic.mp3",
+   "palabra": 166,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 171,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/campanilla.mp3",
+   "palabra": 193,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/alarma.mp3",
+   "palabra": 200,
+   "antes": 0.15,
+   "db": -3,
+   "recorta": 0.9
+  },
+  {
+   "archivo": "audio/palanca.mp3",
+   "palabra": 199,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/campanilla.mp3",
+   "palabra": 204,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 213,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 221,
+   "antes": 0.05,
+   "db": 3
+  }
+ ]
+}

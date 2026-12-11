@@ -1,0 +1,140 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 1.0
+ },
+ "efectos": [
+  {
+   "archivo": "audio/brass.mp3",
+   "palabra": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 7,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 13
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 23,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/trombon.mp3",
+   "palabra": 28,
+   "db": -4,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/campanilla.mp3",
+   "palabra": 30,
+   "db": -3
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 34
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 49,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 51,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 54,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 66
+  },
+  {
+   "archivo": "audio/mesa.mp3",
+   "palabra": 81,
+   "antes": 0.05,
+   "db": 3
+  },
+  {
+   "archivo": "audio/brass.mp3",
+   "palabra": 96,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/telefono.mp3",
+   "palabra": 109,
+   "db": -5,
+   "recorta": 0.8
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 118
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 148,
+   "db": -2
+  },
+  {
+   "archivo": "audio/trombon.mp3",
+   "palabra": 155,
+   "db": -3,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 162
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 177,
+   "db": -2
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 189
+  },
+  {
+   "archivo": "audio/sirena.mp3",
+   "palabra": 193,
+   "db": -5,
+   "recorta": 0.9
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 201,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/brass.mp3",
+   "palabra": 215,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/campana.mp3",
+   "palabra": 221,
+   "db": -2
+  },
+  {
+   "archivo": "audio/brass.mp3",
+   "palabra": 235,
+   "db": -4
+  }
+ ]
+}

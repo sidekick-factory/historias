@@ -12526,6 +12526,863 @@
     "fuente": "guion",
     "falta": []
    }
+  },
+  "apple-1198254c": {
+   "nombre": "apple",
+   "desc": "La oficina de soporte de una gran empresa tecnológica de California (2019): blanca, luminosa y minimalista. Sin logos.",
+   "huella": "1198254c",
+   "origen": "20261211-1228-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "clerk": [
+     0,
+     0,
+     -0.6
+    ],
+    "mostrador": [
+     0,
+     0,
+     -1.2
+    ],
+    "palanca": [
+     2.2,
+     0,
+     -1
+    ],
+    "estado": [
+     1.1,
+     1.9,
+     -3.9
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "carteles": {
+    "cartel_support": "SUPPORT",
+    "pizarra@1": "WELCOME"
+   },
+   "piezas_con_nombre": [
+    "techo",
+    "respaldo",
+    "estado",
+    "cartel_support",
+    "mostrador",
+    "ordenador_mostrador",
+    "formularios",
+    "palanca",
+    "alfombra_palanca"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "apple-estado.js",
+    "apple-palanca.js",
+    "apple-mostrador.js",
+    "apple-formularios.js",
+    "apple-cola.js",
+    "apple-listones.js",
+    "apple-puesto.js",
+    "apple-techo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "california",
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "habitacion-d01a4cb1": {
+   "nombre": "habitacion",
+   "desc": "El cuarto de Grant (Tucson, 2019): habitación de adolescente gamer, 6,4 × 5,2 m, tele grande al fondo, escritorio a la",
+   "huella": "d01a4cb1",
+   "origen": "20261211-1228-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "grant": [
+     -0.5,
+     0,
+     0.4
+    ],
+    "eli": [
+     1.4,
+     0,
+     0.6
+    ],
+    "tele": [
+     0,
+     0,
+     -2
+    ],
+    "mesa": [
+     -2,
+     0,
+     -1.6
+    ],
+    "cama": [
+     2.2,
+     0,
+     -1.9
+    ],
+    "reloj": [
+     -0.55,
+     2,
+     -2.58
+    ]
+   },
+   "carteles": {
+    "habitacion_neon@1": "PLAY",
+    "movil_mesa": "CALL",
+    "habitacion_neon@2": "LVL UP"
+   },
+   "piezas_con_nombre": [
+    "tele",
+    "reloj",
+    "movil_mesa"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "habitacion-tele.js",
+    "habitacion-poster.js",
+    "habitacion-neon.js",
+    "habitacion-led.js",
+    "habitacion-puf.js",
+    "habitacion-mando.js",
+    "habitacion-latas.js",
+    "habitacion-ampliacion.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "nathan-31c8356a": {
+   "nombre": "nathan",
+   "desc": "El cuarto de Nathan (Tucson, 2019), de noche con la lámpara de la mesilla encendida. Sala pequeña de 4,4 × 3,4 m, paredes",
+   "huella": "31c8356a",
+   "origen": "20261211-1228-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "nathan": [
+     0.6,
+     0,
+     -0.5
+    ],
+    "mesilla": [
+     -0.8,
+     0,
+     -1.4
+    ],
+    "movil": [
+     -0.8,
+     0.56,
+     -1.2
+    ]
+   },
+   "carteles": {
+    "movil_nathan": "GRANT"
+   },
+   "piezas_con_nombre": [
+    "cama",
+    "peluche",
+    "mesilla_obj",
+    "movil_nathan",
+    "lampara"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "nathan-mesilla.js",
+    "nathan-colcha.js",
+    "nathan-peluche.js",
+    "nathan-zapatillas.js",
+    "nathan-pelota.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "redaccion-6e797198": {
+   "nombre": "redaccion",
+   "desc": "Redacción de una web de tecnología, San Francisco, de noche (plano 21). Sala de ladrillo y hormigón 12 × 8 m:",
+   "huella": "6e797198",
+   "origen": "20261211-1228-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "writer": [
+     0,
+     0,
+     -0.2
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "titular": "BREAKING",
+    "redaccion_neon@1": "THE BYTE",
+    "redaccion_poster@1": "SHIP\nIT",
+    "redaccion_poster@2": "404\nSLEEP",
+    "maquina_vending@1": "SNACKS"
+   },
+   "piezas_con_nombre": [
+    "titular",
+    "mesa_writer",
+    "pc_writer"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "redaccion-fila.js",
+    "redaccion-taza.js",
+    "redaccion-neon.js",
+    "redaccion-poster.js",
+    "redaccion-tablero.js",
+    "redaccion-columna.js",
+    "redaccion-luz-techo.js",
+    "redaccion-pufs.js",
+    "redaccion-cafe.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": [
+     "epoca"
+    ]
+   }
+  },
+  "valla-3f7fb24b": {
+   "nombre": "valla",
+   "desc": "La avenida de Las Vegas con la gran valla (2019). Luz base: atardecer (planos 3 y 4); el 24 la pasa a `noche`.",
+   "huella": "3f7fb24b",
+   "origen": "20261211-1228-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "valla": [
+     0,
+     9,
+     -14
+    ],
+    "calle": [
+     0,
+     0,
+     4
+    ],
+    "centro": [
+     0,
+     5,
+     -6
+    ]
+   },
+   "carteles": {
+    "valla_neon@1": "CASINO",
+    "valla_neon@2": "HOTEL FLAMINGO",
+    "valla_neon@3": "SLOTS",
+    "valla_neon@4": "SHOWS",
+    "senal@1": "35",
+    "kiosco@1": "TICKETS",
+    "kiosco@2": "SOUVENIRS",
+    "valla_neon@5": "VEGAS",
+    "valla_neon@6": "LUCKY",
+    "cabina@1": "PHONE",
+    "maquina_vending@1": "DRINKS"
+   },
+   "piezas_con_nombre": [
+    "valla"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "valla-apple.js",
+    "valla-neon.js",
+    "valla-bienvenida.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "calle-90f0b63c": {
+   "nombre": "calle",
+   "desc": "calle — una calle de Berlín, 1906. Adoquín, acera, casas de vecindad con tiendas, la puerta de la ciudad con su cartel «BERLÍN»,",
+   "huella": "90f0b63c",
+   "origen": "20261211-v50eb-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     1
+    ],
+    "zapa": [
+     -1.2,
+     0,
+     1.6
+    ],
+    "guardia": [
+     1.8,
+     0,
+     0.8
+    ],
+    "puerta": [
+     -4.5,
+     0,
+     -3
+    ],
+    "cartel": [
+     -4.5,
+     2.6,
+     -3.1
+    ],
+    "soldados_ini": [
+     7,
+     0,
+     0.6
+    ],
+    "soldados_fin": [
+     1.6,
+     0,
+     0.6
+    ],
+    "maleta": [
+     -1.8,
+     0,
+     2.2
+    ]
+   },
+   "carteles": {
+    "calle_vecindad@1": "SCHUHE",
+    "calle_vecindad@2": "WIRTSHAUS",
+    "calle_vecindad@3": "KOHLEN",
+    "calle_vecindad@4": "TABAK",
+    "calle_vecindad@5": "BROT",
+    "calle_vecindad@6": "APOTHEKE",
+    "calle_vecindad@7": "SCHNEIDER",
+    "calle_vecindad@8": "MILCH",
+    "calle_vecindad@9": "FRISEUR",
+    "cartel": "BERLIN",
+    "buzon@1": "POST"
+   },
+   "piezas_con_nombre": [
+    "arcada",
+    "cartel",
+    "farola",
+    "farola2",
+    "columna",
+    "carro"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "paseantes"
+   ],
+   "piezas_propias": [
+    "calle-vecindad.js",
+    "calle-arcada.js",
+    "calle-farola.js",
+    "calle-columna.js",
+    "calle-acera.js",
+    "calle-victoria.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1906,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "calle1974-ac528cd6": {
+   "nombre": "calle1974",
+   "desc": "calle1974 — una calle con semáforo (Nueva York, 1974). De día, limpia y colorida (contraste con el 1906 ocre).",
+   "huella": "ac528cd6",
+   "origen": "20261211-v50eb-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "psico": [
+     -2.4,
+     0,
+     0.8
+    ],
+    "peaton": [
+     0.2,
+     0,
+     0.8
+    ],
+    "extrano": [
+     2.4,
+     0,
+     0.8
+    ],
+    "fila_ini": [
+     -4.5,
+     0,
+     1.6
+    ],
+    "fila_fin": [
+     4.5,
+     0,
+     1.6
+    ],
+    "rebelde": [
+     4.9,
+     0,
+     1.6
+    ],
+    "semaforo": [
+     3.8,
+     0,
+     -1.8
+    ],
+    "paso": [
+     0,
+     0,
+     -3
+    ]
+   },
+   "carteles": {
+    "calle1974_expendedor@1": "DAILY NEWS",
+    "calle1974_expendedor@2": "NEWS",
+    "calle1974_expendedor@3": "POST",
+    "calle1974_expendedor@4": "EXTRA",
+    "buzon@1": "POST OFFICE",
+    "cabina@1": "TELEPHONE",
+    "senal@1": "CROSSING"
+   },
+   "piezas_con_nombre": [
+    "semaforo",
+    "coche1",
+    "coche2"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "calle1974-fachada.js",
+    "calle1974-mobiliario.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1974,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "campo-f54b0403": {
+   "nombre": "campo",
+   "desc": "campo — campo de tiro militar (Berlín, 1906). Luz de día; cámara general baja desde z≈9 mirando al fondo (−Z).",
+   "huella": "f54b0403",
+   "origen": "20261211-v50eb-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "linea": [
+     0,
+     0,
+     0
+    ],
+    "zapa": [
+     4.5,
+     0,
+     1.8
+    ],
+    "sargento": [
+     -4.5,
+     0,
+     1
+    ],
+    "diana1": [
+     -3,
+     0,
+     -9
+    ],
+    "diana2": [
+     -1,
+     0,
+     -9
+    ],
+    "diana3": [
+     1,
+     0,
+     -9
+    ],
+    "diana4": [
+     3,
+     0,
+     -9
+    ],
+    "caseta": [
+     5.7,
+     0,
+     -6.2
+    ],
+    "centro": [
+     0,
+     0,
+     -3
+    ]
+   },
+   "carteles": {
+    "cartel@1": "SCHIESSPLATZ",
+    "cartel@2": "100 M"
+   },
+   "piezas_con_nombre": [
+    "diana1",
+    "diana2",
+    "diana3",
+    "diana4",
+    "caseta",
+    "bandera"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "campo-blanco.js",
+    "campo-caseta.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1906,
+    "supuesto": false,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": "militar",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "comisaria-9024952f": {
+   "nombre": "comisaria",
+   "desc": "La puerta de la comisaría (Berlín, 1906), de noche. Se mira desde +Z: la fachada de ladrillo en z = -3, un callejón a la",
+   "huella": "9024952f",
+   "origen": "20261211-v50eb-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "puerta": [
+     0,
+     0,
+     -3
+    ],
+    "policia": [
+     1.2,
+     0,
+     -1.4
+    ],
+    "excompa": [
+     -1.2,
+     0,
+     -1.2
+    ],
+    "callejon": [
+     -4.5,
+     0,
+     -6
+    ],
+    "busca": [
+     2.4,
+     1.6,
+     -2.9
+    ],
+    "centro": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "busca": "WANTED",
+    "cartel@1": "AMTLICH",
+    "buzon@1": "POST"
+   },
+   "piezas_con_nombre": [
+    "fachada",
+    "pared_izq",
+    "pared_der",
+    "gas_callejon",
+    "farol",
+    "gas1",
+    "busca"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "comisaria-fachada.js",
+    "comisaria-farol.js",
+    "comisaria-gas.js",
+    "comisaria-pared.js",
+    "comisaria-suelo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1906,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "policia",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "tienda-c8cbf0f7": {
+   "nombre": "tienda",
+   "desc": "Tienda de ropa usada, Berlín 1906. Interior pequeño, cálido y abarrotado de ropa. Plano 5.",
+   "huella": "c8cbf0f7",
+   "origen": "20261211-v50eb-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -0.8
+    ],
+    "zapa": [
+     0,
+     0,
+     0.2
+    ],
+    "tendero": [
+     -1.8,
+     0,
+     -1.2
+    ],
+    "espejo": [
+     2.4,
+     1.1,
+     -2.9
+    ],
+    "mostrador": [
+     -2,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "cartel": "USED CLOTHES",
+    "caja_registradora@1": "1,50"
+   },
+   "piezas_con_nombre": [
+    "estanteria1",
+    "perchero",
+    "maniqui",
+    "espejo",
+    "cartel",
+    "mostrador",
+    "perchero2",
+    "probador",
+    "lampara"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "tienda-perchero.js",
+    "tienda-estanteria.js",
+    "tienda-maniqui.js",
+    "tienda-pila.js",
+    "tienda-viga.js",
+    "tienda-comun.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1906,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }

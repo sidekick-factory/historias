@@ -1,0 +1,26 @@
+// El reparto fijo del corto (nombres de una palabra).
+const soldadoBase = { ropa: { color: '#2f3f9e', patron: 'liso', cinturon: '#f2f2f2' }, sombrero: 'casco' };
+export default {
+  zapatero: { cuerpo: 'tubo', altura: 1.62, ancho: 1.2, ropa: { color: '#14a38b', patron: 'botones', color2: '#ffd23f', cinturon: '#5b3a29' }, sombrero: 'casco', bigote: 'grande', colorPelo: '#8a8a8a' },
+  soldado: { ...soldadoBase },
+  alcalde: { ancho: 1.2, ropa: { color: '#6a2c91', patron: 'chaleco' }, barba: 'larga', colorBarba: '#cfcfcf' },
+  tesorero: { altura: 1.8, ropa: { color: '#8a5a2b' }, gafas: 'redondas' },
+  tendero: { ropa: { color: '#d98a2b', patron: 'delantal' }, sombrero: 'gorra' },
+  guardia: { ropa: { color: '#3f5f3a' }, sombrero: 'policia', bigote: 'fino' },
+  policia: { ropa: { color: '#33524f' }, sombrero: 'policia', bigote: 'fino' },
+  psicologo: { ropa: { color: '#f2f2f2', patron: 'liso' }, gafas: 'cuadradas', pelo: 'rizado' },
+  peaton: { ropa: { color: '#e0662b' } },
+  extrano: { ropa: { color: '#c43d6a' }, pelo: 'largo' },
+  rebelde: { ropa: { color: '#3aa0d8' } },
+  coronel: { ropa: { color: '#b3202a', patron: 'banda' }, sombrero: 'casco', bigote: 'grande' },
+  excompanero: { ropa: { color: '#7a6a58', patron: 'remiendos' }, sombrero: 'gorra' },
+  soldado2: { ...soldadoBase, ropa: { color: '#2f3f9e', patron: 'liso', cinturon: '#f2f2f2' }, bigote: 'fino' },
+  soldado3: { ...soldadoBase, altura: 1.78 },
+  soldado4: { ...soldadoBase, ancho: 1.15, bigote: 'grande' },
+  soldado5: { ...soldadoBase, altura: 1.66, gafas: 'redondas' },
+  soldado6: { ...soldadoBase, altura: 1.74, bigote: 'fino' },
+  psicologo2: { ropa: { color: '#8d6b4a', patron: 'liso' }, gafas: 'cuadradas', pelo: 'rizado' },
+  psicologo3: { ropa: { color: '#3a4a66', patron: 'liso' }, gafas: 'cuadradas', sombrero: 'policia', bigote: 'fino' },
+  rebelde2: { ropa: { color: '#7bc043' }, pelo: 'corto' },
+  nino: { altura: 1.2, ropa: { color: '#f2c230' }, sombrero: 'gorra' },
+};
