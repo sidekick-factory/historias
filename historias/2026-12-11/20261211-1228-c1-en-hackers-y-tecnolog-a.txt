@@ -1,0 +1,31 @@
+TÍTULOS
+1. A teen found the FaceTime bug. Apple ignored his mom.
+2. He heard his friend's room before they answered
+3. The FaceTime bug Apple took a week to hear about
+
+DESCRIPCIÓN
+In January 2019 a 14-year-old playing with friends found a Group FaceTime bug that let him hear the other phone's microphone before they answered, and it took a week of calls, tweets and letters from his mom before Apple turned group calls off.
+The support scene is a dramatization of a real run-around (the family was pointed to the developer bug-report channel). The bug is fixed, and nothing here shows how to attack anything.
+
+CRÉDITOS
+Music: "Corporate Minimal Tech" by Sevennotes, CC BY 3.0
+
+
+---
+A teenager found a way to listen through your iPhone before you even answered it.
+You see, weeks earlier, Apple's Vegas billboard promised: what happens on your iPhone, stays on your iPhone.
+Then a fourteen-year-old in Arizona called a buddy to set up a Fortnite game.
+The buddy didn't pick up, so he added a second friend to the call.
+And suddenly he could hear his buddy's end of the line, while the phone was still ringing!
+They tested it for half an hour. It worked every time.
+His mom, a lawyer, tried to warn Apple.
+Support's answer, more or less: "Report it as a developer, ma'am. Open an account first."
+So she did. Then she wrote to Apple's lawyers, and sent a video of the bug.
+A whole week went by. Nobody called back.
+Wait, how can a phone listen before you answer?
+You see, adding someone to a call tricked the phone into thinking a group call was already running.
+So it opened the microphone, like a bouncer who waves you in because your name is on the guest list.
+And nobody checked who wrote the list.
+Then a tech site published the story, and Apple shut down group calls that night.
+Apple apologized, and thanked the family it hadn't answered.
+So much for what happens on your iPhone, staying on your iPhone.
