@@ -1,0 +1,16 @@
+He sent Google and Facebook fake bills in a real supplier's name, and they paid.
+You see, he'd started a company in Latvia with the exact same name as that supplier.
+Then he forged the paperwork: invoices, contracts, even executive signatures, all stamped and official.
+His buddy laughed. "You're billing Google? They'll call the cops!"
+He hit send anyway.
+The accountant glanced at the bill, saw a stamp, and wired the money. Facebook paid too.
+He kept sending more. For two years, the money landed in Latvia and Cyprus, then hopped on to Hong Kong and beyond.
+More than a hundred million dollars, paid to a supplier that wasn't one.
+Wait, how do two tech giants pay that much to the wrong account?
+You see, nobody checked whose account the money went to. They checked whether the bill looked right.
+And everybody assumed somebody else had already checked.
+Like a weird charge on the family credit card: you assume your spouse approved it, and your spouse assumes you did.
+Finally, Google's vendor team noticed, and he got arrested in Lithuania.
+He got five years, and the companies said they got most of the money back.
+Two giants that track every click you make never checked who was really behind the bill.
+Turns out the easiest thing to hack at a tech giant isn't the code. It's a bill nobody questions.

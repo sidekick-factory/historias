@@ -1,0 +1,175 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10,
+  "db": -3,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 1,
+   "db": 0
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 12,
+   "db": 0,
+   "antes": 0.3
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 14,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/martillo.mp3",
+   "palabra": 26,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 39,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/risa.mp3",
+   "palabra": 44,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/clic.mp3",
+   "palabra": 57,
+   "db": 2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 59,
+   "db": 0
+  },
+  {
+   "archivo": "audio/teclas.mp3",
+   "palabra": 67,
+   "db": -1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 68,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 79,
+   "db": -4,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 86,
+   "db": 0
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 94,
+   "db": 3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/puerta.mp3",
+   "palabra": 98,
+   "db": -3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/trombon.mp3",
+   "palabra": 101,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 103,
+   "db": 2
+  },
+  {
+   "archivo": "audio/cerrojo.mp3",
+   "palabra": 118,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 126,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 133,
+   "db": 2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 142,
+   "db": -3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 166,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sirena.mp3",
+   "palabra": 169,
+   "db": -4,
+   "antes": 0.05,
+   "recorta": 0.9
+  },
+  {
+   "archivo": "audio/mazo.mp3",
+   "palabra": 177,
+   "db": 0,
+   "antes": 0.05,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 187,
+   "db": 0
+  },
+  {
+   "archivo": "audio/clic.mp3",
+   "palabra": 201,
+   "db": 2
+  },
+  {
+   "archivo": "audio/cerrojo.mp3",
+   "palabra": 222,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/tada.mp3",
+   "palabra": 232,
+   "db": 0,
+   "antes": 0.05,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 234,
+   "db": 3,
+   "antes": 0.05
+  }
+ ]
+}

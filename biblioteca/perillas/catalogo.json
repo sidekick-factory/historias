@@ -11440,6 +11440,1092 @@
     "fuente": "guion",
     "falta": []
    }
+  },
+  "calle-74294b0c": {
+   "nombre": "calle",
+   "desc": "calle — una calle de Berlín, 1906. Adoquín, acera, casas de vecindad con tiendas, la puerta de la ciudad con su cartel «BERLÍN»,",
+   "huella": "74294b0c",
+   "origen": "20261211-1004-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     1
+    ],
+    "zapa": [
+     -1.2,
+     0,
+     1.6
+    ],
+    "guardia": [
+     1.8,
+     0,
+     0.8
+    ],
+    "puerta": [
+     -4.5,
+     0,
+     -3
+    ],
+    "cartel": [
+     -4.5,
+     2.6,
+     -3.1
+    ],
+    "soldados_ini": [
+     7,
+     0,
+     0.6
+    ],
+    "soldados_fin": [
+     1.6,
+     0,
+     0.6
+    ],
+    "maleta": [
+     -1.8,
+     0,
+     2.2
+    ]
+   },
+   "carteles": {
+    "calle_vecindad@1": "SCHUHE",
+    "calle_vecindad@2": "WIRTSHAUS",
+    "calle_vecindad@3": "KOHLEN",
+    "calle_vecindad@4": "TABAK",
+    "calle_vecindad@5": "BROT",
+    "calle_vecindad@6": "APOTHEKE",
+    "calle_vecindad@7": "SCHNEIDER",
+    "calle_vecindad@8": "MILCH",
+    "calle_vecindad@9": "FRISEUR",
+    "cartel": "BERLÍN",
+    "buzon@1": "POST"
+   },
+   "piezas_con_nombre": [
+    "arcada",
+    "cartel",
+    "farola",
+    "farola2",
+    "columna",
+    "carro"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "paseantes"
+   ],
+   "piezas_propias": [
+    "calle-vecindad.js",
+    "calle-arcada.js",
+    "calle-farola.js",
+    "calle-columna.js",
+    "calle-acera.js",
+    "calle-victoria.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1906,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "calle1974-d3e47bd1": {
+   "nombre": "calle1974",
+   "desc": "calle1974 — una calle con semáforo (Nueva York, 1974). De día, limpia y colorida (contraste con el 1906 ocre).",
+   "huella": "d3e47bd1",
+   "origen": "20261211-1004-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "psico": [
+     -2.4,
+     0,
+     0.8
+    ],
+    "peaton": [
+     0.2,
+     0,
+     0.8
+    ],
+    "extrano": [
+     2.4,
+     0,
+     0.8
+    ],
+    "fila_ini": [
+     -4.5,
+     0,
+     1.6
+    ],
+    "fila_fin": [
+     4.5,
+     0,
+     1.6
+    ],
+    "rebelde": [
+     4.9,
+     0,
+     1.6
+    ],
+    "semaforo": [
+     3.8,
+     0,
+     -1.8
+    ],
+    "paso": [
+     0,
+     0,
+     -3
+    ]
+   },
+   "carteles": {
+    "calle1974_expendedor@1": "DIARIO",
+    "calle1974_expendedor@2": "NOTICIAS",
+    "calle1974_expendedor@3": "POST",
+    "calle1974_expendedor@4": "EXTRA",
+    "buzon@1": "CORREOS",
+    "cabina@1": "TELÉFONO",
+    "senal@1": "CRUCE"
+   },
+   "piezas_con_nombre": [
+    "semaforo",
+    "coche1",
+    "coche2"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "calle1974-fachada.js",
+    "calle1974-mobiliario.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1974,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "campo-5351bb4b": {
+   "nombre": "campo",
+   "desc": "campo — campo de tiro militar (Berlín, 1906). Luz de día; cámara general baja desde z≈9 mirando al fondo (−Z).",
+   "huella": "5351bb4b",
+   "origen": "20261211-1004-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "linea": [
+     0,
+     0,
+     0
+    ],
+    "zapa": [
+     4.5,
+     0,
+     1.8
+    ],
+    "sargento": [
+     -4.5,
+     0,
+     1
+    ],
+    "diana1": [
+     -3,
+     0,
+     -9
+    ],
+    "diana2": [
+     -1,
+     0,
+     -9
+    ],
+    "diana3": [
+     1,
+     0,
+     -9
+    ],
+    "diana4": [
+     3,
+     0,
+     -9
+    ],
+    "caseta": [
+     5.7,
+     0,
+     -6.2
+    ],
+    "centro": [
+     0,
+     0,
+     -3
+    ]
+   },
+   "carteles": {
+    "cartel@1": "SCHIESSPLATZ",
+    "cartel@2": "100 M"
+   },
+   "piezas_con_nombre": [
+    "diana1",
+    "diana2",
+    "diana3",
+    "diana4",
+    "caseta",
+    "bandera"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "campo-blanco.js",
+    "campo-caseta.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1906,
+    "supuesto": false,
+    "pais": "fenicia",
+    "pais_libre": false,
+    "ciudad": "tiro",
+    "institucion": "militar",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "comisaria-592345fd": {
+   "nombre": "comisaria",
+   "desc": "La puerta de la comisaría (Berlín, 1906), de noche. Se mira desde +Z: la fachada de ladrillo en z = -3, un callejón a la",
+   "huella": "592345fd",
+   "origen": "20261211-1004-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "puerta": [
+     0,
+     0,
+     -3
+    ],
+    "policia": [
+     1.2,
+     0,
+     -1.4
+    ],
+    "excompa": [
+     -1.2,
+     0,
+     -1.2
+    ],
+    "callejon": [
+     -4.5,
+     0,
+     -6
+    ],
+    "busca": [
+     2.4,
+     1.6,
+     -2.9
+    ],
+    "centro": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "busca": "SE BUSCA",
+    "cartel@1": "AMTLICH",
+    "buzon@1": "POST"
+   },
+   "piezas_con_nombre": [
+    "fachada",
+    "pared_izq",
+    "pared_der",
+    "gas_callejon",
+    "farol",
+    "gas1",
+    "busca"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "comisaria-fachada.js",
+    "comisaria-farol.js",
+    "comisaria-gas.js",
+    "comisaria-pared.js",
+    "comisaria-suelo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1906,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "policia",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "plaza-349a5d7b": {
+   "nombre": "plaza",
+   "desc": "plaza — la plaza del ayuntamiento de Köpenick (Berlín, 1906). Exterior de pueblo prusiano.",
+   "huella": "349a5d7b",
+   "origen": "20261211-1004-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "puerta": [
+     0,
+     0,
+     -8.2
+    ],
+    "zapa": [
+     0.4,
+     0,
+     2.2
+    ],
+    "tropa": [
+     0,
+     0,
+     -0.5
+    ],
+    "soldado": [
+     -1.6,
+     0,
+     1.2
+    ],
+    "coronel": [
+     -3.2,
+     0,
+     1.8
+    ],
+    "barril": [
+     1.4,
+     0,
+     2
+    ],
+    "estatua": [
+     3.4,
+     0,
+     1.2
+    ],
+    "nino": [
+     -2.4,
+     0,
+     2.8
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "KÖPENICK",
+    "cartel@2": "MARKT"
+   },
+   "piezas_con_nombre": [
+    "ayunt",
+    "barril",
+    "estatua"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "bosque",
+    "pueblo"
+   ],
+   "multitudes": [
+    "tropa",
+    "tropa_marcha"
+   ],
+   "piezas_propias": [
+    "plaza-ayuntamiento.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1906,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "tienda-0f48a8d6": {
+   "nombre": "tienda",
+   "desc": "Tienda de ropa usada, Berlín 1906. Interior pequeño, cálido y abarrotado de ropa. Plano 5.",
+   "huella": "0f48a8d6",
+   "origen": "20261211-1004-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -0.8
+    ],
+    "zapa": [
+     0,
+     0,
+     0.2
+    ],
+    "tendero": [
+     -1.8,
+     0,
+     -1.2
+    ],
+    "espejo": [
+     2.4,
+     1.1,
+     -2.9
+    ],
+    "mostrador": [
+     -2,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "cartel": "SEGUNDA MANO",
+    "caja_registradora@1": "1,50"
+   },
+   "piezas_con_nombre": [
+    "estanteria1",
+    "perchero",
+    "maniqui",
+    "espejo",
+    "cartel",
+    "mostrador",
+    "perchero2",
+    "probador",
+    "lampara"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "tienda-perchero.js",
+    "tienda-estanteria.js",
+    "tienda-maniqui.js",
+    "tienda-pila.js",
+    "tienda-viga.js",
+    "tienda-comun.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1906,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "campus-b2c52d93": {
+   "nombre": "campus",
+   "desc": "Campus tecnológico de Silicon Valley, 2014: explanada entre dos torres frente a frente (azul «SEARCH», morada «SOCIAL»).",
+   "huella": "b2c52d93",
+   "origen": "20261211-vce11-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "torreIzq": [
+     -8,
+     0,
+     -12
+    ],
+    "torreDer": [
+     8,
+     0,
+     -12
+    ],
+    "puertaIzq": [
+     -8,
+     0,
+     -6
+    ],
+    "puertaDer": [
+     8,
+     0,
+     -6
+    ],
+    "delante": [
+     0,
+     0,
+     3
+    ],
+    "acorazada": [
+     -6,
+     0,
+     -5.5
+    ],
+    "puertecita": [
+     -3.4,
+     0,
+     -5.6
+    ],
+    "factura": [
+     4,
+     0,
+     -1
+    ],
+    "scheme": [
+     -1.5,
+     0,
+     0.5
+    ],
+    "centro": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "cartel@1": "BUSCAR",
+    "cartel@2": "SOCIAL",
+    "cartel@3": "BÓVEDA SEGURA",
+    "buzon@1": "CORREO",
+    "cartel@4": "VISITANTES"
+   },
+   "piezas_con_nombre": [
+    "torre_azul",
+    "torre_morada",
+    "acorazada",
+    "puertecita",
+    "cam1",
+    "cam2",
+    "cam3",
+    "cam4",
+    "factura_gigante",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "cursor"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-factura.js",
+    "campus_puertecita.js",
+    "campus_entrada.js",
+    "campus_cursor.js",
+    "campus_sombrilla.js",
+    "campus_bicis.js",
+    "campus_garita.js",
+    "campus_emblema.js",
+    "campus_cubos.js",
+    "campus_pasarela.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2014,
+    "supuesto": false,
+    "pais": "china",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "cocina-2d8b04a3": {
+   "nombre": "cocina",
+   "desc": "Cocina de casa a pleno día (plano 14). Sala 6 × 5 m: fondo en z = −2,5. Mesa con mantel en el centro, el tarro de miel",
+   "huella": "2d8b04a3",
+   "origen": "20261211-vce11-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "astro": [
+     1,
+     0,
+     0.9
+    ],
+    "mesa": [
+     0,
+     0.75,
+     0
+    ],
+    "miel": [
+     0.18,
+     0.75,
+     -0.04
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "mesa_cocina",
+    "miel",
+    "hormigas",
+    "escoba"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cocina-cazos.js",
+    "cocina-encimera.js",
+    "cocina-escoba.js",
+    "cocina-estante.js",
+    "cocina-fogon.js",
+    "cocina-frutero.js",
+    "cocina-hormigas.js",
+    "cocina-mantel.js",
+    "cocina-miel.js",
+    "cocina-nevera.js",
+    "cocina-olla.js",
+    "cocina-taza.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": "china",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "juzgado-5aa27526": {
+   "nombre": "juzgado",
+   "desc": "Sala de un tribunal federal de Nueva York (2019), de día. Sala 10 × 8 m: la pared del fondo está en z = −4.",
+   "huella": "5aa27526",
+   "origen": "20261211-vce11-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "juez": [
+     0,
+     0.5,
+     -3
+    ],
+    "banquillo": [
+     -2.2,
+     0,
+     -1
+    ],
+    "publico": [
+     2,
+     0,
+     1
+    ],
+    "rayas": [
+     -3.3,
+     0,
+     -1.9
+    ],
+    "mazo": [
+     0.9,
+     1.35,
+     -2.5
+    ]
+   },
+   "carteles": {
+    "cartel@1": "TRIBUNAL DE DISTRITO DE EE. UU."
+   },
+   "piezas_con_nombre": [
+    "estrado",
+    "bandera_eeuu",
+    "bandera_azul",
+    "balanza",
+    "banquillo_obj",
+    "cinco_rayas"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "juzgado-bandera.js",
+    "juzgado-rayas.js",
+    "juzgado-tribuna.js",
+    "juzgado-sillon.js",
+    "juzgado-banquillo.js",
+    "juzgado-banca.js",
+    "juzgado-panelado.js",
+    "juzgado-vigas.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": "juzgado",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "oficina-65f44979": {
+   "nombre": "oficina",
+   "desc": "Oficina de cuentas por pagar de una tecnológica (Mountain View, 2014). Sala 10 × 8 × 3,4 m: pared del fondo en z = −4.",
+   "huella": "65f44979",
+   "origen": "20261211-vce11-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "escritorioA": [
+     -2.5,
+     0,
+     -1.5
+    ],
+    "escritorioB": [
+     2.5,
+     0,
+     -1.5
+    ],
+    "accountant": [
+     -2.2,
+     0,
+     -0.5
+    ],
+    "clerk": [
+     2.2,
+     0,
+     -0.5
+    ],
+    "pizarra": [
+     0,
+     0,
+     -3.2
+    ],
+    "centro": [
+     0,
+     0,
+     1
+    ]
+   },
+   "carteles": {
+    "cartel@1": "CUENTAS POR PAGAR",
+    "pizarra": "SEAL ✓\nLOGO ✓\nSIGNED ✓\nACCOUNT ?",
+    "monitor_a": "FACTURA",
+    "sello": "PAGADO",
+    "monitor_b": "FACTURA",
+    "oficina_colgante@1": "PAGOS",
+    "oficina_colgante@2": "FACTURAS"
+   },
+   "piezas_con_nombre": [
+    "pizarra",
+    "escritorio_a",
+    "monitor_a",
+    "contrato_lupa",
+    "sello",
+    "escritorio_b",
+    "monitor_b"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "equipo"
+   ],
+   "piezas_propias": [
+    "sello_goma.js",
+    "oficina-mampara.js",
+    "oficina-dispensador.js",
+    "oficina-bandeja.js",
+    "oficina-taza.js",
+    "oficina-corcho.js",
+    "oficina-persiana.js",
+    "oficina-suelo.js",
+    "oficina-panel.js",
+    "oficina-colgante.js",
+    "oficina-factura.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2014,
+    "supuesto": false,
+    "pais": "china",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "piso-43bc9b05": {
+   "nombre": "piso",
+   "desc": "Piso de alquiler del estafador (Vilnius, 2013): salón-estudio pequeño y desordenado, de noche.",
+   "huella": "43bc9b05",
+   "origen": "20261211-vce11-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "escritorio": [
+     -1.5,
+     0,
+     -2
+    ],
+    "silla": [
+     -1.5,
+     0,
+     -1
+    ],
+    "sofa": [
+     2,
+     0,
+     -2
+    ],
+    "buddy": [
+     2,
+     0,
+     -1
+    ],
+    "puerta": [
+     -3,
+     0,
+     0
+    ],
+    "ventana": [
+     0,
+     1,
+     -3
+    ],
+    "schemer": [
+     -1.5,
+     0,
+     -1
+    ],
+    "pc": [
+     -1.05,
+     0.75,
+     -1.6
+    ],
+    "mesa_papeles": [
+     -1.85,
+     0.75,
+     -2.3
+    ],
+    "mesita": [
+     0.3,
+     0.42,
+     -1.9
+    ],
+    "pila": [
+     -2.7,
+     0,
+     -2.6
+    ],
+    "reloj": [
+     1.35,
+     2.1,
+     -2.99
+    ]
+   },
+   "carteles": {
+    "portatil": "ENVIAR",
+    "sello1": "PAGADO",
+    "sello2": "APROBADO",
+    "sello3": "URGENTE",
+    "pizarra@1": "POR HACER"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "reloj",
+    "mapa",
+    "escritorio",
+    "portatil",
+    "contrato_mesa",
+    "sello1",
+    "sello2",
+    "sello3",
+    "pila_mesa",
+    "pila",
+    "sofa",
+    "mesita",
+    "puerta"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-factura.js",
+    "sello_goma.js",
+    "piso_pila.js",
+    "piso_bolas.js",
+    "piso_radiador.js",
+    "piso_bandera.js",
+    "piso_buzon.js",
+    "piso_pasillo.js",
+    "piso_latas.js",
+    "piso_cables.js",
+    "piso_techo.js",
+    "piso_tendedero.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2013,
+    "supuesto": false,
+    "pais": "china",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   }
  }
 }
