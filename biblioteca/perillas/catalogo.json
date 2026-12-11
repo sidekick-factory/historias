@@ -10362,6 +10362,446 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "museo-c2d7e9d8": {
+   "nombre": "museo",
+   "desc": "museo — sala del museo Boijmans (Róterdam, 1937). El cuadro grande de la pared del fondo es el «Vermeer» falso.",
+   "huella": "c2d7e9d8",
+   "origen": "20261210-m-es-mx-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "cuadro": [
+     0,
+     0,
+     -2.9
+    ],
+    "ante_cuadro": [
+     0,
+     0,
+     -1.2
+    ],
+    "bredius": [
+     0.4,
+     0,
+     -0.8
+    ],
+    "experto2": [
+     -1.7,
+     0,
+     -0.5
+    ],
+    "experto3": [
+     2.2,
+     0,
+     -0.4
+    ],
+    "bredius_cuadro": [
+     0.3,
+     0,
+     -2.6
+    ],
+    "trio_izq": [
+     -0.75,
+     0,
+     -1.4
+    ],
+    "trio_cen": [
+     0.2,
+     0,
+     -1.3
+    ],
+    "trio_der": [
+     1.15,
+     0,
+     -1.4
+    ],
+    "banco_izq": [
+     -2.6,
+     0.46,
+     1.5
+    ],
+    "banco_der": [
+     2.6,
+     0.46,
+     1.5
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "carteles": {
+    "placa": "VERMEER"
+   },
+   "piezas_con_nombre": [
+    "cuadro",
+    "placa",
+    "banco_izq",
+    "banco_der"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "cuadro_vermeer.js",
+    "museo-parquet.js",
+    "museo-banqueta.js",
+    "museo-cordon.js",
+    "museo-foco.js",
+    "museo-busto.js",
+    "museo-vitrina.js",
+    "museo-cornisa.js",
+    "museo-pilastra.js",
+    "museo-artesonado.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1937,
+    "supuesto": false,
+    "pais": "paises bajos",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "plaza-0076cc51": {
+   "nombre": "plaza",
+   "desc": "plaza — la plaza frente al tribunal de Ámsterdam al amanecer (1947): adoquín, farolas aún encendidas, banderines, canal con puente",
+   "huella": "0076cc51",
+   "origen": "20261210-m-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "amanecer",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -3
+    ],
+    "pintor": [
+     0,
+     0,
+     0.4
+    ],
+    "poli": [
+     -1.1,
+     0,
+     0.3
+    ],
+    "multitud": [
+     0,
+     0,
+     3.5
+    ],
+    "tribunal": [
+     0,
+     0,
+     -9
+    ],
+    "escalinata": [
+     0,
+     1.4,
+     -7.8
+    ],
+    "puerta": [
+     0,
+     1.4,
+     -11.4
+    ]
+   },
+   "carteles": {
+    "buzon@1": "POST",
+    "kiosco@1": "KRANTEN"
+   },
+   "piezas_con_nombre": [
+    "fachada",
+    "casa1",
+    "casa2",
+    "casa3",
+    "casa4",
+    "casa5",
+    "casa6",
+    "casa7",
+    "casa8",
+    "casa9",
+    "casa10",
+    "canal_izq",
+    "canal_der",
+    "puente_izq",
+    "puente_der",
+    "barca",
+    "bandera_izq",
+    "bandera_der",
+    "arbol_izq"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "multitud"
+   ],
+   "piezas_propias": [
+    "plaza-tribunal.js",
+    "plaza-casa.js",
+    "plaza-canal.js",
+    "plaza-puente.js",
+    "plaza-bandera.js",
+    "plaza-bici.js",
+    "plaza-barca.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1947,
+    "supuesto": false,
+    "pais": "paises bajos",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "juzgado",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "taller-0dd9fd1c": {
+   "nombre": "taller",
+   "desc": "taller — el taller del pintor (Ámsterdam, 1937): sala de 8,6 × 12 × 3,4 m, paredes teal, ventanal al canal, caballete con el",
+   "huella": "0dd9fd1c",
+   "origen": "20261210-m-es-mx-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -2.5
+    ],
+    "caballete": [
+     -1.8,
+     0,
+     -2.3
+    ],
+    "pintor": [
+     -0.6,
+     0,
+     -1
+    ],
+    "puerta": [
+     0.3,
+     0,
+     -5.8
+    ],
+    "mesa": [
+     2.4,
+     0,
+     -2.6
+    ],
+    "horno": [
+     2.6,
+     0,
+     -4.6
+    ],
+    "delante_horno": [
+     1.6,
+     0,
+     -3.6
+    ],
+    "pan": [
+     2.3,
+     0.95,
+     -2.6
+    ],
+    "entrada": [
+     0.3,
+     0,
+     -5
+    ],
+    "tras_mesa": [
+     2.2,
+     0,
+     -3.5
+    ],
+    "rodillo": [
+     2.8,
+     0.95,
+     -2.35
+    ],
+    "frasco": [
+     3.25,
+     0.95,
+     -2.4
+    ],
+    "cubo": [
+     3.55,
+     0.95,
+     -2.6
+    ],
+    "cuadro_grietas": [
+     3,
+     1,
+     -2.85
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "cuadro",
+    "caballete_vacio",
+    "puerta_fondo",
+    "horno",
+    "mesa_taller",
+    "cubo",
+    "pan",
+    "rodillo",
+    "frasco",
+    "cuadro_grietas"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cuadro_vermeer.js",
+    "taller-horno.js",
+    "taller-pan.js",
+    "taller-rodillo.js",
+    "taller-frasco.js",
+    "taller-tarros.js",
+    "taller-lienzos.js",
+    "taller-bocetos.js",
+    "taller-vigas.js",
+    "taller-manchas.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1937,
+    "supuesto": false,
+    "pais": "paises bajos",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "tribunal-c6e74066": {
+   "nombre": "tribunal",
+   "desc": "sala de audiencias del tribunal de Ámsterdam, 1947. Sala de 10 × 10 m y 4,4 de alto (x −5..5, z −5..5):",
+   "huella": "c6e74066",
+   "origen": "20261210-m-es-mx-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "juez": [
+     0,
+     0.5,
+     -3.6
+    ],
+    "acusado": [
+     -1.5,
+     0,
+     -0.8
+    ],
+    "mazo": [
+     0.3,
+     1.25,
+     -3.3
+    ],
+    "balanza": [
+     0,
+     3,
+     -4.85
+    ],
+    "publico": [
+     0,
+     0,
+     3.4
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "estrado",
+    "mazo",
+    "bandera_izq",
+    "bandera_der",
+    "balanza",
+    "mesa_defensa",
+    "mesa_fiscal",
+    "barandilla_izq",
+    "barandilla_der"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "publico"
+   ],
+   "piezas_propias": [
+    "tribunal-mazo.js",
+    "tribunal-estrado.js",
+    "tribunal-bancada.js",
+    "tribunal-barandilla.js",
+    "tribunal-bandera.js",
+    "tribunal-balanza.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1947,
+    "supuesto": false,
+    "pais": "paises bajos",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "juzgado",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }

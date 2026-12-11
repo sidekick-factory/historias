@@ -1,0 +1,14 @@
+{
+ "nombre": "20261210-m-es-mx-historia",
+ "idioma": "es-MX",
+ "idioma_nombre": "español de Latinoamérica (neutro, voz mexicana)",
+ "nicho": "Historia: un invento o una jugada que parecía de loco y decidió una batalla, un asedio o un negocio. El mecanismo es física, ingeniería o psicología.",
+ "idea": "Han van Meegeren, el falsificador holandes que confeso haber pintado Vermeers falsos para librarse de la acusacion de traicion (Amsterdam, 1945-1947)",
+ "fuente_url": "",
+ "fuente_fichero": "",
+ "duracion_objetivo": 58,
+ "duracion_max": 65.0,
+ "voz": "",
+ "modelo": "claude-sonnet-5-5",
+ "creado": "2026-12-10 23:12"
+}

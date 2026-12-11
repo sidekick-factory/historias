@@ -1,0 +1,15 @@
+export default {
+  pintor: { ropa: { color: '#e8a317', cinturon: '#6b3f1f' }, sombrero: 'boina', bigote: 'fino', colorPelo: '#3a2a20', cejas: 'gruesas' },
+  jefe: { ancho: 1.1, ropa: { color: '#2b3a67', cinturon: '#1a1a24' }, sombrero: 'policia', bigote: 'grande', cejas: 'gruesas' },
+  policia1: { ropa: { color: '#2b3a67', cinturon: '#1a1a24' }, sombrero: 'gorra' },
+  policia2: { altura: 1.78, ropa: { color: '#2f4577', cinturon: '#1a1a24' }, sombrero: 'policia', cejas: 'gruesas' },
+  guardia: { ancho: 1.05, ropa: { color: '#2b3a67', cinturon: '#1a1a24' }, sombrero: 'policia', bigote: 'fino' },
+  reportero: { ropa: { color: '#7a5230', cinturon: '#3a2a20' }, sombrero: 'visera', gafas: 'redondas' },
+  goring: { ancho: 1.45, altura: 1.8, ropa: { color: '#8c9a86', patron: 'botones', color2: '#f2c230', cinturon: '#4a3a2a' }, sombrero: 'gorra', cejas: 'gruesas' },
+  bredius: { ropa: { color: '#3a2f4a', patron: 'traje', color2: '#f3f0e8' }, pelo: 'calvo', barba: 'corta', colorBarba: '#e6dfd2', gafas: 'redondas' },
+  experto2: { ropa: { color: '#4a5a6a', patron: 'traje', color2: '#f3f0e8', corbata: '#c0392b' }, sombrero: 'chistera', bigote: 'fino' },
+  experto3: { ancho: 1.1, ropa: { color: '#2f5d4a', patron: 'traje', color2: '#f3f0e8' }, sombrero: 'bonete', gafas: 'cuadradas' },
+  juez: { cuerpo: 'tunica', ropa: { color: '#26202e' }, sombrero: 'birrete', cejas: 'gruesas', barba: 'corta', colorBarba: '#cfc8d8' },
+  soldado1: { ropa: { color: '#6b7a3a', cinturon: '#3a2f1a' }, sombrero: 'casco' },
+  soldado2: { altura: 1.78, ropa: { color: '#6b7a3a', cinturon: '#3a2f1a' }, sombrero: 'casco', bigote: 'grande' },
+};
