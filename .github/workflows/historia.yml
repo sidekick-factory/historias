@@ -130,7 +130,7 @@ jobs:
           # elige de aqui). Se traen con git archive, sin tocar el indice: nunca entran a main. Si no se puede, la fabrica
           # sigue como antes con su biblioteca vieja, y queda el aviso.
           if git fetch -q --depth 1 origin motor-perillas \
-             && git archive FETCH_HEAD biblioteca/perillas biblioteca/kits canal/perillas/contexto.py | tar -x \
+             && git archive FETCH_HEAD biblioteca/perillas biblioteca/kits canal/perillas/contexto.py canal/perillas/perillas.js | tar -x \
              && python3 canal/perillas/contexto.py fichar > /dev/null; then
             echo "almacen: $(find biblioteca/perillas -mindepth 2 -maxdepth 2 -name plato.js | wc -l) decorados listos"
           else
