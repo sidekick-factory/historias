@@ -1,0 +1,22 @@
+diff --git a/base/herramientas/manos.py b/base/herramientas/manos.py
+index 52b4f3e..e89a484 100644
+--- a/base/herramientas/manos.py
++++ b/base/herramientas/manos.py
+@@ -1337,6 +1337,17 @@ def render_local(video: Path, previa: bool = False, workers: int = 0) -> Path:
+     log = video / "renders" / ("render-local-previa.log" if previa else "render-local.log")
+     if (escena / "package.json").is_file():
+         subprocess.run(["npm", "install", "--no-audit", "--no-fund"], cwd=escena, env=env, capture_output=True)
++    # 11-dic (Kresko): el render final se reparte entre 10 maquinas de GitHub (canal/paralelo.py repartir). Si no sale,
++    # se dibuja entero aqui como siempre. Las previas no se reparten.
++    repartir = Path(__file__).resolve().parents[2] / "canal" / "paralelo.py"
++    if not previa and os.environ.get("DIBUJO_REPARTIDO") == "1" and os.environ.get("GITHUB_RUN_ID") and repartir.is_file():
++        t_rep = time.time()
++        _di("render final repartido en varias maquinas (espera hasta 45 min)...")
++        r_rep = subprocess.run([sys.executable, str(repartir), "repartir", str(video)], env=dict(env, DIBUJO_ESPERA_MAX_S="2700"))
++        if r_rep.returncode == 0 and destino.is_file():
++            _di(f"✓ {destino} ({destino.stat().st_size / 1e6:.1f} MB) · repartido en varias maquinas, {time.time() - t_rep:.0f} s · 0 $")
++            return destino
++        _di("el reparto no salio: dibujo el video entero aqui")
+     t0 = time.time()
+     chk = subprocess.run(["npx", "--yes", hf, "check", "."], cwd=escena, env=env, capture_output=True, text=True)
+     if chk.returncode:

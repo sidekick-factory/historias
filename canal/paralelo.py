@@ -7,6 +7,7 @@ mueven igual que en el render entero). Si algo falla, no se rompe nada: el paso 
     python3 canal/paralelo.py plan  <carpeta del video> [pedazos]      arma el plan (/tmp/hfplan.tgz) -> GITHUB_OUTPUT
     python3 canal/paralelo.py pegar <carpeta del video> <clave> <n>    pide los pedazos, espera, pega y revisa uniones
     python3 canal/paralelo.py pedazo <clave> <indice> <run origen>     (lo corre dibujo-pedazo.yml) dibuja un pedazo
+    python3 canal/paralelo.py repartir <carpeta del video> [pedazos]  (11-dic, fabrica anterior) plan + release + pegar
 
 Los pedazos no escriben en el registro ni usan IA: solo dibujan y devuelven su pedazo (artefacto de 1 dia).
 """
@@ -133,6 +134,39 @@ def plan(video: Path, n: int = PEDAZOS) -> int:
         di(f"::warning::dibujo en paralelo no disponible ({e}); se dibuja entero como siempre")
         salida_gh(ok="0")
     return 0
+
+
+# --- 1b. repartir (11-dic): plan + subirlo a la release + pegar, todo en una orden. Lo llama manos.py desde la fabrica
+# anterior (el agente pide «render» como siempre). Si algo falla devuelve 1 y el render de siempre dibuja entero.
+RELEASE_PLANES = "planes-dibujo"
+
+
+def repartir(video: Path, n: int = PEDAZOS) -> int:
+    t0 = time.time()
+    plan(video, n)
+    pj = video / "renders" / "paralelo-plan.json"
+    if not PLAN_TGZ.is_file() or not pj.is_file():
+        return 1
+    p = json.loads(pj.read_text())
+    clave, n = p["clave"], int(p["chunkCount"])
+    try:
+        if gh("release", "view", RELEASE_PLANES, "--repo", REPO, check=False).strip() == "":
+            gh("release", "create", RELEASE_PLANES, "--repo", REPO, "--prerelease", "--title", "Planes de dibujo",
+               "--notes", "Planes que la fabrica anterior reparte entre las maquinas ayudantes (11-dic). Uso interno.", check=False)
+        tgz = PLAN_TGZ.with_name(f"plan-{clave}.tgz")
+        shutil.copy(PLAN_TGZ, tgz)
+        gh("release", "upload", RELEASE_PLANES, str(tgz), "--repo", REPO, "--clobber")
+    except RuntimeError as e:
+        di(f"::warning::no pude dejar el plan para las ayudantes ({e}); se dibuja entero como siempre")
+        return 1
+    ok = video / "renders" / ".paralelo-ok"
+    if ok.exists():
+        ok.unlink()
+    pegar(video, clave, n)
+    if ok.is_file() and (video / "renders" / "render.mp4").is_file():
+        di(f"repartir: listo en {(time.time() - t0) / 60:.1f} min")
+        return 0
+    return 1
 
 
 # --- 2. pedir pedazos, esperar, pegar y revisar (en la maquina principal) ---
@@ -278,7 +312,11 @@ def pegar(video: Path, clave: str, n: int) -> int:
 # --- 3. un pedazo (en cada maquina ayudante) ---
 def pedazo(clave: str, i: int, origen: str) -> int:
     t0 = time.time()
-    gh("run", "download", origen, "--repo", REPO, "-n", f"plan-{clave}", "-D", "/tmp/hfplan-dl")
+    try:
+        gh("run", "download", origen, "--repo", REPO, "-n", f"plan-{clave}", "-D", "/tmp/hfplan-dl")
+    except RuntimeError:
+        # 11-dic: la fabrica anterior dibuja desde dentro del agente (sin paso de artefactos): su plan va a la release
+        gh("release", "download", RELEASE_PLANES, "--repo", REPO, "-p", f"plan-{clave}.tgz", "-D", "/tmp/hfplan-dl", "--clobber")
     tgz = next(Path("/tmp/hfplan-dl").glob("*.tgz"))
     if PLAN_DIR.exists():
         shutil.rmtree(PLAN_DIR)
@@ -318,5 +356,7 @@ if __name__ == "__main__":
         sys.exit(pegar(Path(a[1]).resolve(), a[2], int(a[3])))
     if a[0] == "pedazo":
         sys.exit(pedazo(a[1], int(a[2]), a[3]))
+    if a[0] == "repartir":
+        sys.exit(repartir(Path(a[1]).resolve(), int(a[2]) if len(a) > 2 else PEDAZOS))
     print(__doc__)
     sys.exit(2)
