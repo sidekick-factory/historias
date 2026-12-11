@@ -7,6 +7,7 @@ import { crearCielo, crearNubes, crearFondo } from './cielo.js';
 import { resolverLuz } from './luces.js';
 import { hacer } from './registro.js';
 import { azar, rad, semillaDe } from './util.js';
+import { separarEncimados } from './encimados.js';
 
 const MAX_LUCES = 10;
 const _v = new THREE.Vector3();
@@ -138,6 +139,11 @@ export class Plato {
     // piezas
     for (const entrada of def.piezas || []) this.pon(entrada);
     if (typeof def.montar === 'function') def.montar(this);
+    // 11-dic (Kresko): caras encimadas en el mismo sitio (piso sobre piso, cartel contra pared) -> la pequeña, 3 mm delante
+    try {
+      const r = separarEncimados(this.escena);
+      if (r.triangulos) console.log(`[motor] plató «${nombre}»: ${r.parejas} caras encimadas separadas (${r.triangulos} triángulos)`);
+    } catch (e) { console.warn(`[motor] plató «${nombre}»: no pude revisar caras encimadas (${e && e.message})`); }
 
     // luces puntuales: como mucho MAX_LUCES (las más fuertes)
     const luces = [];
