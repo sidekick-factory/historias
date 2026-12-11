@@ -10802,6 +10802,644 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "banco-18300fad": {
+   "nombre": "banco",
+   "desc": "Sala de un banco de Riga (2014) al atardecer: tabique con tres ventanillas, cajas de seguridad al fondo y una montaña de fajos.",
+   "huella": "18300fad",
+   "origen": "20261211-0657-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "atardecer",
+   "marcas": {
+    "ventI": [
+     -3.5,
+     0,
+     -2.5
+    ],
+    "ventC": [
+     0,
+     0,
+     -2.5
+    ],
+    "ventH": [
+     3.5,
+     0,
+     -2.5
+    ],
+    "montana": [
+     5,
+     0,
+     1
+    ],
+    "delante": [
+     0,
+     0,
+     3
+    ],
+    "detras_ventI": [
+     -3.5,
+     0,
+     -3.1
+    ],
+    "detras_ventC": [
+     0,
+     0,
+     -3.1
+    ],
+    "detras_ventH": [
+     3.5,
+     0,
+     -3.1
+    ],
+    "cima": [
+     5,
+     2.2,
+     0.6
+    ],
+    "subida": [
+     5,
+     0,
+     -0.9
+    ]
+   },
+   "carteles": {
+    "v_latvia": "LATVIA",
+    "v_cyprus": "CYPRUS",
+    "v_hongkong": "HONG KONG",
+    "rot_latvia": "LATVIA",
+    "rot_cyprus": "CYPRUS",
+    "rot_hongkong": "HONG KONG"
+   },
+   "piezas_con_nombre": [
+    "v_latvia",
+    "v_cyprus",
+    "v_hongkong",
+    "rot_latvia",
+    "rot_cyprus",
+    "rot_hongkong",
+    "cajas_i",
+    "cajas_c",
+    "cajas_h",
+    "montana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "banco-montana.js",
+    "banco-rotulo.js",
+    "banco-tabique.js",
+    "banco-poste.js",
+    "banco-pilastra.js",
+    "banco-vigas.js",
+    "banco-reja.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2014,
+    "supuesto": false,
+    "pais": "china",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "banco",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "campus-86b56f6c": {
+   "nombre": "campus",
+   "desc": "Campus tecnológico de Silicon Valley, 2014: explanada entre dos torres frente a frente (azul «SEARCH», morada «SOCIAL»).",
+   "huella": "86b56f6c",
+   "origen": "20261211-0657-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "torreIzq": [
+     -8,
+     0,
+     -12
+    ],
+    "torreDer": [
+     8,
+     0,
+     -12
+    ],
+    "puertaIzq": [
+     -8,
+     0,
+     -6
+    ],
+    "puertaDer": [
+     8,
+     0,
+     -6
+    ],
+    "delante": [
+     0,
+     0,
+     3
+    ],
+    "acorazada": [
+     -6,
+     0,
+     -5.5
+    ],
+    "puertecita": [
+     -3.4,
+     0,
+     -5.6
+    ],
+    "factura": [
+     4,
+     0,
+     -1
+    ],
+    "scheme": [
+     -1.5,
+     0,
+     0.5
+    ],
+    "centro": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "cartel@1": "SEARCH",
+    "cartel@2": "SOCIAL",
+    "cartel@3": "SECURE VAULT",
+    "buzon@1": "MAIL",
+    "cartel@4": "VISITORS"
+   },
+   "piezas_con_nombre": [
+    "torre_azul",
+    "torre_morada",
+    "acorazada",
+    "puertecita",
+    "cam1",
+    "cam2",
+    "cam3",
+    "cam4",
+    "factura_gigante",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "cursor"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-factura.js",
+    "campus_puertecita.js",
+    "campus_entrada.js",
+    "campus_cursor.js",
+    "campus_sombrilla.js",
+    "campus_bicis.js",
+    "campus_garita.js",
+    "campus_emblema.js",
+    "campus_cubos.js",
+    "campus_pasarela.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2014,
+    "supuesto": false,
+    "pais": "china",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "fachadas-ab8d9976": {
+   "nombre": "fachadas",
+   "desc": "fachadas: calle de un polígono industrial de Daugavpils (Letonia, 2013). A la izquierda la fábrica QUANTA, enorme y",
+   "huella": "ab8d9976",
+   "origen": "20261211-0657-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "fabrica": [
+     -7,
+     0,
+     -8
+    ],
+    "caseta": [
+     5,
+     0,
+     -3
+    ],
+    "schemer": [
+     3.2,
+     0,
+     -1.2
+    ],
+    "delanteCaseta": [
+     5,
+     0,
+     0
+    ],
+    "centro": [
+     -1,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "cartel@1": "QUANTA",
+    "senal@2": "30",
+    "caseta": "QUANTA"
+   },
+   "piezas_con_nombre": [
+    "fabrica",
+    "caseta"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "fachadas-caseta.js",
+    "fachadas-nave.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2013,
+    "supuesto": false,
+    "pais": "china",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "taller",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "juzgado-42ca5d85": {
+   "nombre": "juzgado",
+   "desc": "Sala de un tribunal federal de Nueva York (2019), de día. Sala 10 × 8 m: la pared del fondo está en z = −4.",
+   "huella": "42ca5d85",
+   "origen": "20261211-0657-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "juez": [
+     0,
+     0.5,
+     -3
+    ],
+    "banquillo": [
+     -2.2,
+     0,
+     -1
+    ],
+    "publico": [
+     2,
+     0,
+     1
+    ],
+    "rayas": [
+     -3.3,
+     0,
+     -1.9
+    ],
+    "mazo": [
+     0.9,
+     1.35,
+     -2.5
+    ]
+   },
+   "carteles": {
+    "cartel@1": "UNITED STATES DISTRICT COURT"
+   },
+   "piezas_con_nombre": [
+    "estrado",
+    "bandera_eeuu",
+    "bandera_azul",
+    "balanza",
+    "banquillo_obj",
+    "cinco_rayas"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "juzgado-bandera.js",
+    "juzgado-rayas.js",
+    "juzgado-tribuna.js",
+    "juzgado-sillon.js",
+    "juzgado-banquillo.js",
+    "juzgado-banca.js",
+    "juzgado-panelado.js",
+    "juzgado-vigas.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": "juzgado",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "oficina-5861127d": {
+   "nombre": "oficina",
+   "desc": "Oficina de cuentas por pagar de una tecnológica (Mountain View, 2014). Sala 10 × 8 × 3,4 m: pared del fondo en z = −4.",
+   "huella": "5861127d",
+   "origen": "20261211-0657-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "escritorioA": [
+     -2.5,
+     0,
+     -1.5
+    ],
+    "escritorioB": [
+     2.5,
+     0,
+     -1.5
+    ],
+    "accountant": [
+     -2.2,
+     0,
+     -0.5
+    ],
+    "clerk": [
+     2.2,
+     0,
+     -0.5
+    ],
+    "pizarra": [
+     0,
+     0,
+     -3.2
+    ],
+    "centro": [
+     0,
+     0,
+     1
+    ]
+   },
+   "carteles": {
+    "cartel@1": "ACCOUNTS PAYABLE",
+    "pizarra": "SEAL ✓\nLOGO ✓\nSIGNED ✓\nACCOUNT ?",
+    "monitor_a": "INVOICE",
+    "sello": "PAID",
+    "monitor_b": "INVOICE",
+    "oficina_colgante@1": "PAYMENTS",
+    "oficina_colgante@2": "INVOICES"
+   },
+   "piezas_con_nombre": [
+    "pizarra",
+    "escritorio_a",
+    "monitor_a",
+    "contrato_lupa",
+    "sello",
+    "escritorio_b",
+    "monitor_b"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "equipo"
+   ],
+   "piezas_propias": [
+    "sello_goma.js",
+    "oficina-mampara.js",
+    "oficina-dispensador.js",
+    "oficina-bandeja.js",
+    "oficina-taza.js",
+    "oficina-corcho.js",
+    "oficina-persiana.js",
+    "oficina-suelo.js",
+    "oficina-panel.js",
+    "oficina-colgante.js",
+    "oficina-factura.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2014,
+    "supuesto": false,
+    "pais": "china",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
+  },
+  "piso-fd3c8852": {
+   "nombre": "piso",
+   "desc": "Piso de alquiler del estafador (Vilnius, 2013): salón-estudio pequeño y desordenado, de noche.",
+   "huella": "fd3c8852",
+   "origen": "20261211-0657-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "escritorio": [
+     -1.5,
+     0,
+     -2
+    ],
+    "silla": [
+     -1.5,
+     0,
+     -1
+    ],
+    "sofa": [
+     2,
+     0,
+     -2
+    ],
+    "buddy": [
+     2,
+     0,
+     -1
+    ],
+    "puerta": [
+     -3,
+     0,
+     0
+    ],
+    "ventana": [
+     0,
+     1,
+     -3
+    ],
+    "schemer": [
+     -1.5,
+     0,
+     -1
+    ],
+    "pc": [
+     -1.05,
+     0.75,
+     -1.6
+    ],
+    "mesa_papeles": [
+     -1.85,
+     0.75,
+     -2.3
+    ],
+    "mesita": [
+     0.3,
+     0.42,
+     -1.9
+    ],
+    "pila": [
+     -2.7,
+     0,
+     -2.6
+    ],
+    "reloj": [
+     1.35,
+     2.1,
+     -2.99
+    ]
+   },
+   "carteles": {
+    "portatil": "SEND",
+    "sello1": "PAID",
+    "sello2": "APPROVED",
+    "sello3": "URGENT",
+    "pizarra@1": "TO DO"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "reloj",
+    "mapa",
+    "escritorio",
+    "portatil",
+    "contrato_mesa",
+    "sello1",
+    "sello2",
+    "sello3",
+    "pila_mesa",
+    "pila",
+    "sofa",
+    "mesita",
+    "puerta"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-factura.js",
+    "sello_goma.js",
+    "piso_pila.js",
+    "piso_bolas.js",
+    "piso_radiador.js",
+    "piso_bandera.js",
+    "piso_buzon.js",
+    "piso_pasillo.js",
+    "piso_latas.js",
+    "piso_cables.js",
+    "piso_techo.js",
+    "piso_tendedero.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 2013,
+    "supuesto": false,
+    "pais": "china",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "guion",
+    "falta": []
+   }
   }
  }
 }
