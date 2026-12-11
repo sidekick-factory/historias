@@ -4,6 +4,7 @@
     python canal/convertir.py adaptar <carpeta> <idioma>                    # guion adaptado frase por frase + mensaje del cierre
     python canal/convertir.py cierre  <carpeta> <idioma>                    # revisa el cierre (topes del revisor) y, si hace falta, lo reescribe una vez
     python canal/convertir.py atar    <carpeta>                             # después de voz.py: vuelve a atar escenas y sonido a las palabras nuevas
+    python canal/convertir.py letreros <carpeta> <idioma>                   # 11-dic: traduce los letreros de los decorados (TRAIDOR -> TRAITOR)
     python canal/convertir.py probar                                        # prueba interna de la lógica (sin red)
 
 Idea: cada escena del video (`escena/actos/*.js`) y cada efecto de sonido (`sonido.json`) están atados a las PALABRAS del guion
@@ -380,6 +381,96 @@ def atar(carpeta: str) -> None:
     print(f"atado: {total} referencias a palabras; {len(ori_lin)} frases; la voz dura {fin:.2f} s")
 
 
+# ------------------------------------------------------------------ letreros (11-dic)
+# Los decorados llevan textos escritos en la escena (carteles, rótulos, pantallas): `texto: 'TRAIDOR'`. Al cambiar de idioma
+# se traducen los que el público tiene que leer en su idioma; los nombres propios y lo que es del lugar (POLITIE en
+# Ámsterdam, JOURNAUX en París) se quedan. Una sola llamada barata. Si algo falla, el video sigue con los letreros de antes.
+CAMPOS_LETRERO = ("texto", "rotulo", "mensaje", "titulo", "etiqueta")
+_RE_LETRERO = re.compile(r"\b(%s)(\s*:\s*)(['\"])((?:(?!\3)[^\\\n]|\\.){1,60})\3" % "|".join(CAMPOS_LETRERO))
+
+PROMPT_LETREROS = """Estos son los textos escritos DENTRO de los decorados de un short animado (carteles, rótulos, pantallas).
+El video se está pasando a {destino}. La historia: {resumen}
+
+Decide cuáles hay que traducir para que un espectador que habla {destino_corto} los entienda, y tradúcelos.
+- Traduce las palabras comunes que están en otro idioma que el del lugar de la escena (p. ej. «TRAIDOR» → «TRAITOR»).
+- NO traduzcas: nombres propios (personas, lugares, marcas, obras), siglas, números, ni lo que está escrito en el idioma del
+  lugar donde pasa la escena (un cartel «POLITIE» en Ámsterdam o «JOURNAUX» en París se queda: es ambientación).
+- Mismo estilo: si estaba en MAYÚSCULAS, en mayúsculas; igual de corto (es un cartel).
+
+TEXTOS:
+{lista}
+
+Responde SOLO con JSON: {{"cambios": {{"TEXTO ORIGINAL": "TRADUCCIÓN", ...}}}} — solo los que cambian (puede ir vacío)."""
+
+
+def letreros_de(js: str) -> list[str]:
+    out = []
+    for m in _RE_LETRERO.finditer(js):
+        t = m.group(4)
+        if t.startswith("#") or re.fullmatch(r"p\d+[a-z]?([+-][0-9.]+)?", t) or not re.search(r"[A-Za-zÀ-ÿ]{2}", t):
+            continue
+        out.append(t)
+    return out
+
+
+def cambiar_letreros(js: str, cambios: dict) -> tuple[str, int]:
+    n = 0
+    def sub(m):
+        nonlocal n
+        t = m.group(4)
+        nv = cambios.get(t)
+        if not nv or nv == t:
+            return m.group(0)
+        n += 1
+        q = m.group(3)
+        nv = str(nv).replace("\\", "").replace(q, "\\" + q).replace("\n", " ")[:60]
+        return f"{m.group(1)}{m.group(2)}{q}{nv}{q}"
+    return _RE_LETRERO.sub(sub, js), n
+
+
+def _escenas_js(v: Path):
+    esc = v / "escena"
+    for p in sorted(esc.rglob("*.js")):
+        rel = p.relative_to(esc).parts
+        if rel[0] in ("motor", "node_modules"):
+            continue
+        yield p
+
+
+def letreros(carpeta: str, idioma: str) -> None:
+    v = Path(carpeta)
+    try:
+        textos = []
+        for p in _escenas_js(v):
+            for t in letreros_de(p.read_text(encoding="utf-8")):
+                if t not in textos:
+                    textos.append(t)
+        if not textos:
+            print("letreros: la escena no tiene textos escritos")
+            return
+        destino, _ = IDIOMAS.get(idioma, (idioma, idioma))
+        resumen = " ".join(lineas_de(_leer(v / "guion.txt"))[:4])[:500]
+        r = _llamar(PROMPT_LETREROS.format(destino=destino, destino_corto=destino.split(" (")[0], resumen=resumen,
+                                           lista="\n".join(f"- {t}" for t in textos[:120])))
+        if not r["ok"]:
+            print(f"::warning::letreros sin traducir ({r.get('motivo')}); el video sigue igual")
+            return
+        cambios = {str(k): str(x).strip() for k, x in (r["d"].get("cambios") or {}).items() if str(k) in textos and str(x).strip()}
+        total = 0
+        for p in _escenas_js(v):
+            js = p.read_text(encoding="utf-8")
+            nuevo, n = cambiar_letreros(js, cambios)
+            if n:
+                p.write_text(nuevo, encoding="utf-8")
+                total += n
+        (v / "letreros.txt").write_text("\n".join(f"{k} -> {x}" for k, x in cambios.items()) + "\n", encoding="utf-8")
+        print(f"letreros: {len(textos)} textos vistos, {len(cambios)} traducidos ({total} lugares), {r.get('coste', 0):.3f} $")
+        for k, x in cambios.items():
+            print(f"  {k} -> {x}")
+    except Exception as e:  # noqa: BLE001  (nunca frena la traducción)
+        print(f"::warning::letreros sin traducir ({type(e).__name__}: {e}); el video sigue igual")
+
+
 # ------------------------------------------------------------------ prueba
 def probar() -> None:
     ori = ["He sold the box.", "It prints money, you see.", "The sheriff paid with taxes.", "Nobody called the cops."]
@@ -408,6 +499,13 @@ def probar() -> None:
     assert rr and rr["frases"] == ['Dijo "hola" y se fue', "Fin."] and rr["mensaje"].startswith("Gana"), rr
     assert leer_respuesta("1. Uno.\n2. Dos.\n")["frases"] == ["Uno.", "Dos."]
     assert leer_respuesta("no puedo ayudar") is None
+    # letreros
+    js = "['cartel', { texto: 'TRAIDOR', fondo: '#d41f2b' }], ['cartel', { texto: \"POLITIE\" }], { rotulo: '#2d5d8a', de: 'p12', titulo: 'EXP. 1945' }"
+    assert letreros_de(js) == ["TRAIDOR", "POLITIE", "EXP. 1945"], letreros_de(js)
+    r2, n2 = cambiar_letreros(js, {"TRAIDOR": "TRAITOR", "EXP. 1945": "FILE 1945"})
+    assert n2 == 2 and "'TRAITOR'" in r2 and '"POLITIE"' in r2 and "'#2d5d8a'" in r2 and "'p12'" in r2 and "'FILE 1945'" in r2, r2
+    r3, _ = cambiar_letreros("{ texto: 'FALSO' }", {"FALSO": "IT'S FAKE"})
+    assert r3 == "{ texto: 'IT\\'S FAKE' }", r3
     print("prueba ok")
 
 
@@ -427,6 +525,8 @@ def main() -> None:
         cierre(a[1], a[2])
     elif a[0] == "atar" and len(a) == 2:
         atar(a[1])
+    elif a[0] == "letreros" and len(a) == 3:
+        letreros(a[1], a[2])
     else:
         print(__doc__)
 
