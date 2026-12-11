@@ -101,7 +101,7 @@ jobs:
         id: pg
         if: steps.pp.outputs.ok == '1'
         continue-on-error: true
-        timeout-minutes: 70
+        timeout-minutes: 180   # 11-dic: espera hasta 2 h y, si falta algun pedazo, lo dibuja aqui (no se tira lo hecho)
         run: python3 canal/paralelo.py pegar "base/videos/${{ steps.n.outputs.nombre }}" "${{ steps.pp.outputs.clave }}" "${{ steps.pp.outputs.n }}"
       - name: Render
         if: steps.pg.outputs.listo != '1'
