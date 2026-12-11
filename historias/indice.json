@@ -3,6 +3,140 @@
   "turno": "",
   "dia": "2026-12-11",
   "fecha": "2026-12-11",
+  "nombre": "20261211-0657-c1-en-estafas-timos-y-trampas",
+  "idioma": "en",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "48758914608",
+  "ok": true,
+  "duracion": 63.164,
+  "palabras": 230,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 0.43,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 6,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 6,
+   "descartada": 0,
+   "piezas_en_biblioteca": 249
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 0.4335,
+   "principal_usd": 0.106,
+   "por_etapa": {
+    "Animación": 0.1587,
+    "Decorados": 0.1396,
+    "Crítico": 0.021,
+    "Sonido": 0.0043,
+    "Verificación de datos": 0.0039
+   },
+   "escenas": [
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5",
+     "usd": 0.0444
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató piso",
+     "usd": 0.0392
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1",
+     "usd": 0.0392
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4",
+     "usd": 0.0298
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2",
+     "usd": 0.0258
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató campus",
+     "usd": 0.0234
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató oficina",
+     "usd": 0.0222
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató fachadas",
+     "usd": 0.0198
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3",
+     "usd": 0.0194
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató juzgado",
+     "usd": 0.0183
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató banco",
+     "usd": 0.0166
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.0099
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.0058
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.0053
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del short",
+     "usd": 0.0043
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.0039
+    }
+   ],
+   "n_ayudantes": 16
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-11/20261211-0657-c1-en-estafas-timos-y-trampas.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-11/20261211-0657-c1-en-estafas-timos-y-trampas.jpg",
+  "titulos": [
+   "Google and Facebook paid $100M to a fake bill",
+   "The easiest hack at a tech giant? A bill",
+   "Two tech giants, one stamp, $100 million gone"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-11",
+  "fecha": "2026-12-11",
   "nombre": "20261211-v0607-en-historia",
   "idioma": "en",
   "nicho": "Historia: un invento o una jugada que parecía de loco y deci",
