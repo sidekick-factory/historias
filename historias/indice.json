@@ -3,6 +3,135 @@
   "turno": "",
   "dia": "2026-12-11",
   "fecha": "2026-12-11",
+  "nombre": "20261211-1445-c1-es-mx-historia",
+  "idioma": "es-MX",
+  "nicho": "Historia: un invento o una jugada que parecía de loco y deci",
+  "render": "github",
+  "run": "48839702273",
+  "ok": true,
+  "duracion": 59.312,
+  "palabras": 215,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 14.25,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 5,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 5,
+   "descartada": 0,
+   "piezas_en_biblioteca": 249
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 14.2466,
+   "principal_usd": 4.337,
+   "por_etapa": {
+    "Decorados": 5.5871,
+    "Animación": 2.9908,
+    "Crítico": 0.8889,
+    "Sonido": 0.2927,
+    "Verificación de datos": 0.1501
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató tienda del zar",
+     "usd": 1.5225
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató colina (Pratzen)",
+     "usd": 1.4774
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató valle con niebla",
+     "usd": 1.1875
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató mesa de póker",
+     "usd": 0.9905
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2 (P06–P10)",
+     "usd": 0.7483
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4 (P16–P20)",
+     "usd": 0.6503
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1 (P01–P05)",
+     "usd": 0.5621
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3 (P11–P15)",
+     "usd": 0.5614
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5 (P21–P25)",
+     "usd": 0.4686
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató campo francés",
+     "usd": 0.4092
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico y sonido",
+     "usd": 0.339
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico de imagen",
+     "usd": 0.3036
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del short (puerta 6)",
+     "usd": 0.2927
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico de guion y ritmo",
+     "usd": 0.2463
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.1501
+    }
+   ],
+   "n_ayudantes": 15
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-11/20261211-1445-c1-es-mx-historia.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-11/20261211-1445-c1-es-mx-historia.jpg",
+  "titulos": [
+   "Napoleón regaló una colina… y fue la trampa",
+   "La colina que Napoleón dejó a propósito",
+   "Fingió tener miedo y ganó Austerlitz"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-11",
+  "fecha": "2026-12-11",
   "nombre": "20261211-v640c-es-mx-hackers-y-tecnolog-a",
   "idioma": "es-MX",
   "nicho": "Hackers y tecnología: un truco ridículamente simple que tumb",
