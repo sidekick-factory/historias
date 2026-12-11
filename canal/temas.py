@@ -15,6 +15,7 @@ más de sus claves. Los títulos cambian de un video a otro; por eso se compara 
     python canal/temas.py probar [carpeta-con-guiones]  # pruebas; con carpeta, contra todos los videos reales
 """
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -148,7 +149,8 @@ def registrar(carpeta, idioma, nombre, origen=""):
     h = historia_de_video(nombre, d) or (historia_de_video(origen, d) if origen else None) or (buscar(texto, d) if texto else None)
     if h:
         if nombre not in h.setdefault("videos", []):
-            if ia in h.setdefault("idiomas", []):
+            # 11-dic: un rehacer pedido a mano (REHACER=1) NO es «otro ángulo»: va arriba en Studio como cualquier video nuevo
+            if ia in h.setdefault("idiomas", []) and not os.environ.get("REHACER"):
                 h.setdefault("otro_angulo", []).append(nombre)
                 print(f"OJO: «{h.get('titulo') or h['id']}» ya existía en {ia}: queda como otro ángulo (al final de la fila)")
             h["videos"].append(nombre)
