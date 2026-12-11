@@ -13733,6 +13733,650 @@
     "fuente": "ficha",
     "falta": []
    }
+  },
+  "costa_huelva-2ce12afc": {
+   "nombre": "costa_huelva",
+   "desc": "costa-huelva — la costa de Huelva: mar abierto, playa con barca varada, faro y pueblo al otro lado de la bahía (Huelva, España, 1943)",
+   "huella": "2ce12afc",
+   "origen": "20261211-1800-c1-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "orilla": [
+     0,
+     0,
+     -1
+    ],
+    "pescador": [
+     -1,
+     0,
+     1
+    ],
+    "oficial": [
+     -1.4,
+     0,
+     0.5
+    ],
+    "espia": [
+     1.5,
+     0,
+     0.5
+    ],
+    "hallazgo": [
+     0.5,
+     0,
+     -1
+    ],
+    "linea_agua": [
+     0,
+     0,
+     -2.8
+    ],
+    "sub": [
+     -5,
+     0,
+     -14
+    ],
+    "agua_cae": [
+     -3.5,
+     0,
+     -10
+    ],
+    "cubierta": [
+     -3.6,
+     1,
+     -13.5
+    ],
+    "costa": [
+     28,
+     3,
+     -76
+    ],
+    "faro_luz": [
+     16,
+     18,
+     -60
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "submarino",
+    "pueblo",
+    "faro",
+    "barca",
+    "red_tendida"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "costahuelva-submarino.js",
+    "costahuelva-orilla.js",
+    "costahuelva-barca.js",
+    "costahuelva-faro.js",
+    "costahuelva-pueblo.js",
+    "costahuelva-aperos.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1943,
+    "supuesto": false,
+    "pais": "espana",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "despacho-6a7f69ed": {
+   "nombre": "despacho",
+   "desc": "despacho — el despacho de Hitler en la Cancillería del Reich (Berlín, Alemania, 1943)",
+   "huella": "6a7f69ed",
+   "origen": "20261211-1800-c1-en-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "hitler": [
+     0,
+     0,
+     -2
+    ],
+    "mapa_pared": [
+     0,
+     2.3,
+     -4.5
+    ],
+    "mesa": [
+     0,
+     0,
+     -1
+    ],
+    "ayud_izq": [
+     -1.5,
+     0,
+     0.5
+    ],
+    "ayud_der": [
+     1.5,
+     0,
+     0.5
+    ],
+    "cafetera": [
+     -3.2,
+     0,
+     -3
+    ],
+    "ayud_cafe1": [
+     -2.5,
+     0,
+     -2.3
+    ],
+    "ayud_cafe2": [
+     -1.7,
+     0,
+     -1.8
+    ],
+    "puerta": [
+     4.8,
+     0,
+     0.8
+    ],
+    "lampara": [
+     0.95,
+     0.79,
+     -1.3
+    ],
+    "frente": [
+     0,
+     0,
+     0.6
+    ],
+    "fila_izq": [
+     -1.5,
+     0,
+     -0.1
+    ],
+    "fila_der": [
+     1.6,
+     0,
+     -0.1
+    ],
+    "grecia": [
+     0.47,
+     1.86,
+     -4.3
+    ],
+    "balcanes": [
+     0.41,
+     2.17,
+     -4.3
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "mapa_europa",
+    "balcanes_marca",
+    "grecia_marca",
+    "cortina_izq",
+    "cortina_der",
+    "puerta",
+    "sillon",
+    "mesa",
+    "lampara",
+    "telefono",
+    "papeles",
+    "tanques_maqueta",
+    "tanques_maqueta_b",
+    "tanques_maqueta_c",
+    "puntero",
+    "globo",
+    "cafetera",
+    "archivador"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "tanque.js",
+    "despacho-mapa.js",
+    "despacho-mesa.js",
+    "despacho-globo.js",
+    "despacho-cafetera.js",
+    "despacho-puntero.js",
+    "despacho-techo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1943,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "grecia-85c87319": {
+   "nombre": "grecia",
+   "desc": "grecia — campo mediterráneo seco frente a un templo griego clásico sobre un peñasco, al atardecer (Grecia, 1943)",
+   "huella": "85c87319",
+   "origen": "20261211-1800-c1-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "templo": [
+     0,
+     0,
+     -18
+    ],
+    "camino": [
+     0,
+     0,
+     0
+    ],
+    "guardia": [
+     0,
+     0,
+     -3.8
+    ],
+    "tropa": [
+     -7,
+     0,
+     0.3
+    ],
+    "tanque1": [
+     3.6,
+     0,
+     0.2
+    ],
+    "canon1": [
+     8.6,
+     0,
+     0.2
+    ],
+    "carro1": [
+     12.4,
+     0,
+     0.1
+    ],
+    "tanque2": [
+     -6.4,
+     0,
+     -4.4
+    ],
+    "tanque3": [
+     6.4,
+     0,
+     -4.8
+    ],
+    "paja": [
+     0,
+     0,
+     1.6
+    ],
+    "escalinata": [
+     0,
+     0,
+     -6.2
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "mar",
+    "acropolis",
+    "templo",
+    "camino",
+    "olivo1",
+    "olivo2",
+    "amapolas",
+    "tanque1",
+    "canon1",
+    "carro1",
+    "tanque2",
+    "tanque3",
+    "paja"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas"
+   ],
+   "multitudes": [
+    "tropa",
+    "guardia"
+   ],
+   "piezas_propias": [
+    "tanque.js",
+    "grecia-olivo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1943,
+    "supuesto": false,
+    "pais": "grecia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "iglesia",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "morgue-0b55bfe2": {
+   "nombre": "morgue",
+   "desc": "morgue — la morgue de un hospital militar (Londres, Inglaterra, 1943)",
+   "huella": "0b55bfe2",
+   "origen": "20261211-1800-c1-en-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "losa": [
+     0,
+     0,
+     -2
+    ],
+    "ayuda_izq": [
+     -1.8,
+     0,
+     -1
+    ],
+    "ayuda_der": [
+     1.8,
+     0,
+     -1
+    ],
+    "carrito": [
+     3,
+     0,
+     -2
+    ],
+    "martin": [
+     -0.85,
+     0.68,
+     -2
+    ],
+    "pecho": [
+     0.45,
+     1.1,
+     -1.8
+    ],
+    "cabeza": [
+     1,
+     1.15,
+     -1.8
+    ],
+    "muneca": [
+     -0.1,
+     1.05,
+     -1.75
+    ],
+    "bolsillo": [
+     0.4,
+     1.2,
+     -1.8
+    ],
+    "puerta": [
+     2.9,
+     0,
+     -3.9
+    ],
+    "retrato_pared": [
+     -0.9,
+     1.95,
+     -3.94
+    ],
+    "agente": [
+     -0.5,
+     0,
+     -0.6
+    ]
+   },
+   "carteles": {
+    "cartel_morgue": "MORGUE",
+    "pizarra@1": "LOG 43",
+    "cartel@1": "SILENCE"
+   },
+   "piezas_con_nombre": [
+    "losa",
+    "sabana",
+    "maletin",
+    "carta",
+    "lampara_losa",
+    "retrato",
+    "ventana",
+    "puertamorgue",
+    "cartel_morgue",
+    "carrito"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "morgue-losa.js",
+    "morgue-sabana.js",
+    "morgue-carrito.js",
+    "morgue-cajones.js",
+    "morgue-puerta.js",
+    "morgue-fluorescente.js",
+    "morgue-camilla.js",
+    "morgue-lavabo.js",
+    "morgue-tuberias.js",
+    "morgue-extintor.js",
+    "morgue-cinta.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1943,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": "hospital",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "sala_guerra-6bb7c2c0": {
+   "nombre": "sala_guerra",
+   "desc": "sala-guerra — la sala de guerra del Almirantazgo (Londres, Inglaterra, 1943)",
+   "huella": "6bb7c2c0",
+   "origen": "20261211-1800-c1-en-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "mapa": [
+     0,
+     0.9,
+     -1.5
+    ],
+    "general": [
+     -1.3,
+     0,
+     0.5
+    ],
+    "agente": [
+     1.3,
+     0,
+     0.5
+    ],
+    "churchill": [
+     0.4,
+     0,
+     -0.2
+    ],
+    "ventana": [
+     1.85,
+     1.5,
+     -3.5
+    ]
+   },
+   "carteles": {
+    "pizarra@1": "HUSKY ?",
+    "telefono@1": "☎",
+    "cartel@1": "WAR ROOM",
+    "pizarra@2": "TUNIS - SICILY"
+   },
+   "piezas_con_nombre": [
+    "mapa",
+    "sicilia",
+    "sombrero",
+    "telegrama",
+    "cuadro_hitler",
+    "cana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "salaguerra-mesamapa.js",
+    "salaguerra-marcador.js",
+    "salaguerra-sombrero.js",
+    "salaguerra-retrato.js",
+    "salaguerra-cana.js",
+    "salaguerra-telegrama.js",
+    "salaguerra-vigas.js",
+    "salaguerra-luzventana.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1943,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "sicilia-69eccf0d": {
+   "nombre": "sicilia",
+   "desc": "sicilia — una playa de Sicilia en el desembarco aliado de la Operación Husky (Sicilia, Italia, 1943)",
+   "huella": "69eccf0d",
+   "origen": "20261211-1800-c1-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "amanecer",
+   "marcas": {
+    "orilla": [
+     0,
+     0,
+     -4
+    ],
+    "lanchas": [
+     -3,
+     0,
+     -10
+    ],
+    "templo": [
+     6,
+     2,
+     -22
+    ],
+    "tropa": [
+     -1.2,
+     0,
+     -7.2
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "mar",
+    "arena",
+    "lancha1",
+    "lancha2",
+    "cabo",
+    "templo",
+    "costa_lejos"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas"
+   ],
+   "multitudes": [
+    "aliados"
+   ],
+   "piezas_propias": [
+    "sicilia-lancha.js",
+    "sicilia-agave.js",
+    "sicilia-cabo.js",
+    "sicilia-humo.js",
+    "sicilia-arena.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-11",
+   "contexto": {
+    "anio": 1943,
+    "supuesto": false,
+    "pais": "italia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "teatro",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }
