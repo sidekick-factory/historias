@@ -247,7 +247,7 @@ de la máquina, se pide otra vez, una vez), o la última crítica de algún enfo
 ## Puerta 8 · El máster (deja `V/renders/<nombre>.mp4`, `V/renders/descripcion.txt` y `V/INFORME.md`)
 
 ```bash
-python herramientas/manos.py render V                # el render final (primer plano, timeout 2400000)
+python herramientas/manos.py render V                # el render final (primer plano, timeout 9000000: se reparte en 10 máquinas y puede tardar hasta 2 h; si se corta, relánzala igual: retoma lo hecho)
 python herramientas/mezcla.py V                      # la mezcla y el máster, y los créditos en renders/descripcion.txt
 python herramientas/hoja.py qa V/renders/<nombre>.mp4     # el control de calidad: tiene que pasar
 python herramientas/hoja.py V/renders/<nombre>.mp4 --fps 2 -o V/renders/hojas

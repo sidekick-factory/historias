@@ -1342,8 +1342,8 @@ def render_local(video: Path, previa: bool = False, workers: int = 0) -> Path:
     repartir = Path(__file__).resolve().parents[2] / "canal" / "paralelo.py"
     if not previa and os.environ.get("DIBUJO_REPARTIDO") == "1" and os.environ.get("GITHUB_RUN_ID") and repartir.is_file():
         t_rep = time.time()
-        _di("render final repartido en varias maquinas (espera hasta 45 min)...")
-        r_rep = subprocess.run([sys.executable, str(repartir), "repartir", str(video)], env=dict(env, DIBUJO_ESPERA_MAX_S="2700"))
+        _di("render final repartido en 10 maquinas (hasta 2 h; si la orden se corta, al relanzarla retoma lo hecho)...")
+        r_rep = subprocess.run([sys.executable, str(repartir), "repartir", str(video)], env=dict(env, DIBUJO_ESPERA_MAX_S="4800"))
         if r_rep.returncode == 0 and destino.is_file():
             _di(f"✓ {destino} ({destino.stat().st_size / 1e6:.1f} MB) · repartido en varias maquinas, {time.time() - t_rep:.0f} s · 0 $")
             return destino

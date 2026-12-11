@@ -209,7 +209,7 @@ def _entorno(cuenta: Path | None, modelo: str = MODELO) -> dict:
     env["ANTHROPIC_DEFAULT_HAIKU_MODEL"] = modelo
     env["ANTHROPIC_SMALL_FAST_MODEL"] = modelo
     env["BASH_DEFAULT_TIMEOUT_MS"] = "600000"
-    env["BASH_MAX_TIMEOUT_MS"] = "3000000"
+    env["BASH_MAX_TIMEOUT_MS"] = "9000000"  # 11-dic: el render final repartido puede esperar hasta 2 h 30
     return env
 
 
