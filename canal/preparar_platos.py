@@ -5,6 +5,10 @@ qué hacer:
   - «terminar»: el video retomado ya trae ese plató escrito -> se termina sobre ese archivo, no se reescribe.
   - «usar»: en el ALMACÉN hay un decorado que calza en época, lugar e institución -> ya queda copiado con sus piezas en
     escena/, carga solo, y se usa TAL CUAL: el director arma sus planos con las marcas de ese decorado.
+  - «variante» (11-dic): no hay uno que calce, pero sí uno del MISMO TIPO de sitio (mismo nombre e institución) y de la
+    MISMA ÉPOCA (a menos de 25 años); de otro país solo si es un interior (carteles y colores lo arreglan; una calle
+    lleva la ciudad encima) -> se copia tal cual como base y el agente solo gira sus perillas (carteles, colores, luz, quitar lo que no
+    es de la época, añadir piezas del kit) con canal/perillas/perillas.js. No se reescribe: ahorra como «usar».
   - «nuevo»: no hay nada que calce -> se construye (y al publicar el video entra al almacén para los que vengan).
 
 10-dic: por qué cambió. Antes buscaba en biblioteca/platos por el NOMBRE del sitio y decía «copia y adapta»: elegía
@@ -29,6 +33,8 @@ AQUI = Path(__file__).resolve().parent
 CATALOGO = AQUI.parent / "biblioteca" / "CATALOGO.md"          # la biblioteca vieja (solo si no hay almacén)
 INDICE = AQUI.parent / "biblioteca" / "indice.json"
 ALMACEN = AQUI.parent / "biblioteca" / "perillas"              # el almacén nuevo: un decorado por carpeta, con piezas
+PERILLAS_JS = AQUI / "perillas" / "perillas.js"                 # 11-dic: las perillas (las trae el taller con el almacén)
+VARIANTE_ANIOS = 25                                            # una variante: a menos de 25 años (la época manda)
 sys.path.insert(0, str(AQUI / "perillas"))
 try:
     import contexto                                            # noqa: E402  (capas duras: época, lugar, institución)
@@ -174,6 +180,84 @@ def candidatos(nombre: str, ped: dict, alm: dict, nombre_video: str) -> list:
     return out
 
 
+def variantes(nombre: str, ped: dict, alm: dict, nombre_video: str) -> list:
+    """11-dic: decorados del almacén que NO calzan del todo pero sirven de base para una VARIANTE con perillas: el mismo
+    tipo de sitio (misma institución; o, si no es institución, el mismo tipo: oficina con oficina, calle con calle), el
+    mismo ámbito (interior/exterior) y la misma época (a menos de VARIANTE_ANIOS años: coches, ropa, aparatos y edificios
+    cambian con los años y eso no lo arreglan las perillas; el país sí, con carteles y colores). Nunca un plató de
+    explicación ni uno sin fichar. De otro país, solo interiores. De mejor a peor: mismo país, más cerca en años (por
+    décadas), probado, salido en un video aprobado, más usado."""
+    if ped.get("abstracto") or ped.get("anio") is None or not ped.get("pais"):
+        return []
+    out = []
+    for pid, x in alm.items():
+        if str(x.get("origen") or "").startswith(nombre_video[:13]) and nombre_video[:13]:
+            continue
+        capas = x["capas"]
+        if capas.get("abstracto") or capas.get("anio") is None or not (capas.get("pais") or capas.get("pais_libre")):
+            continue
+        # el mismo tipo de sitio por NOMBRE (despacho con despacho, calle con calle) y además la misma institución:
+        # un despacho de banco no sale del vestíbulo de un banco, ni una comisaría de una oficina
+        if _tipo(str(x.get("nombre") or pid)) != _tipo(nombre):
+            continue
+        if (ped.get("institucion") or None) != (capas.get("institucion") or None):
+            continue
+        if not contexto.cercano(ped, capas):
+            continue
+        mismo_pais = bool(capas.get("pais_libre")) or contexto.norm(capas.get("pais") or "") == contexto.norm(ped["pais"])
+        dif = abs(int(capas["anio"]) - int(ped["anio"]))
+        if dif > VARIANTE_ANIOS:
+            continue
+        # de otro país, solo interiores: una calle o una plaza llevan la ciudad encima (edificios, monumentos), y eso no
+        # se arregla con carteles; una oficina o un juzgado de la misma época, sí
+        if not mismo_pais and not (ped.get("ambito") == "interior" and capas.get("ambito") in ("interior", None)
+                                   and (capas.get("ambito") == "interior" or x.get("interior"))):
+            continue
+        motivo = (f"mismo tipo de sitio; {'mismo país' if mismo_pais else 'otro país'}, "
+                  f"{'misma época' if dif <= contexto.TOLERANCIA else f'{dif} años de diferencia'}")
+        out.append((pid, motivo, x, (not mismo_pais, dif // 10, not x.get("probado"), not x.get("video_ok"),
+                                     -len(x.get("usos") or []), pid)))
+    out.sort(key=lambda t: t[3])
+    return [(pid, motivo, x) for pid, motivo, x, _k in out]
+
+
+_IMPORT_REL = re.compile(r"""((?:^|\n)\s*import\s+(?:[\w{}\s,*]+\s+from\s+)?['"])\.\./""")
+
+
+def conflictos_piezas(v, pid: str) -> list:
+    """Piezas del decorado que ya existen DISTINTAS en el video (otro plató las trajo con el mismo nombre)."""
+    origen = ALMACEN / pid / "piezas"
+    out = []
+    for pz in sorted(origen.glob("*.js")) if origen.is_dir() else []:
+        d = v / "escena" / "piezas" / pz.name
+        if d.is_file() and d.read_bytes() != pz.read_bytes():
+            out.append(pz.name)
+    return out
+
+
+def copiar_variante(v, nombre: str, pid: str) -> None:
+    """La base tal cual en escena/platos/base/<nombre>.js (con sus import un nivel más arriba), sus piezas, las perillas
+    en escena/perillas.js y el plató del video, que es la base con sus perillas (vacías hasta que el agente las gire)."""
+    esc = v / "escena"
+    (esc / "platos" / "base").mkdir(parents=True, exist_ok=True)
+    (esc / "piezas").mkdir(parents=True, exist_ok=True)
+    base = (ALMACEN / pid / "plato.js").read_text(encoding="utf-8")
+    base = _IMPORT_REL.sub(lambda m: m.group(1) + "../../", base)
+    (esc / "platos" / "base" / f"{nombre}.js").write_text(base, encoding="utf-8")
+    for pz in sorted((ALMACEN / pid / "piezas").glob("*.js")) if (ALMACEN / pid / "piezas").is_dir() else []:
+        d = esc / "piezas" / pz.name
+        if not d.is_file():
+            shutil.copyfile(pz, d)
+    shutil.copyfile(PERILLAS_JS, esc / "perillas.js")
+    if (esc / "platos" / f"{nombre}.js").exists():
+        return                                   # nunca se pisa un plató que ya está en el video
+    (esc / "platos" / f"{nombre}.js").write_text(
+        f"// Plató «{nombre}»: VARIANTE del decorado «{pid}» del almacén. La base (platos/base/{nombre}.js) NO se toca:\n"
+        f"// solo se giran sus perillas aquí abajo (ver canal/biblioteca-regla.md y la cabecera de ../perillas.js).\n"
+        f"import base from './base/{nombre}.js';\nimport {{ perillas }} from '../perillas.js';\n\n"
+        f"export default perillas(base, {{\n}});\n", encoding="utf-8")
+
+
 def copiar(v, nombre: str, pid: str) -> list:
     """Copia el decorado y sus piezas a la escena del video. No pisa una pieza distinta que ya tenga el mismo nombre."""
     origen = ALMACEN / pid
@@ -210,7 +294,9 @@ def asignar(v, piezas, nombre_video, orig=None, alm=None):
     for p in platos_pedidos(v):
         actual = v / "escena" / "platos" / f"{p}.js"
         lineas = len(actual.read_text(encoding="utf-8", errors="replace").splitlines()) if actual.exists() else 0
-        if lineas >= 40:
+        # 11-dic: una variante ya montada (retomada) es corta, pero NO se vuelve a copiar encima: se termina sobre ella
+        es_variante = actual.exists() and "perillas(base" in actual.read_text(encoding="utf-8", errors="replace")
+        if lineas >= 40 or es_variante:
             plan[p] = {"hacer": "terminar", "archivo": f"escena/platos/{p}.js", "lineas": lineas, "respaldo": []}
             continue
         if alm:
@@ -222,6 +308,15 @@ def asignar(v, piezas, nombre_video, orig=None, alm=None):
                            "carteles": x.get("carteles") or {}, "probado": bool(x.get("probado")),
                            "respaldo": [c[0] for c in cand[1:2]], "pedido": ped}
                 continue
+            if PERILLAS_JS.is_file():
+                var = variantes(p, ped, alm, nombre_video)
+                if var:
+                    pid, motivo, x = var[0]
+                    plan[p] = {"hacer": "variante", "pid": pid, "motivo": motivo, "marcas": sorted((x.get("marcas") or {})),
+                               "carteles": x.get("carteles") or {}, "probado": bool(x.get("probado")),
+                               "desc": x.get("desc") or "", "capas": {k: x["capas"].get(k) for k in ("anio", "pais", "institucion")},
+                               "respaldo": [c[0] for c in var[1:2]], "pedido": ped}
+                    continue
             plan[p] = {"hacer": "nuevo", "pedido": ped}
             continue
         # sin almacén (el taller no lo trajo): lo de siempre con la biblioteca vieja
@@ -242,6 +337,16 @@ def escribir(v, plan):
     for p, x in plan.items():
         if x["hacer"] == "usar":
             avisos += copiar(v, p, x["pid"])
+    for p, x in plan.items():
+        if x["hacer"] != "variante":
+            continue
+        choque = conflictos_piezas(v, x["pid"])
+        if choque or not PERILLAS_JS.is_file():
+            # 11-dic: una variante necesita SUS piezas; si otro plató ya trajo una distinta con el mismo nombre, se hace nuevo
+            avisos.append(f"{p}: la variante de {x['pid']} no se usó ({'piezas con el mismo nombre: ' + ', '.join(choque) if choque else 'faltan las perillas'}); se hace NUEVO")
+            plan[p] = {"hacer": "nuevo", "pedido": x.get("pedido")}
+            continue
+        copiar_variante(v, p, x["pid"])
     (v / "biblioteca-preasignada.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     t = ["# Platós de este video: qué hacer con cada uno (lo decidió el programa, no se discute)", ""]
     for p, x in plan.items():
@@ -260,6 +365,25 @@ def escribir(v, plan):
                 f"(`node banco.mjs platos/{p}.js`): si una foto deja ver el borde del decorado, algo flotando o un sitio que "
                 f"no se reconoce, corrige SOLO tu cámara; si aun así no sirve, constrúyelo NUEVO y explícalo en el informe."
                 + (f" Respaldo si no sirve: `{x['respaldo'][0]}` del almacén." if x["respaldo"] else ""))
+        elif x["hacer"] == "variante":
+            cap = x.get("capas") or {}
+            ped = x.get("pedido") or {}
+            carteles = ", ".join(f"`{k}` «{v}»" for k, v in x["carteles"].items())
+            t.append(
+                f"- **{p}**: VARIANTE del decorado `{x['pid']}` del almacén ({x['motivo']}; el decorado es "
+                f"{cap.get('pais') or '?'} {cap.get('anio') or '?'}, tu sitio es {ped.get('pais') or '?'} {ped.get('anio') or '?'}). "
+                f"Ya está copiado: la base en `escena/platos/base/{p}.js` (**no la toques**) y tu plató en `escena/platos/{p}.js`, "
+                f"que es `perillas(base, {{ }})`. **Solo** rellena ese objeto de perillas (lista completa en la cabecera de "
+                f"`escena/perillas.js`): `carteles` (textos en el idioma y la época de tu sitio), `colores`, `pared`/`suelo`/"
+                f"`techo`/`zocalo`, `luz`, `sol`, `grado`, `quitar` (TODO lo que no exista en tu época o tu país: pantallas, "
+                f"coches, letreros de otro idioma…) y `extras` (piezas del kit en sus marcas). Tus planos se arman con SUS marcas: "
+                f"{', '.join(f'`{m}`' for m in x['marcas']) or '(las del archivo)'}."
+                + (f" Sus carteles: {carteles}." if carteles else "")
+                + f" Pon en su `banco.camaras` (dentro de las perillas no: en tu plano) las cámaras de TUS planos, fotografíalo "
+                f"(`node banco.mjs platos/{p}.js`) y MIRA cada foto: si algo no es de la época o el sitio no se reconoce como el "
+                f"de tu historia, quítalo o cámbialo con perillas. Si aun así no sirve, constrúyelo NUEVO (borra solo tu "
+                f"`escena/platos/{p}.js` y escríbelo entero) y explica por qué en el informe."
+                + (f" Respaldo: `{x['respaldo'][0]}`." if x.get("respaldo") else ""))
         elif x["hacer"] == "biblioteca":
             t.append(f"- **{p}**: COPIAR `../{x['pieza']}` (usada en {x['usos']} videos) a `escena/platos/{p}.js` y adaptar "
                      f"marcas, cámaras y luz a la ficha." + (f" Si no encaja, respaldo: `../{x['respaldo'][0]}`." if x["respaldo"] else ""))
@@ -375,7 +499,62 @@ Duración 58 s. 20 planos, 3 platós (calle, juzgado, mente).
         alm2 = {k: {**x, "origen": v4.name} for k, x in alm.items()}
         assert asignar(v4, [], v4.name, alm=alm2)["tribunal"]["hacer"] == "nuevo"
         n += 1
-    print(f"preparar_platos: {n} pruebas ok (almacén: época, lugar e institución; usa tal cual, con sus piezas)")
+        # 11-dic: VARIANTE. Un tribunal de Londres 1925 no calza con el de Nueva York 1920 (otro país), pero es el mismo tipo
+        # de sitio y la misma época: se usa de base y solo se giran sus perillas
+        global PERILLAS_JS
+        guardado = PERILLAS_JS
+        PERILLAS_JS = d / "perillas.js"
+        PERILLAS_JS.write_text("export function perillas(b, p) { return b; }\n")
+        (ALMACEN / "juzgado-ny" / "plato.js").write_text(
+            "import '../piezas/juzgado-ny-a.js';\nimport  x from \"../piezas/juzgado-ny-a.js\";\nexport default {};\n")
+        v5 = d / "20261211-gh78-es"
+        v5.mkdir()
+        (v5 / "planos.md").write_text("## Los platós\n\n### juzgado — la sala del tribunal de Londres (1925)\n- Interior.\n\n"
+                                      "### calle — un canal de Ámsterdam (1945)\n- Exterior.\n")
+        plan = asignar(v5, [], v5.name, alm=alm)
+        assert plan["juzgado"]["hacer"] == "variante" and plan["juzgado"]["pid"] == "juzgado-ny", plan["juzgado"]
+        assert "otro país" in plan["juzgado"]["motivo"]
+        assert plan["calle"]["hacer"] == "nuevo", plan["calle"]           # la calle de París 1890: 55 años, no es variante
+        # una calle de Bruselas 1895: misma época que la de París 1890, pero es un exterior de otro país -> NUEVO
+        v7 = d / "20261211-kl12-es"
+        v7.mkdir()
+        (v7 / "planos.md").write_text("## Los platós\n\n### calle — una calle de Bruselas (1895)\n- Exterior.\n")
+        assert asignar(v7, [], v7.name, alm=alm)["calle"]["hacer"] == "nuevo"
+        n += 1
+        txt = escribir(v5, plan)
+        base = (v5 / "escena" / "platos" / "base" / "juzgado.js").read_text()
+        assert "'../../piezas/juzgado-ny-a.js'" in base and '"../../piezas/juzgado-ny-a.js"' in base, base
+        assert (v5 / "escena" / "piezas" / "juzgado-ny-a.js").is_file() and (v5 / "escena" / "perillas.js").is_file()
+        pl = (v5 / "escena" / "platos" / "juzgado.js").read_text()
+        assert "import base from './base/juzgado.js'" in pl and "perillas(base" in pl
+        assert "VARIANTE" in txt and "no la toques" in txt
+        assert "juzgado" not in platos_pedidos(v5) or (v5 / "escena" / "platos" / "juzgado.js").is_file()
+        assert "base" not in platos_pedidos(v5)                          # la base no cuenta como un plató más
+        n += 6
+        # si otro plató ya trajo una pieza distinta con el mismo nombre, la variante no se arriesga: NUEVO
+        v6 = d / "20261211-ij90-es"
+        (v6 / "escena" / "piezas").mkdir(parents=True)
+        (v6 / "escena" / "piezas" / "juzgado-ny-a.js").write_text("// otra pieza con el mismo nombre\n")
+        (v6 / "planos.md").write_text("## Los platós\n\n### juzgado — la sala del tribunal de Londres (1925)\n- Interior.\n")
+        plan = asignar(v6, [], v6.name, alm=alm)
+        assert plan["juzgado"]["hacer"] == "variante"
+        txt = escribir(v6, plan)
+        assert plan["juzgado"]["hacer"] == "nuevo" and "no se usó" in txt, txt
+        assert not (v6 / "escena" / "platos" / "juzgado.js").exists()
+        # sin perillas en el taller: nunca hay variante
+        # retomado: la variante ya montada (con las perillas que giró el agente) no se vuelve a copiar encima
+        mio = (v5 / "escena" / "platos" / "juzgado.js")
+        mio.write_text(mio.read_text().replace("perillas(base, {", "perillas(base, { luz: 'noche',"))
+        plan = asignar(v5, [], v5.name, alm=alm)
+        assert plan["juzgado"]["hacer"] == "terminar", plan["juzgado"]
+        escribir(v5, plan)
+        assert "luz: 'noche'" in mio.read_text()
+        n += 2
+        PERILLAS_JS = d / "no-existe.js"
+        assert asignar(v5, [], v5.name, alm=alm)["juzgado"]["hacer"] != "variante"
+        PERILLAS_JS = guardado
+        n += 4
+    print(f"preparar_platos: {n} pruebas ok (almacén: época, lugar e institución; usa tal cual o variante con perillas)")
 
 
 if __name__ == "__main__":

@@ -134,7 +134,8 @@ def main():
     if uso["platos"] == 0 and pre.is_file():
         try:
             for x in json.loads(pre.read_text(encoding="utf-8")).values():
-                c = {"terminar": "adaptada", "biblioteca": "reutilizada", "nuevo": "nueva"}.get(x.get("hacer"), "")
+                c = {"terminar": "adaptada", "biblioteca": "reutilizada", "usar": "reutilizada", "variante": "adaptada",
+                     "nuevo": "nueva"}.get(x.get("hacer"), "")   # 11-dic: «usar» y «variante» también cuentan
                 if c:
                     uso[c] += 1
                     uso["platos"] += 1
