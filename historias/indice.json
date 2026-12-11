@@ -1,6 +1,48 @@
 [
  {
   "turno": "",
+  "dia": "2026-12-11",
+  "fecha": "2026-12-11",
+  "nombre": "20261211-v0607-en-historia",
+  "idioma": "en",
+  "nicho": "Historia: un invento o una jugada que parecía de loco y deci",
+  "render": "github",
+  "run": "48752674452",
+  "ok": true,
+  "duracion": 57.994,
+  "palabras": 210,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "",
+  "coste_claude_usd": 0.05,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "claro",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0343,
+  "biblioteca_uso": {
+   "platos": 7,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 7,
+   "descartada": 0,
+   "fuente": "reparto",
+   "piezas_en_biblioteca": 249
+  },
+  "kaggle_horas": 0,
+  "conversion_de": "20261210-m-es-mx-historia",
+  "conversion_coste_usd": 0.0492,
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-11/20261211-v0607-en-historia.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-11/20261211-v0607-en-historia.jpg",
+  "titulos": [
+   "He Confessed to Fraud to Avoid Execution",
+   "The Art Forger Who Tricked"
+  ]
+ },
+ {
+  "turno": "",
   "dia": "2026-12-10",
   "fecha": "2026-12-10",
   "nombre": "20261210-m-es-mx-historia",
