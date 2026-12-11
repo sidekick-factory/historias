@@ -96,6 +96,12 @@ _MUNDO = {
     "francia": ["marsella", "lyon", "niza", "versalles"], "japon": ["japones", "osaka", "kioto", "hiroshima"],
     "china": ["chino", "shanghai", "hong kong", "canton"], "india": ["indio", "bombay", "mumbai", "delhi"],
     "turquia": ["estambul", "ankara", "turco"],
+    # 11-dic: sitios de las historias de tecnología y de estafas del Báltico, que quedaban fichados con el país equivocado
+    # (Silicon Valley salía «china» porque el guion nombraba a China)
+    "eeuu ": ["silicon valley", "mountain view", "palo alto", "cupertino", "menlo park", "sunnyvale",
+              "redmond", "manhattan", "brooklyn", "pearl harbor", "hawai", "honolulu"],
+    "letonia": ["letonia", "leton", "riga"], "lituania": ["lituania", "lituano", "vilnius", "vilna"],
+    "estonia": ["estonia", "estonio", "tallin"], "bielorrusia": ["bielorrusia", "minsk"],
 }
 # palabras que también son palabras comunes en castellano (calidad, la paz, limas, quitó, brujas, romántica, zarpar…):
 # como la búsqueda es por comienzo de palabra, darían lugares falsos. Fuera.
@@ -104,7 +110,7 @@ _AMBIGUAS = {"cali", "lagos", "la paz", "lima", "rosario", "bali", "zar", "berna
 for _pais, _palabras in _MUNDO.items():
     for _w in _palabras:
         if _w.strip() not in _AMBIGUAS:
-            LUGARES.setdefault(_w.strip(), _pais)
+            LUGARES.setdefault(_w.strip(), _pais.strip())
 
 # institución o función del sitio -> etiqueta (lo que NO se puede confundir)
 INSTITUCIONES = {
@@ -122,7 +128,7 @@ INSTITUCIONES = {
     "hospital": ["hospital", "clinica", "quirofano", "enfermeria"],
     "iglesia": ["iglesia", "templo", "catedral", "mezquita", "sinagoga"],
     "hotel": ["hotel", "suite"],
-    "oficina_empresa": ["oficina de", "seguridad de facebook", "sede de", "despacho de la empresa"],
+    "oficina_empresa": ["oficina de", "seguridad de facebook", "sede de", "despacho de la empresa", "tecnologica"],
     "taller": ["taller mecanico", "chatarreria", "aserradero", "fabrica"],
     "teatro": ["opera", "teatro", "palco"],
 }
@@ -166,15 +172,25 @@ def anio_de(texto: str):
     return None
 
 
-def lugar_de(texto: str):
+def lugar_de(texto: str, por_posicion: bool = False):
     """(pais, ciudad) que nombra un texto. La ciudad solo si está en la lista."""
     t = norm(texto)
+    # 11-dic: con por_posicion manda el lugar que aparece PRIMERO en el texto (para la ficha de un decorado: su descripción
+    # va antes que sus carteles; «un banco de Riga» con un cartel en chino quedaba fichado en China). Sin él, como siempre.
     pais = ciudad = None
+    mejor = cmejor = None
     for nombre, p in LUGARES.items():
-        if re.search(r"\b" + re.escape(nombre), t):
-            pais = pais or p
-            if nombre in CIUDADES:
-                ciudad = ciudad or nombre
+        m = re.search(r"\b" + re.escape(nombre), t)
+        if m:
+            if not por_posicion:
+                pais = pais or p
+                if nombre in CIUDADES:
+                    ciudad = ciudad or nombre
+                continue
+            if mejor is None or m.start() < mejor:
+                mejor, pais = m.start(), p
+            if nombre in CIUDADES and (cmejor is None or m.start() < cmejor):
+                cmejor, ciudad = m.start(), nombre
     return pais, ciudad
 
 
@@ -198,34 +214,153 @@ def abstracto_de(texto: str, pid: str = "") -> bool:
 def institucion_de(texto: str, pid: str = ""):
     """La institución o función del sitio, o None si es un sitio común (calle, cocina, plaza…)."""
     t = norm(texto) + " " + norm(pid).replace("-", " ").replace("_", " ")
-    for etiqueta, palabras in INSTITUCIONES.items():
-        for p in palabras:
-            if re.search(r"\b" + re.escape(p), t):
-                return etiqueta
+    # 11-dic: manda la que aparece PRIMERO en el texto (y, en el mismo sitio, la frase más larga: «campus tecnológico»
+    # antes que «campus»), no la primera de la lista. Mismo error que el país: «una oficina con una foto del banco»
+    # quedaba como banco.
+    # Las frases genéricas («oficina de», «tecnológica») solo deciden si no hay ninguna institución concreta: «la oficina
+    # del sheriff» es policía, no una oficina de empresa. Un campus tecnológico es una empresa, no una universidad.
+    if re.search(r"\bcampus (tecnologico|de la empresa)", t):
+        return "oficina_empresa"
+    for genericas in (False, True):
+        mejor = None
+        for etiqueta, palabras in INSTITUCIONES.items():
+            if (etiqueta == "oficina_empresa") != genericas:
+                continue
+            for p in palabras:
+                m = re.search(r"\b" + re.escape(p), t)
+                if m and (mejor is None or (m.start(), -len(p)) < (mejor[0], -mejor[1])):
+                    mejor = (m.start(), len(p), etiqueta)
+        if mejor:
+            return mejor[2]
     return None
 
 
+def _planos_de(origen: str) -> str:
+    """planos.md del video que creó el plató (en el kit cosechado o en la carpeta del video)."""
+    if not origen or origen == "cosecha":
+        return ""
+    for d in (KITS / origen, VIDEOS / origen):
+        f = d / "planos.md"
+        if f.is_file():
+            try:
+                return f.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                pass
+    return ""
+
+
+def ficha_en_planos(planos: str, nombre: str) -> str:
+    """La ficha de ESTE plató en planos.md («### calle — la avenida de París (1890)» y sus viñetas), o ''."""
+    i = planos.find("## Los platós")
+    if i < 0:
+        return ""
+    sec = planos[i:]
+    k = sec.find("\n## ", 5)
+    sec = sec[:k] if k > 0 else sec
+    for b in re.split(r"\n(?=### )", sec):
+        m = re.match(r"### `?([A-Za-z0-9_-]+)`?\s*[—–-]\s*(.*)", b.strip())
+        if m and m.group(1).lower() == nombre.lower():
+            return b.strip()
+    return ""
+
+
+def titulos_en_planos(planos: str) -> list:
+    """Los títulos de todos los platós de planos.md (la línea «### …»)."""
+    i = planos.find("## Los platós")
+    return re.findall(r"^### .*$", planos[i:], flags=re.M) if i >= 0 else []
+
+
+def lugar_dominante(texto: str, minimo: int = 2):
+    """(pais, ciudad) solo si UN país domina el texto: nombrado al menos `minimo` veces y el doble que el segundo.
+    11-dic: el guion de una estafa de Silicon Valley nombra China una vez y quedaba fichado en China. Ante la duda, nada:
+    un decorado sin país no se reutiliza por error, y uno mal fichado no se reutiliza NUNCA donde corresponde."""
+    from collections import Counter
+    t = norm(texto)
+    cuenta, ciudades = Counter(), {}
+    for nombre, pa in LUGARES.items():
+        n = len(re.findall(r"\b" + re.escape(nombre), t))
+        if n:
+            cuenta[pa] += n
+            if nombre in CIUDADES:
+                ciudades.setdefault(pa, nombre)
+    if not cuenta:
+        return None, None
+    top = cuenta.most_common(2)
+    p1, n1 = top[0]
+    n2 = top[1][1] if len(top) > 1 else 0
+    if n2 and (n1 < minimo or n1 < 1.3 * n2):    # si nombra un solo país, vale; si nombra varios, uno tiene que dominar
+        return None, None
+    return p1, ciudades.get(p1)
+
+
+def anio_dominante(texto: str, minimo: int = 2):
+    """El año (por décadas) que domina un texto largo, con la misma prudencia que lugar_dominante."""
+    from collections import Counter
+    t = norm(texto)
+    ac = anio_de(t)
+    if ac is not None and ac < 0:                  # antes de Cristo: no hay confusión posible con medidas o planos
+        return ac
+    # años creíbles (1500 a hoy): «1080» de una resolución o «1042» de un número de plano no son años
+    anios = [int(a) for a in re.findall(r"\b(1[5-9][0-9]{2}|20[0-4][0-9])\b", t) if int(a) <= HOY]
+    if not anios:
+        m = re.search(r"\b(?:de los |los |anos |años )(" + "|".join(DECADAS) + r")\b", t)
+        return DECADAS[m.group(1)] if m else None
+    dec = Counter(a // 10 for a in anios).most_common(2)
+    d1, n1 = dec[0]
+    n2 = dec[1][1] if len(dec) > 1 else 0
+    if n2 and (n1 < minimo or n1 < 2 * n2):        # una sola década nombrada vale; si hay varias, una tiene que dominar
+        return None
+    return min(a for a in anios if a // 10 == d1)
+
+
 def extraer(pid: str, x: dict) -> dict:
-    """Las capas duras de un plató del catálogo, leídas de su descripción y del guion del video que lo creó."""
+    """Las capas duras de un plató del catálogo. 11-dic: de lo más seguro a lo menos, y sin adivinar:
+      1. su nombre y su descripción (manda el lugar que aparece primero);
+      2. su ficha en planos.md del video que lo creó («### calle — la avenida de París (1890)»);
+      3. lo que dicen los títulos de TODOS los platós de ese video (el lugar y el año de la historia), si uno domina;
+      4. sus carteles (un cartel puede estar en otro idioma: por eso van casi al final);
+      5. el guion, solo si un país o una época dominan claramente.
+    Lo que no se sabe queda sin poner («falta»), nunca adivinado."""
     desc = str(x.get("desc") or "")
     nombre = str(x.get("nombre") or pid.split("-")[0])
     carteles = " ".join(str(v) for v in (x.get("carteles") or {}).values())
-    texto = f"{nombre} {desc} {carteles}"
-    abstracto = abstracto_de(texto, pid)
-    anio = anio_de(texto)
-    pais, ciudad = lugar_de(texto)
+    propio = f"{nombre} {desc}"
+    abstracto = abstracto_de(f"{propio} {carteles}", pid)
+    anio = anio_de(propio)
+    pais, ciudad = lugar_de(propio, por_posicion=True)
     inst = institucion_de(desc, pid)
     fuente = "catalogo"
     if not abstracto and (anio is None or pais is None):
-        extra = guion_de(x.get("origen") or x.get("creado_en") or "")
-        if extra:
+        origen = x.get("origen") or x.get("creado_en") or ""
+        planos = _planos_de(origen)
+        pasos = []
+        ficha = ficha_en_planos(planos, nombre) if planos else ""
+        if ficha:
+            tit = ficha.splitlines()[0]
+            pasos.append(("ficha", lambda: anio_de(tit) if anio_de(tit) is not None else anio_dominante(ficha, 1),
+                          lambda: lugar_de(tit, por_posicion=True) if lugar_de(tit)[0] else lugar_de(ficha, por_posicion=True)))
+        tits = "\n".join(titulos_en_planos(planos)) if planos else ""
+        if tits:
+            pasos.append(("historia", lambda: anio_dominante(tits, 1), lambda: lugar_dominante(tits, 1)))
+        if carteles:
+            pasos.append(("carteles", lambda: anio_de(carteles), lambda: lugar_de(carteles, por_posicion=True)))
+        guion = guion_de(origen)
+        if guion:
+            pasos.append(("guion", lambda: anio_dominante(guion), lambda: lugar_dominante(guion)))
+        for etiqueta, f_anio, f_lugar in pasos:
+            usado = False
             if anio is None:
-                anio = anio_de(extra)
+                a = f_anio()
+                if a is not None:
+                    anio, usado = a, True
             if pais is None:
-                pais, ciudad2 = lugar_de(extra)
-                ciudad = ciudad or ciudad2
-            if anio is not None or pais is not None:
-                fuente = "guion"
+                pa, ci = f_lugar()
+                if pa:
+                    pais, ciudad, usado = pa, ciudad or ci, True
+            if usado:
+                fuente = etiqueta if fuente == "catalogo" else fuente
+            if anio is not None and pais is not None:
+                break
     comun = inst is None and nombre.split("_")[0] in COMUNES
     supuesto = pais_libre = False
     if not abstracto and comun:
@@ -369,7 +504,28 @@ def probar() -> None:
     assert not calza({"anio": 1890, "pais": "francia", "institucion": None, "ambito": "interior"}, cocina)[0]
     assert cercano(kgb, {**fbi, "institucion": "kgb"}) is True
     assert cercano(fbi, {**fbi, "ambito": "exterior"}) is False
-    print("contexto: 26 pruebas ok")
+    # 11-dic: lugares que faltaban y el lugar de la descripción manda sobre el de los carteles
+    assert lugar_de("Oficina de una tecnológica (Mountain View, 2014)")[0] == "eeuu"
+    assert lugar_de("Campus de Silicon Valley, 2014")[0] == "eeuu"
+    assert lugar_de("Piso del estafador (Vilnius, 2013)")[0] == "lituania"
+    assert lugar_de("Sala de un banco de Riga (2014) · 中国银行 china", por_posicion=True)[0] == "letonia"
+    x = extraer("banco-x", {"nombre": "banco", "desc": "Sala de un banco de Riga (2014)", "interior": True,
+                            "carteles": {"letrero": "BANK OF CHINA"}})
+    assert x["pais"] == "letonia" and x["anio"] == 2014, x
+    assert lugar_de("Paris y Londres")[0] == "francia"          # sin por_posicion, como siempre (el guion no cambia)
+    # 11-dic: nunca adivinar. Un país solo si se nombra uno, o si uno domina; un año solo si es creíble
+    assert lugar_dominante("una estafa en California; el dinero acabó en China") == (None, None)
+    assert lugar_dominante("Berkeley, California: el FBI, la NASA y un espía de la KGB en California")[0] == "eeuu"
+    assert anio_dominante("pantalla de 1080 px, plano 1042") is None
+    assert anio_dominante("en 1986 el astrónomo…") == 1986
+    assert anio_dominante("la ciudad de Tiro en el 332 a. C.") == -332
+    assert anio_dominante("en 1890 en París; en 1902 la estafa cayó; en 1985 se recordó") is None
+    planos = "## Los platós\n\n### calle — la avenida de París (1890)\n- Exterior.\n\n### salon — el salón (París, 1890)\n"
+    assert ficha_en_planos(planos, "calle").startswith("### calle") and ficha_en_planos(planos, "cocina") == ""
+    assert institucion_de("la oficina del sheriff (Texas)") == "policia"
+    assert institucion_de("Campus tecnológico de Silicon Valley, 2014", "campus-x") == "oficina_empresa"
+    assert institucion_de("una oficina de abogados junto al juzgado") == "juzgado"   # lo concreto gana a «oficina de»
+    print("contexto: 41 pruebas ok")
 
 
 def main() -> None:
