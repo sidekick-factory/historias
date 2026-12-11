@@ -3,6 +3,135 @@
   "turno": "",
   "dia": "2026-12-10",
   "fecha": "2026-12-10",
+  "nombre": "20261210-m-es-mx-historia",
+  "idioma": "es-MX",
+  "nicho": "Historia: un invento o una jugada que parecía de loco y deci",
+  "render": "github",
+  "run": "48669586126",
+  "ok": true,
+  "duracion": 55.126,
+  "palabras": 199,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 0.34,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 6,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 6,
+   "descartada": 0,
+   "piezas_en_biblioteca": 221
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 0.3396,
+   "principal_usd": 0.0843,
+   "por_etapa": {
+    "Decorados": 0.1308,
+    "Animación": 0.0989,
+    "Crítico": 0.0186,
+    "Sonido": 0.0042,
+    "Verificación de datos": 0.0028
+   },
+   "escenas": [
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3 (planos 13-18)",
+     "usd": 0.0349
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató museo",
+     "usd": 0.0261
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató mina-goring",
+     "usd": 0.0252
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató taller",
+     "usd": 0.0252
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4 (planos 19-24)",
+     "usd": 0.0248
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1 (planos 1-6)",
+     "usd": 0.024
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató plaza",
+     "usd": 0.0205
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató comisaria",
+     "usd": 0.018
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató tribunal",
+     "usd": 0.0159
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2 (planos 7-12)",
+     "usd": 0.0153
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico (vuelta 1)",
+     "usd": 0.0084
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen (vuelta 1)",
+     "usd": 0.0059
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion (vuelta 1)",
+     "usd": 0.0043
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo",
+     "usd": 0.0042
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.0028
+    }
+   ],
+   "n_ayudantes": 15
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-10/20261210-m-es-mx-historia.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-10/20261210-m-es-mx-historia.jpg",
+  "titulos": [
+   "Confesó un fraude para no morir por traidor",
+   "El pintor que tuvo que probar que era falso",
+   "Falsificó un Vermeer y eso lo salvó"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-10",
+  "fecha": "2026-12-10",
   "nombre": "20261210-v4d05-en-mx-estafas-timos-y-tram",
   "idioma": "en",
   "nicho": "estafas, timos y trampas",
