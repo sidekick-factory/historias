@@ -25,7 +25,11 @@ CACHE = Path.home() / ".hfpar"
 PLAN_DIR = Path("/tmp/hfplan")
 PLAN_TGZ = Path("/tmp/hfplan.tgz")
 PEDAZOS = int(os.environ.get("DIBUJO_PEDAZOS", "10"))
-ESPERA_MAX_S = int(os.environ.get("DIBUJO_ESPERA_MAX_S", str(55 * 60)))
+# 11-dic: espera mas (2 h) y reintenta cada pedazo hasta 3 veces. Pase lo que pase, lo ya dibujado NO se tira: si al final
+# falta algun pedazo, lo dibuja la maquina principal y se pega con los demas.
+ESPERA_MAX_S = int(os.environ.get("DIBUJO_ESPERA_MAX_S", str(120 * 60)))
+REINTENTOS = int(os.environ.get("DIBUJO_REINTENTOS", "3"))
+PERDIDO_S = 10 * 60      # un pedido que GitHub no muestra en 10 min cuenta como intento perdido
 
 
 def di(t):
@@ -112,12 +116,37 @@ def gh(*args, check=True) -> str:
 
 
 # --- 1. plan (en la maquina principal) ---
+def huella_escena(escena: Path) -> str:
+    """Huella barata de la escena (rutas, tamanos y fechas). Si la escena cambia, la clave cambia: nunca se mezclan pedazos
+    de una escena vieja con los de una nueva."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in sorted(escena.rglob("*")):
+        rel = f.relative_to(escena)
+        if any(x.startswith(".") or x == "node_modules" for x in rel.parts) or rel.name == "package-lock.json" or not f.is_file():
+            continue
+        st = f.stat()
+        h.update(f"{rel.as_posix()}|{st.st_size}|{st.st_mtime_ns}\n".encode())
+    return h.hexdigest()[:8]
+
+
 def plan(video: Path, n: int = PEDAZOS) -> int:
     t0 = time.time()
     try:
         escena = video / "escena"
         if not (escena / "index.html").is_file():
             raise RuntimeError(f"{escena} no tiene index.html")
+        huella = huella_escena(escena)
+        pj = video / "renders" / "paralelo-plan.json"
+        # 11-dic: retomar. Si esta misma escena ya tiene su plan en esta maquina, se reusa (y con el, los pedazos ya hechos)
+        try:
+            viejo = json.loads(pj.read_text()) if pj.is_file() else {}
+        except ValueError:
+            viejo = {}
+        if viejo.get("huella") == huella and (Path(viejo.get("planDir", "")) / "plan.json").is_file() and PLAN_TGZ.is_file():
+            di(f"plan retomado (la escena no cambio): {viejo['chunkCount']} pedazos, clave {viejo['clave']}")
+            salida_gh(ok="1", clave=viejo["clave"], n=str(viejo["chunkCount"]))
+            return 0
         d = preparar(version_hf(escena))
         if (escena / "package.json").is_file():   # igual que el render de siempre
             subprocess.run(["npm", "install", "--no-audit", "--no-fund"], cwd=escena, env=entorno(), capture_output=True)
@@ -125,9 +154,10 @@ def plan(video: Path, n: int = PEDAZOS) -> int:
             shutil.rmtree(PLAN_DIR)
         p = node(d, "plan", escena, PLAN_DIR, n, timeout=1200)
         subprocess.run(["tar", "czf", str(PLAN_TGZ), "-C", str(PLAN_DIR.parent), PLAN_DIR.name], check=True)
-        clave = f"{video.name[:40]}-{os.environ.get('GITHUB_RUN_ID', 'local')}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
+        clave = (f"{video.name[:32]}-{os.environ.get('GITHUB_RUN_ID', 'local')}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
+                 f"-{huella}")
         (video / "renders").mkdir(parents=True, exist_ok=True)
-        (video / "renders" / "paralelo-plan.json").write_text(json.dumps(dict(p, clave=clave, segundos=round(time.time() - t0))))
+        pj.write_text(json.dumps(dict(p, clave=clave, huella=huella, segundos=round(time.time() - t0))))
         di(f"plan listo: {p['chunkCount']} pedazos, {PLAN_TGZ.stat().st_size / 1e6:.1f} MB, {time.time() - t0:.0f} s")
         salida_gh(ok="1", clave=clave, n=str(p["chunkCount"]))
     except Exception as e:  # nunca frena el video: el paso de siempre dibuja entero
@@ -176,20 +206,24 @@ def _pedir(clave: str, i: int, n: int):
 
 
 def _corridas(clave: str) -> dict:
-    out = gh("run", "list", "--repo", REPO, "--workflow", "dibujo-pedazo.yml", "--limit", "100", "--json",
-             "databaseId,displayTitle,status,conclusion", check=False)
-    vistos = {}
-    for r in json.loads(out or "[]"):
+    """{indice: [corridas de ese pedazo, la mas nueva primero]} de dibujo-pedazo.yml para esta clave. None si no se pudo leer."""
+    try:
+        lista = json.loads(gh("run", "list", "--repo", REPO, "--workflow", "dibujo-pedazo.yml", "--limit", "300", "--json",
+                              "databaseId,displayTitle,status,conclusion") or "[]")
+    except (RuntimeError, ValueError):
+        return None          # GitHub no contesto: «no se sabe», que no es lo mismo que «fallaron»
+    por = {}
+    for r in lista:
         t = r.get("displayTitle", "")
         if t.startswith(f"Pedazo {clave} "):
             try:
                 i = int(t.split()[-1])
             except ValueError:
                 continue
-            # la mas nueva manda (si se reintento)
-            if i not in vistos or r["databaseId"] > vistos[i]["databaseId"]:
-                vistos[i] = r
-    return vistos
+            por.setdefault(i, []).append(r)
+    for i in por:
+        por[i].sort(key=lambda r: r["databaseId"], reverse=True)
+    return por
 
 
 def contar_cuadros(f: Path) -> int:
@@ -248,40 +282,125 @@ def es_corte_de_toma(escena: Path, c: int, fps: int = 30) -> bool:
     return _dif(_gris_png(fotos[0]), _gris_png(fotos[1])) > 15
 
 
+def _bajar(run_id, clave: str, i: int, destino: Path) -> Path:
+    if destino.exists():
+        shutil.rmtree(destino)
+    gh("run", "download", str(run_id), "--repo", REPO, "-n", f"pedazo-{clave}-{i}", "-D", str(destino))
+    arch = sorted(destino.glob("*.mp4"))
+    if not arch or contar_cuadros(arch[0]) <= 0:
+        raise RuntimeError(f"el pedazo {i} llego vacio")
+    return arch[0]
+
+
+def esperar_pedazos(clave: str, n: int, dl: Path, t0: float, espera_s: int = None, reintentos: int = None,
+                    corridas=None, pedir=None, bajar=None, dormir=None, ahora=None) -> tuple:
+    """Pide lo que falta, espera, reintenta y baja. Devuelve ({i: archivo}, {i: motivo de lo que no llego}).
+    Retoma: lo que ya se bajo en esta maquina y las corridas que ya existen para esta clave se aprovechan (no se repiden)."""
+    espera_s = ESPERA_MAX_S if espera_s is None else espera_s
+    reintentos = REINTENTOS if reintentos is None else reintentos
+    corridas, pedir, bajar = corridas or _corridas, pedir or _pedir, bajar or _bajar
+    dormir, ahora = dormir or time.sleep, ahora or time.time
+    listos, perdidos = {}, {}
+    for i in range(n):        # ya bajados antes (la orden se corto y se volvio a lanzar)
+        f = sorted((dl / str(i)).glob("*.mp4")) if (dl / str(i)).is_dir() else []
+        if f and contar_cuadros(f[0]) > 0:
+            listos[i] = f[0]
+    runs = None
+    for _ in range(5):        # sin saber que hay, no se pide nada (evita pedir dos veces lo que ya corre)
+        runs = corridas(clave)
+        if runs is not None:
+            break
+        dormir(20)
+    if runs is None:
+        runs = {}
+        di("::warning::no pude ver las corridas de antes: se piden los pedazos que faltan")
+    pedidos, cuando, fallos_baja = {}, {}, {}
+    for i in range(n):
+        pedidos[i] = len(runs.get(i, []))
+        if i not in listos and not runs.get(i):
+            pedir(clave, i, n)
+            pedidos[i], cuando[i] = 1, ahora()
+    di(f"pedazos: {len(listos)} ya bajados, {sum(1 for i in range(n) if i not in listos and runs.get(i))} en marcha de antes, "
+       f"{len(cuando)} pedidos ahora")
+    while len(listos) + len(perdidos) < n:
+        if ahora() - t0 > espera_s:
+            for i in range(n):
+                if i not in listos and i not in perdidos:
+                    perdidos[i] = f"no termino en {espera_s // 60} min"
+            break
+        dormir(20)
+        runs = corridas(clave)
+        if runs is None:
+            continue                          # GitHub no contesto esta vez: no se decide nada
+        for i in range(n):
+            if i in listos or i in perdidos:
+                continue
+            lst = runs.get(i, [])
+            ok = next((r for r in lst if r.get("status") == "completed" and r.get("conclusion") == "success"), None)
+            if ok:
+                try:
+                    listos[i] = bajar(ok["databaseId"], clave, i, dl / str(i))
+                    di(f"pedazo {i} listo ({len(listos)}/{n}) a los {ahora() - t0:.0f} s")
+                except Exception as e:  # noqa: BLE001  (bajar falla a veces: se reintenta la bajada, no el dibujo)
+                    fallos_baja[i] = fallos_baja.get(i, 0) + 1
+                    di(f"::warning::no pude bajar el pedazo {i} ({e}); intento {fallos_baja[i]} de 3")
+                    if fallos_baja[i] >= 3:
+                        perdidos[i] = f"no se pudo bajar: {e}"
+                continue
+            if any(r.get("status") != "completed" for r in lst):
+                continue                      # sigue dibujando o en cola
+            intentos = max(len(lst), pedidos[i])
+            if len(lst) < pedidos[i] and ahora() - cuando.get(i, 0) < PERDIDO_S:
+                continue                      # recien pedido: GitHub todavia no lo muestra
+            if intentos < 1 + reintentos:
+                di(f"::warning::el pedazo {i} fallo (intento {intentos}): se pide otra vez")
+                pedir(clave, i, n)
+                pedidos[i], cuando[i] = intentos + 1, ahora()
+            else:
+                perdidos[i] = f"fallo {intentos} veces"
+    return listos, perdidos
+
+
+def dibujar_aqui(d: Path, plan_dir: Path, clave: str, i: int) -> Path:
+    """Dibuja UN pedazo en esta maquina (cuando una ayudante no pudo). Si ya estaba dibujado (orden retomada), lo reusa."""
+    out = Path("/tmp/hfpedazos-aqui") / clave / f"pedazo-{i:03d}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.is_file() and contar_cuadros(out) > 0:
+        return out
+    tmp = out.with_suffix(".tmp.mp4")
+    node(d, "pedazo", plan_dir, i, tmp, timeout=3 * 3600)
+    if not tmp.is_file() or contar_cuadros(tmp) <= 0:
+        raise RuntimeError(f"el pedazo {i} dibujado aqui salio vacio")
+    tmp.replace(out)
+    return out
+
+
 def pegar(video: Path, clave: str, n: int) -> int:
     t0 = time.time()
     renders = video / "renders"
     try:
         p = json.loads((renders / "paralelo-plan.json").read_text())
+        plan_dir = Path(p["planDir"])
         d = preparar(version_hf(video / "escena"))
-        for i in range(n):
-            _pedir(clave, i, n)
-        di(f"pedidos {n} pedazos a {n} maquinas")
-        listos, reintentos = {}, {}
-        dl = Path("/tmp/hfpedazos")
-        dl.mkdir(exist_ok=True)
-        while len(listos) < n:
-            if time.time() - t0 > ESPERA_MAX_S:
-                raise RuntimeError(f"a los {ESPERA_MAX_S // 60} min faltaban pedazos: {sorted(set(range(n)) - set(listos))}")
-            time.sleep(20)
-            for i, r in _corridas(clave).items():
-                if i in listos or r["status"] != "completed":
-                    continue
-                if r["conclusion"] == "success":
-                    gh("run", "download", str(r["databaseId"]), "--repo", REPO, "-n", f"pedazo-{clave}-{i}", "-D", str(dl / str(i)))
-                    archivos = list((dl / str(i)).glob("*.mp4"))
-                    if not archivos:
-                        raise RuntimeError(f"el pedazo {i} llego vacio")
-                    listos[i] = archivos[0]
-                    di(f"pedazo {i} listo ({len(listos)}/{n}) a los {time.time() - t0:.0f} s")
-                elif reintentos.get(i, 0) < 1:
-                    reintentos[i] = reintentos.get(i, 0) + 1
-                    di(f"::warning::el pedazo {i} fallo: se pide otra vez")
-                    _pedir(clave, i, n)
-                else:
-                    raise RuntimeError(f"el pedazo {i} fallo dos veces")
+        dl = Path("/tmp/hfpedazos") / clave
+        dl.mkdir(parents=True, exist_ok=True)
+        listos, perdidos = esperar_pedazos(clave, n, dl, t0)
+        aqui = []
+        if perdidos:
+            # 11-dic: lo hecho por las ayudantes NO se tira. Los pedazos que faltan los dibuja esta maquina.
+            di(f"::warning::faltan {len(perdidos)} de {n} pedazos ({perdidos}); los dibuja esta maquina y se aprovechan los otros {len(listos)}")
+            if not (plan_dir / "plan.json").is_file():
+                if not PLAN_TGZ.is_file():
+                    raise RuntimeError("no esta el plan en esta maquina para dibujar lo que falta")
+                subprocess.run(["tar", "xzf", str(PLAN_TGZ), "-C", str(PLAN_DIR.parent)], check=True)
+                plan_dir = PLAN_DIR
+            for i in sorted(perdidos):
+                t1 = time.time()
+                listos[i] = dibujar_aqui(d, plan_dir, clave, i)
+                aqui.append(i)
+                di(f"pedazo {i} dibujado aqui en {(time.time() - t1) / 60:.1f} min")
         pegado = renders / "render-paralelo.mp4"
-        r = node(d, "pegar", Path(p["planDir"]), pegado, *[listos[i] for i in range(n)], timeout=1800)
+        r = node(d, "pegar", plan_dir, pegado, *[listos[i] for i in range(n)], timeout=1800)
         # uniones: donde termina cada pedazo
         cuadros = [contar_cuadros(listos[i]) for i in range(n)]
         cortes, acu = [], 0
@@ -296,9 +415,9 @@ def pegar(video: Path, clave: str, n: int) -> int:
             raise RuntimeError(f"cuadros pegados {r['cuadros']} != suma de pedazos {sum(cuadros)}")
         shutil.copy(pegado, renders / "render.mp4")
         (renders / ".paralelo-ok").write_text(json.dumps({"pedazos": n, "minutos": round((time.time() - t0) / 60, 1),
-                                                           "uniones": len(cortes), "reintentos": sum(reintentos.values())}))
-        msg = (f"Dibujo en paralelo: {n} pedazos, {sum(cuadros)} cuadros, {len(cortes)} uniones revisadas sin saltos, "
-               f"{(time.time() - t0) / 60:.1f} min")
+                                                           "uniones": len(cortes), "dibujados_aqui": aqui}))
+        msg = (f"Dibujo en paralelo: {n} pedazos ({len(aqui)} dibujados en la maquina principal), {sum(cuadros)} cuadros, "
+               f"{len(cortes)} uniones revisadas sin saltos, {(time.time() - t0) / 60:.1f} min")
         di("✓ " + msg)
         resumen("### " + msg)
         salida_gh(listo="1")
@@ -333,12 +452,105 @@ def pedazo(clave: str, i: int, origen: str) -> int:
     return 0
 
 
+def _probar_espera():
+    """Simula GitHub: ayudantes que fallan, se demoran, no aparecen, cortes de la API y retomar. Sin red."""
+    import tempfile
+
+    class Mundo:
+        def __init__(self, plan_por_pedazo, existentes=None, hipo=()):
+            self.t, self.runs, self.sig, self.plan, self.hipo, self.pedidos = 0.0, {}, 100, plan_por_pedazo, set(hipo), []
+            for i, estados in (existentes or {}).items():
+                for e in estados:
+                    self._alta(i, e)
+
+        def _alta(self, i, guion):
+            self.sig += 1
+            self.runs.setdefault(i, []).append({"databaseId": self.sig, "nace": self.t, "guion": guion})
+
+        def pedir(self, clave, i, n):
+            self.pedidos.append(i)
+            k = sum(1 for x in self.pedidos if x == i) - 1
+            guion = self.plan.get(i, ["ok"])
+            g = guion[min(k, len(guion) - 1)]
+            if g != "fantasma":       # «fantasma»: GitHub acepta el pedido pero nunca lo muestra
+                self._alta(i, g)
+
+        def estado(self, r):
+            g = r["guion"]
+            edad = self.t - r["nace"]
+            if g == "colgado":
+                return {"status": "in_progress", "conclusion": None}
+            fin = 60 if g in ("ok", "falla") else 3000 if g == "lento" else 60
+            if edad < fin:
+                return {"status": "in_progress", "conclusion": None}
+            return {"status": "completed", "conclusion": "success" if g in ("ok", "lento") else "failure"}
+
+        def corridas(self, clave):
+            if int(self.t) // 20 in self.hipo:
+                return None
+            out = {}
+            for i, lst in self.runs.items():
+                if lst and self.t - lst[0]["nace"] < 0:
+                    continue
+                out[i] = [dict(self.estado(r), databaseId=r["databaseId"]) for r in sorted(lst, key=lambda r: -r["databaseId"])]
+            return out
+
+        def dormir(self, s):
+            self.t += s
+
+    def correr(m, n=4, espera=7200, reint=3, dl=None):
+        dl = dl or Path(tempfile.mkdtemp())
+        baj = lambda rid, clave, i, destino: Path(f"/x/{i}-{rid}.mp4")
+        return esperar_pedazos("k", n, dl, 0.0, espera_s=espera, reintentos=reint, corridas=m.corridas, pedir=m.pedir,
+                               bajar=baj, dormir=m.dormir, ahora=lambda: m.t)
+
+    # 1. todo bien
+    m = Mundo({})
+    l, p = correr(m)
+    assert len(l) == 4 and not p and sorted(m.pedidos) == [0, 1, 2, 3], (l, p, m.pedidos)
+    # 2. el 2 falla 3 veces y a la 4.a sale; el 3 falla siempre: 1 + 3 reintentos y se da por perdido (no se tira lo demas)
+    m = Mundo({2: ["falla", "falla", "falla", "ok"], 3: ["falla"]})
+    l, p = correr(m)
+    assert sorted(l) == [0, 1, 2] and list(p) == [3] and m.pedidos.count(3) == 4 and m.pedidos.count(2) == 4, (l, p, m.pedidos)
+    # 3. un pedido que GitHub nunca muestra: a los 10 min cuenta como intento perdido y se repide
+    m = Mundo({1: ["fantasma", "ok"]})
+    l, p = correr(m)
+    assert sorted(l) == [0, 1, 2, 3] and m.pedidos.count(1) == 2 and m.t >= PERDIDO_S, (l, p, m.pedidos, m.t)
+    # 4. retomar: los pedazos ya pedidos antes (en marcha o terminados) NO se piden otra vez
+    m = Mundo({}, existentes={0: ["ok"], 1: ["ok"], 2: ["lento"]})
+    l, p = correr(m)
+    assert sorted(l) == [0, 1, 2, 3] and m.pedidos == [3], (l, m.pedidos)
+    # 5. la API no contesta un rato: nadie se repide por error
+    m = Mundo({}, hipo=range(0, 40))
+    l, p = correr(m)
+    assert sorted(l) == [0, 1, 2, 3] and sorted(m.pedidos) == [0, 1, 2, 3], (l, m.pedidos)
+    # 6. uno colgado para siempre: al pasar el tope queda «perdido» (lo dibujara la principal); los demas se aprovechan
+    m = Mundo({0: ["colgado"]})
+    l, p = correr(m, espera=1800)
+    assert sorted(l) == [1, 2, 3] and list(p) == [0] and m.pedidos.count(0) == 1, (l, p, m.pedidos)
+    # 7. pedazos ya bajados en esta maquina (orden cortada y relanzada): ni se piden ni se bajan otra vez
+    dl = Path(tempfile.mkdtemp())
+    (dl / "0").mkdir()
+    (dl / "0" / "p.mp4").write_bytes(b"x")
+    global contar_cuadros
+    viejo = contar_cuadros
+    contar_cuadros = lambda f: 5 if Path(f).exists() else 0
+    try:
+        m = Mundo({})
+        l, p = correr(m, dl=dl)
+        assert sorted(l) == [0, 1, 2, 3] and sorted(m.pedidos) == [1, 2, 3] and l[0] == dl / "0" / "p.mp4", (l, m.pedidos)
+    finally:
+        contar_cuadros = viejo
+    print("paralelo: 7 casos de espera y reintento OK")
+
+
 def probar() -> int:
     a = bytes([10] * 100)
     b = bytes([12] * 100)
     assert _dif(a, b) == 2.0 and _dif(a, a) == 0.0 and _dif(b"", a) == -1.0
     assert (AQUI / "paralelo_dist.mjs").is_file(), "falta paralelo_dist.mjs"
     assert contar_cuadros(Path("/no/existe.mp4")) == 0
+    _probar_espera()
     print("paralelo: pruebas de la logica OK")
     return 0
 

@@ -1,0 +1,41 @@
+diff --git a/base/fabrica.py b/base/fabrica.py
+index e771525..c6a3190 100644
+--- a/base/fabrica.py
++++ b/base/fabrica.py
+@@ -209,7 +209,7 @@ def _entorno(cuenta: Path | None, modelo: str = MODELO) -> dict:
+     env["ANTHROPIC_DEFAULT_HAIKU_MODEL"] = modelo
+     env["ANTHROPIC_SMALL_FAST_MODEL"] = modelo
+     env["BASH_DEFAULT_TIMEOUT_MS"] = "600000"
+-    env["BASH_MAX_TIMEOUT_MS"] = "3000000"
++    env["BASH_MAX_TIMEOUT_MS"] = "9000000"  # 11-dic: el render final repartido puede esperar hasta 2 h 30
+     return env
+ 
+ 
+diff --git a/base/herramientas/manos.py b/base/herramientas/manos.py
+index e89a484..d512f41 100644
+--- a/base/herramientas/manos.py
++++ b/base/herramientas/manos.py
+@@ -1342,8 +1342,8 @@ def render_local(video: Path, previa: bool = False, workers: int = 0) -> Path:
+     repartir = Path(__file__).resolve().parents[2] / "canal" / "paralelo.py"
+     if not previa and os.environ.get("DIBUJO_REPARTIDO") == "1" and os.environ.get("GITHUB_RUN_ID") and repartir.is_file():
+         t_rep = time.time()
+-        _di("render final repartido en varias maquinas (espera hasta 45 min)...")
+-        r_rep = subprocess.run([sys.executable, str(repartir), "repartir", str(video)], env=dict(env, DIBUJO_ESPERA_MAX_S="2700"))
++        _di("render final repartido en 10 maquinas (hasta 2 h; si la orden se corta, al relanzarla retoma lo hecho)...")
++        r_rep = subprocess.run([sys.executable, str(repartir), "repartir", str(video)], env=dict(env, DIBUJO_ESPERA_MAX_S="4800"))
+         if r_rep.returncode == 0 and destino.is_file():
+             _di(f"✓ {destino} ({destino.stat().st_size / 1e6:.1f} MB) · repartido en varias maquinas, {time.time() - t_rep:.0f} s · 0 $")
+             return destino
+diff --git a/base/.claude/skills/short-animado/SKILL.md b/base/.claude/skills/short-animado/SKILL.md
+index 0328390..645c89c 100644
+--- a/base/.claude/skills/short-animado/SKILL.md
++++ b/base/.claude/skills/short-animado/SKILL.md
+@@ -247,7 +247,7 @@ de la máquina, se pide otra vez, una vez), o la última crítica de algún enfo
+ ## Puerta 8 · El máster (deja `V/renders/<nombre>.mp4`, `V/renders/descripcion.txt` y `V/INFORME.md`)
+ 
+ ```bash
+-python herramientas/manos.py render V                # el render final (primer plano, timeout 2400000)
++python herramientas/manos.py render V                # el render final (primer plano, timeout 9000000: se reparte en 10 máquinas y puede tardar hasta 2 h; si se corta, relánzala igual: retoma lo hecho)
+ python herramientas/mezcla.py V                      # la mezcla y el máster, y los créditos en renders/descripcion.txt
+ python herramientas/hoja.py qa V/renders/<nombre>.mp4     # el control de calidad: tiene que pasar
+ python herramientas/hoja.py V/renders/<nombre>.mp4 --fps 2 -o V/renders/hojas
