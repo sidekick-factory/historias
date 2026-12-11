@@ -6453,7 +6453,9 @@
    "nombre": "calle__base",
    "archivo": "biblioteca/platos/plato-calle-base-83057f820b.js",
    "origen": [
-    "20261209-pbf11-es-mx-estafas-timos-y-tram"
+    "20261209-pbf11-es-mx-estafas-timos-y-tram",
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -6516,7 +6518,9 @@
    "nombre": "oficina__base",
    "archivo": "biblioteca/platos/plato-oficina-base-5450dc814e.js",
    "origen": [
-    "20261209-pbf11-es-mx-estafas-timos-y-tram"
+    "20261209-pbf11-es-mx-estafas-timos-y-tram",
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -6558,7 +6562,9 @@
    "nombre": "redaccion__base",
    "archivo": "biblioteca/platos/plato-redaccion-base-887cb2d798.js",
    "origen": [
-    "20261209-pbf11-es-mx-estafas-timos-y-tram"
+    "20261209-pbf11-es-mx-estafas-timos-y-tram",
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -7697,6 +7703,851 @@
    "fallos": [],
    "entro": "2026-12-10",
    "foto": "biblioteca/fotos/escena-20261209-pe5be-es-mx-estafas-timos-y-tra-dccf12741f.jpg"
+  },
+  "escena-20261210-m-es-mx-historia-5beffbd3f9": {
+   "tipo": "escena",
+   "nombre": "20261210-m-es-mx-historia",
+   "archivo": "biblioteca/escenas/escena-20261210-m-es-mx-historia-5beffbd3f9.js",
+   "origen": [
+    "20261210-m-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "historia"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11"
+  },
+  "plato-comisaria-33fbc22c9a": {
+   "tipo": "plato",
+   "nombre": "comisaria",
+   "archivo": "biblioteca/platos/plato-comisaria-33fbc22c9a.js",
+   "origen": [
+    "20261210-m-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "archivador",
+    "arriba",
+    "baldosa",
+    "banco",
+    "banco_madera",
+    "bandera",
+    "barrotes",
+    "barrotes_lado",
+    "caballete",
+    "caja",
+    "cama",
+    "cartel",
+    "catre",
+    "celda",
+    "celda_pintor",
+    "comisaria",
+    "comisaria_bandera",
+    "comisaria_barrotes",
+    "comisaria_celda",
+    "comisaria_expediente",
+    "comisaria_mesa_pintor",
+    "contento",
+    "cruzados",
+    "cuadro"
+   ],
+   "lineas": 122,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11"
+  },
+  "plato-mina-goring-6d8f13d886": {
+   "tipo": "plato",
+   "nombre": "mina-goring",
+   "archivo": "biblioteca/platos/plato-mina-goring-6d8f13d886.js",
+   "origen": [
+    "20261210-m-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "barril",
+    "caballete",
+    "caja",
+    "cajas",
+    "camino",
+    "candelabro",
+    "cartel",
+    "cuadro_goring",
+    "cubo",
+    "estatua",
+    "falso",
+    "fardo",
+    "goring",
+    "historia",
+    "interior_calido",
+    "lampara",
+    "mina",
+    "mina_boca_tunel",
+    "mina_cristales",
+    "mina_estalactitas",
+    "mina_foco",
+    "mina_lienzo",
+    "mina_pila_cajas",
+    "mina_rieles"
+   ],
+   "lineas": 108,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11"
+  },
+  "plato-plaza-fe9beef581": {
+   "tipo": "plato",
+   "nombre": "plaza",
+   "archivo": "biblioteca/platos/plato-plaza-fe9beef581.js",
+   "origen": [
+    "20261210-m-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "adoquin",
+    "amanecer",
+    "arbol",
+    "arbol_izq",
+    "arbusto",
+    "banco",
+    "banco_calle",
+    "bandera_der",
+    "bandera_izq",
+    "banderines",
+    "barca",
+    "barril",
+    "buzon",
+    "caja",
+    "camino",
+    "campana",
+    "canal_der",
+    "canal_izq",
+    "casa",
+    "celebrar",
+    "charco",
+    "chistera",
+    "cinta",
+    "ciudad",
+    "contento"
+   ],
+   "lineas": 104,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-plaza-fe9beef581.jpg"
+  },
+  "plato-taller-e62b8d2ea8": {
+   "tipo": "plato",
+   "nombre": "taller",
+   "archivo": "biblioteca/platos/plato-taller-e62b8d2ea8.js",
+   "origen": [
+    "20261210-m-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "banco",
+    "banderines",
+    "barril",
+    "caballete",
+    "caballete_vacio",
+    "caja",
+    "carton",
+    "colinas",
+    "contento",
+    "cuadro",
+    "cuadro_grietas",
+    "cuadro_vermeer",
+    "cubo",
+    "escalera_mano",
+    "estante",
+    "estanteria",
+    "fondo",
+    "frasco",
+    "historia",
+    "horno",
+    "jarras",
+    "lampara",
+    "lampara_flexo",
+    "libros"
+   ],
+   "lineas": 116,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-taller-e62b8d2ea8.jpg"
+  },
+  "plato-museo-9d3f91818c": {
+   "tipo": "plato",
+   "nombre": "museo",
+   "archivo": "biblioteca/platos/plato-museo-9d3f91818c.js",
+   "origen": [
+    "20261210-m-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "banco",
+    "banco_der",
+    "banco_izq",
+    "bonete",
+    "bredius",
+    "bredius_cuadro",
+    "calvo",
+    "cartel",
+    "celebrar",
+    "chistera",
+    "codicia",
+    "conjunto",
+    "contento",
+    "corta",
+    "cuadradas",
+    "cuadro",
+    "cuadro_vermeer",
+    "fino",
+    "historia",
+    "interior_calido",
+    "lampara",
+    "lupa",
+    "maceta",
+    "mapa"
+   ],
+   "lineas": 130,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11"
+  },
+  "plato-tribunal-99f94e236e": {
+   "tipo": "plato",
+   "nombre": "tribunal",
+   "archivo": "biblioteca/platos/plato-tribunal-99f94e236e.js",
+   "origen": [
+    "20261210-m-es-mx-historia"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "balanza",
+    "banco_madera",
+    "bandera_der",
+    "bandera_izq",
+    "barandilla_der",
+    "barandilla_izq",
+    "boina",
+    "caja",
+    "ciudad",
+    "columna",
+    "contrato",
+    "copa",
+    "cortina",
+    "cuadro",
+    "estandarte",
+    "estanteria",
+    "estrado",
+    "formacion",
+    "historia",
+    "jarra",
+    "jarron",
+    "lampara",
+    "leon",
+    "libros"
+   ],
+   "lineas": 130,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-tribunal-99f94e236e.jpg"
+  },
+  "escena-20261210-v4d05-en-mx-estafas-timos-y-tra-aade594f2a": {
+   "tipo": "escena",
+   "nombre": "20261210-v4d05-en-mx-estafas-timos-y-tram",
+   "archivo": "biblioteca/escenas/escena-20261210-v4d05-en-mx-estafas-timos-y-tra-aade594f2a.js",
+   "origen": [
+    "20261210-v4d05-en-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "alta",
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 18,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/escena-20261210-v4d05-en-mx-estafas-timos-y-tra-aade594f2a.jpg"
+  },
+  "plato-auditoria-cde12bd904": {
+   "tipo": "plato",
+   "nombre": "auditoria",
+   "archivo": "biblioteca/platos/plato-auditoria-cde12bd904.js",
+   "origen": [
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "auditoria",
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 5,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-auditoria-cde12bd904.jpg"
+  },
+  "plato-auditoria-base-2745171cb1": {
+   "tipo": "plato",
+   "nombre": "auditoria__base",
+   "archivo": "biblioteca/platos/plato-auditoria-base-2745171cb1.js",
+   "origen": [
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "alfombra",
+    "auditoria",
+    "auditoria_archivero",
+    "auditoria_colgante",
+    "auditoria_mayores",
+    "base",
+    "caja",
+    "cartel",
+    "ciudad",
+    "cuadro",
+    "enlucido",
+    "escritorio",
+    "estafas",
+    "estanteria",
+    "fondo",
+    "interior_frio",
+    "lampara",
+    "lampara_verde",
+    "madera",
+    "mapa",
+    "mayores",
+    "mesa",
+    "objeto",
+    "papelera",
+    "pared"
+   ],
+   "lineas": 85,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-auditoria-base-2745171cb1.jpg"
+  },
+  "plato-calle-7f03c0c8a6": {
+   "tipo": "plato",
+   "nombre": "calle",
+   "archivo": "biblioteca/platos/plato-calle-7f03c0c8a6.js",
+   "origen": [
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "calle",
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 17,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-calle-7f03c0c8a6.jpg"
+  },
+  "plato-mansion-bf9f52b12c": {
+   "tipo": "plato",
+   "nombre": "mansion",
+   "archivo": "biblioteca/platos/plato-mansion-bf9f52b12c.js",
+   "origen": [
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "mansion",
+    "timos",
+    "tram"
+   ],
+   "lineas": 5,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-mansion-bf9f52b12c.jpg"
+  },
+  "plato-mansion-base-bf0437b9f3": {
+   "tipo": "plato",
+   "nombre": "mansion__base",
+   "archivo": "biblioteca/platos/plato-mansion-base-bf0437b9f3.js",
+   "origen": [
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "alfombra",
+    "arana",
+    "base",
+    "caja",
+    "caja_fuerte",
+    "candelabro",
+    "ciudad",
+    "cofre_tesoro",
+    "columna",
+    "conjunto",
+    "cortina",
+    "cuadro",
+    "diamante",
+    "espejo",
+    "estafas",
+    "estanteria",
+    "fondo",
+    "interior_calido",
+    "jarron",
+    "lampara",
+    "lingotes",
+    "maceta",
+    "madera",
+    "mansion",
+    "mesa"
+   ],
+   "lineas": 80,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-mansion-base-bf0437b9f3.jpg"
+  },
+  "plato-oficina-421bd40d07": {
+   "tipo": "plato",
+   "nombre": "oficina",
+   "archivo": "biblioteca/platos/plato-oficina-421bd40d07.js",
+   "origen": [
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "oficina",
+    "timos",
+    "tram"
+   ],
+   "lineas": 27,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-oficina-421bd40d07.jpg"
+  },
+  "plato-redaccion-52c7ca034d": {
+   "tipo": "plato",
+   "nombre": "redaccion",
+   "archivo": "biblioteca/platos/plato-redaccion-52c7ca034d.js",
+   "origen": [
+    "20261210-v4d05-en-mx-estafas-timos-y-tram",
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "redaccion",
+    "timos",
+    "tram"
+   ],
+   "lineas": 23,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-redaccion-52c7ca034d.jpg"
+  },
+  "escena-20261210-pf4c9-es-mx-estafas-timos-y-tra-6b777ac746": {
+   "tipo": "escena",
+   "nombre": "20261210-pf4c9-es-mx-estafas-timos-y-tram",
+   "archivo": "biblioteca/escenas/escena-20261210-pf4c9-es-mx-estafas-timos-y-tra-6b777ac746.js",
+   "origen": [
+    "20261210-pf4c9-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alta",
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 18,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/escena-20261210-pf4c9-es-mx-estafas-timos-y-tra-6b777ac746.jpg"
+  },
+  "escena-20261210-vd814-en-mx-estafas-timos-y-tra-f7ac7d7c2c": {
+   "tipo": "escena",
+   "nombre": "20261210-vd814-en-mx-estafas-timos-y-tram",
+   "archivo": "biblioteca/escenas/escena-20261210-vd814-en-mx-estafas-timos-y-tra-f7ac7d7c2c.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 17,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/escena-20261210-vd814-en-mx-estafas-timos-y-tra-f7ac7d7c2c.jpg"
+  },
+  "plato-banco-b1ef965d2c": {
+   "tipo": "plato",
+   "nombre": "banco",
+   "archivo": "biblioteca/platos/plato-banco-b1ef965d2c.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "banco",
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 5,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-banco-b1ef965d2c.jpg"
+  },
+  "plato-banco-base-328c5e6062": {
+   "tipo": "plato",
+   "nombre": "banco__base",
+   "archivo": "biblioteca/platos/plato-banco-base-328c5e6062.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "alfombra",
+    "americano",
+    "banco",
+    "banco_campanilla",
+    "banco_cordon",
+    "banco_escupidera",
+    "banco_friso",
+    "banco_madera",
+    "banco_reja",
+    "banco_tabique",
+    "base",
+    "billete",
+    "caja_fuerte",
+    "cajas_seguridad",
+    "cajero",
+    "calvo",
+    "campanilla",
+    "candelabro",
+    "cartel",
+    "chaleco",
+    "cliente",
+    "columna",
+    "conjunto",
+    "contrato",
+    "cuadro"
+   ],
+   "lineas": 110,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-banco-base-328c5e6062.jpg"
+  },
+  "plato-costa-fb2ca5e9df": {
+   "tipo": "plato",
+   "nombre": "costa",
+   "archivo": "biblioteca/platos/plato-costa-fb2ca5e9df.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "costa",
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 5,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-costa-fb2ca5e9df.jpg"
+  },
+  "plato-costa-base-06a56719e8": {
+   "tipo": "plato",
+   "nombre": "costa__base",
+   "archivo": "biblioteca/platos/plato-costa-base-06a56719e8.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "arbol",
+    "arbusto",
+    "base",
+    "bosque",
+    "charco",
+    "costa",
+    "estafas",
+    "hierba",
+    "juncos",
+    "montanas",
+    "nenufar",
+    "palmera",
+    "palmeras",
+    "pantano",
+    "redondo",
+    "roca",
+    "selva",
+    "tierra",
+    "timos",
+    "tram",
+    "tronco"
+   ],
+   "lineas": 41,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-costa-base-06a56719e8.jpg"
+  },
+  "plato-londres-f23460764a": {
+   "tipo": "plato",
+   "nombre": "londres",
+   "archivo": "biblioteca/platos/plato-londres-f23460764a.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "londres",
+    "timos",
+    "tram"
+   ],
+   "lineas": 5,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-londres-f23460764a.jpg"
+  },
+  "plato-londres-base-560771d92e": {
+   "tipo": "plato",
+   "nombre": "londres__base",
+   "archivo": "biblioteca/platos/plato-londres-base-560771d92e.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "adoquin",
+    "barril",
+    "base",
+    "buzon",
+    "cartel",
+    "cartel_poyais",
+    "charco",
+    "ciudad",
+    "edificio",
+    "estafas",
+    "fachada_centro",
+    "fachada_izq",
+    "farola",
+    "kiosco",
+    "londres",
+    "poste",
+    "puesto",
+    "timos",
+    "tram"
+   ],
+   "lineas": 25,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-londres-base-560771d92e.jpg"
+  },
+  "plato-mente-2617b2b537": {
+   "tipo": "plato",
+   "nombre": "mente",
+   "archivo": "biblioteca/platos/plato-mente-2617b2b537.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "mente",
+    "timos",
+    "tram"
+   ],
+   "lineas": 5,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-mente-2617b2b537.jpg"
+  },
+  "plato-muelle-90fbdf58dd": {
+   "tipo": "plato",
+   "nombre": "muelle",
+   "archivo": "biblioteca/platos/plato-muelle-90fbdf58dd.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "muelle",
+    "timos",
+    "tram"
+   ],
+   "lineas": 5,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-muelle-90fbdf58dd.jpg"
+  },
+  "plato-mente-base-32347ac365": {
+   "tipo": "plato",
+   "nombre": "mente__base",
+   "archivo": "biblioteca/platos/plato-mente-base-32347ac365.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "alfombra",
+    "balanza",
+    "base",
+    "colinas",
+    "diamante",
+    "estafas",
+    "lampara",
+    "libros",
+    "maceta",
+    "mente",
+    "pizarra",
+    "podio",
+    "techo",
+    "timos",
+    "torre",
+    "tram"
+   ],
+   "lineas": 27,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-mente-base-32347ac365.jpg"
+  },
+  "plato-muelle-base-7864f51e2c": {
+   "tipo": "plato",
+   "nombre": "muelle__base",
+   "archivo": "biblioteca/platos/plato-muelle-base-7864f51e2c.js",
+   "origen": [
+    "20261210-vd814-en-mx-estafas-timos-y-tram",
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "atardecer",
+    "barril",
+    "barriles",
+    "base",
+    "baules",
+    "caja",
+    "cartel",
+    "cartel_muelle",
+    "cofre",
+    "colinas",
+    "estafas",
+    "farola",
+    "madera",
+    "muelle",
+    "pasarela",
+    "pueblo",
+    "timos",
+    "tram",
+    "velero",
+    "velero_dos_mastiles"
+   ],
+   "lineas": 31,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/plato-muelle-base-7864f51e2c.jpg"
+  },
+  "escena-20261210-p329c-es-mx-estafas-timos-y-tra-ec7e297468": {
+   "tipo": "escena",
+   "nombre": "20261210-p329c-es-mx-estafas-timos-y-tram",
+   "archivo": "biblioteca/escenas/escena-20261210-p329c-es-mx-estafas-timos-y-tra-ec7e297468.js",
+   "origen": [
+    "20261210-p329c-es-mx-estafas-timos-y-tram"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "tram"
+   ],
+   "lineas": 17,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-11",
+   "foto": "biblioteca/fotos/escena-20261210-p329c-es-mx-estafas-timos-y-tra-ec7e297468.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -7760,7 +8611,13 @@
   "video-20261209-v4e8d-es-mx-historia@16248879494",
   "video-20261209-vb43c-en-mx-estafas-timos-y-tram@16328337177",
   "video-20261209-vd096-en-mx-estafas-timos-y-tram@16298527597",
-  "video-20261209-vd251-es-mx-en-estafas-timos-y-tram@16320118942"
+  "video-20261209-vd251-es-mx-en-estafas-timos-y-tram@16320118942",
+  "video-20261210-m-es-mx-historia@16481057092",
+  "video-20261210-p2dd0-es-mx-estafas-timos-y-tram@16402860217",
+  "video-20261210-p329c-es-mx-estafas-timos-y-tram@16398192933",
+  "video-20261210-pf4c9-es-mx-estafas-timos-y-tram@16415348030",
+  "video-20261210-v4d05-en-mx-estafas-timos-y-tram@16420420253",
+  "video-20261210-vd814-en-mx-estafas-timos-y-tram@16400366526"
  ],
- "actualizado": "2026-12-10T08:54Z"
+ "actualizado": "2026-12-11T02:49Z"
 }

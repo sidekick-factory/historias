@@ -1,0 +1,25 @@
+export default {
+  luz: { base: 'dia', niebla: { lejos: 260 } },
+  cielo: { nubes: 6 },
+  suelo: { textura: { tipo: 'adoquin', color: '#8f8a96' }, y: 0 },
+  fondos: [
+    { tipo: 'ciudad', distancia: 200, alto: 40, base: -2, color: '#8a7a70', color2: '#a89684', bruma: 0.5 },
+  ],
+  marcas: { centro: [0, 0, 2], farola: [-3.6, 0, 1], esquina: [-6.5, 0, -2.5], puesto: [4.2, 0, 0.5] },
+  piezas: [
+    ['edificio', { en: [-15, 0, -10], ancho: 14, fondo: 10, pisos: 4, color: '#9a4a34', ventana: '#cfe3f5', id: 'fachada_izq' }],
+    ['edificio', { en: [0, 0, -12], ancho: 14, fondo: 10, pisos: 5, color: '#7d3f30', ventana: '#cfe3f5', semilla: 3, id: 'fachada_centro' }],
+    ['edificio', { en: [15, 0, -10], ancho: 14, fondo: 10, pisos: 4, color: '#b0623f', ventana: '#cfe3f5', semilla: 5 }],
+    ['edificio', { en: [-12, 0, -26], ancho: 14, fondo: 10, pisos: 5, color: '#8a4a38', semilla: 7 }],
+    ['edificio', { en: [14, 0, -26], ancho: 14, fondo: 10, pisos: 5, color: '#a05a3a', semilla: 9 }],
+    ['farola', { en: [-4.2, 0, 0.6], id: 'farola' }],
+    ['farola', { en: [8, 0, -2] }],
+    ['kiosco', { en: [5.5, 0, -1.2], texto: 'PERIODICOS', color: '#2a8f6f', toldo: '#e23b3b', id: 'puesto' }],
+    ['cartel', { en: [-7.6, 0, -4.5], tipo: 'poste', texto: 'POYAIS', ancho: 1.8, altoCartel: 0.8, alto: 2.4, fondo: '#e8b923', colorTexto: '#1c2a4a', id: 'cartel_poyais' }],
+    ['buzon', { en: [2.6, 0, -2.2] }],
+    ['barril', { en: [-8.2, 0, -1.2] }],
+    ['charco', { en: [0.5, 0, 4], ancho: 3, fondo: 1.5 }],
+    ['charco', { en: [-2.5, 0, -1], ancho: 2, fondo: 1 }],
+  ],
+  banco: { centro: [0, 0, -2], amplitud: 14 },
+};
