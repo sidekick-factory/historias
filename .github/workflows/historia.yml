@@ -188,6 +188,7 @@ jobs:
         env:
           RENDER_EN: ${{ steps.plan.outputs.render }}
           GH_TOKEN: ${{ github.token }}  # 4: para dejar el render en la fila de la PC de Stephano si esta prendida
+          DIBUJO_REPARTIDO: '1'   # 11-dic: el render final (en GitHub) se reparte entre 10 maquinas; si falla, se dibuja entero
         run: |
           # 7: 2 sesiones de hasta 150 min (la segunda retoma la misma conversacion): entran en las 5 h 45 de la corrida
           python fabrica.py producir "${{ steps.plan.outputs.nombre }}" --modelo "${FABRICA_MODELO:-claude-sonnet-5-5}" --max-min 150 --max-sesiones 2 --esfuerzo high || echo "producir salio con error"
