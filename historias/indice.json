@@ -3,6 +3,140 @@
   "turno": "",
   "dia": "2026-12-11",
   "fecha": "2026-12-11",
+  "nombre": "20261211-1800-c1-en-historia",
+  "idioma": "en",
+  "nicho": "Historia: un invento o una jugada que parecía de loco y deci",
+  "render": "github",
+  "run": "48874723949",
+  "ok": true,
+  "duracion": 62.369,
+  "palabras": 225,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 16.48,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 6,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 6,
+   "descartada": 0,
+   "piezas_en_biblioteca": 249
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 16.4833,
+   "principal_usd": 3.7172,
+   "por_etapa": {
+    "Decorados": 7.1003,
+    "Animación": 4.4439,
+    "Crítico": 0.9046,
+    "Sonido": 0.1928,
+    "Verificación de datos": 0.1244
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató sala-guerra",
+     "usd": 1.4229
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3",
+     "usd": 1.384
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató costa-huelva",
+     "usd": 1.2735
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató morgue",
+     "usd": 1.1753
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató sicilia",
+     "usd": 1.1493
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató grecia",
+     "usd": 1.1136
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2",
+     "usd": 0.9971
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató despacho",
+     "usd": 0.9657
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1",
+     "usd": 0.8089
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4",
+     "usd": 0.6725
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5",
+     "usd": 0.5814
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.4039
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.2525
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.2482
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del short",
+     "usd": 0.1928
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.1244
+    }
+   ],
+   "n_ayudantes": 16
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-11/20261211-1800-c1-en-historia.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-11/20261211-1800-c1-en-historia.jpg",
+  "titulos": [
+   "They Gave a Dead Man a Fiancée to Fool Hitler",
+   "The Corpse That Fooled Hitler Into Guarding Greece",
+   "He Had a Fiancée and an Overdraft. He Was Also Dead."
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-11",
+  "fecha": "2026-12-11",
   "nombre": "20261211-v55be-en-historia",
   "idioma": "en",
   "nicho": "Historia: un invento o una jugada que parecía de loco y deci",
