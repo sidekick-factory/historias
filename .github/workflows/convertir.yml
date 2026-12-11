@@ -76,6 +76,10 @@ jobs:
         run: python herramientas/voz.py "videos/${{ steps.n.outputs.nombre }}" --idioma "${{ github.event.inputs.idioma }}"
       - name: Atar escenas y sonido a las palabras nuevas
         run: python3 canal/convertir.py atar "base/videos/${{ steps.n.outputs.nombre }}"
+      # 11-dic: los letreros de los decorados (TRAIDOR, FALSO...) tambien pasan al otro idioma; nombres y lugares se quedan
+      - name: Traducir los letreros
+        continue-on-error: true
+        run: python3 canal/convertir.py letreros "base/videos/${{ steps.n.outputs.nombre }}" "${{ github.event.inputs.idioma }}"
       - name: Mezcla de audio
         working-directory: base
         run: python herramientas/mezcla.py "videos/${{ steps.n.outputs.nombre }}" --solo-audio
