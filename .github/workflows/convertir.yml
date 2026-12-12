@@ -45,6 +45,7 @@ jobs:
       VOZ_MOTOR: edge
       GH_TOKEN: ${{ github.token }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      KRESKO_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # solo se usa si Studio pide la API (canal/claude-motor.sh)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,6 +59,10 @@ jobs:
           pip install -q edge-tts numpy six python-slugify
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code
           claude --version
+      - name: Motor de IA de esta vuelta (plan o API, lo elige Studio)
+        run: |
+          chmod +x canal/claude-motor.sh
+          python3 canal/ia.py
       - name: Prueba de la logica (sin red)
         run: |
           python3 canal/convertir.py probar
