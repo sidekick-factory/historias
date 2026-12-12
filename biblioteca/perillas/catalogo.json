@@ -14377,6 +14377,863 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "calle-51ca7f7c": {
+   "nombre": "calle",
+   "desc": "Una carretera de EE. UU. entre Michigan y Massachusetts (2005): vía llana de dos carriles entre campos de trigo, granero rojo con silo, post",
+   "huella": "51ca7f7c",
+   "origen": "20261211-2010-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "inicio": [
+     -14,
+     0,
+     0
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "fin": [
+     14,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "LOTERÍA $2",
+    "senal": "55",
+    "buzon@1": "US MAIL"
+   },
+   "piezas_con_nombre": [
+    "coche",
+    "granero",
+    "senal",
+    "farola_a",
+    "farola_b"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "calle-coche.js",
+    "calle-granero.js",
+    "calle-poste.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "licoreria-11d72b8b": {
+   "nombre": "licoreria",
+   "desc": "Una tienda de bebidas de un pueblo de Massachusetts (Sunderland, EE. UU., 2005): pared azul oscura con zócalo rojo, suelo de tablones, estan",
+   "huella": "11d72b8b",
+   "origen": "20261211-2010-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "dueno": [
+     0,
+     0,
+     -0.7
+    ],
+    "tendero_mostrador": [
+     -0.9,
+     0,
+     0.6
+    ],
+    "tendero_terminal": [
+     2.65,
+     0,
+     0.15
+    ],
+    "terminal": [
+     1.9,
+     1.07,
+     -0.13
+    ],
+    "puerta": [
+     -3.4,
+     0,
+     1.8
+    ],
+    "caja": [
+     0.9,
+     1.05,
+     -0.2
+    ],
+    "cartel_loteria": [
+     0,
+     2.55,
+     -2.9
+    ],
+    "reloj": [
+     2.9,
+     2.62,
+     -2.95
+    ],
+    "ventana": [
+     2.9,
+     1.5,
+     -3
+    ],
+    "suelo_tira": [
+     1.9,
+     0.02,
+     -0.13
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "nevera_a": "FRÍO",
+    "nevera_b": "CERVEZA",
+    "rotulo": "BEBIDAS",
+    "cartel@1": "RASCA\nY GANA",
+    "cartel@2": "ABIERTO",
+    "cartel@3": "VINOS",
+    "cartel@4": "LICORES",
+    "cartel@5": "CERVEZA\nFRÍA",
+    "caja": "$100.00"
+   },
+   "piezas_con_nombre": [
+    "nevera_a",
+    "nevera_b",
+    "estante_fondo",
+    "cartel_loteria",
+    "rotulo",
+    "ventana",
+    "reloj",
+    "puerta",
+    "campanilla",
+    "mostrador",
+    "caja",
+    "terminal",
+    "tira"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "licoreria-botellas.js",
+    "licoreria-nevera.js",
+    "licoreria-mostrador.js",
+    "licoreria-terminal.js",
+    "licoreria-tira.js",
+    "licoreria-cartel.js",
+    "licoreria-campanilla.js",
+    "licoreria-vigas.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "loteria-8703704a": {
+   "nombre": "loteria",
+   "desc": "La oficina de soporte de una gran empresa tecnológica de California (2019): blanca, luminosa y minimalista. Sin logos.",
+   "huella": "8703704a",
+   "origen": "20261211-2010-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "clerk": [
+     0,
+     0,
+     -0.6
+    ],
+    "mostrador": [
+     0,
+     0,
+     -1.2
+    ],
+    "palanca": [
+     2.2,
+     0,
+     -1
+    ],
+    "estado": [
+     1.1,
+     1.9,
+     -3.9
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "carteles": {
+    "cartel_support": "JUEGO CERRADO",
+    "pizarra@1": "VENTAS ↓"
+   },
+   "piezas_con_nombre": [
+    "techo",
+    "respaldo",
+    "estado",
+    "cartel_support",
+    "mostrador",
+    "ordenador_mostrador",
+    "formularios",
+    "palanca",
+    "alfombra_palanca"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "apple-estado.js",
+    "apple-palanca.js",
+    "apple-mostrador.js",
+    "apple-formularios.js",
+    "apple-cola.js",
+    "apple-listones.js",
+    "apple-puesto.js",
+    "apple-techo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "california",
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "pizarra-0e57c19a": {
+   "nombre": "pizarra",
+   "desc": "Un aula de matemáticas de dibujos, con pizarra de tiza enorme al fondo (EE. UU., 2003): pared verde-azulada oscura, suelo de tablones, luz f",
+   "huella": "0e57c19a",
+   "origen": "20261211-2010-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "pizarra": [
+     0,
+     2.4,
+     -3.44
+    ],
+    "boleto": [
+     -1.5,
+     2.65,
+     -3.4
+    ],
+    "premio5": [
+     0,
+     2.65,
+     -3.4
+    ],
+    "premio50": [
+     1.3,
+     2.65,
+     -3.4
+    ],
+    "bote": [
+     1.2,
+     3.95,
+     -3.4
+    ],
+    "cascada": [
+     2.9,
+     2.81,
+     -3.4
+    ],
+    "caja0": [
+     1.9,
+     0.83,
+     -3.3
+    ],
+    "caja1": [
+     -0.1,
+     0.83,
+     -3.3
+    ],
+    "caja2": [
+     -2.1,
+     0.83,
+     -3.3
+    ],
+    "maestro": [
+     -2.3,
+     0,
+     -2.2
+    ],
+    "moneda": [
+     0,
+     1.5,
+     -2.6
+    ],
+    "cargada": [
+     0,
+     1.5,
+     -2.6
+    ],
+    "lluvia": [
+     0,
+     0,
+     -1.9
+    ],
+    "centro": [
+     0,
+     0,
+     -1.5
+    ]
+   },
+   "carteles": {
+    "cartel@1": "PROBABILIDAD",
+    "cartel@2": "SILENCIO"
+   },
+   "piezas_con_nombre": [
+    "tablero",
+    "boleto",
+    "premio5",
+    "premio50",
+    "bote",
+    "cascada",
+    "puntero",
+    "moneda",
+    "moneda_cargada",
+    "lluvia"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "pizarra-tiza.js",
+    "pizarra-tablero.js",
+    "pizarra-boleto.js",
+    "pizarra-premios.js",
+    "pizarra-bote.js",
+    "pizarra-cascada.js",
+    "pizarra-moneda.js",
+    "pizarra-montana-monedas.js",
+    "pizarra-aula.js",
+    "pizarra-puntero.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2003,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "sala-b536370b": {
+   "nombre": "sala",
+   "desc": "La sala-comedor de la casa de un tendero de Evart (Michigan, EE. UU., 2004): papel pintado marrón, mesa larga de comedor, sofá, estantería y",
+   "huella": "b536370b",
+   "origen": "20261211-2010-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     -1.1,
+     0,
+     -0.5
+    ],
+    "mesa": [
+     -1.1,
+     0,
+     -0.55
+    ],
+    "tendero": [
+     -2.1,
+     0,
+     0.3
+    ],
+    "esposa": [
+     -0.4,
+     0,
+     0.3
+    ],
+    "pilas": [
+     -1.5,
+     0.78,
+     -0.55
+    ],
+    "billetes": [
+     0,
+     0.78,
+     -0.55
+    ],
+    "montana": [
+     2.4,
+     1.9,
+     -0.6
+    ],
+    "montana_izq": [
+     2,
+     1.9,
+     -0.6
+    ],
+    "montana_der": [
+     2.8,
+     1.9,
+     -0.6
+    ]
+   },
+   "carteles": {
+    "calculadora@1": "204.00"
+   },
+   "piezas_con_nombre": [
+    "mesa",
+    "pilas",
+    "billetes",
+    "techo_lampara",
+    "cuadro_familia",
+    "montana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "sala-pila.js",
+    "sala-billetes.js",
+    "sala-montana.js",
+    "sala-vigas.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2004,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "tienda-b344ba58": {
+   "nombre": "tienda",
+   "desc": "La tienda de esquina de un tendero de Evart (Michigan, EE. UU., 2003): mostrador naranja con caja y terminal de lotería, estantes de colores",
+   "huella": "b344ba58",
+   "origen": "20261211-2010-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "tendero": [
+     0,
+     0,
+     -0.6
+    ],
+    "mostrador": [
+     0,
+     0,
+     0.3
+    ],
+    "cliente": [
+     1.2,
+     0,
+     1.6
+    ],
+    "puerta": [
+     2.8,
+     0,
+     0.8
+    ],
+    "papelera": [
+     -1.8,
+     0,
+     0.2
+    ],
+    "premio": [
+     0,
+     2.27,
+     -2.4
+    ],
+    "caja": [
+     -0.75,
+     1,
+     0.2
+    ],
+    "terminal": [
+     1,
+     1,
+     0.2
+    ],
+    "boletos": [
+     -0.3,
+     1,
+     0.3
+    ],
+    "calculadora": [
+     -1.3,
+     1,
+     0.3
+    ],
+    "mano_boleto": [
+     0.85,
+     1.25,
+     0.65
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "LOTERÍA",
+    "caja": "$1.00",
+    "calculadora": "1.00",
+    "cartel@2": "ABIERTO",
+    "maquina_vending@1": "REFRESCOS",
+    "cartel@3": "OFERTAS"
+   },
+   "piezas_con_nombre": [
+    "premio",
+    "mostrador",
+    "caja",
+    "pila",
+    "terminal",
+    "calculadora",
+    "papelera"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "tienda-premio.js",
+    "tienda-papelera.js",
+    "tienda-terminal.js",
+    "tienda-mostrador.js",
+    "tienda-estante.js",
+    "tienda-boletos.js",
+    "tienda-techo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2003,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "morgue-e8466cb4": {
+   "nombre": "morgue",
+   "desc": "morgue — la morgue de un hospital militar (Londres, Inglaterra, 1943)",
+   "huella": "e8466cb4",
+   "origen": "20261211-v7bfa-es-mx-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "losa": [
+     0,
+     0,
+     -2
+    ],
+    "ayuda_izq": [
+     -1.8,
+     0,
+     -1
+    ],
+    "ayuda_der": [
+     1.8,
+     0,
+     -1
+    ],
+    "carrito": [
+     3,
+     0,
+     -2
+    ],
+    "martin": [
+     -0.85,
+     0.68,
+     -2
+    ],
+    "pecho": [
+     0.45,
+     1.1,
+     -1.8
+    ],
+    "cabeza": [
+     1,
+     1.15,
+     -1.8
+    ],
+    "muneca": [
+     -0.1,
+     1.05,
+     -1.75
+    ],
+    "bolsillo": [
+     0.4,
+     1.2,
+     -1.8
+    ],
+    "puerta": [
+     2.9,
+     0,
+     -3.9
+    ],
+    "retrato_pared": [
+     -0.9,
+     1.95,
+     -3.94
+    ],
+    "agente": [
+     -0.5,
+     0,
+     -0.6
+    ]
+   },
+   "carteles": {
+    "cartel_morgue": "MORGUE",
+    "pizarra@1": "REGISTRO 43",
+    "cartel@1": "SILENCIO"
+   },
+   "piezas_con_nombre": [
+    "losa",
+    "sabana",
+    "maletin",
+    "carta",
+    "lampara_losa",
+    "retrato",
+    "ventana",
+    "puertamorgue",
+    "cartel_morgue",
+    "carrito"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "morgue-losa.js",
+    "morgue-sabana.js",
+    "morgue-carrito.js",
+    "morgue-cajones.js",
+    "morgue-puerta.js",
+    "morgue-fluorescente.js",
+    "morgue-camilla.js",
+    "morgue-lavabo.js",
+    "morgue-tuberias.js",
+    "morgue-extintor.js",
+    "morgue-cinta.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 1943,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": "hospital",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "sala_guerra-76716001": {
+   "nombre": "sala_guerra",
+   "desc": "sala-guerra — la sala de guerra del Almirantazgo (Londres, Inglaterra, 1943)",
+   "huella": "76716001",
+   "origen": "20261211-v7bfa-es-mx-historia",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "mapa": [
+     0,
+     0.9,
+     -1.5
+    ],
+    "general": [
+     -1.3,
+     0,
+     0.5
+    ],
+    "agente": [
+     1.3,
+     0,
+     0.5
+    ],
+    "churchill": [
+     0.4,
+     0,
+     -0.2
+    ],
+    "ventana": [
+     1.85,
+     1.5,
+     -3.5
+    ]
+   },
+   "carteles": {
+    "pizarra@1": "HUSKY ?",
+    "telefono@1": "☎",
+    "cartel@1": "SALA DE GUERRA",
+    "pizarra@2": "TÚNEZ - SICILIA"
+   },
+   "piezas_con_nombre": [
+    "mapa",
+    "sicilia",
+    "sombrero",
+    "telegrama",
+    "cuadro_hitler",
+    "cana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "salaguerra-mesamapa.js",
+    "salaguerra-marcador.js",
+    "salaguerra-sombrero.js",
+    "salaguerra-retrato.js",
+    "salaguerra-cana.js",
+    "salaguerra-telegrama.js",
+    "salaguerra-vigas.js",
+    "salaguerra-luzventana.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 1943,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }

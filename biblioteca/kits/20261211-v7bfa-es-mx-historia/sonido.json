@@ -1,0 +1,168 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8,
+  "db": 0,
+  "entrada": 0.3,
+  "salida": 1.0
+ },
+ "efectos": [
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 0,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/registradora.mp3",
+   "palabra": 4,
+   "db": -3,
+   "antes": 0.05,
+   "recorta": 0.9
+  },
+  {
+   "archivo": "audio/acorde.mp3",
+   "palabra": 9,
+   "db": 1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 13,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 21,
+   "db": 1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 31,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 45,
+   "db": -3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 47,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/papel.mp3",
+   "palabra": 51,
+   "db": -3,
+   "antes": 0.05,
+   "recorta": 0.6
+  },
+  {
+   "archivo": "audio/candado.mp3",
+   "palabra": 72,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sting.mp3",
+   "palabra": 98,
+   "db": -3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/salpicadura.mp3",
+   "palabra": 103,
+   "db": -1,
+   "antes": 0.05,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 113,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 117,
+   "db": -3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sting.mp3",
+   "palabra": 124,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 131,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/hmm.mp3",
+   "palabra": 144,
+   "db": -3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/registradora.mp3",
+   "palabra": 159,
+   "db": -5,
+   "antes": 0.05,
+   "recorta": 0.6
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 168,
+   "db": 2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/salpicadura.mp3",
+   "palabra": 190,
+   "db": -2,
+   "antes": 0.05,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/fanfarria.mp3",
+   "palabra": 192,
+   "db": -4,
+   "antes": 0.05,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 194,
+   "db": -3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 216,
+   "db": -1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 231,
+   "db": 1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/fanfarria.mp3",
+   "palabra": 231,
+   "db": -3,
+   "antes": 0.05,
+   "recorta": 1.5
+  }
+ ]
+}

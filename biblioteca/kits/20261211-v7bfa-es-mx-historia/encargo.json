@@ -1,0 +1,15 @@
+{
+ "nombre": "20261211-1800-c1-en-historia",
+ "idioma": "en",
+ "idioma_nombre": "inglés americano",
+ "nicho": "Historia: un invento o una jugada que parecía de loco y decidió una batalla, un asedio o un negocio. El mecanismo es física, ingeniería o psicología.",
+ "idea": "",
+ "fuente_url": "",
+ "fuente_fichero": "",
+ "duracion_objetivo": 58,
+ "duracion_max": 65.0,
+ "voz": "",
+ "modelo": "claude-sonnet-5-5",
+ "creado": "2026-12-11 21:03",
+ "retomado": true
+}
