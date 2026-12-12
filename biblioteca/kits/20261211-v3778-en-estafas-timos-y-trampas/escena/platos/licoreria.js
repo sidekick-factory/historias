@@ -48,27 +48,27 @@ export default {
   piezas: [
     ['licoreria_vigas', { en: [0, 0, 0], alto: 3, zs: [-1.4, 1.2] }],
     // --- pared del fondo ---
-    ['licoreria_nevera', { en: [-3.05, 0, -2.99], ancho: 1.2, texto: 'FRÍO', semilla: 3, luz: true, id: 'nevera_a' }],
-    ['licoreria_nevera', { en: [-1.85, 0, -2.99], ancho: 1.2, acento: '#2a5fd0', texto: 'CERVEZA', semilla: 8, id: 'nevera_b' }],
+    ['licoreria_nevera', { en: [-3.05, 0, -2.99], ancho: 1.2, texto: 'COLD', semilla: 3, luz: true, id: 'nevera_a' }],
+    ['licoreria_nevera', { en: [-1.85, 0, -2.99], ancho: 1.2, acento: '#2a5fd0', texto: 'BEER', semilla: 8, id: 'nevera_b' }],
     ['licoreria_botellas', { en: [0, 0, -2.99], ancho: 2.4, alto: 2.1, semilla: 2, id: 'estante_fondo' }],
     ['licoreria_cartel', { en: [0, 2.55, -2.94], id: 'cartel_loteria' }],
-    ['cartel', { tipo: 'pared', texto: 'BEBIDAS', ancho: 2.5, altoCartel: 0.6, fondo: '#d62f2f', colorTexto: '#fff6dc', en: [-2.45, 2.62, -2.97], id: 'rotulo' }],
+    ['cartel', { tipo: 'pared', texto: 'DRINKS', ancho: 2.5, altoCartel: 0.6, fondo: '#d62f2f', colorTexto: '#fff6dc', en: [-2.45, 2.62, -2.97], id: 'rotulo' }],
     ['cartel', { tipo: 'pared', texto: 'RASCA\nY GANA', ancho: 0.95, altoCartel: 0.62, fondo: '#f2c230', colorTexto: '#7a1a1a', en: [1.55, 1.75, -2.97] }],
     ['cuadro', { en: [1.55, 1.05, -2.97], ancho: 0.8, alto: 0.6, tipo: 'abstracto', marco: '#f2c230', semilla: 5 }],
     ['ventana', { en: [2.9, 0.8, -3], ancho: 1.5, alto: 1.4, marco: '#f6efe0', id: 'ventana' }],
-    ['cartel', { tipo: 'pared', texto: 'ABIERTO', ancho: 0.55, altoCartel: 0.15, fondo: '#ff4a3c', colorTexto: '#fff6dc', en: [3.3, 2.05, -2.96] }],
+    ['cartel', { tipo: 'pared', texto: 'OPEN', ancho: 0.55, altoCartel: 0.15, fondo: '#ff4a3c', colorTexto: '#fff6dc', en: [3.3, 2.05, -2.96] }],
     ['reloj_pared', { en: [2.9, 2.62, -2.97], radio: 0.3, hora: 10.2, anda: true, velocidad: 900, marco: '#d62f2f', id: 'reloj' }],
 
     // --- pared izquierda: puerta con campanilla, estante de vinos, carteles ---
     ['puerta_oficina', { en: [-3.99, 0, 1.8], gira: 90, color: '#c9873f', marco: '#f6efe0', cristal: true, id: 'puerta' }],
     ['licoreria_campanilla', { en: [-3.97, 2.3, 1.8], id: 'campanilla' }],
     ['licoreria_botellas', { en: [-3.82, 0, -0.55], gira: 90, ancho: 2.2, alto: 1.9, semilla: 6 }],
-    ['cartel', { tipo: 'pared', texto: 'VINOS', ancho: 1.3, altoCartel: 0.4, fondo: '#7b1a2c', colorTexto: '#f2c230', en: [-3.97, 2.45, -0.55], gira: 90 }],
+    ['cartel', { tipo: 'pared', texto: 'WINES', ancho: 1.3, altoCartel: 0.4, fondo: '#7b1a2c', colorTexto: '#f2c230', en: [-3.97, 2.45, -0.55], gira: 90 }],
     ['cuadro', { en: [-3.97, 2.0, 2.95], gira: 90, ancho: 0.7, alto: 0.9, tipo: 'retrato', marco: '#f2c230', semilla: 3 }],
 
     // --- pared derecha ---
     ['licoreria_botellas', { en: [3.82, 0, -0.9], gira: -90, ancho: 2.2, alto: 1.9, semilla: 9 }],
-    ['cartel', { tipo: 'pared', texto: 'LICORES', ancho: 1.4, altoCartel: 0.4, fondo: '#f2c230', colorTexto: '#1d2c6e', en: [3.97, 2.45, -0.9], gira: -90 }],
+    ['cartel', { tipo: 'pared', texto: 'LIQUOR', ancho: 1.4, altoCartel: 0.4, fondo: '#f2c230', colorTexto: '#1d2c6e', en: [3.97, 2.45, -0.9], gira: -90 }],
     ['cartel', { tipo: 'pared', texto: 'CERVEZA\nFRÍA', ancho: 0.9, altoCartel: 0.6, fondo: '#2a5fd0', colorTexto: '#fff6dc', en: [3.97, 1.7, 1.4], gira: -90 }],
 
     // --- el mostrador y lo que hay encima ---

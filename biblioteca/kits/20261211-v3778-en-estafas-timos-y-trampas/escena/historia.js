@@ -13,7 +13,7 @@ import acto4 from './actos/acto4.js';
 import acto5 from './actos/acto5.js';
 
 crearCorto({
-  duracion: 57.6,                   // la misma que data-duration
+  duracion: 59.10,                   // la misma que data-duration
   palabras: './palabras.json',
   platos: { tienda, licoreria, sala, calle, pizarra, loteria },
   reparto,

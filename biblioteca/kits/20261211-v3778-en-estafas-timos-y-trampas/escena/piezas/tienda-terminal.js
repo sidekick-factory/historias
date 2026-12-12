@@ -4,7 +4,7 @@ import { Pieza, registrar } from '../motor/src/motor.js';
 registrar('tienda_terminal', {
   mundo: 'actual',
   desc: 'Terminal de lotería de mostrador (0,5 × 0,9 m con su rótulo amarillo «LOTERÍA» encima, 0,7 de ancho): cuerpo azul, pantalla que emite, teclas, ranura con tira de boleto. Mira a +Z; se apoya en y = 0.',
-  op: { color: '#2f5fe0', rotulo: 'LOTERÍA', pantalla: '$1' },
+  op: { color: '#2f5fe0', rotulo: 'LOTTERY', pantalla: '$1' },
 }, (o) => {
   const p = new Pieza('tienda_terminal');
   p.caja({ tam: [0.5, 0.04, 0.36], color: '#1a2468' });

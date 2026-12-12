@@ -11,34 +11,34 @@ const PASO_TIRA = 0.2;
 export default [
   // ---------------------------------------------------------------- 5 · entra el Tendero (p37 → p48)
   {
-    plato: 'licoreria', de: 'p37', transicion: 'barrido',
+    plato: 'licoreria', de: 'p36', transicion: 'barrido',
     camara: [
       { pos: [1.2, 1.2, 3.9], mira: [-2.9, 1.2, 1.2], focal: 28, empuje: 0.03 },
-      { t: 'p40', pos: [-0.3, 1.2, 5.0], mira: [-0.45, 0.95, 0], focal: 35, mov: 'suave', dur: 1.3, empuje: 0.05 },
+      { t: 'p39', pos: [-0.3, 1.2, 5.0], mira: [-0.45, 0.95, 0], focal: 35, mov: 'suave', dur: 1.3, empuje: 0.05 },
     ],
     actores: {
-      tendero: { en: 'puerta', mira: 'der', pose: 'abajo', expresion: 'serio', objeto: 'maletin', mano: 'der', habla: ['p43', 'p47f'],
+      tendero: { en: 'puerta', mira: 'der', pose: 'abajo', expresion: 'serio', objeto: 'maletin', mano: 'der', habla: ['p42', 'p46f'],
         acciones: [
-          { t: 'p37', anda: MOSTRADOR, dur: 1.75 },
-          { t: 'p43', pose: 'ofrecer', mira: 'der' },
-          { t: 'p46', expresion: 'codicia' },
+          { t: 'p36', anda: MOSTRADOR, dur: 1.75 },
+          { t: 'p42', pose: 'ofrecer', mira: 'der' },
+          { t: 'p45', expresion: 'codicia' },
         ] },
       dueno: { en: 'dueno', mira: 'izq', pose: 'cruzados', expresion: 'neutro',
         acciones: [
-          { t: 'p40', miraA: 'tendero' },
-          { t: 'p43', expresion: 'sospecha' },
-          { t: 'p46', expresion: 'sorpresa', bote: true },
+          { t: 'p39', miraA: 'tendero' },
+          { t: 'p42', expresion: 'sospecha' },
+          { t: 'p45', expresion: 'sorpresa', bote: true },
         ] },
     },
     efectos: [
-      { tipo: 'polvo', en: [-3.2, 0, 1.8], t: 'p37+0.2', escala: 0.7 },
-      { tipo: 'exclamacion', sobre: 'dueno', t: 'p46' },
+      { tipo: 'polvo', en: [-3.2, 0, 1.8], t: 'p36+0.2', escala: 0.7 },
+      { tipo: 'exclamacion', sobre: 'dueno', t: 'p45' },
     ],
     alFotograma(tl, { t, piezas }) {
       const hoja = piezas.puerta && piezas.puerta.userData.partes.hoja;
-      if (hoja) hoja.rotation.y = -1.25 * (1 - suave(t, 'p38', 'p40'));
+      if (hoja) hoja.rotation.y = -1.25 * (1 - suave(t, 'p37', 'p39'));
       const campana = piezas.campanilla && piezas.campanilla.userData.partes.campana;
-      if (campana) campana.rotation.z = Math.sin((t - T('p37')) * 22) * 0.45 * Math.exp(-(t - T('p37')) * 2.2);
+      if (campana) campana.rotation.z = Math.sin((t - T('p36')) * 22) * 0.45 * Math.exp(-(t - T('p36')) * 2.2);
     },
   },
 

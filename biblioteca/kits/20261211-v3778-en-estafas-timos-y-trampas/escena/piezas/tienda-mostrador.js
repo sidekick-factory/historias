@@ -4,7 +4,7 @@ import { Pieza, registrar } from '../motor/src/motor.js';
 registrar('tienda_mostrador', {
   mundo: 'actual',
   desc: 'Mostrador de tienda (3,2 × 0,8 m, tablero a 1,0 m) naranja con paneles claros, tablero crema con canto naranja y rótulo azul «TIENDA»; el público delante (+Z), el tendero detrás.',
-  op: { largo: 3.2, fondo: 0.8, alto: 1.0, color: '#f07a2a', tablero: '#fff1cc', texto: 'TIENDA' },
+  op: { largo: 3.2, fondo: 0.8, alto: 1.0, color: '#f07a2a', tablero: '#fff1cc', texto: 'STORE' },
 }, (o) => {
   const p = new Pieza('tienda_mostrador');
   const L = o.largo, D = o.fondo, H = o.alto, fz = D / 2 - 0.03;

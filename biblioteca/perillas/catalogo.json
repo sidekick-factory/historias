@@ -15234,6 +15234,999 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "calle-15d05bc0": {
+   "nombre": "calle",
+   "desc": "Una carretera de EE. UU. entre Michigan y Massachusetts (2005): vía llana de dos carriles entre campos de trigo, granero rojo con silo, post",
+   "huella": "15d05bc0",
+   "origen": "20261211-v3778-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "inicio": [
+     -14,
+     0,
+     0
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "fin": [
+     14,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "LOTTERY $2",
+    "senal": "55",
+    "buzon@1": "US MAIL"
+   },
+   "piezas_con_nombre": [
+    "coche",
+    "granero",
+    "senal",
+    "farola_a",
+    "farola_b"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "calle-coche.js",
+    "calle-granero.js",
+    "calle-poste.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "licoreria-1dedd4d7": {
+   "nombre": "licoreria",
+   "desc": "Una tienda de bebidas de un pueblo de Massachusetts (Sunderland, EE. UU., 2005): pared azul oscura con zócalo rojo, suelo de tablones, estan",
+   "huella": "1dedd4d7",
+   "origen": "20261211-v3778-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "dueno": [
+     0,
+     0,
+     -0.7
+    ],
+    "tendero_mostrador": [
+     -0.9,
+     0,
+     0.6
+    ],
+    "tendero_terminal": [
+     2.65,
+     0,
+     0.15
+    ],
+    "terminal": [
+     1.9,
+     1.07,
+     -0.13
+    ],
+    "puerta": [
+     -3.4,
+     0,
+     1.8
+    ],
+    "caja": [
+     0.9,
+     1.05,
+     -0.2
+    ],
+    "cartel_loteria": [
+     0,
+     2.55,
+     -2.9
+    ],
+    "reloj": [
+     2.9,
+     2.62,
+     -2.95
+    ],
+    "ventana": [
+     2.9,
+     1.5,
+     -3
+    ],
+    "suelo_tira": [
+     1.9,
+     0.02,
+     -0.13
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "nevera_a": "COLD",
+    "nevera_b": "BEER",
+    "rotulo": "DRINKS",
+    "cartel@1": "RASCA\nY GANA",
+    "cartel@2": "OPEN",
+    "cartel@3": "WINES",
+    "cartel@4": "LIQUOR",
+    "cartel@5": "CERVEZA\nFRÍA",
+    "caja": "$100.00"
+   },
+   "piezas_con_nombre": [
+    "nevera_a",
+    "nevera_b",
+    "estante_fondo",
+    "cartel_loteria",
+    "rotulo",
+    "ventana",
+    "reloj",
+    "puerta",
+    "campanilla",
+    "mostrador",
+    "caja",
+    "terminal",
+    "tira"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "licoreria-botellas.js",
+    "licoreria-nevera.js",
+    "licoreria-mostrador.js",
+    "licoreria-terminal.js",
+    "licoreria-tira.js",
+    "licoreria-cartel.js",
+    "licoreria-campanilla.js",
+    "licoreria-vigas.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "loteria-27eda476": {
+   "nombre": "loteria",
+   "desc": "La oficina de soporte de una gran empresa tecnológica de California (2019): blanca, luminosa y minimalista. Sin logos.",
+   "huella": "27eda476",
+   "origen": "20261211-v3778-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "clerk": [
+     0,
+     0,
+     -0.6
+    ],
+    "mostrador": [
+     0,
+     0,
+     -1.2
+    ],
+    "palanca": [
+     2.2,
+     0,
+     -1
+    ],
+    "estado": [
+     1.1,
+     1.9,
+     -3.9
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "carteles": {
+    "cartel_support": "GAME CLOSED",
+    "pizarra@1": "SALES ↓"
+   },
+   "piezas_con_nombre": [
+    "techo",
+    "respaldo",
+    "estado",
+    "cartel_support",
+    "mostrador",
+    "ordenador_mostrador",
+    "formularios",
+    "palanca",
+    "alfombra_palanca"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "apple-estado.js",
+    "apple-palanca.js",
+    "apple-mostrador.js",
+    "apple-formularios.js",
+    "apple-cola.js",
+    "apple-listones.js",
+    "apple-puesto.js",
+    "apple-techo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "california",
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "pizarra-b157f08f": {
+   "nombre": "pizarra",
+   "desc": "Un aula de matemáticas de dibujos, con pizarra de tiza enorme al fondo (EE. UU., 2003): pared verde-azulada oscura, suelo de tablones, luz f",
+   "huella": "b157f08f",
+   "origen": "20261211-v3778-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "pizarra": [
+     0,
+     2.4,
+     -3.44
+    ],
+    "boleto": [
+     -1.5,
+     2.65,
+     -3.4
+    ],
+    "premio5": [
+     0,
+     2.65,
+     -3.4
+    ],
+    "premio50": [
+     1.3,
+     2.65,
+     -3.4
+    ],
+    "bote": [
+     1.2,
+     3.95,
+     -3.4
+    ],
+    "cascada": [
+     2.9,
+     2.81,
+     -3.4
+    ],
+    "caja0": [
+     1.9,
+     0.83,
+     -3.3
+    ],
+    "caja1": [
+     -0.1,
+     0.83,
+     -3.3
+    ],
+    "caja2": [
+     -2.1,
+     0.83,
+     -3.3
+    ],
+    "maestro": [
+     -2.3,
+     0,
+     -2.2
+    ],
+    "moneda": [
+     0,
+     1.5,
+     -2.6
+    ],
+    "cargada": [
+     0,
+     1.5,
+     -2.6
+    ],
+    "lluvia": [
+     0,
+     0,
+     -1.9
+    ],
+    "centro": [
+     0,
+     0,
+     -1.5
+    ]
+   },
+   "carteles": {
+    "cartel@1": "ODDS",
+    "cartel@2": "QUIET"
+   },
+   "piezas_con_nombre": [
+    "tablero",
+    "boleto",
+    "premio5",
+    "premio50",
+    "bote",
+    "cascada",
+    "puntero",
+    "moneda",
+    "moneda_cargada",
+    "lluvia"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "pizarra-tiza.js",
+    "pizarra-tablero.js",
+    "pizarra-boleto.js",
+    "pizarra-premios.js",
+    "pizarra-bote.js",
+    "pizarra-cascada.js",
+    "pizarra-moneda.js",
+    "pizarra-montana-monedas.js",
+    "pizarra-aula.js",
+    "pizarra-puntero.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2003,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "tienda-605a261d": {
+   "nombre": "tienda",
+   "desc": "La tienda de esquina de un tendero de Evart (Michigan, EE. UU., 2003): mostrador naranja con caja y terminal de lotería, estantes de colores",
+   "huella": "605a261d",
+   "origen": "20261211-v3778-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "tendero": [
+     0,
+     0,
+     -0.6
+    ],
+    "mostrador": [
+     0,
+     0,
+     0.3
+    ],
+    "cliente": [
+     1.2,
+     0,
+     1.6
+    ],
+    "puerta": [
+     2.8,
+     0,
+     0.8
+    ],
+    "papelera": [
+     -1.8,
+     0,
+     0.2
+    ],
+    "premio": [
+     0,
+     2.27,
+     -2.4
+    ],
+    "caja": [
+     -0.75,
+     1,
+     0.2
+    ],
+    "terminal": [
+     1,
+     1,
+     0.2
+    ],
+    "boletos": [
+     -0.3,
+     1,
+     0.3
+    ],
+    "calculadora": [
+     -1.3,
+     1,
+     0.3
+    ],
+    "mano_boleto": [
+     0.85,
+     1.25,
+     0.65
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "LOTTERY",
+    "caja": "$1.00",
+    "calculadora": "1.00",
+    "cartel@2": "OPEN",
+    "maquina_vending@1": "SODAS",
+    "cartel@3": "DEALS"
+   },
+   "piezas_con_nombre": [
+    "premio",
+    "mostrador",
+    "caja",
+    "pila",
+    "terminal",
+    "calculadora",
+    "papelera"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "tienda-premio.js",
+    "tienda-papelera.js",
+    "tienda-terminal.js",
+    "tienda-mostrador.js",
+    "tienda-estante.js",
+    "tienda-boletos.js",
+    "tienda-techo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 2003,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "camino-2aac6de6": {
+   "nombre": "camino",
+   "desc": "el camino nevado al cerro de noche (Dorchester, Massachusetts, 1776)",
+   "huella": "2aac6de6",
+   "origen": "20261212-0648-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "columna_ini": [
+     -12,
+     0,
+     0
+    ],
+    "columna_fin": [
+     12,
+     0,
+     0
+    ],
+    "soldado1": [
+     0,
+     0,
+     1.8
+    ],
+    "soldado2": [
+     1.2,
+     0,
+     1.8
+    ],
+    "carro": [
+     0,
+     0,
+     0.2
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "loma_fondo",
+    "pacas",
+    "carro1",
+    "carreta2",
+    "marco_a",
+    "marco_b"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [
+    "columna",
+    "columna_fondo",
+    "columna_lejos"
+   ],
+   "piezas_propias": [
+    "marco-heno.js",
+    "camino-paca.js",
+    "camino-pino.js",
+    "camino-carreta.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 1776,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "historia",
+    "falta": []
+   }
+  },
+  "campamento-4413d3c2": {
+   "nombre": "campamento",
+   "desc": "el campamento del ejército americano (Cambridge, Massachusetts, 1775)",
+   "huella": "4413d3c2",
+   "origen": "20261212-0648-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "washington": [
+     -1,
+     0,
+     0
+    ],
+    "knox": [
+     2.5,
+     0,
+     0.8
+    ],
+    "fila": [
+     0,
+     0,
+     -2
+    ],
+    "cerro_lejano": [
+     30,
+     6,
+     -60
+    ],
+    "carro": [
+     3,
+     0,
+     0
+    ],
+    "hoguera": [
+     -5.6,
+     0,
+     -0.2
+    ],
+    "soldado1": [
+     -3.6,
+     0,
+     1
+    ],
+    "soldado2": [
+     1.6,
+     0,
+     1.2
+    ],
+    "soldado3": [
+     4.8,
+     0,
+     0.6
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "senda",
+    "cerro_lejano",
+    "hoguera",
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "carro1"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "campamento-pino.js",
+    "campamento-cerro.js",
+    "campamento-carro.js",
+    "campamento-tienda.js",
+    "campamento-montecillo.js",
+    "campamento-huellas.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 1775,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "militar",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "loma-1c032f2c": {
+   "nombre": "loma",
+   "desc": "la loma de Dorchester sobre Boston (Boston, EE. UU., 1776)",
+   "huella": "1c032f2c",
+   "origen": "20261212-0648-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "cima": [
+     0,
+     0,
+     0
+    ],
+    "arco": [
+     0,
+     0,
+     -2.5
+    ],
+    "soldado1": [
+     -1.2,
+     0,
+     1.5
+    ],
+    "soldado2": [
+     1.4,
+     0,
+     1.5
+    ],
+    "soldado3": [
+     2.8,
+     0,
+     0.5
+    ],
+    "putnam": [
+     0,
+     0,
+     2.5
+    ],
+    "c1": [
+     -2,
+     0,
+     -2.5
+    ],
+    "c2": [
+     2,
+     0,
+     -2.5
+    ],
+    "flota": [
+     0,
+     2,
+     -40
+    ],
+    "coronel": [
+     0.6,
+     1.4,
+     -2.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "barco1",
+    "barco2",
+    "barco3",
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "banqueta",
+    "c1",
+    "c2",
+    "pico"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "marco-heno.js",
+    "loma-terreno.js",
+    "loma-pino.js",
+    "loma-heno.js",
+    "loma-pico.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 1776,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "puerto-dc6a7f0e": {
+   "nombre": "puerto",
+   "desc": "el puerto de Boston con la flota inglesa (Boston, EE. UU., 1776)",
+   "huella": "dc6a7f0e",
+   "origen": "20261212-0648-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0.4,
+     0
+    ],
+    "howe": [
+     1.2,
+     0.4,
+     2
+    ],
+    "centinela": [
+     -1.8,
+     0.4,
+     2.2
+    ],
+    "banco": [
+     3,
+     0.4,
+     1.5
+    ],
+    "barcos": [
+     0,
+     0,
+     -14
+    ],
+    "fuerte_lejano": [
+     -25,
+     8,
+     -80
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "barco1",
+    "barco2",
+    "barco3",
+    "fuerte_lejano",
+    "fuerte_lejano2",
+    "fuerte_lejano3",
+    "canon",
+    "banco"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "marco-heno.js",
+    "puerto-muelle.js",
+    "puerto-copos.js",
+    "puerto-hielo.js",
+    "puerto-orilla.js",
+    "puerto-campanario.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 1776,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "taller-de465307": {
+   "nombre": "taller",
+   "desc": "el taller de carpintero escondido en el bosque (Dorchester, Massachusetts, 1776)",
+   "huella": "de465307",
+   "origen": "20261212-0648-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "putnam": [
+     0,
+     0,
+     0
+    ],
+    "coronel": [
+     2.8,
+     0,
+     0.5
+    ],
+    "soldado4": [
+     -2,
+     0,
+     0.5
+    ],
+    "marco_detalle": [
+     -1,
+     0,
+     1.5
+    ],
+    "hoguera": [
+     -3.5,
+     0,
+     -1.7
+    ],
+    "claro": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "marco_a",
+    "marco_b",
+    "marco_c",
+    "hoguera"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "marco-heno.js",
+    "taller-pino.js",
+    "taller-paca.js",
+    "taller-fajina.js",
+    "taller-caballete.js",
+    "taller-monton.js",
+    "taller-serrin.js",
+    "taller-cobertizo.js",
+    "taller-pajas.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-12",
+   "contexto": {
+    "anio": 1776,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "historia",
+    "falta": []
+   }
   }
  }
 }

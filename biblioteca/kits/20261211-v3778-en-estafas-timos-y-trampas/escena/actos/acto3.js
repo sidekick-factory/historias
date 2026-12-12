@@ -95,56 +95,56 @@ export default [
 
   // ---------------------------------------------------------------- plano 11 · «Días después los revisaron...»
   {
-    plato: 'sala', de: 'p88',
+    plato: 'sala', de: 'p89',
     camara: [
       { a: [-1.18, 1.0, 0.45], apunta: 0, alto: 4.1, altura: 4, focal: 35, empuje: 0.05 },
-      { t: 'p92', a: [-1.0, 1.15, 0.0], apunta: 0, alto: 4.3, altura: 4, focal: 35, dur: 0.3, empuje: 0.05 },
-      { t: 'p96', a: 'tendero', alto: 2.6, apunta: 0.6, altura: 2, lado: -8, focal: 40, dur: 0.25, empuje: 0.05 },
+      { t: 'p93', a: [-1.0, 1.15, 0.0], apunta: 0, alto: 4.3, altura: 4, focal: 35, dur: 0.3, empuje: 0.05 },
+      { t: 'p97', a: 'tendero', alto: 2.6, apunta: 0.6, altura: 2, lado: -8, focal: 40, dur: 0.25, empuje: 0.05 },
     ],
     actores: {
       tendero: {
         en: TEN, mira: 'der', pose: 'sostener', expresion: 'neutro', objeto: 'billete', mano: 'der',
         acciones: [
-          { t: 'p90', pose: 'frotar', expresion: 'pensativo' },
-          { t: 'p94', expresion: 'sorpresa', bote: true },
-          { t: 'p95', pose: 'celebrar' },
-          { t: 'p96', expresion: 'risa', objeto: null },
+          { t: 'p91', pose: 'frotar', expresion: 'pensativo' },
+          { t: 'p95', expresion: 'sorpresa', bote: true },
+          { t: 'p96', pose: 'celebrar' },
+          { t: 'p97', expresion: 'risa', objeto: null },
         ],
       },
       esposa: {
         en: ESP, mira: 'izq', pose: 'sostener', expresion: 'pensativo', objeto: 'lupa', mano: 'izq',
         acciones: [
-          { t: 'p91', anda: [-0.3, 0, 0.45], dur: 0.4, inclinacion: -4 },
-          { t: 'p93', inclinacion: 3 },
-          { t: 'p94', expresion: 'sorpresa', inclinacion: 0, bote: true },
+          { t: 'p92', anda: [-0.3, 0, 0.45], dur: 0.4, inclinacion: -4 },
+          { t: 'p94', inclinacion: 3 },
+          { t: 'p95', expresion: 'sorpresa', inclinacion: 0, bote: true },
         ],
       },
     },
     efectos: [
-      { tipo: 'billetes', en: [X_BILL, 1.7, -0.3], t: 'p94', dur: 2.0 },
-      { tipo: 'exclamacion', sobre: 'tendero', t: 'p95', dur: 1.1 },
-      { tipo: 'brillos', en: [X_BILL, 1.5, -0.1], t: 'p93', dur: 1.5, n: 4 },
+      { tipo: 'billetes', en: [X_BILL, 1.7, -0.3], t: 'p95', dur: 2.0 },
+      { tipo: 'exclamacion', sobre: 'tendero', t: 'p96', dur: 1.1 },
+      { tipo: 'brillos', en: [X_BILL, 1.5, -0.1], t: 'p94', dur: 1.5, n: 4 },
     ],
     alFotograma(_, { t, piezas }) {
       ordenaMesa(piezas, { pilas: [-1.55, -0.75] });
-      const k = rampa(t, 'p92', 'p98');
+      const k = rampa(t, 'p93', 'p99');
       piezas.billetes.userData.partes.monton.scale.y = 0.05 + 0.95 * (1 - (1 - k) * (1 - k));
     },
   },
 
   // ---------------------------------------------------------------- plano 12a · «Entonces lo repitieron, una vez,» (día -> atardecer)
   {
-    plato: 'calle', de: 'p100', transicion: 'corte',
-    luz: { de: 'dia', a: 'atardecer', desde: 'p102', hasta: 'p103' },
+    plato: 'calle', de: 'p101', transicion: 'corte',
+    luz: { de: 'dia', a: 'atardecer', desde: 'p103', hasta: 'p104' },
     camara: [
       { a: [0, 0.2, 0], apunta: 0, alto: 8.5, altura: 8, focal: 28, empuje: 0.03 },
-      { t: 'p103', a: [1.5, 0.4, 0], apunta: 0, alto: 6.5, lado: 38, altura: -2, focal: 28, dur: 0.25, empuje: 0.04 },
+      { t: 'p104', a: [1.5, 0.4, 0], apunta: 0, alto: 6.5, lado: 38, altura: -2, focal: 28, dur: 0.25, empuje: 0.04 },
     ],
     actores: {},
     efectos: [
       { tipo: 'velocidad', en: [-1.2, 1.0, 1.8], t: 26.8, dur: 0.8, escala: 1.6 },
       { tipo: 'polvo', en: [-2.5, 0.1, 1.5], t: 26.8, dur: 0.8, escala: 1.5 },
-      { tipo: 'polvo', en: [3, 0.1, 1.5], t: 'p103+0.15', dur: 0.8, escala: 1.5 },
+      { tipo: 'polvo', en: [3, 0.1, 1.5], t: 'p104+0.15', dur: 0.8, escala: 1.5 },
     ],
     alFotograma(_, { t, piezas }) {
       // primer cruce lento (de día), el segundo entra con la ráfaga de p103 (atardecer)
@@ -155,40 +155,40 @@ export default [
 
   // ---------------------------------------------------------------- plano 12b · «y otra, y otra.» (atardecer -> noche)
   {
-    plato: 'calle', de: 'p105', transicion: 'corte',
-    luz: { de: 'atardecer', a: 'noche', desde: 'p105', hasta: 'p106' },
+    plato: 'calle', de: 'p106', transicion: 'corte',
+    luz: { de: 'atardecer', a: 'noche', desde: 'p106', hasta: 'p107' },
     camara: [
       { a: [-2.0, 0.4, 0], apunta: 0, alto: 6.5, lado: -35, altura: 3, focal: 28, empuje: 0.04 },
-      { t: 'p107', a: [10, 0.3, 0], apunta: 0, alto: 11, lado: 0, altura: 12, focal: 28, dur: 0.25, empuje: 0.02 },
+      { t: 'p108', a: [10, 0.3, 0], apunta: 0, alto: 11, lado: 0, altura: 12, focal: 28, dur: 0.25, empuje: 0.02 },
     ],
     actores: {},
     efectos: [
-      { tipo: 'velocidad', en: [-1.2, 1.0, 1.8], t: 'p105+0.1', dur: 0.8, escala: 1.6 },
-      { tipo: 'polvo', en: [-4, 0.1, 1.5], t: 'p105+0.2', dur: 0.8, escala: 1.5 },
-      { tipo: 'polvo', en: [5, 0.1, 1.5], t: 'p108', dur: 0.8, escala: 1.5 },
+      { tipo: 'velocidad', en: [-1.2, 1.0, 1.8], t: 'p106+0.1', dur: 0.8, escala: 1.6 },
+      { tipo: 'polvo', en: [-4, 0.1, 1.5], t: 'p106+0.2', dur: 0.8, escala: 1.5 },
+      { tipo: 'polvo', en: [5, 0.1, 1.5], t: 'p109', dur: 0.8, escala: 1.5 },
     ],
     alFotograma(_, { t, piezas }) { cruce(28.62, 0, 18)(piezas, t); },
   },
 
   // ---------------------------------------------------------------- plano 13 · «Espera, ¿cómo le ganas a la lotería?»
   {
-    plato: 'sala', de: 'p109', transicion: 'destello',
+    plato: 'sala', de: 'p110', transicion: 'destello',
     camara: [
       { a: 'tendero', plano: 'primer', lado: 6, altura: 2, focal: 40, apunta: 0.85, empuje: 0.05 },
-      { t: 'p110', a: 'tendero', plano: 'primer', lado: -6, altura: 2, focal: 50, apunta: 0.85, dur: 0.28, empuje: 0.06 },
+      { t: 'p111', a: 'tendero', plano: 'primer', lado: -6, altura: 2, focal: 50, apunta: 0.85, dur: 0.28, empuje: 0.06 },
     ],
     actores: {
       tendero: {
         en: TEN, mira: 'der', pose: 'rascar', expresion: 'pensativo', objeto: 'boleto', mano: 'izq', cara: [0.5, 0.3],
         acciones: [
-          { t: 'p110', cara: [0.5, -0.1], bote: true },
-          { t: 'p113', cara: [0.3, 0.3] },
+          { t: 'p111', cara: [0.5, -0.1], bote: true },
+          { t: 'p114', cara: [0.3, 0.3] },
         ],
       },
     },
     efectos: [
-      { tipo: 'interrogacion', sobre: 'tendero', t: 'p110', dur: 1.3 },
-      { tipo: 'interrogacion', junto: 'tendero', t: 'p111+0.1', dur: 1.0, dir: 1, escala: 0.8 },
+      { tipo: 'interrogacion', sobre: 'tendero', t: 'p111', dur: 1.3 },
+      { tipo: 'interrogacion', junto: 'tendero', t: 'p112+0.1', dur: 1.0, dir: 1, escala: 0.8 },
     ],
     alFotograma(_, { piezas }) { ordenaMesa(piezas, { billetes: false }); },
   },

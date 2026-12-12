@@ -4,7 +4,7 @@ import { Pieza, registrar, hacer } from '../motor/src/motor.js';
 registrar('calle_coche', {
   mundo: 'actual',
   desc: 'El `coche` del kit (morro a +X, ruedas giran con rotation.z) con un cartel de techo luminoso «BOLETOS» en los dos costados. Faros y luz delantera encendidos por defecto.',
-  op: { color: '#e23b3b', texto: 'BOLETOS', cartel: '#ffd23a', colorTexto: '#b3202c', faros: true, luz: true },
+  op: { color: '#e23b3b', texto: 'TICKETS', cartel: '#ffd23a', colorTexto: '#b3202c', faros: true, luz: true },
 }, (o) => {
   const p = new Pieza('calle_coche');
   const c = hacer('coche', { color: o.color, faros: o.faros, luz: o.luz });

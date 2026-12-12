@@ -11,7 +11,7 @@ function suelta(plato, id, def) {
 
 const CIFRAS = ['cifra1', 'cifra2', 'cifra3', 'cifra4', 'cifra5'];
 // cuándo entra cada cifra del cartel del premio (la 5 llega al tope)
-const ENTRADAS = ['p23', 'p26', 'p28', 'p30', 'p34'];
+const ENTRADAS = ['p22', 'p25', 'p27', 'p29', 'p33'];
 
 export default [
   // 1 · GANCHO: el tendero (cabeza y hombros arriba) ofrece un abanico de boletos entre montones de boletos; el cartel del premio detrás.
@@ -22,15 +22,15 @@ export default [
       tendero: {
         en: [0.15, 0, -0.6], mira: 'der', pose: 'ofrecer', objeto: 'boleto', expresion: 'pillo',
         acciones: [
-          { t: 'p2', expresion: 'sorpresa', bote: true },   // «descubrió»: pop
-          { t: 'p4', expresion: 'pillo' },
-          { t: 'p8', expresion: 'guino' },                   // «comprar»: guiño a cámara
+          { t: 'p1', expresion: 'sorpresa', bote: true },   // «descubrió»: pop
+          { t: 'p3', expresion: 'pillo' },
+          { t: 'p7', expresion: 'guino' },                   // «comprar»: guiño a cámara
         ],
       },
     },
     efectos: [
-      { tipo: 'brillos', en: [0.62, 1.95, -0.3], t: 'p2' },
-      { tipo: 'brillos', en: [-0.3, 1.8, -0.3], t: 'p4' },
+      { tipo: 'brillos', en: [0.62, 1.95, -0.3], t: 'p1' },
+      { tipo: 'brillos', en: [-0.3, 1.8, -0.3], t: 'p3' },
     ],
     alFotograma(_, { t, plato, camara }) {
       // dos torres de boletos a los lados del tendero (se ven desde el primer fotograma)
@@ -60,23 +60,23 @@ export default [
 
   // 2 · «lotería no es tirar el dinero»: el billete no va a la papelera: va al delantal.
   {
-    plato: 'tienda', de: 'p9',
+    plato: 'tienda', de: 'p8',
     camara: [
       { pos: [-1.6, 1.1, 2.1], mira: [-2.1, 0.8, 0.2], focal: 30, empuje: 0.07 },
-      { t: 'p12', a: 'tendero', plano: 'primer', apunta: 0.72, lado: -8, focal: 45, dur: 0.3 },
+      { t: 'p11', a: 'tendero', plano: 'primer', apunta: 0.72, lado: -8, focal: 45, dur: 0.3 },
     ],
     actores: {
       tendero: {
         en: [-2.45, 0, 0.2], mira: 'der', pose: 'sostener', objeto: 'billete', expresion: 'pillo',
         acciones: [
-          { t: 'p11', expresion: 'sospecha' },
-          { t: 'p12', pose: 'abajo', objeto: null, expresion: 'contento', bote: true },   // lo guarda en el delantal
+          { t: 'p10', expresion: 'sospecha' },
+          { t: 'p11', pose: 'abajo', objeto: null, expresion: 'contento', bote: true },   // lo guarda en el delantal
                   ],
       },
     },
     efectos: [
-      { tipo: 'brillos', en: [-1.8, 1.1, 0.2], t: 'p9', dur: 1.2 },
-      { tipo: 'brillos', actor: 'tendero', ancla: 'pecho', t: 'p12' },
+      { tipo: 'brillos', en: [-1.8, 1.1, 0.2], t: 'p8', dur: 1.2 },
+      { tipo: 'brillos', actor: 'tendero', ancla: 'pecho', t: 'p11' },
     ],
     alFotograma(_, { t, piezas, camara }) {
       // un boleto (la pila) flota sobre la papelera
@@ -91,48 +91,48 @@ export default [
 
   // 3 · «el boleto costaba un dólar»: un boleto con «$1» ante la terminal.
   {
-    plato: 'tienda', de: 'p15',
+    plato: 'tienda', de: 'p14',
     camara: [
       { pos: [1.0, 1.3, 3.4], mira: [0.7, 1.15, 0.4], focal: 45, empuje: 0.05 },
-      { t: 'p19', pos: [0.7, 1.3, 2.9], mira: [0.6, 1.2, 0.6], focal: 40, dur: 0.5 },
+      { t: 'p18', pos: [0.7, 1.3, 2.9], mira: [0.6, 1.2, 0.6], focal: 40, dur: 0.5 },
     ],
     actores: {
       tendero: {
         en: [0.4, 0, 1.0], mira: 'der', pose: 'ofrecer', objeto: 'boleto', expresion: 'neutro',
         acciones: [
-          { t: 'p19', expresion: 'pensativo' },
-          { t: 'p22', expresion: 'contento', bote: true },   // «dólar»: tick de caja
+          { t: 'p18', expresion: 'pensativo' },
+          { t: 'p21', expresion: 'contento', bote: true },   // «dólar»: tick de caja
         ],
       },
     },
     efectos: [
-      { tipo: 'brillos', en: 'mano_boleto', t: 'p22' },
+      { tipo: 'brillos', en: 'mano_boleto', t: 'p21' },
     ],
   },
 
   // 4 · el premio gordo crece; «un día, con el premio al tope»: atardece.
   {
-    plato: 'tienda', de: 'p23', transicion: 'destello',
-    luz: { de: 'dia', a: 'atardecer', desde: 'p30', hasta: 'p36f' },
+    plato: 'tienda', de: 'p22', transicion: 'destello',
+    luz: { de: 'dia', a: 'atardecer', desde: 'p29', hasta: 'p35f' },
     camara: [
       { pos: [-0.5, 1.5, 4.3], mira: [-0.5, 1.8, -0.6], focal: 45, empuje: 0.03 },
-      { t: 'p30', a: 'tendero', plano: 'medio', apunta: 0.72, desplaza: [0.12, 0], lado: 10, focal: 40, dur: 0.3 },
-      { t: 'p35', pos: [-0.5, 1.5, 4.8], mira: [-0.5, 1.8, -0.6], focal: 45, dur: 0.3 },
+      { t: 'p29', a: 'tendero', plano: 'medio', apunta: 0.72, desplaza: [0.12, 0], lado: 10, focal: 40, dur: 0.3 },
+      { t: 'p34', pos: [-0.5, 1.5, 4.8], mira: [-0.5, 1.8, -0.6], focal: 45, dur: 0.3 },
     ],
     actores: {
       tendero: {
         en: [-1.2, 0, -0.5], mira: 'der', pose: 'cruzados', expresion: 'neutro',
         acciones: [
-          { t: 'p25', expresion: 'sorpresa', pose: 'senalar' },
-          { t: 'p28', expresion: 'codicia' },
-          { t: 'p30', expresion: 'codicia', bote: true },
-          { t: 'p36', expresion: 'grito', salta: 0.15, dur: 0.3 },
+          { t: 'p24', expresion: 'sorpresa', pose: 'senalar' },
+          { t: 'p27', expresion: 'codicia' },
+          { t: 'p29', expresion: 'codicia', bote: true },
+          { t: 'p35', expresion: 'grito', salta: 0.15, dur: 0.3 },
         ],
       },
     },
     efectos: [
-      { tipo: 'exclamacion', sobre: 'tendero', t: 'p36' },
-      { tipo: 'brillos', en: 'premio', t: 'p36', desplaza: [0.8, 0, 0.2] },
+      { tipo: 'exclamacion', sobre: 'tendero', t: 'p35' },
+      { tipo: 'brillos', en: 'premio', t: 'p35', desplaza: [0.8, 0, 0.2] },
     ],
     alFotograma(_, { t, piezas }) {
       const p = piezas.premio;
@@ -143,10 +143,10 @@ export default [
       ENTRADAS.forEach((e, i) => { if (t >= T(e)) cual = i; });
       CIFRAS.forEach((c, i) => { if (partes[c]) partes[c].visible = i === cual; });
       // el termómetro sube
-      if (partes.nivel) partes.nivel.scale.y = 0.03 + 0.97 * rampa(t, 'p23', 'p34');
+      if (partes.nivel) partes.nivel.scale.y = 0.03 + 0.97 * rampa(t, 'p22', 'p33');
       // la estrella del tope: apagada hasta p36, luego parpadea
       if (partes.tope) {
-        const k = t - T('p36');
+        const k = t - T('p35');
         partes.tope.visible = k >= -0.02 && Math.floor((k + 0.02) * 9) % 2 === 0;
       }
     },

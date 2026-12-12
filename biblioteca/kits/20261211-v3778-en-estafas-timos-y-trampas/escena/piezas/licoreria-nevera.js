@@ -6,7 +6,7 @@ const LATAS = ['#d62f2f', '#2a5fd0', '#f2c230', '#c9d3de', '#e8731c', '#7b3fa8',
 registrar('licoreria_nevera', {
   mundo: 'actual',
   desc: 'Nevera de tienda de bebidas (1,3 × 2,0 × 0,7 m; espalda en z = 0, mira a +Z): interior luminoso con baldas de latas y botellas, dos puertas de cristal y cabecera con rótulo. `luz: true` añade su charco azulado.',
-  op: { ancho: 1.3, alto: 2.0, fondo: 0.7, color: '#2b2f3f', acento: '#d62f2f', texto: 'FRÍO', semilla: 1, luz: false },
+  op: { ancho: 1.3, alto: 2.0, fondo: 0.7, color: '#2b2f3f', acento: '#d62f2f', texto: 'COLD', semilla: 1, luz: false },
 }, (o) => {
   const p = new Pieza('licoreria_nevera');
   let s = o.semilla * 6151 + 5;

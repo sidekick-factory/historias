@@ -13,8 +13,8 @@ registrar('tienda_premio', {
   p.caja({ tam: [W, H, 0.1], en: [0, 0, 0.05], centro: true, color: o.marco });
   p.caja({ tam: [W - 0.16, H - 0.16, 0.03], en: [0, 0, 0.105], centro: true, color: o.fondo });
   const zc = 0.125;
-  p.cartel({ tam: [1.4, 0.26], texto: 'PREMIO GORDO', fondo: '#e0312a', colorTexto: '#fff3c4', borde: '#7a1a12', en: [-0.2, 0.42, zc] });
-  p.cartel({ tam: [1.2, 0.18], texto: 'ACUMULADO', fondo: '#f5b021', colorTexto: '#7a1a12', borde: '#7a1a12', en: [-0.2, -0.36, zc] });
+  p.cartel({ tam: [1.4, 0.26], texto: 'JACKPOT', fondo: '#e0312a', colorTexto: '#fff3c4', borde: '#7a1a12', en: [-0.2, 0.42, zc] });
+  p.cartel({ tam: [1.2, 0.18], texto: 'JACKPOT', fondo: '#f5b021', colorTexto: '#7a1a12', borde: '#7a1a12', en: [-0.2, -0.36, zc] });
   const cifras = ['$1,000,000', '$2,000,000', '$3,000,000', '$4,000,000', '$5,000,000'];
   cifras.forEach((t, i) => {
     const c = p.parte('cifra' + (i + 1), { en: [-0.2, 0.02, zc + 0.002 * i] });

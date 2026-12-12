@@ -9,36 +9,36 @@
  "efectos": [
   {
    "archivo": "audio/pop.mp3",
-   "palabra": 2,
+   "palabra": 1,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 12,
+   "palabra": 11,
    "db": -2,
    "antes": 0.05
   },
   {
    "archivo": "audio/moneda.mp3",
-   "palabra": 22,
+   "palabra": 21,
    "db": -4
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 30,
+   "palabra": 29,
    "db": -4,
    "antes": 0.05
   },
   {
    "archivo": "audio/ding.mp3",
-   "palabra": 36,
+   "palabra": 35,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 37,
+   "palabra": 36,
    "db": -4,
    "antes": 0.05
   },
@@ -64,100 +64,100 @@
   },
   {
    "archivo": "audio/caja.mp3",
-   "palabra": 94,
+   "palabra": 95,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 100,
+   "palabra": 101,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 105,
+   "palabra": 106,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 107,
+   "palabra": 108,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/pop.mp3",
-   "palabra": 109,
+   "palabra": 110,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 116,
+   "palabra": 117,
    "db": -4,
    "antes": 0.05
   },
   {
    "archivo": "audio/caja.mp3",
-   "palabra": 121,
+   "palabra": 122,
    "db": -3,
    "antes": 0.05
   },
   {
    "archivo": "audio/bonk.mp3",
-   "palabra": 130,
+   "palabra": 131,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/cascada.mp3",
-   "palabra": 134,
+   "palabra": 135,
    "db": -3,
    "antes": 0.05,
    "recorta": 1.2
   },
   {
    "archivo": "audio/ding.mp3",
-   "palabra": 143,
+   "palabra": 144,
    "db": 3,
    "antes": 0.05
   },
   {
    "archivo": "audio/moneda.mp3",
-   "palabra": 153,
+   "palabra": 156,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/cascada.mp3",
-   "palabra": 162,
+   "palabra": 167,
    "db": -4,
    "antes": 0.05,
    "recorta": 1.2
   },
   {
    "archivo": "audio/palanca.mp3",
-   "palabra": 168,
+   "palabra": 173,
    "db": 0,
    "antes": 0.05
   },
   {
    "archivo": "audio/baja.mp3",
-   "palabra": 176,
+   "palabra": 180,
    "db": -2,
    "antes": 0.05
   },
   {
    "archivo": "audio/fanfarria.mp3",
-   "palabra": 191,
+   "palabra": 195,
    "db": -3,
    "antes": 0.05,
    "recorta": 1.1
   },
   {
    "archivo": "audio/ding.mp3",
-   "palabra": 207,
+   "palabra": 212,
    "db": 0,
    "antes": 0.05
   }

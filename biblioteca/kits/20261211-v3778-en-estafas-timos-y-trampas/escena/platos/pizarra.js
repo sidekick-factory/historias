@@ -65,7 +65,7 @@ export default {
     ['pizarra_montana', { en: [0, 0, -1.9], id: 'lluvia', visible: C }],
 
     // --- encima de la pizarra ---
-    ['cartel', { tipo: 'pared', texto: 'PROBABILIDAD', ancho: 3.4, altoCartel: 0.52, fondo: '#e8b923', colorTexto: '#1c3b3f', en: [0, 5.1, -3.47] }],
+    ['cartel', { tipo: 'pared', texto: 'ODDS', ancho: 3.4, altoCartel: 0.52, fondo: '#e8b923', colorTexto: '#1c3b3f', en: [0, 5.1, -3.47] }],
     ['reloj_pared', { en: [-3.9, 5.0, -3.47], radio: 0.34, hora: 10.1, anda: false, marco: '#d62f2f' }],
     ['cuadro', { en: [3.9, 4.95, -3.47], ancho: 0.7, alto: 0.55, tipo: 'abstracto', marco: '#f6c32c', semilla: 7 }],
     ['banderines', { en: [-3.5, 5.25, -3.46], largo: 1.8, caida: 0.3 }],
@@ -85,7 +85,7 @@ export default {
     ['cuadro', { en: [4.46, 2.8, -0.2], gira: -90, ancho: 1.0, alto: 0.8, tipo: 'paisaje', marco: '#2f7d5b', semilla: 2 }],
     ['cuadro', { en: [4.46, 2.7, 1.3], gira: -90, ancho: 0.7, alto: 0.9, tipo: 'retrato', marco: '#d62f2f', semilla: 5 }],
     ['puerta_interior', { en: [4.5, 0, 1.9], gira: -90, color: '#d9a15b' }],
-    ['cartel', { tipo: 'pared', texto: 'SILENCIO', ancho: 0.9, altoCartel: 0.26, fondo: '#d62f2f', en: [4.47, 2.35, 1.9], gira: -90 }],
+    ['cartel', { tipo: 'pared', texto: 'QUIET', ancho: 0.9, altoCartel: 0.26, fondo: '#d62f2f', en: [4.47, 2.35, 1.9], gira: -90 }],
 
     // --- escritorio del maestro y lo que lleva ---
     ['escritorio', { en: [-3.5, 0, -2.8], ancho: 1.6, color: '#c98a46' }],

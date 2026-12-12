@@ -1,0 +1,158 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10,
+  "db": 0,
+  "entrada": 0.3,
+  "salida": 2.0
+ },
+ "efectos": [
+  {
+   "archivo": "audio/clonc.mp3",
+   "palabra": 11,
+   "db": 0
+  },
+  {
+   "archivo": "audio/gaviotas.mp3",
+   "palabra": 15,
+   "db": -5
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 17,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ping.mp3",
+   "palabra": 45,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 49,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/clonc.mp3",
+   "palabra": 57,
+   "db": 2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ping.mp3",
+   "palabra": 70,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/martillo.mp3",
+   "palabra": 74,
+   "db": -3
+  },
+  {
+   "archivo": "audio/nieve.mp3",
+   "palabra": 82,
+   "db": -7
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 96,
+   "db": -6,
+   "recorta": 0.5,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/nieve.mp3",
+   "palabra": 103,
+   "db": -4
+  },
+  {
+   "archivo": "audio/sting.mp3",
+   "palabra": 115,
+   "db": -4,
+   "recorta": 0.5,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/canon.mp3",
+   "palabra": 123,
+   "db": 2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/canon.mp3",
+   "palabra": 125,
+   "db": 2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/canon.mp3",
+   "palabra": 127,
+   "db": 2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/canon.mp3",
+   "palabra": 132,
+   "db": -8,
+   "recorta": 0.8
+  },
+  {
+   "archivo": "audio/taladro.mp3",
+   "palabra": 141,
+   "db": 0,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/bombo.mp3",
+   "palabra": 147,
+   "db": 2,
+   "antes": 0.05,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/apagon.mp3",
+   "palabra": 157,
+   "db": -2,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/clac.mp3",
+   "palabra": 168,
+   "db": 2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/pajaros.mp3",
+   "palabra": 172,
+   "db": -3,
+   "recorta": 2.5
+  },
+  {
+   "archivo": "audio/sting.mp3",
+   "palabra": 176,
+   "db": -2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 185,
+   "db": -1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/martillo.mp3",
+   "palabra": 201,
+   "db": 1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 222,
+   "db": 0,
+   "antes": 0.05
+  }
+ ]
+}

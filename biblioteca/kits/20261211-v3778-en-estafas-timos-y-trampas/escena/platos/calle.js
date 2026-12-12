@@ -31,7 +31,7 @@ export default {
     // valla, postes de la luz, publicidad
     ['valla', { fila: { desde: [-46, 0, -5.2], hasta: [46, 0, -5.2], n: 24 }, tipo: 'madera' }],
     ['calle_poste', { fila: { desde: [-35, 0, -6.6], hasta: [35, 0, -6.6], n: 6 }, vano: 14 }],
-    ['cartel', { en: [11, 0, -8.6], texto: 'LOTERÍA $2', tipo: 'dos_postes', ancho: 3.4, altoCartel: 1.5, alto: 3.4, fondo: '#1f5fbf', colorTexto: '#ffe36a' }],
+    ['cartel', { en: [11, 0, -8.6], texto: 'LOTTERY $2', tipo: 'dos_postes', ancho: 3.4, altoCartel: 1.5, alto: 3.4, fondo: '#1f5fbf', colorTexto: '#ffe36a' }],
     // granjas
     ['calle_granero', { en: [-9, 0, -17], gira: 6, id: 'granero' }],
     ['calle_granero', { en: [27, 0, -24], gira: -10, escala: 0.9, silo: false }],

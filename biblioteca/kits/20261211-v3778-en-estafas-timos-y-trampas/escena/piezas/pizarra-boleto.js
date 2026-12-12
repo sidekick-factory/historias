@@ -47,7 +47,7 @@ function texBoleto(W, H, titulo, pie) {
 registrar('pizarra_boleto', {
   mundo: 'dinero',
   desc: 'Boleto de lotería grande (1,55 × 1,5 m) con seis casillas numeradas encendibles. Origen en su centro, trasera en z = 0. partes.casilla0..5, partes.halo0..5 (ocultos: visible = true los enciende).',
-  op: { ancho: 1.55, alto: 1.5, titulo: 'LOTERÍA', pie: 'ELIGE 6', encendidas: [] },
+  op: { ancho: 1.55, alto: 1.5, titulo: 'LOTTERY', pie: 'ELIGE 6', encendidas: [] },
 }, (o) => {
   const p = new Pieza('pizarra_boleto');
   const W = o.ancho, H = o.alto, T = 0.04;

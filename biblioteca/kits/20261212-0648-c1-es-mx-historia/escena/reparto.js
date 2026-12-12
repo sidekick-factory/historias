@@ -1,0 +1,15 @@
+export default {
+  putnam: { cuerpo: 'tubo', altura: 1.7, ropa: { color: '#f2a900', patron: 'delantal', color2: '#8a5a2b', cinturon: '#5b3a29' }, sombrero: 'gorro', pelo: 'corto', colorPelo: '#5a3a22', cejas: 'gruesas' },
+  washington: { cuerpo: 'tubo', altura: 1.9, ropa: { color: '#2457c5', patron: 'botones', color2: '#f2d27a', cinturon: '#f2d27a' }, sombrero: 'sombrero', pelo: 'largo', colorPelo: '#eeeeee' },
+  knox: { cuerpo: 'tubo', ancho: 1.25, altura: 1.7, ropa: { color: '#2e7d4f', patron: 'chaleco', color2: '#d8c690' }, sombrero: 'boina', pelo: 'corto', colorPelo: '#3a2a1a', objeto: 'libro' },
+  coronel: { cuerpo: 'tubo', altura: 1.78, ropa: { color: '#8a3ab9', patron: 'banda', color2: '#f2c230', cinturon: '#f2c230' }, sombrero: 'sombrero', bigote: 'grande', colorBarba: '#3a2a1a', cejas: 'gruesas' },
+  howe: { cuerpo: 'tubo', altura: 1.8, ropa: { color: '#d62828', patron: 'banda', color2: '#f2c230', cinturon: '#f2c230' }, sombrero: 'sombrero', pelo: 'rizado', colorPelo: '#f4f4f4', bigote: 'fino', colorBarba: '#bbbbbb' },
+  centinela: { cuerpo: 'tubo', altura: 1.72, ropa: { color: '#d62828', patron: 'liso', cinturon: '#f4f1e6' }, sombrero: 'sombrero', pelo: 'corto', colorPelo: '#6a4a2a' },
+  soldado1: { cuerpo: 'tubo', ropa: { color: '#7d7f95', patron: 'liso', cinturon: '#5b3a29' }, sombrero: 'gorro', pelo: 'corto', colorPelo: '#4a3020' },
+  soldado2: { cuerpo: 'tubo', altura: 1.65, ropa: { color: '#8c6a47', patron: 'liso', cinturon: '#3b2a1c' }, sombrero: 'gorra', pelo: 'flequillo', colorPelo: '#2a1a10' },
+  soldado3: { cuerpo: 'tubo', altura: 1.75, ropa: { color: '#6d7d6a', patron: 'remiendos', color2: '#b5a77c' }, sombrero: 'gorro', pelo: 'corto', colorPelo: '#7a4a22' },
+  soldado4: { cuerpo: 'tubo', ropa: { color: '#7d7f95', patron: 'delantal', color2: '#8a5a2b' }, sombrero: 'gorra', pelo: 'corto', colorPelo: '#3a2a1a' },
+  soldado5: { cuerpo: 'tubo', altura: 1.68, ropa: { color: '#8c6a47', patron: 'liso', cinturon: '#3b2a1c' }, sombrero: 'gorro', pelo: 'corto', colorPelo: '#222' },
+  obrero: { cuerpo: 'tubo', ropa: { color: '#ffd23f', patron: 'liso', cinturon: '#3b3a48' }, sombrero: 'casco_obra', pelo: 'corto', colorPelo: '#3a2a1a' },
+  vecino: { cuerpo: 'tubo', ropa: { color: '#3fbf6a', patron: 'liso', cinturon: '#3b3a48' }, sombrero: 'auriculares', pelo: 'rizado', colorPelo: '#2a1a10' },
+};

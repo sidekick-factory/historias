@@ -23,7 +23,7 @@ function tex(texto, sub) {
 registrar('licoreria_cartel', {
   mundo: 'actual',
   desc: 'Cartel de pared de loteria del estado (2,2 × 0,9 m; espalda en z = 0, centro en `en`) con un edificio de gobierno y el texto en dos líneas. Una tira roja del borde emite.',
-  op: { texto: 'LOTERÍA', sub: 'ESTATAL', ancho: 2.2, alto: 0.9 },
+  op: { texto: 'LOTTERY', sub: 'ESTATAL', ancho: 2.2, alto: 0.9 },
 }, (o) => {
   const p = new Pieza('licoreria_cartel');
   const W = o.ancho, H = o.alto;

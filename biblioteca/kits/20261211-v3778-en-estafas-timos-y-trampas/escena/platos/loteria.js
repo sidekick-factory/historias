@@ -41,7 +41,7 @@ export default {
     // --- pared del fondo ---
     ['apple_listones', { en: [0, 0, -3.99], ancho: 3.8, alto: 1.95, id: 'respaldo' }],
     ['apple_estado', { en: [1.1, 2.12, -3.99], ancho: 2.6, id: 'estado' }],
-    ['cartel', { tipo: 'pared', texto: 'JUEGO CERRADO', ancho: 2.6, altoCartel: 0.72, fondo: '#2a5bd6', colorTexto: '#ffffff', en: [-3.6, 3.78, -3.97], id: 'cartel_support' }],
+    ['cartel', { tipo: 'pared', texto: 'GAME CLOSED', ancho: 2.6, altoCartel: 0.72, fondo: '#2a5bd6', colorTexto: '#ffffff', en: [-3.6, 3.78, -3.97], id: 'cartel_support' }],
     ['ventana', { en: [-3.6, 0.7, -4.0], ancho: 2.6, alto: 2.5, cruz: false }],
     ['ventana', { en: [4.2, 0.7, -4.0], ancho: 2.0, alto: 2.5, cruz: false }],
     ['cuadro', { en: [-1.9, 2.55, -3.97], ancho: 0.9, alto: 1.1, tipo: 'abstracto', marco: '#ffffff', semilla: 4 }],
@@ -83,7 +83,7 @@ export default {
     ['maceta', { en: [3.4, 0, 3.8], alto: 1.4, tiesto: '#f4f5f9', semilla: 7 }],
     ['planta', { en: [-5.3, 0, -1.4], alto: 1.5, maceta: '#e0b074', semilla: 2 }],
     ['planta', { en: [5.4, 0, 0.0], alto: 1.4, maceta: '#27a79e', semilla: 8 }],
-    ['pizarra', { en: [-5.97, 1.2, -2.2], gira: 90, pie: false, ancho: 1.6, alto: 0.9, texto: 'VENTAS ↓', marco: '#ffffff' }],
+    ['pizarra', { en: [-5.97, 1.2, -2.2], gira: 90, pie: false, ancho: 1.6, alto: 0.9, texto: 'SALES ↓', marco: '#ffffff' }],
     ['reloj_pared', { en: [5.97, 2.7, 1.2], gira: -90, radio: 0.38, color: '#ffffff' }],
     ['papelera', { en: [-3.5, 0, -1.6], color: '#2a5bd6' }],
     ['alfombra', { en: [0.2, 0.015, 2.4], ancho: 1.5, largo: 4.6, color: '#e9eef6', borde: '#27a79e', motivo: '#bfe9e5' }],

@@ -54,7 +54,7 @@ export default {
     ['tienda_estante', { en: [2.85, 0, -2.3], semilla: 4 }],
     ['tienda_premio', { en: [0, 2.27, -2.49], escala: 1.09, id: 'premio' }],
     ['reloj_pared', { en: [-2.2, 2.25, -2.49], radio: 0.28, anda: false, hora: 10.17 }],
-    ['cartel', { tipo: 'pared', texto: 'LOTERÍA', en: [2.25, 2.3, -2.49], ancho: 1.7, altoCartel: 0.5, fondo: '#d6221c', colorTexto: '#ffe27a' }],
+    ['cartel', { tipo: 'pared', texto: 'LOTTERY', en: [2.25, 2.3, -2.49], ancho: 1.7, altoCartel: 0.5, fondo: '#d6221c', colorTexto: '#ffe27a' }],
     ['banderines', { en: [-2.3, 3.0, -2.0], largo: 2.1, n: 6, caida: 0.15, colores: [ROJO, '#f6c32c', AZUL, '#ffffff', '#ff8a3d'] }],
     ['banderines', { en: [2.3, 3.0, -2.0], largo: 2.1, n: 6, caida: 0.15, colores: [ROJO, '#f6c32c', AZUL, '#ffffff', '#ff8a3d'] }],
     // mostrador y lo que hay encima
@@ -75,15 +75,15 @@ export default {
     // pared derecha: puerta, ventana, rótulo
     ['puerta_oficina', { en: [3.625, 0, 0.8], gira: -90, color: ROJO, marco: '#fff1cc' }],
     ['ventana', { en: [3.625, 0.9, -1.5], gira: -90, ancho: 1.6, alto: 1.4, marco: '#fff1cc', cortinas: '#e23b3b' }],
-    ['cartel', { tipo: 'pared', texto: 'ABIERTO', en: [3.49, 1.75, 1.95], gira: -90, ancho: 0.8, altoCartel: 0.28, fondo: '#2f5fe0', colorTexto: '#ffffff' }],
+    ['cartel', { tipo: 'pared', texto: 'OPEN', en: [3.49, 1.75, 1.95], gira: -90, ancho: 0.8, altoCartel: 0.28, fondo: '#2f5fe0', colorTexto: '#ffffff' }],
     ['alfombra', { en: [3.0, 0.015, 0.8], ancho: 0.9, largo: 1.1, color: '#d6221c', borde: '#ffd23a', motivo: '#8a1a12' }],
     ['planta', { en: [3.0, 0, 2.05], alto: 1.2, semilla: 3 }],
     ['cubo', { en: [2.9, 0, -1.9], color: '#f6c32c', agua: '#7fc7ff' }],
     // pared izquierda: estantes, máquina, carteles
-    ['maquina_vending', { en: [-3.0, 0, -1.2], gira: 90, color: '#d62f2f', texto: 'REFRESCOS' }],
+    ['maquina_vending', { en: [-3.0, 0, -1.2], gira: 90, color: '#d62f2f', texto: 'SODAS' }],
     ['tienda_estante', { en: [-3.3, 0, 0.1], gira: 90, semilla: 5 }],
     ['tienda_estante', { en: [-3.3, 0, 1.4], gira: 90, semilla: 6 }],
-    ['cartel', { tipo: 'pared', texto: 'OFERTAS', en: [-3.49, 2.5, 0.8], gira: 90, ancho: 1.2, altoCartel: 0.4, fondo: '#ff8a2a', colorTexto: '#fff6dc' }],
+    ['cartel', { tipo: 'pared', texto: 'DEALS', en: [-3.49, 2.5, 0.8], gira: 90, ancho: 1.2, altoCartel: 0.4, fondo: '#ff8a2a', colorTexto: '#fff6dc' }],
     ['cuadro', { en: [-3.49, 2.25, -0.8], gira: 90, tipo: 'paisaje', ancho: 0.9, alto: 0.7, marco: '#f5b021' }],
     // primer término
     ['caja', { en: [-2.7, 0, 2.0], tam: 0.7, tipo: 'madera' }],

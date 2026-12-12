@@ -7,7 +7,7 @@
 //
 //   import { rampa, anclaDe, lleva, porCamino, tiende, esconde } from '../ayudas.js';
 //   alFotograma(_, { t, piezas, camara }) {
-//     const k = rampa(t, 'p3', 'p6');                                  // 0 → 1 entre el inicio de la palabra 3 y el de la 6
+//     const k = rampa(t, 'p2', 'p5');                                  // 0 → 1 entre el inicio de la palabra 3 y el de la 6
 //     lleva(piezas.auricular, anclaDe('nino', 'manoDer'), { camara, acerca: 0.06, gira: [0, 0, 80] });
 //     lleva(piezas.nota, porCamino([anclaDe('nino', 'boca'), [0.4, 1.3, 0.2], [0.6, 0.8, 0]], k), { camara, escala: 1 + k });
 //     tiende(piezas.cable, [0.5, 0.8, 0.1], piezas.auricular.position.toArray());
@@ -17,10 +17,10 @@ import { THREE } from './motor/src/motor.js';
 const corto = () => window.__corto;
 const _v = new THREE.Vector3(), _x = new THREE.Vector3(1, 0, 0), _d = new THREE.Vector3();
 
-/** Tiempo de la historia → segundos absolutos: T('p32'), T('p32f'), T('p32+0.2'). */
+/** Tiempo de la historia → segundos absolutos: T('p31'), T('p31f'), T('p31+0.2'). */
 export const T = (x) => (typeof x === 'number' ? x : corto().tiempo(x));
 export const limita = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-/** 0 antes de `a`, 1 después de `b`, lineal en medio. `a` y `b`: segundos o 'p12'. */
+/** 0 antes de `a`, 1 después de `b`, lineal en medio. `a` y `b`: segundos o 'p11'. */
 export const rampa = (t, a, b) => limita((t - T(a)) / Math.max(1e-4, T(b) - T(a)));
 /** Como `rampa`, pero arranca y frena suave. */
 export const suave = (t, a, b) => { const k = rampa(t, a, b); return k * k * (3 - 2 * k); };
