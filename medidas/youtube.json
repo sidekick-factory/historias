@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-12",
+ "fecha": "2026-12-13",
  "videos": {
   "Xuxtn1dBF7c": {
    "idioma": "es",
@@ -10,14 +10,14 @@
   },
   "e26BPvxyXoI": {
    "idioma": "es",
-   "vistas": 1356,
+   "vistas": 1357,
    "megusta": 32,
    "comentarios": 0,
    "estado": "public"
   },
   "vOm9DadVeec": {
    "idioma": "es",
-   "vistas": 1223,
+   "vistas": 1225,
    "megusta": 29,
    "comentarios": 0,
    "estado": "public"
@@ -31,8 +31,8 @@
   },
   "zV_O8ftg_ak": {
    "idioma": "es",
-   "vistas": 640,
-   "megusta": 18,
+   "vistas": 1197,
+   "megusta": 23,
    "comentarios": 0,
    "estado": "public"
   },
@@ -45,7 +45,7 @@
   },
   "jNztyxoMKOU": {
    "idioma": "es",
-   "vistas": 1404,
+   "vistas": 1408,
    "megusta": 23,
    "comentarios": 0,
    "estado": "public"
@@ -113,6 +113,13 @@
    "comentarios": 0,
    "estado": "private"
   },
+  "VGPBDjjFfBs": {
+   "idioma": "es",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
   "v1HtbCKRiW0": {
    "idioma": "en",
    "vistas": 1329,
@@ -129,15 +136,15 @@
   },
   "LjQ3BrZbrlI": {
    "idioma": "en",
-   "vistas": 875,
-   "megusta": 37,
+   "vistas": 1550,
+   "megusta": 36,
    "comentarios": 0,
    "estado": "public"
   },
   "xYCnG2XS8sI": {
    "idioma": "en",
-   "vistas": 949,
-   "megusta": 16,
+   "vistas": 1056,
+   "megusta": 18,
    "comentarios": 0,
    "estado": "public"
   },
@@ -185,7 +192,7 @@
   },
   "jsfME9guNHY": {
    "idioma": "en",
-   "vistas": 2308,
+   "vistas": 2311,
    "megusta": 75,
    "comentarios": 0,
    "estado": "public"
@@ -226,6 +233,13 @@
    "estado": "private"
   },
   "C5m_Bh3VTHc": {
+   "idioma": "en",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "CNo6HF5W0wo": {
    "idioma": "en",
    "vistas": 0,
    "megusta": 0,
