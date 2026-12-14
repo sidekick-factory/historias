@@ -1,0 +1,34 @@
+TITLES
+1. A Chip That Couldn't Divide Cost Intel $475 Million
+2. "Once Every 27,000 Years" Lasted About a Month
+3. The Professor Who Caught Intel's Math Bug
+
+A math professor's brand-new Pentium couldn't divide right, and Intel said nobody would ever notice.
+Five blank squares in a lookup table later, the 1994 FDIV bug cost Intel $475 million.
+
+CREDITS
+Music: "Thoughtcrime" by paniq, CC BY-SA 2.0
+Sound: "Fast whoosh" by alanmcki, CC BY 4.0
+Sound: "Bell Ding" by Natty23, CC BY 4.0
+Sound: "Boing.wav" by juskiddink, CC BY 4.0
+Sound: "Thud-dry.wav" by juskiddink, CC BY 4.0
+
+
+---
+A professor's brand-new computer couldn't divide right, and its maker said nobody would notice.
+You see, he was a math professor crunching primes on a new Pentium.
+His answers kept coming out slightly wrong.
+He blamed his code. Then an old computer got it right.
+He told Intel its chip was broken. They brushed him off.
+"It's an extremely minor technical problem," they said. "The average spreadsheet user would hit it once every twenty-seven thousand years."
+Twenty-seven thousand years? By then, his email had hit the news.
+Intel's offer: a new chip, but only if you proved you needed one.
+IBM ran its own numbers, said errors would come every twenty-four days, and stopped shipping Pentiums.
+Wait, how does a chip forget how to divide?
+You see, it looked up pieces of each answer in a table, like the times table from school.
+Now imagine five squares were left blank.
+Most problems skip them. But once in a blue moon, one lands on a blank, and the answer is quietly wrong.
+Intel had spotted it months earlier, and kept quiet.
+Finally, Intel offered to replace every chip, and the bill came to four hundred seventy-five million dollars.
+The professor was right, Intel was wrong, and twenty-seven thousand years lasted about a month.
+Five blank squares, and so much for nobody noticing.
