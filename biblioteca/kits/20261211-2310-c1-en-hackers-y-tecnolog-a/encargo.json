@@ -10,5 +10,6 @@
  "duracion_max": 65.0,
  "voz": "",
  "modelo": "claude-sonnet-5-5",
- "creado": "2026-12-12 02:16"
+ "creado": "2026-12-12 02:16",
+ "retomado": true
 }

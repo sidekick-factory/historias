@@ -16227,6 +16227,646 @@
     "fuente": "historia",
     "falta": []
    }
+  },
+  "aula-b8dfabe2": {
+   "nombre": "aula",
+   "desc": "aula — el aula de la tabla: aula universitaria de noche (Lynchburg, EE. UU., 1994). NUEVO.",
+   "huella": "b8dfabe2",
+   "origen": "20261211-2310-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "prof": [
+     -2,
+     0,
+     -1.2
+    ],
+    "visitas": [
+     null,
+     null
+    ],
+    "tabla": [
+     0.4,
+     1.6,
+     -3.8
+    ],
+    "chip": [
+     2.4,
+     0.8,
+     -1.6
+    ],
+    "mesa_chip": [
+     2.4,
+     0,
+     -1.6
+    ],
+    "centro": [
+     0.3,
+     0,
+     -1.6
+    ],
+    "hueco0": [
+     -0.14,
+     1.81,
+     -3.7
+    ],
+    "hueco1": [
+     1.3,
+     1.81,
+     -3.7
+    ],
+    "hueco2": [
+     0.58,
+     1.4,
+     -3.7
+    ],
+    "hueco3": [
+     -0.14,
+     0.98,
+     -3.7
+    ],
+    "hueco4": [
+     1.3,
+     0.98,
+     -3.7
+    ]
+   },
+   "carteles": {
+    "cartel@1": "MATH 101",
+    "portatil@1": "1.33373",
+    "calculadora@1": "4195835",
+    "portatil@2": "MATH",
+    "cartel@2": "SILENCE"
+   },
+   "piezas_con_nombre": [
+    "tabla",
+    "reloj",
+    "mesa_chip",
+    "chip",
+    "bola"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "chip.js",
+    "aula-tabla.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "ibm-16a2dc1d": {
+   "nombre": "ibm",
+   "desc": "ibm — almacén de envíos de IBM (Armonk, EE. UU., 1994): nave de cajas de PC con el sol del atardecer entrando por las ventanas.",
+   "huella": "16a2dc1d",
+   "origen": "20261211-2310-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "atardecer",
+   "marcas": {
+    "ibm": [
+     -0.5,
+     0,
+     -1.4
+    ],
+    "cajas": [
+     2.5,
+     0,
+     -3
+    ],
+    "cartel": [
+     -2.4,
+     1.7,
+     -3.6
+    ],
+    "carretilla": [
+     0.9,
+     0,
+     -1.1
+    ],
+    "parada": [
+     2.1,
+     0,
+     -1.9
+    ],
+    "centro": [
+     0.5,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "cartel24": "EVERY\n24 DAYS",
+    "calc_ibm": "24.0",
+    "cartel@1": "DOCK 3"
+   },
+   "piezas_con_nombre": [
+    "linea_a",
+    "cartel24",
+    "calc_ibm",
+    "carretilla",
+    "stop",
+    "torre_cajas"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "ibm-torre.js",
+    "ibm-estanteria.js",
+    "ibm-rotulo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "intel-afe3b98e": {
+   "nombre": "intel",
+   "desc": "intel — la sala de dirección de Intel (Santa Clara, EE. UU., 1994): sala de reuniones gris azulada con ventanal, mesa ovalada, monitor de pa",
+   "huella": "afe3b98e",
+   "origen": "20261211-2310-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "jefe": [
+     0,
+     0,
+     -1.6
+    ],
+    "usuario": [
+     2.4,
+     0,
+     -1.5
+    ],
+    "monitor": [
+     0,
+     1.5,
+     -3.4
+    ],
+    "archivo": [
+     -2.8,
+     0,
+     -3
+    ],
+    "cola": [
+     -2.35,
+     0,
+     0
+    ],
+    "cola_ini": [
+     -3.5,
+     0,
+     0
+    ],
+    "cola_fin": [
+     -1.2,
+     0,
+     0
+    ],
+    "mesa": [
+     0,
+     0.75,
+     -0.85
+    ],
+    "calculadora": [
+     -0.8,
+     0.75,
+     -0.8
+    ],
+    "fajos": [
+     1.05,
+     0.75,
+     -0.9
+    ],
+    "cajas": [
+     1.35,
+     0,
+     -2.75
+    ],
+    "pc": [
+     3.1,
+     0.75,
+     -2.15
+    ],
+    "reloj": [
+     1.8,
+     2.5,
+     -3.39
+    ],
+    "cartel_cola": [
+     -2.3,
+     3.5,
+     0.1
+    ],
+    "cartel_intel": [
+     0,
+     3.2,
+     -3.39
+    ],
+    "ventana": [
+     3.4,
+     0.95,
+     -3.4
+    ],
+    "puerta": [
+     -3.95,
+     0,
+     -3.4
+    ],
+    "centro": [
+     0,
+     0,
+     -1.5
+    ]
+   },
+   "carteles": {
+    "monitor": "27,000 YEARS",
+    "cartel_intel": "INTEL",
+    "maquina_vending@1": "COFFEE",
+    "pizarra@1": "MARKET SHARE",
+    "calculadora": "$475,000,000",
+    "cartel_cola": "PROVE YOU NEED ONE"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "puerta",
+    "monitor",
+    "reloj",
+    "cartel_intel",
+    "archivo",
+    "mesa",
+    "calculadora",
+    "fajos",
+    "cartel_cola",
+    "cajas_chips",
+    "chip_pila",
+    "chip_suelo1",
+    "chip_suelo2",
+    "escritorio_usuario",
+    "pc_usuario"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "cola"
+   ],
+   "piezas_propias": [
+    "chip.js",
+    "intel-archivo.js",
+    "intel-pila.js",
+    "intel-franja.js",
+    "intel-techo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "noticias-5a8b7788": {
+   "nombre": "noticias",
+   "desc": "El estudio de un informativo de televisión de los 90 (Nueva York, EE. UU., 1994): decorado azul y violeta con neón, videopared con «PENTIUM ",
+   "huella": "5a8b7788",
+   "origen": "20261211-2310-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "pres": [
+     0,
+     0,
+     -1.8
+    ],
+    "tv": [
+     0,
+     1.8,
+     -3.2
+    ],
+    "mesa": [
+     0,
+     0.78,
+     -1.25
+    ],
+    "camara1": [
+     -2.4,
+     0,
+     0.3
+    ],
+    "camara2": [
+     2.7,
+     0,
+     -0.4
+    ]
+   },
+   "carteles": {
+    "neonNews": "NEWS",
+    "cartel@1": "ON AIR",
+    "monitor_pared@2": "LIVE 18:00",
+    "pc": "PENTIUM BUG",
+    "cartel@2": "N.Y.  LONDON  TOKYO"
+   },
+   "piezas_con_nombre": [
+    "fondo",
+    "tv",
+    "neonNews",
+    "mesa",
+    "pc",
+    "foco1",
+    "foco2",
+    "foco3",
+    "foco4",
+    "cam1",
+    "cam2"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "noticias-pantalla.js",
+    "noticias-mesa.js",
+    "noticias-foco.js",
+    "noticias-camara.js",
+    "noticias-fondo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "oficina-bf55562a": {
+   "nombre": "oficina",
+   "desc": "Despacho de un profesor de matemáticas en un colegio universitario de Lynchburg (Virginia, EE. UU.), 1994: sala beige-terracota con dos mesa",
+   "huella": "bf55562a",
+   "origen": "20261211-2310-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "prof": [
+     0.9,
+     0,
+     -1.9
+    ],
+    "pc_nuevo": [
+     -0.1,
+     0.75,
+     -2.6
+    ],
+    "pc_viejo": [
+     -3,
+     0.75,
+     -2.6
+    ],
+    "pizarra": [
+     2.5,
+     1.2,
+     -3.4
+    ],
+    "silla": [
+     -1,
+     0,
+     -1.6
+    ],
+    "hoja": [
+     -0.7,
+     0.75,
+     -2.45
+    ],
+    "ventana": [
+     -1.65,
+     1,
+     -3.5
+    ],
+    "reloj": [
+     0.4,
+     2.5,
+     -3.5
+    ],
+    "centro": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "hoja_tachada": "1.33382",
+    "cartel@1": "MATHEMATICS",
+    "pizarra": "2 3 5 7 11 13\n17 19 29 31 41 43",
+    "cartel@2": "OFFICE HOURS"
+   },
+   "piezas_con_nombre": [
+    "mesa_vieja",
+    "pc_viejo",
+    "sol_ventana",
+    "mesa_nueva",
+    "pc_nuevo",
+    "hoja_tachada",
+    "reloj",
+    "pizarra",
+    "silla_nueva",
+    "silla_vieja"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-pc.js",
+    "oficina-telefono.js",
+    "oficina-hoja.js",
+    "oficina-menudos.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "soporte-8a4df457": {
+   "nombre": "soporte",
+   "desc": "Cubículo de soporte técnico de Intel en una oficina de call center (Santa Clara, EE. UU., 1994): mamparas de colores, mesa con teléfono, luz",
+   "huella": "8a4df457",
+   "origen": "20261211-2310-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "centro": [
+     0.3,
+     0,
+     -2
+    ],
+    "tec": [
+     0.4,
+     0,
+     -1.8
+    ],
+    "tel": [
+     -0.2,
+     0.97,
+     -2.4
+    ],
+    "silla": [
+     -0.85,
+     0,
+     -1.45
+    ],
+    "cartel": [
+     0.4,
+     2.3,
+     -2.99
+    ]
+   },
+   "carteles": {
+    "cartel": "SUPPORT",
+    "ordenador@1": "TICKET #4195835  OPEN",
+    "tel": "ON HOLD"
+   },
+   "piezas_con_nombre": [
+    "cartel",
+    "mesa",
+    "tel",
+    "tel_mesa",
+    "flexo",
+    "silla"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "soporte-mampara.js",
+    "soporte-telefono_mesa.js",
+    "soporte-panel_techo.js",
+    "soporte-corcho.js",
+    "soporte-sobremesa.js",
+    "soporte-cables.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }
