@@ -1,17 +1,17 @@
 {
  "Estafas, timos y trampas de dinero": {
-  "peso": 1.13,
-  "videos_medidos": 3,
-  "vistas_medias": 891
+  "peso": 1.08,
+  "videos_medidos": 11,
+  "vistas_medias": 1447
  },
  "Hackers y tecnología": {
   "peso": 1.0,
-  "videos_medidos": 1,
-  "vistas_medias": 5
+  "videos_medidos": 2,
+  "vistas_medias": 1454
  },
  "Historia": {
   "peso": 1.0,
-  "videos_medidos": 0,
-  "vistas_medias": null
+  "videos_medidos": 1,
+  "vistas_medias": 1430
  }
 }

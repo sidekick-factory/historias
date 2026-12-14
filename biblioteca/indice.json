@@ -659,7 +659,8 @@
     "20261208-1528-c1-en-hackers-y-tecnolog-a: Avenida señorial de París de día con mansión; no es una calle de noche con cabinas y depende de piezas propias de otro vídeo."
    ],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-calle-bec6feaad2.jpg"
+   "foto": "biblioteca/fotos/plato-calle-bec6feaad2.jpg",
+   "propuesta": "retirar (ver con Stephano)"
   },
   "plato-juzgado-25ee53e641": {
    "tipo": "plato",
@@ -786,7 +787,9 @@
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-patio-9243f07796.jpg",
-   "propuesta": "retirar (ver con Stephano)"
+   "propuesta": "retirar (ver con Stephano)",
+   "nota": 1266,
+   "prioridad": "normal"
   },
   "plato-salon-afcd6f0928": {
    "tipo": "plato",
@@ -980,8 +983,9 @@
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-centralita-5b3caf7db7.jpg",
-   "nota": 5,
-   "prioridad": "normal"
+   "nota": 1225,
+   "prioridad": "normal",
+   "propuesta": "retirar (ver con Stephano)"
   },
   "plato-cocina-92409b5883": {
    "tipo": "plato",
@@ -1837,7 +1841,9 @@
    ],
    "fallos": [],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-calle-7459bccbda.jpg"
+   "foto": "biblioteca/fotos/plato-calle-7459bccbda.jpg",
+   "nota": 1266,
+   "prioridad": "normal"
   },
   "plato-cafeteria-aae79ad552": {
    "tipo": "plato",
@@ -1886,7 +1892,9 @@
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-cafeteria-aae79ad552.jpg",
-   "propuesta": "retirar (ver con Stephano)"
+   "propuesta": "retirar (ver con Stephano)",
+   "nota": 1430,
+   "prioridad": "normal"
   },
   "plato-fbi-c20fda8432": {
    "tipo": "plato",
@@ -1932,7 +1940,7 @@
    "fallos": [],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-fbi-c20fda8432.jpg",
-   "nota": 5,
+   "nota": 1454,
    "prioridad": "normal"
   },
   "plato-guarida-prueba21-a85d00077f": {
@@ -2003,7 +2011,9 @@
    ],
    "fallos": [],
    "entro": "2026-12-03",
-   "foto": "biblioteca/fotos/plato-guarida-e78a5f3814.jpg"
+   "foto": "biblioteca/fotos/plato-guarida-e78a5f3814.jpg",
+   "nota": 1684,
+   "prioridad": "normal"
   },
   "plato-laboratorio-6a1185fb71": {
    "tipo": "plato",
@@ -2052,7 +2062,9 @@
    ],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-laboratorio-6a1185fb71.jpg",
-   "propuesta": "retirar (ver con Stephano)"
+   "propuesta": "retirar (ver con Stephano)",
+   "nota": 1684,
+   "prioridad": "normal"
   },
   "plato-mapa-fb3803601a": {
    "tipo": "plato",
@@ -2143,7 +2155,7 @@
    "fallos": [],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-oficina-e3a2865f2e.jpg",
-   "nota": 5,
+   "nota": 1454,
    "prioridad": "normal"
   },
   "plato-oficina-prueba-9e47265b26": {
@@ -2471,7 +2483,7 @@
    "fallos": [],
    "entro": "2026-12-03",
    "foto": "biblioteca/fotos/plato-cuarto-619c88654b.jpg",
-   "nota": 5,
+   "nota": 1225,
    "prioridad": "normal"
   },
   "plato-ciudad-e5d23efd35": {
@@ -3033,7 +3045,7 @@
    ],
    "fallos": [],
    "entro": "2026-12-03",
-   "nota": 5,
+   "nota": 1225,
    "prioridad": "normal"
   },
   "plato-fbi-f41ce0fcba": {
@@ -3120,7 +3132,7 @@
    ],
    "fallos": [],
    "entro": "2026-12-03",
-   "nota": 5,
+   "nota": 1225,
    "prioridad": "normal"
   },
   "plato-guarida-f708edabf6": {
@@ -3165,7 +3177,7 @@
    ],
    "fallos": [],
    "entro": "2026-12-03",
-   "nota": 5,
+   "nota": 1225,
    "prioridad": "normal"
   },
   "plato-oficina-6f14ad34d8": {
