@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-13",
+ "fecha": "2026-12-14",
  "videos": {
   "Xuxtn1dBF7c": {
    "idioma": "es",
@@ -17,7 +17,7 @@
   },
   "vOm9DadVeec": {
    "idioma": "es",
-   "vistas": 1224,
+   "vistas": 1225,
    "megusta": 29,
    "comentarios": 0,
    "estado": "public"
@@ -31,21 +31,21 @@
   },
   "zV_O8ftg_ak": {
    "idioma": "es",
-   "vistas": 1189,
+   "vistas": 1193,
    "megusta": 23,
    "comentarios": 0,
    "estado": "public"
   },
   "Rp5KCMvF22Y": {
    "idioma": "es",
-   "vistas": 0,
-   "megusta": 0,
+   "vistas": 1474,
+   "megusta": 27,
    "comentarios": 0,
-   "estado": "private"
+   "estado": "public"
   },
   "jNztyxoMKOU": {
    "idioma": "es",
-   "vistas": 1418,
+   "vistas": 1430,
    "megusta": 23,
    "comentarios": 0,
    "estado": "public"
@@ -120,6 +120,20 @@
    "comentarios": 0,
    "estado": "private"
   },
+  "9yETSsS2Upw": {
+   "idioma": "es",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "JJd_6KX8cbU": {
+   "idioma": "es",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
   "v1HtbCKRiW0": {
    "idioma": "en",
    "vistas": 1329,
@@ -136,24 +150,24 @@
   },
   "LjQ3BrZbrlI": {
    "idioma": "en",
-   "vistas": 1677,
+   "vistas": 1684,
    "megusta": 36,
    "comentarios": 0,
    "estado": "public"
   },
   "xYCnG2XS8sI": {
    "idioma": "en",
-   "vistas": 1056,
+   "vistas": 1058,
    "megusta": 18,
    "comentarios": 0,
    "estado": "public"
   },
   "heDVD3j6bVY": {
    "idioma": "en",
-   "vistas": 0,
-   "megusta": 0,
+   "vistas": 1058,
+   "megusta": 34,
    "comentarios": 0,
-   "estado": "private"
+   "estado": "public"
   },
   "OJQvWh_Vpf0": {
    "idioma": "en",
@@ -240,6 +254,20 @@
    "estado": "private"
   },
   "CNo6HF5W0wo": {
+   "idioma": "en",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "k1Jz7xR1NTk": {
+   "idioma": "en",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "slDd--RQ8Fk": {
    "idioma": "en",
    "vistas": 0,
    "megusta": 0,
