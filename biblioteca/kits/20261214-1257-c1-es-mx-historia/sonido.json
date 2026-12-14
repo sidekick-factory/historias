@@ -1,0 +1,165 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10.0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/fuego.mp3",
+   "palabra": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 9,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/escudo.mp3",
+   "palabra": 26,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/bostezo.mp3",
+   "palabra": 40,
+   "db": -3
+  },
+  {
+   "archivo": "audio/abucheo.mp3",
+   "palabra": 46,
+   "db": -3,
+   "recorta": 0.75
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 62,
+   "antes": 0.05,
+   "db": -5
+  },
+  {
+   "archivo": "audio/sting.mp3",
+   "palabra": 65,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/muu.mp3",
+   "palabra": 71,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/pregunta.mp3",
+   "palabra": 81,
+   "antes": 0.05,
+   "db": -2,
+   "recorta": 0.8
+  },
+  {
+   "archivo": "audio/fuego.mp3",
+   "palabra": 88,
+   "antes": 0.1,
+   "db": 2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 92,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/galope.mp3",
+   "palabra": 93,
+   "antes": 0.05,
+   "db": -2,
+   "recorta": 2.0
+  },
+  {
+   "archivo": "audio/jadeo.mp3",
+   "palabra": 103,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/abucheo.mp3",
+   "palabra": 108,
+   "antes": 0.05,
+   "db": -4,
+   "recorta": 1.5
+  },
+  {
+   "archivo": "audio/pisadas.mp3",
+   "palabra": 120,
+   "antes": 0.05,
+   "db": -2,
+   "recorta": 2.2
+  },
+  {
+   "archivo": "audio/pregunta.mp3",
+   "palabra": 131,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 0.8
+  },
+  {
+   "archivo": "audio/boing.mp3",
+   "palabra": 134,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/claxon.mp3",
+   "palabra": 158,
+   "antes": 0.1,
+   "db": -3,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 164,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/pajaro.mp3",
+   "palabra": 168,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 182,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/risa.mp3",
+   "palabra": 185,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 197,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/sting.mp3",
+   "palabra": 208,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 0.6
+  },
+  {
+   "archivo": "audio/muu.mp3",
+   "palabra": 210,
+   "antes": 0,
+   "recorta": 0.9,
+   "db": -4
+  }
+ ]
+}

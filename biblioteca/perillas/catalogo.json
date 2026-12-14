@@ -16867,6 +16867,1242 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "campamento-f36109f0": {
+   "nombre": "campamento",
+   "desc": "campamento — el campamento de Aníbal (Campania, Italia, 217 a. C.)",
+   "huella": "f36109f0",
+   "origen": "20261214-1257-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "aniba": [
+     -2,
+     0,
+     2
+    ],
+    "corral": [
+     4,
+     0,
+     -2
+    ],
+    "asistente1": [
+     0,
+     0,
+     2
+    ],
+    "asistente2": [
+     2.2,
+     0,
+     2.5
+    ],
+    "buey_ata": [
+     0.5,
+     0,
+     0.5
+    ],
+    "hoguera": [
+     -1.5,
+     0,
+     -3.4
+    ],
+    "lena": [
+     -0.9,
+     0,
+     -1.6
+    ],
+    "botin": [
+     -7.2,
+     0,
+     2.2
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "hoguera1",
+    "hoguera2",
+    "hoguera3",
+    "poste",
+    "corral",
+    "bc1",
+    "bc2",
+    "bc3",
+    "bc4",
+    "bc5",
+    "bc6",
+    "bc7",
+    "bc8",
+    "lena",
+    "botin"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "bueyfuego.js",
+    "campamento-corral.js",
+    "campamento-lena.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": -217,
+    "supuesto": false,
+    "pais": "italia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "carretera-8b1efa61": {
+   "nombre": "carretera",
+   "desc": "carretera — una carretera de montaña de noche (Sierra de Puebla, México, 2026)",
+   "huella": "8b1efa61",
+   "origen": "20261214-1257-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "peaton": [
+     2.5,
+     0,
+     3
+    ],
+    "coche_ini": [
+     -1,
+     0,
+     -30
+    ],
+    "coche_fin": [
+     -1,
+     0,
+     2
+    ],
+    "curva": [
+     3,
+     0,
+     -52
+    ],
+    "senal": [
+     -3.9,
+     0,
+     -9
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "senal",
+    "farola",
+    "coche"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "montanas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "carretera-coche.js",
+    "carretera-baliza.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "mexico",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "colina-a7cd5035": {
+   "nombre": "colina",
+   "desc": "colina — el campamento romano de Fabio en la colina (Campania, Italia, 217 a. C.)",
+   "huella": "a7cd5035",
+   "origen": "20261214-1257-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "fabio": [
+     0,
+     0,
+     0
+    ],
+    "minucio": [
+     -2.2,
+     0,
+     0.5
+    ],
+    "soldados": [
+     2.5,
+     0,
+     2.5
+    ],
+    "valle": [
+     0,
+     0,
+     -12
+    ],
+    "sella": [
+     0,
+     0,
+     -0.4
+    ],
+    "hoguera": [
+     -1.1,
+     0,
+     5
+    ],
+    "mapa": [
+     3.5,
+     0,
+     -2.7
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "cima",
+    "palisada_i",
+    "atalaya_i",
+    "atalaya_d",
+    "toldo",
+    "sella",
+    "aguila_i",
+    "aguila_d",
+    "hoguera",
+    "mapa"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas"
+   ],
+   "multitudes": [
+    "romanos"
+   ],
+   "piezas_propias": [
+    "colina-cima.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": -217,
+    "supuesto": false,
+    "pais": "italia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "ladera-5f84881b": {
+   "nombre": "ladera",
+   "desc": "ladera — la ladera del monte Callicula (Campania, Italia, 217 a. C.)",
+   "huella": "5f84881b",
+   "origen": "20261214-1257-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "rebano_ini": [
+     -14,
+     0,
+     -2
+    ],
+    "rebano_fin": [
+     14,
+     0,
+     -5
+    ],
+    "aniba": [
+     3,
+     0,
+     3
+    ],
+    "centinela": [
+     -2,
+     0,
+     3
+    ],
+    "buey_cerca": [
+     2,
+     0,
+     1
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "loma1",
+    "loma2",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "montanas",
+    "colinas",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "bueyfuego.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": -217,
+    "supuesto": false,
+    "pais": "italia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "paso-fcf1fc9c": {
+   "nombre": "paso",
+   "desc": "paso — el desfiladero de Callicula, la salida del valle (Campania, Italia, 217 a. C.)",
+   "huella": "fcf1fc9c",
+   "origen": "20261214-1257-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "salida": [
+     0,
+     0,
+     -6
+    ],
+    "guardia1": [
+     -2,
+     0,
+     1.5
+    ],
+    "centinela": [
+     1.2,
+     0,
+     2
+    ],
+    "fuga_ini": [
+     0,
+     0,
+     -4
+    ],
+    "fuga_fin": [
+     14,
+     0,
+     -4
+    ],
+    "buey_final": [
+     0.5,
+     0,
+     3.5
+    ],
+    "escudo": [
+     -1,
+     0,
+     -1
+    ],
+    "antorcha": [
+     1.8,
+     0,
+     -2.6
+    ],
+    "tropa_ini": [
+     0,
+     0,
+     -9
+    ],
+    "tropa_fin": [
+     0,
+     0,
+     3
+    ],
+    "botin_ini": [
+     12,
+     0,
+     -22
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "lucecitas",
+    "escudo",
+    "antorcha",
+    "botin"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [
+    "guardia",
+    "guardia_corre",
+    "tropa"
+   ],
+   "piezas_propias": [
+    "paso-ladera.js",
+    "paso-escudo.js",
+    "paso-antorcha.js",
+    "paso-risco.js",
+    "paso-fuegos.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": -217,
+    "supuesto": false,
+    "pais": "italia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "valle-2f18776b": {
+   "nombre": "valle",
+   "desc": "valle — el valle del Falerno (Campania, Italia, 217 a. C.)",
+   "huella": "2f18776b",
+   "origen": "20261214-1257-c1-es-mx-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "aniba": [
+     -1,
+     0,
+     3
+    ],
+    "salida": [
+     0,
+     0,
+     -28
+    ],
+    "fila_guardia": [
+     0,
+     0,
+     -26
+    ],
+    "centro": [
+     0,
+     0,
+     -8
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "estandarte_i",
+    "estandarte_c",
+    "estandarte_d"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas"
+   ],
+   "multitudes": [
+    "guardia"
+   ],
+   "piezas_propias": [
+    "valle-olivo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": -217,
+    "supuesto": false,
+    "pais": "italia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "camino-19534951": {
+   "nombre": "camino",
+   "desc": "el camino nevado al cerro de noche (Dorchester, Massachusetts, 1776)",
+   "huella": "19534951",
+   "origen": "20261214-vc02f-en-historia",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "columna_ini": [
+     -12,
+     0,
+     0
+    ],
+    "columna_fin": [
+     12,
+     0,
+     0
+    ],
+    "soldado1": [
+     0,
+     0,
+     1.8
+    ],
+    "soldado2": [
+     1.2,
+     0,
+     1.8
+    ],
+    "carro": [
+     0,
+     0,
+     0.2
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "loma_fondo",
+    "pacas",
+    "carro1",
+    "carreta2",
+    "marco_a",
+    "marco_b"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [
+    "columna",
+    "columna_fondo",
+    "columna_lejos"
+   ],
+   "piezas_propias": [
+    "marco-heno.js",
+    "camino-paca.js",
+    "camino-pino.js",
+    "camino-carreta.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1776,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "boston",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "historia",
+    "falta": []
+   }
+  },
+  "aula-6a0c50a3": {
+   "nombre": "aula",
+   "desc": "aula — el aula de la tabla: aula universitaria de noche (Lynchburg, EE. UU., 1994). NUEVO.",
+   "huella": "6a0c50a3",
+   "origen": "20261214-vcc5a-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "prof": [
+     -2,
+     0,
+     -1.2
+    ],
+    "visitas": [
+     null,
+     null
+    ],
+    "tabla": [
+     0.4,
+     1.6,
+     -3.8
+    ],
+    "chip": [
+     2.4,
+     0.8,
+     -1.6
+    ],
+    "mesa_chip": [
+     2.4,
+     0,
+     -1.6
+    ],
+    "centro": [
+     0.3,
+     0,
+     -1.6
+    ],
+    "hueco0": [
+     -0.14,
+     1.81,
+     -3.7
+    ],
+    "hueco1": [
+     1.3,
+     1.81,
+     -3.7
+    ],
+    "hueco2": [
+     0.58,
+     1.4,
+     -3.7
+    ],
+    "hueco3": [
+     -0.14,
+     0.98,
+     -3.7
+    ],
+    "hueco4": [
+     1.3,
+     0.98,
+     -3.7
+    ]
+   },
+   "carteles": {
+    "cartel@1": "MATEMÁTICAS 101",
+    "portatil@1": "1.33373",
+    "calculadora@1": "4195835",
+    "portatil@2": "MATEMÁTICAS",
+    "cartel@2": "SILENCIO"
+   },
+   "piezas_con_nombre": [
+    "tabla",
+    "reloj",
+    "mesa_chip",
+    "chip",
+    "bola"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "chip.js",
+    "aula-tabla.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "ibm-6afa25a1": {
+   "nombre": "ibm",
+   "desc": "ibm — almacén de envíos de IBM (Armonk, EE. UU., 1994): nave de cajas de PC con el sol del atardecer entrando por las ventanas.",
+   "huella": "6afa25a1",
+   "origen": "20261214-vcc5a-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "atardecer",
+   "marcas": {
+    "ibm": [
+     -0.5,
+     0,
+     -1.4
+    ],
+    "cajas": [
+     2.5,
+     0,
+     -3
+    ],
+    "cartel": [
+     -2.4,
+     1.7,
+     -3.6
+    ],
+    "carretilla": [
+     0.9,
+     0,
+     -1.1
+    ],
+    "parada": [
+     2.1,
+     0,
+     -1.9
+    ],
+    "centro": [
+     0.5,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "cartel24": "EVERY\n24 DAYS",
+    "calc_ibm": "24.0",
+    "cartel@1": "MUELLE 3"
+   },
+   "piezas_con_nombre": [
+    "linea_a",
+    "cartel24",
+    "calc_ibm",
+    "carretilla",
+    "stop",
+    "torre_cajas"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "ibm-torre.js",
+    "ibm-estanteria.js",
+    "ibm-rotulo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "intel-1c0a56cb": {
+   "nombre": "intel",
+   "desc": "intel — la sala de dirección de Intel (Santa Clara, EE. UU., 1994): sala de reuniones gris azulada con ventanal, mesa ovalada, monitor de pa",
+   "huella": "1c0a56cb",
+   "origen": "20261214-vcc5a-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "jefe": [
+     0,
+     0,
+     -1.6
+    ],
+    "usuario": [
+     2.4,
+     0,
+     -1.5
+    ],
+    "monitor": [
+     0,
+     1.5,
+     -3.4
+    ],
+    "archivo": [
+     -2.8,
+     0,
+     -3
+    ],
+    "cola": [
+     -2.35,
+     0,
+     0
+    ],
+    "cola_ini": [
+     -3.5,
+     0,
+     0
+    ],
+    "cola_fin": [
+     -1.2,
+     0,
+     0
+    ],
+    "mesa": [
+     0,
+     0.75,
+     -0.85
+    ],
+    "calculadora": [
+     -0.8,
+     0.75,
+     -0.8
+    ],
+    "fajos": [
+     1.05,
+     0.75,
+     -0.9
+    ],
+    "cajas": [
+     1.35,
+     0,
+     -2.75
+    ],
+    "pc": [
+     3.1,
+     0.75,
+     -2.15
+    ],
+    "reloj": [
+     1.8,
+     2.5,
+     -3.39
+    ],
+    "cartel_cola": [
+     -2.3,
+     3.5,
+     0.1
+    ],
+    "cartel_intel": [
+     0,
+     3.2,
+     -3.39
+    ],
+    "ventana": [
+     3.4,
+     0.95,
+     -3.4
+    ],
+    "puerta": [
+     -3.95,
+     0,
+     -3.4
+    ],
+    "centro": [
+     0,
+     0,
+     -1.5
+    ]
+   },
+   "carteles": {
+    "monitor": "27,000 AÑOS",
+    "cartel_intel": "INTEL",
+    "maquina_vending@1": "CAFÉ",
+    "pizarra@1": "PARTICIPACIÓN DE MERCADO",
+    "calculadora": "$475,000,000",
+    "cartel_cola": "DEMUESTRA QUE LO NECESITAS"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "puerta",
+    "monitor",
+    "reloj",
+    "cartel_intel",
+    "archivo",
+    "mesa",
+    "calculadora",
+    "fajos",
+    "cartel_cola",
+    "cajas_chips",
+    "chip_pila",
+    "chip_suelo1",
+    "chip_suelo2",
+    "escritorio_usuario",
+    "pc_usuario"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "cola"
+   ],
+   "piezas_propias": [
+    "chip.js",
+    "intel-archivo.js",
+    "intel-pila.js",
+    "intel-franja.js",
+    "intel-techo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "noticias-0c1261d6": {
+   "nombre": "noticias",
+   "desc": "El estudio de un informativo de televisión de los 90 (Nueva York, EE. UU., 1994): decorado azul y violeta con neón, videopared con «PENTIUM ",
+   "huella": "0c1261d6",
+   "origen": "20261214-vcc5a-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "pres": [
+     0,
+     0,
+     -1.8
+    ],
+    "tv": [
+     0,
+     1.8,
+     -3.2
+    ],
+    "mesa": [
+     0,
+     0.78,
+     -1.25
+    ],
+    "camara1": [
+     -2.4,
+     0,
+     0.3
+    ],
+    "camara2": [
+     2.7,
+     0,
+     -0.4
+    ]
+   },
+   "carteles": {
+    "neonNews": "NOTICIAS",
+    "cartel@1": "AL AIRE",
+    "monitor_pared@2": "EN VIVO 18:00",
+    "pc": "FALLA DEL PENTIUM",
+    "cartel@2": "N.Y.  LONDRES  TOKIO"
+   },
+   "piezas_con_nombre": [
+    "fondo",
+    "tv",
+    "neonNews",
+    "mesa",
+    "pc",
+    "foco1",
+    "foco2",
+    "foco3",
+    "foco4",
+    "cam1",
+    "cam2"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "noticias-pantalla.js",
+    "noticias-mesa.js",
+    "noticias-foco.js",
+    "noticias-camara.js",
+    "noticias-fondo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "oficina-8857b122": {
+   "nombre": "oficina",
+   "desc": "Despacho de un profesor de matemáticas en un colegio universitario de Lynchburg (Virginia, EE. UU.), 1994: sala beige-terracota con dos mesa",
+   "huella": "8857b122",
+   "origen": "20261214-vcc5a-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "prof": [
+     0.9,
+     0,
+     -1.9
+    ],
+    "pc_nuevo": [
+     -0.1,
+     0.75,
+     -2.6
+    ],
+    "pc_viejo": [
+     -3,
+     0.75,
+     -2.6
+    ],
+    "pizarra": [
+     2.5,
+     1.2,
+     -3.4
+    ],
+    "silla": [
+     -1,
+     0,
+     -1.6
+    ],
+    "hoja": [
+     -0.7,
+     0.75,
+     -2.45
+    ],
+    "ventana": [
+     -1.65,
+     1,
+     -3.5
+    ],
+    "reloj": [
+     0.4,
+     2.5,
+     -3.5
+    ],
+    "centro": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "carteles": {
+    "hoja_tachada": "1.33382",
+    "cartel@1": "MATEMÁTICAS",
+    "pizarra": "2 3 5 7 11 13\n17 19 29 31 41 43",
+    "cartel@2": "HORAS DE OFICINA"
+   },
+   "piezas_con_nombre": [
+    "mesa_vieja",
+    "pc_viejo",
+    "sol_ventana",
+    "mesa_nueva",
+    "pc_nuevo",
+    "hoja_tachada",
+    "reloj",
+    "pizarra",
+    "silla_nueva",
+    "silla_vieja"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-pc.js",
+    "oficina-telefono.js",
+    "oficina-hoja.js",
+    "oficina-menudos.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "escuela",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "soporte-17bc8bcd": {
+   "nombre": "soporte",
+   "desc": "Cubículo de soporte técnico de Intel en una oficina de call center (Santa Clara, EE. UU., 1994): mamparas de colores, mesa con teléfono, luz",
+   "huella": "17bc8bcd",
+   "origen": "20261214-vcc5a-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "centro": [
+     0.3,
+     0,
+     -2
+    ],
+    "tec": [
+     0.4,
+     0,
+     -1.8
+    ],
+    "tel": [
+     -0.2,
+     0.97,
+     -2.4
+    ],
+    "silla": [
+     -0.85,
+     0,
+     -1.45
+    ],
+    "cartel": [
+     0.4,
+     2.3,
+     -2.99
+    ]
+   },
+   "carteles": {
+    "cartel": "SOPORTE",
+    "ordenador@1": "TICKET #4195835  ABIERTO",
+    "tel": "EN ESPERA"
+   },
+   "piezas_con_nombre": [
+    "cartel",
+    "mesa",
+    "tel",
+    "tel_mesa",
+    "flexo",
+    "silla"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "soporte-mampara.js",
+    "soporte-telefono_mesa.js",
+    "soporte-panel_techo.js",
+    "soporte-corcho.js",
+    "soporte-sobremesa.js",
+    "soporte-cables.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-14",
+   "contexto": {
+    "anio": 1994,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }
