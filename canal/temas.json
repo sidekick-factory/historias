@@ -693,6 +693,33 @@
     "20261214-v4d6c-en-historia"
    ],
    "otro_angulo": []
+  },
+  {
+   "id": "a-line-break-inside-one-banned-word-let",
+   "titulo": "A line break inside one banned word let a 19-year-old make a million MySpace friends in 20 hours (Samy worm, 2005)",
+   "claves": [
+    "samy",
+    "samy kamkar",
+    "kamkar",
+    "myspace",
+    "myspace worm",
+    "gusano de myspace",
+    "samy is my hero",
+    "one million friends",
+    "un millon de amigos",
+    "2005",
+    "xss",
+    "cross site scripting",
+    "javascript filter",
+    "line break"
+   ],
+   "idiomas": [
+    "en"
+   ],
+   "videos": [
+    "20261214-2306-c1-en-hackers-y-tecnolog-a"
+   ],
+   "otro_angulo": []
   }
  ]
 }
