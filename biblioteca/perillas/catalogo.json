@@ -18103,6 +18103,377 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "cuarto-cae150c9": {
+   "nombre": "cuarto",
+   "desc": "El cuarto de un chaval de 19 años (Los Ángeles, EE. UU., 2005)",
+   "huella": "cae150c9",
+   "origen": "20261214-2306-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "samy": [
+     0.4,
+     0,
+     -1.2
+    ],
+    "cama": [
+     -2.1,
+     0,
+     -1.4
+    ],
+    "mesa": [
+     -0.45,
+     0,
+     -2.1
+    ],
+    "pc_cerca": [
+     -0.7,
+     1.08,
+     -2.1
+    ],
+    "pc_frente": [
+     -0.7,
+     1.1,
+     -0.2
+    ],
+    "tv": [
+     -0.75,
+     1.91,
+     -2.49
+    ]
+   },
+   "carteles": {
+    "pc": "javascript"
+   },
+   "piezas_con_nombre": [
+    "tv_millon",
+    "tv_200",
+    "tv_400",
+    "escritorio",
+    "pc",
+    "silla",
+    "papelera",
+    "lampara_pie",
+    "cama",
+    "mesilla",
+    "ventana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cuarto-contador.js",
+    "cuarto-techo.js",
+    "cuarto-cacharros.js",
+    "cuarto-ropa.js",
+    "palabra-javascript.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-15",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "discoteca-09716344": {
+   "nombre": "discoteca",
+   "desc": "La puerta de una discoteca de noche (Los Ángeles, EE. UU., 2005)",
+   "huella": "09716344",
+   "origen": "20261214-2306-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "portero": [
+     1.2,
+     0,
+     0
+    ],
+    "navegador": [
+     -1.8,
+     0,
+     0.6
+    ],
+    "puerta_m": [
+     0,
+     0,
+     -3
+    ],
+    "cola": [
+     -5,
+     0,
+     2.5
+    ],
+    "cuerda_m": [
+     0,
+     0,
+     0.8
+    ]
+   },
+   "carteles": {
+    "cartel@1": "DJ 404",
+    "cartel@2": "FRI\n10PM",
+    "cartel@3": "LIVE\nMIX",
+    "cartel@4": "21+",
+    "cartel@5": "VIP",
+    "cartel@6": "OPEN",
+    "senal@1": "CLUB →",
+    "cartel@7": "GUEST\nLIST"
+   },
+   "piezas_con_nombre": [
+    "puerta",
+    "neon",
+    "cuerda",
+    "farola_izq",
+    "farola_der"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "cola"
+   ],
+   "piezas_propias": [
+    "palabra-javascript.js",
+    "discoteca-fachada.js",
+    "discoteca-puerta.js",
+    "discoteca-neon.js",
+    "discoteca-cuerda.js",
+    "discoteca-alfombra.js",
+    "discoteca-foco.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-15",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "oficina-3b0ac18c": {
+   "nombre": "oficina",
+   "desc": "La oficina de soporte de una gran empresa tecnológica de California (2019): blanca, luminosa y minimalista. Sin logos.",
+   "huella": "3b0ac18c",
+   "origen": "20261214-2306-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "clerk": [
+     0,
+     0,
+     -0.6
+    ],
+    "mostrador": [
+     0,
+     0,
+     -1.2
+    ],
+    "palanca": [
+     2.2,
+     0,
+     -1
+    ],
+    "estado": [
+     1.1,
+     1.9,
+     -3.9
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "carteles": {
+    "cartel_support": "SECURITY",
+    "pizarra@1": "FILTER ON"
+   },
+   "piezas_con_nombre": [
+    "techo",
+    "respaldo",
+    "estado",
+    "cartel_support",
+    "mostrador",
+    "ordenador_mostrador",
+    "formularios",
+    "palanca",
+    "alfombra_palanca"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "apple-estado.js",
+    "apple-palanca.js",
+    "apple-mostrador.js",
+    "apple-formularios.js",
+    "apple-cola.js",
+    "apple-listones.js",
+    "apple-puesto.js",
+    "apple-techo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-15",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "california",
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "salon-1f6025b2": {
+   "nombre": "salon",
+   "desc": "el salón acogedor de alguien normal (planos 17 de noche y 23 al amanecer). Ficha en planos.md.",
+   "huella": "1f6025b2",
+   "origen": "20261214-2306-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "vecina": [
+     -0.5,
+     0,
+     -1.2
+    ],
+    "papelera": [
+     -1.55,
+     0,
+     -1.6
+    ],
+    "portatil": [
+     0.15,
+     0.45,
+     -0.75
+    ],
+    "sofa": [
+     0,
+     0,
+     -2.45
+    ],
+    "mesa": [
+     0.45,
+     0,
+     -0.75
+    ],
+    "ventana": [
+     -2.05,
+     1.5,
+     -2.9
+    ],
+    "tele": [
+     2.65,
+     0.55,
+     -2.8
+    ],
+    "puerta": [
+     -3.4,
+     0,
+     1.2
+    ]
+   },
+   "carteles": {
+    "portatil": "MY PROFILE"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "sofa",
+    "lampara",
+    "tele",
+    "mesa",
+    "portatil",
+    "sobre",
+    "papelera"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "sobre.js",
+    "salon-mueble.js",
+    "salon-puf.js",
+    "salon-radiador.js",
+    "salon-bolas.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-15",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "ficha",
+    "falta": []
+   }
   }
  }
 }

@@ -1,0 +1,17 @@
+A nineteen-year-old got a million MySpace friend requests in a day by breaking one word in half.
+You see, MySpace let everybody decorate their profile with their own code.
+So it built a filter that deleted every dangerous word, starting with "javascript."
+Then a kid named Samy typed that word with a line break in the middle.
+An engineer laughed. "That's not a hack, that's a typo!"
+His page did two things. It friended him, and it wrote "but most of all, Samy is my hero" on your profile.
+By morning, two hundred friend requests. An hour later, four hundred.
+"It's official," Samy wrote on his blog. "I'm popular."
+The engineers checked their filter. Still blocking "javascript," just like always.
+So how can one line break beat a whole engineering team?
+You see, the filter was a bouncer with a list of banned names, and it only stopped the exact spelling.
+But some browsers are more relaxed. They read "java," a line break, "script" as one word, and waved it in.
+Like a chain letter that mails itself: open it, and it copies itself onto your page.
+Twenty hours in, about a million profiles had it.
+MySpace had to shut down its own website to get rid of it.
+The engineer who called it a typo spent the night cleaning up.
+Turns out the typo was theirs.
