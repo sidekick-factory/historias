@@ -187,6 +187,10 @@ def main():
                                                             "catalogo", "motor", "tokens", "tokens_por_etapa")}
         except (OSError, ValueError):
             pass
+    if os.environ.get("TRADUCIR") == "no":
+        registro["sin_traduccion"] = True      # 15-dic: pedida en un solo idioma; el vigía no la traduce después
+    if os.environ.get("PEDIDO"):
+        registro["pedido"] = os.environ["PEDIDO"]
     if conv_de:
         registro["conversion_de"] = conv_de
         registro["conversion_coste_usd"] = round(conv_coste, 4)

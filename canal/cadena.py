@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,12 +34,12 @@ def fila():
     except (OSError, ValueError):
         f = {}
     out = {"simultaneas": max(0, min(int(f.get("simultaneas", 6)), 12)), "max_por_dia": int(f.get("max_por_dia", 40)),
-           "pausa": bool(f.get("pausa", False)), "fuente": "canal/fila.json"}
+           "pausa": bool(f.get("pausa", False)), "freno": 0, "fuente": "canal/fila.json"}
     # 8-dic: si Studio dejó su «Plan del día», manda él: cuántas por día, si produce sola y si hoy no se produce.
     import plan_studio
     p = plan_studio.leer()
     if p is not None:
-        out.update({"max_por_dia": 10 ** 6 if p.get("seguir") else p["producir"], "pausa": not plan_studio.produce_hoy(p),
+        out.update({"max_por_dia": 10 ** 6 if p.get("seguir") else p["producir"], "freno": p["freno"], "pausa": not plan_studio.produce_hoy(p),
                     "fuente": "Plan del día de Studio" + (" · seguir produciendo" if p.get("seguir") else "")})
     return out
 
@@ -55,12 +56,150 @@ def registro():
     return out
 
 
+def dia_de(x, inicios):
+    """15-dic: el día de una historia es el día en que ARRANCÓ (Argentina), no en el que terminó. Antes, una que empezaba a las
+    23:06 y terminaba a las 2:16 gastaba el cupo del día siguiente y Studio parecía no obedecer. Sin la corrida: lo del registro."""
+    c = inicios.get(str(x.get("run")))
+    if c:
+        return (datetime.strptime(c, "%Y-%m-%dT%H:%M:%SZ") - timedelta(hours=3)).strftime("%Y-%m-%d")
+    return x.get("dia") or x.get("fecha")
+
+
+def por_aprobar(listas):
+    """Historias que esperan el «sí»: listas abiertas sin la casilla marcada. Pura. Misma cuenta que Studio (KS.porAprobar)."""
+    return sum(1 for i in listas or [] if re.match(r"Aprobar historia ", i.get("title") or "")
+               and not re.search(r"^- \[[xX]\] Aprobar para publicar", i.get("body") or "", re.M))
+
+
+def frenada(freno):
+    """Freno por reserva. Si no se puede contar, no frena (la fábrica nunca se queda parada por un fallo de lectura)."""
+    if not freno:
+        return False
+    try:
+        n = por_aprobar(json.loads(gh("issue", "list", "-R", REPO, "--label", "aprobacion-historias", "--state", "open",
+                                      "--limit", "100", "--json", "title,body")))
+    except Exception as e:  # noqa: BLE001
+        print(f"no pude contar las historias por aprobar: {e}")
+        return False
+    if n >= freno:
+        print(f"en espera: hay {n} historias por aprobar (freno por reserva: {freno})")
+        return True
+    return False
+
+
+# ---- 15-dic · pedidos de Studio: «Hacer un video». No miran el tope, el freno ni si la producción está apagada.
+VIVAS = ("queued", "in_progress", "waiting", "requested", "pending")
+
+
+def id_pedido(run):
+    m = re.search(r"pedido (p-[a-z0-9]{4,24})", run.get("display_title") or "")
+    return m.group(1) if m else None
+
+
+def estado_pedido(pid, runs, reg, ahora):
+    """(estado, intentos, última corrida). Estados: nuevo, haciendo, listo, parado, esperar (acaba de terminar mal) , repetir, fallo.
+    Pura: no hay nada que anotar en ningún lado; el id va en el nombre de la corrida y de ahí se sabe todo."""
+    mias = sorted((r for r in runs if id_pedido(r) == pid), key=lambda r: r.get("created_at") or "")
+    if not mias:
+        return "nuevo", 0, None
+    ult = mias[-1]
+    if any(r.get("status") in VIVAS for r in mias):
+        return "haciendo", len(mias), ult
+    por_run = {str(x.get("run")): x for x in reg}
+    if any((por_run.get(str(r.get("id"))) or {}).get("ok") for r in mias):
+        return "listo", len(mias), ult
+    # una corrida que termina bien y no deja línea en el registro solo descartó un paquete repetido: no cuenta como intento
+    intentos = sum(1 for r in mias if str(r.get("id")) in por_run or r.get("conclusion") != "success")
+    if ult.get("conclusion") == "cancelled":
+        return "parado", intentos, ult
+    fin = datetime.strptime(ult["updated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    if ahora - fin < timedelta(minutes=5):
+        return "esperar", intentos, ult
+    return ("repetir" if intentos < 2 and len(mias) < 6 else "fallo"), intentos, ult
+
+
+def siguiente_pedido(pedidos, runs, reg, ahora):
+    """El primer pedido que toca lanzar: (pedido, intento, registro del intento anterior) o None. Pura."""
+    por_run = {str(x.get("run")): x for x in reg}
+    hechos = {x.get("pedido") for x in reg if x.get("ok")}
+    vista_desde = min((r.get("created_at") or "" for r in runs), default="") if len(runs) >= 100 else ""
+    for p in pedidos:
+        # nunca dos veces el mismo: ni si el registro ya lo tiene, ni si es más viejo que lo que GitHub deja ver
+        if p["id"] in hechos or (vista_desde and p.get("hora") and p["hora"].strftime("%Y-%m-%dT%H:%M:%SZ") < vista_desde):
+            continue
+        e, n, ult = estado_pedido(p["id"], runs, reg, ahora)
+        if e in ("nuevo", "repetir"):
+            return p, n + 1, por_run.get(str((ult or {}).get("id")))
+    return None
+
+
+def orden_pedido(p, intento, previo, carril="1"):
+    """Los datos de la corrida de un pedido. El segundo intento, si el primero dejó su paquete, no empieza de cero: va sin tema
+    y con su idioma, y la fábrica retoma ese paquete (canal/retomar.py elige el más nuevo a medias de ese idioma)."""
+    retoma = intento > 1 and previo and previo.get("nombre")
+    idioma = (previo or {}).get("idioma") or p["idioma"] if retoma else p["idioma"]
+    out = [f"carril={carril}", f"pedido={p['id']}", f"traducir={'si' if p['traducir'] else 'no'}"]
+    if idioma:
+        out.append(f"idioma={idioma}")
+    if p["tema"] and not retoma:
+        out.append(f"idea={p['tema']}")
+    return out
+
+
+def esperar_visible(ver, veces=12, pausa=4):
+    """Tras lanzar, espera a que GitHub muestre la corrida: así la próxima vuelta del vigía no la lanza dos veces."""
+    for _ in range(veces):
+        if ver(corridas()):
+            return True
+        time.sleep(pausa)
+    print("::warning::GitHub todavía no muestra la corrida recién lanzada")
+    return False
+
+
+def atender_pedidos(carril="1"):
+    """Lanza el pedido que toque (uno por vez). Devuelve True si lanzó uno."""
+    import plan_studio
+    todo = plan_studio.leer_todo() or {}
+    pedidos = plan_studio.pedidos_validos(todo.get("pedidos"))
+    if not pedidos:
+        return False
+    # sin leer bien las corridas y el registro no se lanza nada: un fallo de lectura no puede hacer el mismo video dos veces
+    runs = json.loads(gh("api", f"repos/{REPO}/actions/workflows/historia.yml/runs?per_page=100"))["workflow_runs"]
+    reg = registro()
+    if not runs or not reg:
+        raise RuntimeError("no pude leer las corridas o el registro")
+    s = siguiente_pedido(pedidos, runs, reg, datetime.now(timezone.utc))
+    if not s:
+        return False
+    p, intento, previo = s
+    gh("workflow", "run", "historia.yml", "-R", REPO, *[y for x in orden_pedido(p, intento, previo, carril) for y in ("-f", x)])
+    print(f"pedido {p['id']} (intento {intento}): lanzado{'' if p['traducir'] else ', sin traducción'}")
+    antes = sum(1 for r in runs if id_pedido(r) == p["id"])
+    esperar_visible(lambda rs: sum(1 for r in rs if id_pedido(r) == p["id"]) > antes)
+    return True
+
+
+def a_parar(ids, runs):
+    """Corridas vivas de los videos que Studio pidió parar. Pura. Solo los motores de video: nunca otra cosa."""
+    pedidas = {str(i) for i in (ids if isinstance(ids, list) else []) if re.fullmatch(r"\d{6,20}", str(i))}
+    return [str(r["id"]) for r in runs if str(r.get("id")) in pedidas and r.get("status") in VIVAS]
+
+
+def parar_pedidas():
+    """«Parar este video»: la llave de Studio no puede cancelar corridas, así que deja sus números en `parar` y las corta el vigía."""
+    import plan_studio
+    for i in a_parar((plan_studio.leer_todo() or {}).get("parar"), corridas()):
+        gh("run", "cancel", i, "-R", REPO, ok=True)
+        print(f"corrida {i}: parada (lo pidió Studio)")
+
+
 def hechas_hoy(reg=None):
     """Historias con video hechas hoy (día de Argentina). 8-dic: una historia = su video + su traducción, así que las
     traducciones (las que traen «conversion_de») no suman aparte: «6 por día» son 6 historias, en los dos idiomas."""
     hoy = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%d")
+    inicios = {str(r.get("id")): r.get("created_at") for r in corridas()}
     return sum(1 for x in (registro() if reg is None else reg)
-               if (x.get("dia") or x.get("fecha")) == hoy and x.get("ok") and not x.get("conversion_de"))
+               if dia_de(x, inicios) == hoy and x.get("ok") and not x.get("conversion_de") and not x.get("pedido"))   # 15-dic: lo pedido a mano no gasta el tope
 
 
 WORKFLOWS = ("historia.yml", "motor-perillas.yml")   # 9-dic: los dos motores cuentan como carril vivo
@@ -119,10 +258,16 @@ def puede(f):
     if n >= f["max_por_dia"]:
         print(f"ya hay {n} historias hoy (tope {f['max_por_dia']})")
         return False
-    return True
+    return not frenada(f.get("freno"))
 
 
 def siguiente(carril):
+    if str(carril) == "1":          # 15-dic: lo pedido a mano pasa primero, aunque la producción automática esté apagada
+        try:
+            if atender_pedidos(carril):
+                return
+        except Exception as e:  # noqa: BLE001  (un pedido que no arranca no frena la cadena: el vigía lo vuelve a intentar)
+            print(f"no pude lanzar el pedido: {e}")
     f = fila()
     if int(carril) > f["simultaneas"]:
         print(f"carril {carril} apagado (simultaneas={f['simultaneas']})")
@@ -147,6 +292,8 @@ def traducciones_pendientes(reg, vivos, ahora=None):
     out = []
     for x in reg:
         n = x.get("nombre") or ""
+        if x.get("sin_traduccion"):
+            continue        # 15-dic: Stephano la pidió en un solo idioma: nadie la traduce después
         if (not x.get("ok") or x.get("conversion_de") or re.match(r"^\d{8}-v[0-9a-f]{4}-", n)
                 or (x.get("dia") or x.get("fecha") or "") < desde or n in hechas or n in vivos or fallos.get(n, 0) >= 2):
             continue
@@ -185,10 +332,20 @@ def vigia():
             traducir(n, idioma)
     except Exception as e:  # noqa: BLE001  (nunca frena la cadena)
         print(f"no pude revisar traducciones pendientes: {e}")
+    try:
+        parar_pedidas()
+    except Exception as e:  # noqa: BLE001
+        print(f"no pude parar lo pedido: {e}")
+    runs = corridas()
+    if not any(carril_de(r) == "1" and r.get("status") in VIVAS for r in runs):
+        try:
+            if atender_pedidos():
+                return
+        except Exception as e:  # noqa: BLE001
+            print(f"no pude atender los pedidos: {e}")
     f = fila()
     if not puede(f):
         return
-    runs = corridas()
     sin_video = {str(x.get("run")): True for x in registro() if not x.get("ok")}
     vivos = {carril_de(r) for r in runs if r.get("status") in ("queued", "in_progress", "waiting", "requested", "pending")}
     ahora = datetime.now(timezone.utc)
@@ -204,6 +361,7 @@ def vigia():
                 print(f"carril {c}: la última falló hace poco; espero antes de reintentar")
                 continue
         lanzar(c)
+        esperar_visible(lambda rs, c=c: any(carril_de(r) == c and r.get("status") in VIVAS for r in rs))
 
 
 def otro_idioma(idioma):
@@ -273,6 +431,28 @@ if __name__ == "__main__":
         assert idioma_siguiente([{"ok": True, "idioma": "en"}, {"ok": True, "idioma": "es-MX", "conversion_de": "x"}]) == "es-MX"
         assert idioma_siguiente([{"ok": True, "idioma": "es-MX"}]) == "en" and idioma_siguiente([]) == "es-MX"
         assert carril_de({"display_title": "Perillas piloto en carril 1"}) == "1" and carril_de({"display_title": "Historia carril 2"}) == "2"
-        print("cadena: 6 pruebas ok (no relanza traducciones repetidas; alterna idiomas; ve los dos motores)")
+        # 15-dic: pedidos de Studio, el día en que arrancó, freno, parar y «sin traducción»
+        ya = datetime(2026, 12, 15, 15, tzinfo=timezone.utc)
+        R = lambda i, pid, st, c=None, fin="2026-12-15T12:00:00Z", cr="2026-12-15T09:00:00Z": {"id": i, "display_title": f"Historia carril 1 · pedido {pid}", "status": st, "conclusion": c, "created_at": cr, "updated_at": fin}
+        P = [{"id": "p-aaaa", "tema": "un tema", "idioma": "", "traducir": False}, {"id": "p-bbbb", "tema": "", "idioma": "en", "traducir": True}]
+        assert carril_de(R(1, "p-aaaa", "queued")) == "1" and id_pedido(R(1, "p-aaaa", "queued")) == "p-aaaa"
+        assert siguiente_pedido(P, [], [], ya)[0]["id"] == "p-aaaa"
+        assert siguiente_pedido(P, [R(1, "p-aaaa", "in_progress")], [], ya)[0]["id"] == "p-bbbb"
+        assert siguiente_pedido(P, [R(1, "p-aaaa", "completed", "success")], [{"run": "1", "ok": True}], ya)[0]["id"] == "p-bbbb"
+        assert estado_pedido("p-aaaa", [R(1, "p-aaaa", "completed", "cancelled")], [], ya)[0] == "parado"
+        assert estado_pedido("p-aaaa", [R(1, "p-aaaa", "completed", "failure", "2026-12-15T14:58:00Z")], [], ya)[0] == "esperar"
+        p, n, previo = siguiente_pedido(P, [R(1, "p-aaaa", "completed", "success")], [{"run": "1", "ok": False, "nombre": "x", "idioma": "es-MX"}], ya)
+        assert n == 2 and orden_pedido(p, n, previo) == ["carril=1", "pedido=p-aaaa", "traducir=no", "idioma=es-MX"]
+        assert orden_pedido(P[0], 1, None)[-1] == "idea=un tema" and orden_pedido(P[1], 1, None) == ["carril=1", "pedido=p-bbbb", "traducir=si", "idioma=en"]
+        dos = [R(1, "p-aaaa", "completed", "failure"), R(2, "p-aaaa", "completed", "failure", cr="2026-12-15T10:00:00Z")]
+        assert estado_pedido("p-aaaa", dos, [], ya)[0] == "fallo"
+        assert estado_pedido("p-aaaa", [R(1, "p-aaaa", "completed", "success")], [], ya)[:2] == ("repetir", 0)      # solo descartó un repetido
+        assert siguiente_pedido(P, [], [{"ok": True, "pedido": "p-aaaa"}], ya)[0]["id"] == "p-bbbb"
+        assert dia_de({"run": "9", "dia": "2026-12-15"}, {"9": "2026-12-15T02:06:15Z"}) == "2026-12-14" and dia_de({"run": "8", "dia": "2026-12-15"}, {}) == "2026-12-15"
+        assert por_aprobar([{"title": "Aprobar historia x", "body": "- [ ] Aprobar para publicar"}, {"title": "Aprobar historia y", "body": "z\n- [x] Aprobar para publicar"}, {"title": "otra", "body": ""}]) == 1
+        assert a_parar([1234567, "x; rm", "7654321"], [{"id": 1234567, "status": "in_progress"}, {"id": 7654321, "status": "completed"}]) == ["1234567"]
+        una = {"nombre": "20261215-1200-c1-en-x", "idioma": "en", "ok": True, "dia": "2026-12-15"}
+        assert traducciones_pendientes([una], set(), ya) and not traducciones_pendientes([{**una, "sin_traduccion": True}], set(), ya)
+        print("cadena: 24 pruebas ok (pedidos, freno, parar, sin traducción; no relanza traducciones repetidas; alterna idiomas; ve los dos motores)")
     else:
         print(__doc__)

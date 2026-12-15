@@ -91,6 +91,44 @@ def gastado(desde, ahora):
     return {"total": t, "hoy": h, "semana": s}
 
 
+def api_responde(clave, abrir=None):
+    """15-dic: una llamada mínima (fracción de centavo) antes de empezar. El 12-dic la API estaba en su límite de gasto y la
+    corrida esperó horas sin producir. (True, '') = se puede usar; (False, motivo) = esta vuelta va con el plan.
+    Solo un rechazo claro de la cuenta (clave, permiso, saldo o límite) cambia a plan; un corte pasajero no."""
+    import urllib.error
+    import urllib.request
+    pedido = urllib.request.Request("https://api.anthropic.com/v1/messages", method="POST",
+                                    data=json.dumps({"model": "claude-sonnet-5-5", "max_tokens": 1, "messages": [{"role": "user", "content": "ok"}]}).encode(),
+                                    headers={"x-api-key": clave, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    try:
+        (abrir or urllib.request.urlopen)(pedido, timeout=30).close()
+        return True, ""
+    except urllib.error.HTTPError as e:
+        texto = e.read(2000).decode("utf-8", "replace").lower()
+        if e.code in (401, 402, 403):
+            return False, "La API rechazo la clave o el pago: esta vuelta va con tu plan."
+        if "usage limit" in texto or "credit balance" in texto or "spend" in texto:
+            return False, "La API llego a su limite de gasto: esta vuelta va con tu plan."
+        return True, ""
+    except Exception:  # noqa: BLE001
+        return True, ""
+
+
+def probar():
+    import io
+    import urllib.error
+
+    def falla(codigo, texto):
+        def f(*_a, **_k):
+            raise urllib.error.HTTPError("u", codigo, "x", {}, io.BytesIO(texto.encode()))
+        return f
+    assert api_responde("x", lambda *a, **k: io.BytesIO(b"{}")) == (True, "")
+    assert not api_responde("x", falla(400, "You have reached your specified workspace API usage limits"))[0]
+    assert not api_responde("x", falla(401, "invalid"))[0]
+    assert api_responde("x", falla(529, "overloaded"))[0] and api_responde("x", falla(429, "rate limit"))[0]
+    print("ia: 5 pruebas ok (sin saldo en la API vuelve al plan)")
+
+
 def main():
     ahora = dt.datetime.now(dt.timezone.utc)
     motor, motivo, ia = "plan", "Sin ajuste de Studio: tu plan.", normal(None)
@@ -99,6 +137,10 @@ def main():
         motor, motivo = elegir(ia, ahora, gastado(ia["desde"], ahora))
         if motor == "api" and not os.environ.get("KRESKO_API_KEY"):
             motor, motivo = "plan", "Falta el secreto ANTHROPIC_API_KEY en este repositorio: tu plan."
+        if motor == "api":
+            sirve, porque = api_responde(os.environ["KRESKO_API_KEY"])
+            if not sirve:
+                motor, motivo = "plan", porque
     except Exception as e:  # un fallo nunca enciende la API
         motor, motivo = "plan", f"No pude leer el ajuste de Studio ({type(e).__name__}): tu plan."
     modelo = (os.environ.get("MODELO_MANUAL") or "").strip() or ia["modelo"]["cuidado"]   # lo pedido a mano al lanzar manda sobre Studio
@@ -116,4 +158,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(probar() if sys.argv[1:] == ["probar"] else main())
