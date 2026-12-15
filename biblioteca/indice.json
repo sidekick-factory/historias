@@ -8893,7 +8893,8 @@
    "archivo": "biblioteca/platos/plato-calle-b5d76cba4c.js",
    "origen": [
     "20261211-v3778-en-estafas-timos-y-trampas",
-    "20261214-2306-c1-en-hackers-y-tecnolog-a"
+    "20261214-2306-c1-en-hackers-y-tecnolog-a",
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -12187,7 +12188,8 @@
    "nombre": "discoteca",
    "archivo": "biblioteca/platos/plato-discoteca-94e60f7b28.js",
    "origen": [
-    "20261214-2306-c1-en-hackers-y-tecnolog-a"
+    "20261214-2306-c1-en-hackers-y-tecnolog-a",
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -12229,7 +12231,8 @@
    "nombre": "cuarto",
    "archivo": "biblioteca/platos/plato-cuarto-5ae8b45565.js",
    "origen": [
-    "20261214-2306-c1-en-hackers-y-tecnolog-a"
+    "20261214-2306-c1-en-hackers-y-tecnolog-a",
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -12271,7 +12274,8 @@
    "nombre": "salon",
    "archivo": "biblioteca/platos/plato-salon-61e86f7498.js",
    "origen": [
-    "20261214-2306-c1-en-hackers-y-tecnolog-a"
+    "20261214-2306-c1-en-hackers-y-tecnolog-a",
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -12313,7 +12317,8 @@
    "nombre": "oficina",
    "archivo": "biblioteca/platos/plato-oficina-d15d4c6152.js",
    "origen": [
-    "20261214-2306-c1-en-hackers-y-tecnolog-a"
+    "20261214-2306-c1-en-hackers-y-tecnolog-a",
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
    ],
    "idioma": "en",
    "etiquetas": [
@@ -12367,6 +12372,254 @@
    "fallos": [],
    "entro": "2026-12-15",
    "foto": "biblioteca/fotos/escena-20261214-v4d6c-en-historia-db5854fb3e.jpg"
+  },
+  "escena-20261215-v6b83-es-mx-hackers-y-tecnolog--17fb715808": {
+   "tipo": "escena",
+   "nombre": "20261215-v6b83-es-mx-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261215-v6b83-es-mx-hackers-y-tecnolog--17fb715808.js",
+   "origen": [
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 20,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-15",
+   "foto": "biblioteca/fotos/escena-20261215-v6b83-es-mx-hackers-y-tecnolog--17fb715808.jpg"
+  },
+  "plato-calle-1961cc14c5": {
+   "tipo": "plato",
+   "nombre": "calle",
+   "archivo": "biblioteca/platos/plato-calle-1961cc14c5.js",
+   "origen": [
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "arbol",
+    "arbusto",
+    "aviso",
+    "bosque",
+    "buzon",
+    "calle",
+    "calle_coche",
+    "calle_granero",
+    "calle_poste",
+    "camino",
+    "carretera",
+    "cartel",
+    "coche",
+    "colinas",
+    "dos_postes",
+    "farola",
+    "farola_a",
+    "farola_b",
+    "flores",
+    "granero",
+    "hackers",
+    "hierba",
+    "limite",
+    "madera",
+    "montanas"
+   ],
+   "lineas": 68,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-15",
+   "foto": "biblioteca/fotos/plato-calle-1961cc14c5.jpg"
+  },
+  "plato-cuarto-b8a30b1cd1": {
+   "tipo": "plato",
+   "nombre": "cuarto",
+   "archivo": "biblioteca/platos/plato-cuarto-b8a30b1cd1.js",
+   "origen": [
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abstracto",
+    "alfombra",
+    "americano",
+    "arbol",
+    "banco",
+    "banderines",
+    "cactus",
+    "caja",
+    "cama",
+    "carton",
+    "ciudad",
+    "colinas",
+    "cuadro",
+    "cuarto",
+    "cuarto_altavoz",
+    "cuarto_cable",
+    "cuarto_contador",
+    "cuarto_latas",
+    "cuarto_luz_ventana",
+    "cuarto_mesilla",
+    "cuarto_pizza",
+    "cuarto_poster",
+    "cuarto_ropa",
+    "cuarto_techo",
+    "cuarto_zapatillas"
+   ],
+   "lineas": 124,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-15",
+   "foto": "biblioteca/fotos/plato-cuarto-b8a30b1cd1.jpg"
+  },
+  "plato-discoteca-3130e57383": {
+   "tipo": "plato",
+   "nombre": "discoteca",
+   "archivo": "biblioteca/platos/plato-discoteca-3130e57383.js",
+   "origen": [
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abajo",
+    "arbol",
+    "arbusto",
+    "banco_calle",
+    "carretera",
+    "cartel",
+    "ceda",
+    "charco",
+    "ciudad",
+    "coche",
+    "contenedor",
+    "contento",
+    "cuerda",
+    "discoteca",
+    "discoteca_alfombra",
+    "discoteca_cuerda",
+    "discoteca_fachada",
+    "discoteca_foco",
+    "discoteca_neon",
+    "discoteca_puerta",
+    "edificio",
+    "farola",
+    "farola_der",
+    "farola_izq",
+    "fila"
+   ],
+   "lineas": 90,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-15",
+   "foto": "biblioteca/fotos/plato-discoteca-3130e57383.jpg"
+  },
+  "plato-oficina-5d6892ccd3": {
+   "tipo": "plato",
+   "nombre": "oficina",
+   "archivo": "biblioteca/platos/plato-oficina-5d6892ccd3.js",
+   "origen": [
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abstracto",
+    "alfombra",
+    "alfombra_palanca",
+    "americano",
+    "apple_cola",
+    "apple_estado",
+    "apple_formularios",
+    "apple_listones",
+    "apple_mostrador",
+    "apple_palanca",
+    "apple_puesto",
+    "apple_techo",
+    "arbol",
+    "arbusto",
+    "archivador",
+    "cartel",
+    "cartel_support",
+    "ciudad",
+    "colina",
+    "colinas",
+    "cuadro",
+    "escritorio",
+    "estado",
+    "fondo",
+    "formularios"
+   ],
+   "lineas": 110,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-15",
+   "foto": "biblioteca/fotos/plato-oficina-5d6892ccd3.jpg"
+  },
+  "plato-salon-4b44d075bb": {
+   "tipo": "plato",
+   "nombre": "salon",
+   "archivo": "biblioteca/platos/plato-salon-4b44d075bb.js",
+   "origen": [
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "cactus",
+    "coleta",
+    "colinas",
+    "cuadro",
+    "estante",
+    "estanteria",
+    "fondo",
+    "franjas",
+    "gorro",
+    "grafica",
+    "hackers",
+    "interior_calido",
+    "jarron",
+    "lampara",
+    "libros",
+    "maceta",
+    "mapa",
+    "mesa",
+    "mesa_simple",
+    "paisaje",
+    "papelera",
+    "planta",
+    "portatil",
+    "primer"
+   ],
+   "lineas": 97,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-15",
+   "foto": "biblioteca/fotos/plato-salon-4b44d075bb.jpg"
+  },
+  "escena-20261215-v6b83-es-mx-hackers-y-tecnolog--41c222f35a": {
+   "tipo": "escena",
+   "nombre": "20261215-v6b83-es-mx-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261215-v6b83-es-mx-hackers-y-tecnolog--41c222f35a.js",
+   "origen": [
+    "20261215-v6b83-es-mx-hackers-y-tecnolog-a"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 20,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-15",
+   "foto": "biblioteca/fotos/escena-20261215-v6b83-es-mx-hackers-y-tecnolog--41c222f35a.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -12458,7 +12711,9 @@
   "video-20261214-2306-c1-en-hackers-y-tecnolog-a@16846711804",
   "video-20261214-v4d6c-en-historia@16801925812",
   "video-20261214-vc02f-en-historia@16774324153",
-  "video-20261214-vcc5a-es-mx-hackers-y-tecnolog-a@16768164709"
+  "video-20261214-vcc5a-es-mx-hackers-y-tecnolog-a@16768164709",
+  "video-20261215-v6b83-es-mx-hackers-y-tecnolog-a@16845922511",
+  "video-20261215-v6b83-es-mx-hackers-y-tecnolog-a@16851327637"
  ],
- "actualizado": "2026-12-15T05:17Z"
+ "actualizado": "2026-12-15T08:44Z"
 }
