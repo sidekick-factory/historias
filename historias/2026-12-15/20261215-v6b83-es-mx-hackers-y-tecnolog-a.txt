@@ -1,0 +1,31 @@
+Títulos:
+1. Partió una palabra y colapsó MySpace en un día
+2. Consiguió 1 millón
+
+Music: "Corporate Minimal Tech" by Sevennotes, CC BY 3.0
+Sound: "cracking.wav" by smidoid, CC BY 4.0
+Sound: "Fast whoosh" by alanmcki, CC BY 4.0
+Sound: "mouse click.wav" by THE_bizniss, CC BY 3.0
+Sound: "Boing.wav" by juskiddink, CC BY 4.0
+Sound: "Power Down.wav" by DrMrSir, CC BY 4.0
+Sound: "Sad Trombone.wav" by Benboncan, CC BY 4.0
+
+
+---
+Un joven de diecinueve años logró un millón de solicitudes en MySpace en un día, partiendo una palabra a la mitad.
+MySpace dejaba que todos decoraran su perfil con su propio código.
+Así que creó un filtro que borraba cada palabra peligrosa, empezando por "javascript".
+Entonces un chico llamado Samy escribió esa palabra con un salto de línea a la mitad.
+Un ingeniero se rio: ¡Eso no es hackeo, es una errata!
+Su página hacía dos cosas. Lo agregaba como amigo y escribía en tu perfil: pero sobre todo, Samy es mi héroe.
+Para la mañana, doscientas solicitudes de amistad. Una hora después, cuatrocientas.
+Es oficial, escribió Samy en su blog. Soy popular.
+Los ingenieros revisaron su filtro. Seguía bloqueando "javascript", como siempre.
+Entonces, ¿cómo le gana un salto de línea a todo un equipo de ingeniería?
+El filtro era un cadenero con una lista de nombres prohibidos, y solo frenaba la escritura exacta.
+Algunos navegadores son más relajados. Leen "java", salto de línea, "script" como una palabra, y lo dejaron pasar.
+Como una cadena que se manda sola: la abres y se copia en tu página.
+A las veinte horas, cerca de un millón de perfiles la tenían.
+MySpace tuvo que apagar su propio sitio para quitárselo de encima.
+El ingeniero que dijo errata pasó la noche limpiando.
+El error era de MySpace, no de Samy.
