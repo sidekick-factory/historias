@@ -2,7 +2,7 @@ name: Historia del dia
 # Hace un short animado de principio a fin con la fabrica de base/ (guion, voz, escenas 3D, sonido, critica, master)
 # y lo deja para aprobar. El cerebro es Claude con el plan del dueno (CLAUDE_CODE_OAUTH_TOKEN); la voz, Edge TTS (gratis);
 # el render final, aqui mismo sin tarjeta (render=github) o en Kaggle con tarjeta (render=kaggle).
-run-name: Historia ${{ github.event.inputs.carril && format('carril {0}', github.event.inputs.carril) || 'del dia' }}
+run-name: Historia ${{ github.event.inputs.carril && format('carril {0}', github.event.inputs.carril) || 'del dia' }}${{ github.event.inputs.pedido && format(' · pedido {0}', github.event.inputs.pedido) || '' }}
 on:
   # 5 (3-dic-2026): ya no hay horarios. La fabrica va en cadena: cada carril, al terminar una historia, pide la
   # siguiente (canal/cadena.py), y el vigia (vigia.yml) arranca los carriles que no tienen ninguna corrida viva.
@@ -15,6 +15,8 @@ on:
       render: { description: 'github o kaggle (vacio: lo decide la fabrica)', default: '' }
       carril: { description: 'Carril de la cadena (1, 2, 3...). Vacio: historia suelta', default: '' }
       modelo: { description: 'Vacio: Sonnet. claude-opus-5-5 solo como respaldo', default: '' }
+      pedido: { description: 'Numero de pedido de Studio (lo pone canal/cadena.py)', default: '' }
+      traducir: { description: 'no = un solo idioma, nadie lo traduce despues', default: '' }
 permissions:
   contents: write
   issues: write
@@ -70,7 +72,7 @@ jobs:
               git config user.name fabrica-bot; git config user.email fabrica-bot
               git add canal/descartados.txt && git commit -qm "Descartado (historia repetida): ${{ steps.plan.outputs.nombre }}" && (git pull -q --rebase && git push -q || true)
               echo "::warning title=Historia repetida::${{ steps.plan.outputs.nombre }} ya existe: se descarta y se pide el siguiente paquete"
-              gh workflow run historia.yml -R "${{ github.repository }}" -f idioma="${{ github.event.inputs.idioma }}" -f render="${{ github.event.inputs.render }}" -f carril="${{ github.event.inputs.carril }}" || true
+              gh workflow run historia.yml -R "${{ github.repository }}" -f idioma="${{ github.event.inputs.idioma }}" -f render="${{ github.event.inputs.render }}" -f carril="${{ github.event.inputs.carril }}" -f pedido="${{ github.event.inputs.pedido }}" -f traducir="${{ github.event.inputs.traducir }}" || true
               echo "saltar=true" >> "$GITHUB_OUTPUT"; exit 0
             fi
           fi
@@ -209,6 +211,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TURNO: ${{ steps.plan.outputs.turno }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # 9: respaldo de titulos con Gemini gratis
+          PEDIDO: ${{ github.event.inputs.pedido }}
+          TRADUCIR: ${{ github.event.inputs.traducir }}   # 15-dic: «no» = queda anotado y el vigia no la traduce
           REHACER: ${{ github.event.inputs.idea != '' && '1' || '' }}  # 11-dic: idea pedida a mano = no es «otro angulo»
         run: python3 canal/publicar.py "base/videos/${{ steps.plan.outputs.nombre }}" "${{ steps.plan.outputs.idioma }}" "${{ steps.plan.outputs.nicho }}" "${{ steps.plan.outputs.render }}"
       - name: Guardar todo lo del video (para revisar o retomar)
@@ -233,11 +237,12 @@ jobs:
       - name: Siguiente en la cadena
         if: always() && github.event.inputs.carril != ''
         env:
+          TRADUCIR: ${{ github.event.inputs.traducir }}
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f "base/videos/${{ steps.plan.outputs.nombre }}/renders/${{ steps.plan.outputs.nombre }}.mp4" ]; then
             # 4-dic: el video recien hecho pide su traduccion al otro idioma (corre en GitHub, en paralelo)
-            python3 canal/cadena.py traducir "${{ steps.plan.outputs.nombre }}" "${{ steps.plan.outputs.idioma }}" || true
+            [ "$TRADUCIR" = "no" ] || python3 canal/cadena.py traducir "${{ steps.plan.outputs.nombre }}" "${{ steps.plan.outputs.idioma }}" || true
             python3 canal/cadena.py siguiente "${{ github.event.inputs.carril }}"
           else
             echo "Esta no dejo video: no se encadena enseguida; el vigia reintenta el carril en un rato."

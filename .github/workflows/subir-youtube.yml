@@ -12,12 +12,12 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: subir-youtube
-  cancel-in-progress: false
 jobs:
   subir:
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'aprobacion-historias')
+    concurrency:            # 15-dic: en el trabajo, para que los avisos que se saltan no saquen de la fila a una subida de verdad
+      group: subir-youtube
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

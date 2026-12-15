@@ -12,12 +12,14 @@ on:
 permissions:
   actions: write
   contents: read
-concurrency:
-  group: vigia
-  cancel-in-progress: true
 jobs:
   vigia:
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'studio')
+    # 15-dic: la fila va en el trabajo y no en todo el archivo. Antes, cada aviso del Ayudante PC (lista #3, cada pocos minutos)
+    # cortaba la vuelta que estaba revisando aunque la suya se saltara. Ahora los que se saltan no entran en la fila, y nadie corta a nadie.
+    concurrency:
+      group: vigia
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
