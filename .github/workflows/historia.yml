@@ -110,6 +110,15 @@ jobs:
           pip install -q edge-tts numpy 'kaggle>=1.8' six python-slugify  # 8: sin six el programa kaggle se rompe al arrancar (por eso Kaggle nunca funciono)
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code
           claude --version
+      - name: La IA tiene que responder (si no, no se empieza)
+        if: steps.ya.outputs.saltar != 'true'
+        run: |
+          # 16-dic: una IA que no deja trabajar (suscripción bloqueada, clave sin saldo...) hacía una corrida de 3 minutos «en verde» y sin video, una por hora.
+          # Una pregunta mínima antes de armar nada: si la respuesta es uno de esos bloqueos, la corrida falla AQUÍ, en rojo y diciendo el motivo.
+          SAL=$(timeout 120 canal/claude-motor.sh -p "Responde solo: ok" --max-turns 1 2>&1 || true)
+          echo "$SAL" | head -c 600
+          if echo "$SAL" | grep -qiE "disabled Claude subscription|organization has disabled|invalid api key|credit balance|usage limit|spend limit|not logged in|authentication_error|invalid bearer token|oauth token has expired"; then
+            echo "::error title=La IA no deja trabajar::$(echo "$SAL" | head -c 300 | tr '\n' ' ')"; exit 1; fi
       - name: Biblioteca de sonido (cache)
         if: steps.ya.outputs.saltar != 'true'
         id: cache-sonidos
@@ -247,3 +256,9 @@ jobs:
           else
             echo "Esta no dejo video: no se encadena enseguida; el vigia reintenta el carril en un rato."
           fi
+      - name: Avisar si no hubo video (la corrida no queda en verde)
+        if: ${{ !cancelled() && steps.ya.outputs.saltar != 'true' }}
+        run: |
+          # 16-dic: antes una corrida sin video terminaba «bien» y nadie lo veía. Ahora queda en rojo; el registro ya anotó el fallo.
+          if ! ls base/videos/${{ steps.plan.outputs.nombre }}/renders/*.mp4 >/dev/null 2>&1; then
+            echo "::error title=Sin video::Esta corrida no dejó video (mira el paso donde se cortó)"; exit 1; fi

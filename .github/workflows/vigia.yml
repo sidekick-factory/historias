@@ -8,7 +8,7 @@ on:
   push:
     paths: ['canal/fila.json']
   issues:
-    types: [edited]   # 8-dic: al guardar el plan en Studio (issue «studio») o con «Revisar ahora», revisa al instante
+    types: [edited]   # 8-dic: al guardar en Studio (issue «studio») se despierta. 16-dic: guardar un ajuste ya no lanza videos; solo «Revisar ahora» y los pedidos nuevos
 permissions:
   actions: write
   contents: read
@@ -28,4 +28,7 @@ jobs:
       - name: Revisar los carriles
         env:
           GH_TOKEN: ${{ github.token }}
+          # 16-dic: cómo era la hoja de Studio ANTES de editarla (solo si el aviso es una edición). Así el vigía sabe si Studio solo guardó un
+          # ajuste (no lanza nada) o pidió «Revisar ahora». En variable y no en la orden: es texto de fuera.
+          ANTES: ${{ github.event.changes.body.from }}
         run: python3 canal/cadena.py vigia
