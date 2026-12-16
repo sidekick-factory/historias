@@ -64,6 +64,16 @@ def pedidos_validos(lista, ahora=None):
     return sorted(out, key=lambda p: p["hora"])
 
 
+def desde_cuerpo(texto):
+    """El bloque json de un texto cualquiera (por ejemplo, cómo era la hoja de Studio ANTES de editarla). {} si no hay. Pura."""
+    try:
+        m = re.search(r"```json\s*(\{[\s\S]*?\})\s*```", texto or "")
+        d = json.loads(m.group(1)) if m else {}
+        return d if isinstance(d, dict) else {}
+    except ValueError:
+        return {}
+
+
 def leer_todo():
     """El bloque json completo del issue «studio» (o None si no se pudo leer)."""
     try:

@@ -118,8 +118,9 @@ def estado_pedido(pid, runs, reg, ahora):
     return ("repetir" if intentos < 2 and len(mias) < 6 else "fallo"), intentos, ult
 
 
-def siguiente_pedido(pedidos, runs, reg, ahora):
-    """El primer pedido que toca lanzar: (pedido, intento, registro del intento anterior) o None. Pura."""
+def siguiente_pedido(pedidos, runs, reg, ahora, solo_nuevos=False):
+    """El primer pedido que toca lanzar: (pedido, intento, registro del intento anterior) o None. Pura.
+    16-dic: con solo_nuevos (el vigía se despertó porque Studio guardó algo) no se repite ninguno: el segundo intento espera a la vuelta del reloj o a «Reintentar ahora»."""
     por_run = {str(x.get("run")): x for x in reg}
     hechos = {x.get("pedido") for x in reg if x.get("ok")}
     vista_desde = min((r.get("created_at") or "" for r in runs), default="") if len(runs) >= 100 else ""
@@ -128,7 +129,7 @@ def siguiente_pedido(pedidos, runs, reg, ahora):
         if p["id"] in hechos or (vista_desde and p.get("hora") and p["hora"].strftime("%Y-%m-%dT%H:%M:%SZ") < vista_desde):
             continue
         e, n, ult = estado_pedido(p["id"], runs, reg, ahora)
-        if e in ("nuevo", "repetir"):
+        if e == "nuevo" or (e == "repetir" and not solo_nuevos):
             return p, n + 1, por_run.get(str((ult or {}).get("id")))
     return None
 
@@ -141,7 +142,7 @@ def orden_pedido(p, intento, previo, carril="1"):
     out = [f"carril={carril}", f"pedido={p['id']}", f"traducir={'si' if p['traducir'] else 'no'}"]
     if idioma:
         out.append(f"idioma={idioma}")
-    if p["tema"] and not retoma:
+    if p["tema"]:   # 16-dic: el tema va SIEMPRE, también en el segundo intento: sin él la fábrica retomaba «el paquete más nuevo» y podía hacer otro tema
         out.append(f"idea={p['tema']}")
     return out
 
@@ -156,7 +157,7 @@ def esperar_visible(ver, veces=12, pausa=4):
     return False
 
 
-def atender_pedidos(carril="1"):
+def atender_pedidos(carril="1", solo_nuevos=False):
     """Lanza el pedido que toque (uno por vez). Devuelve True si lanzó uno."""
     import plan_studio
     todo = plan_studio.leer_todo() or {}
@@ -168,7 +169,7 @@ def atender_pedidos(carril="1"):
     reg = registro()
     if not runs or not reg:
         raise RuntimeError("no pude leer las corridas o el registro")
-    s = siguiente_pedido(pedidos, runs, reg, datetime.now(timezone.utc))
+    s = siguiente_pedido(pedidos, runs, reg, datetime.now(timezone.utc), solo_nuevos)
     if not s:
         return False
     p, intento, previo = s
@@ -324,7 +325,58 @@ def conversiones_vivas():
     return vivos
 
 
+# ---- 16-dic · guardar un ajuste no lanza videos, y la fábrica no insiste sin fin
+RACHA_MAX = 3   # corridas seguidas sin video tras las cuales lo automático deja de insistir hasta que un pedido o «Reintentar ahora» lo logre
+
+
+def racha_sin_video(runs, reg):
+    """Cuántas corridas seguidas, de las más nuevas, terminaron sin dejar video. Pura.
+    Cuenta la que falló o la que terminó «bien» pero el registro dice ok: false; se corta en la primera que sí dejó video.
+    No cuentan las vivas, las paradas a mano, las que no son de un carril (cosechar) ni la que solo descartó un paquete repetido."""
+    por_run = {str(x.get("run")): x for x in reg}
+    n = 0
+    for r in sorted(runs, key=lambda r: r.get("created_at") or "", reverse=True):
+        if carril_de(r) is None or r.get("status") != "completed" or r.get("conclusion") == "cancelled":
+            continue
+        fila = por_run.get(str(r.get("id")))
+        if fila and fila.get("ok"):
+            break
+        if fila or r.get("conclusion") != "success":
+            n += 1
+    return n
+
+
+def modo_vigia(evento, antes, ahora):
+    """Por qué se despertó el vigía. Pura.
+    «manual»: alguien tocó «Reintentar ahora» (no espera ni se frena por la racha). «ajustes»: Studio solo guardó algo (un botón, un pedido):
+    se atienden «parar» y los pedidos nuevos y nada más. «reloj»: la vuelta normal. Un fallo de lectura nunca lanza: va a «ajustes»."""
+    if evento == "workflow_dispatch":
+        return "manual"
+    if evento == "issues":
+        if not isinstance(antes, dict) or not isinstance(ahora, dict):
+            return "ajustes"
+        return "manual" if antes.get("revisar") != ahora.get("revisar") else "ajustes"
+    return "reloj"
+
+
 def vigia():
+    modo = "reloj"
+    evento = os.environ.get("GITHUB_EVENT_NAME", "")
+    if evento in ("issues", "workflow_dispatch"):
+        import plan_studio
+        modo = modo_vigia(evento, plan_studio.desde_cuerpo(os.environ.get("ANTES", "")), plan_studio.leer_todo())
+    print(f"vigía: {modo}")
+    if modo == "ajustes":
+        try:
+            parar_pedidas()
+        except Exception as e:  # noqa: BLE001
+            print(f"no pude parar lo pedido: {e}")
+        try:
+            if not any(carril_de(r) == "1" and r.get("status") in VIVAS for r in corridas()):
+                atender_pedidos(solo_nuevos=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"no pude atender los pedidos: {e}")
+        return
     # 8-dic: primero, que ninguna historia quede sin su traducción (aunque la fábrica esté en pausa o en el tope)
     try:
         for n, idioma in traducciones_pendientes(registro(), conversiones_vivas()):
@@ -346,7 +398,11 @@ def vigia():
     f = fila()
     if not puede(f):
         return
-    sin_video = {str(x.get("run")): True for x in registro() if not x.get("ok")}
+    reg = registro()
+    if modo != "manual" and racha_sin_video(runs, reg) >= RACHA_MAX:
+        print(f"el carril lleva {racha_sin_video(runs, reg)} corridas seguidas sin dejar video: no insisto. Un pedido o «Reintentar ahora» lo vuelve a intentar")
+        return
+    sin_video = {str(x.get("run")): True for x in reg if not x.get("ok")}
     vivos = {carril_de(r) for r in runs if r.get("status") in ("queued", "in_progress", "waiting", "requested", "pending")}
     ahora = datetime.now(timezone.utc)
     for c in range(1, f["simultaneas"] + 1):
@@ -357,7 +413,7 @@ def vigia():
         # «falló» = la corrida falló o terminó sin video (el registro dice ok: false)
         if ult and (ult.get("conclusion") != "success" or sin_video.get(str(ult.get("id")))):
             fin = datetime.strptime(ult["updated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-            if ahora - fin < timedelta(minutes=40):
+            if modo != "manual" and ahora - fin < timedelta(minutes=40):
                 print(f"carril {c}: la última falló hace poco; espero antes de reintentar")
                 continue
         lanzar(c)
@@ -442,7 +498,8 @@ if __name__ == "__main__":
         assert estado_pedido("p-aaaa", [R(1, "p-aaaa", "completed", "cancelled")], [], ya)[0] == "parado"
         assert estado_pedido("p-aaaa", [R(1, "p-aaaa", "completed", "failure", "2026-12-15T14:58:00Z")], [], ya)[0] == "esperar"
         p, n, previo = siguiente_pedido(P, [R(1, "p-aaaa", "completed", "success")], [{"run": "1", "ok": False, "nombre": "x", "idioma": "es-MX"}], ya)
-        assert n == 2 and orden_pedido(p, n, previo) == ["carril=1", "pedido=p-aaaa", "traducir=no", "idioma=es-MX"]
+        assert n == 2 and orden_pedido(p, n, previo) == ["carril=1", "pedido=p-aaaa", "traducir=no", "idioma=es-MX", "idea=un tema"]   # 16-dic: el tema va también en el 2.º intento
+        assert orden_pedido(P[1], 2, {"nombre": "x", "idioma": "en"}) == ["carril=1", "pedido=p-bbbb", "traducir=si", "idioma=en"]   # sin tema: retoma el paquete
         assert orden_pedido(P[0], 1, None)[-1] == "idea=un tema" and orden_pedido(P[1], 1, None) == ["carril=1", "pedido=p-bbbb", "traducir=si", "idioma=en"]
         dos = [R(1, "p-aaaa", "completed", "failure"), R(2, "p-aaaa", "completed", "failure", cr="2026-12-15T10:00:00Z")]
         assert estado_pedido("p-aaaa", dos, [], ya)[0] == "fallo"
@@ -453,6 +510,19 @@ if __name__ == "__main__":
         assert a_parar([1234567, "x; rm", "7654321"], [{"id": 1234567, "status": "in_progress"}, {"id": 7654321, "status": "completed"}]) == ["1234567"]
         una = {"nombre": "20261215-1200-c1-en-x", "idioma": "en", "ok": True, "dia": "2026-12-15"}
         assert traducciones_pendientes([una], set(), ya) and not traducciones_pendientes([{**una, "sin_traduccion": True}], set(), ya)
-        print("cadena: 24 pruebas ok (pedidos, freno, parar, sin traducción; no relanza traducciones repetidas; alterna idiomas; ve los dos motores)")
+        # 16-dic: guardar un ajuste no lanza videos; la racha frena lo automático
+        fallo1 = [R(1, "p-aaaa", "completed", "failure")]
+        assert siguiente_pedido(P, fallo1, [], datetime(2026, 12, 15, 15, tzinfo=timezone.utc), solo_nuevos=True)[0]["id"] == "p-bbbb"   # el reintento espera; el nuevo sale
+        assert siguiente_pedido(P[:1], fallo1, [], datetime(2026, 12, 15, 15, tzinfo=timezone.utc), solo_nuevos=True) is None
+        assert siguiente_pedido(P[:1], fallo1, [], datetime(2026, 12, 15, 15, tzinfo=timezone.utc))[1] == 2
+        C = lambda i, c, st="completed", cr=None: {"id": i, "display_title": "Historia carril 1", "status": st, "conclusion": c, "created_at": cr or f"2026-12-15T{i:02d}:00:00Z", "updated_at": f"2026-12-15T{i:02d}:30:00Z"}
+        assert racha_sin_video([C(5, "failure"), C(4, "success"), C(3, "success")], [{"run": "4", "ok": False}, {"run": "3", "ok": False}]) == 3        # verdes sin video también cuentan
+        assert racha_sin_video([C(5, "success"), C(4, "failure")], [{"run": "5", "ok": True}]) == 0                                              # un video lo corta
+        assert racha_sin_video([C(7, None, "in_progress"), C(6, "cancelled"), C(5, "success"), {**C(4, "failure"), "display_title": "Perillas cosechar"}], []) == 0   # vivas, paradas, cosechas y repetidos no cuentan
+        assert racha_sin_video([C(i, "failure") for i in range(1, 6)], []) >= RACHA_MAX
+        assert modo_vigia("schedule", None, None) == "reloj" and modo_vigia("workflow_dispatch", None, None) == "manual"
+        assert modo_vigia("issues", {"plan": {}, "revisar": "a"}, {"plan": {"x": 1}, "revisar": "a"}) == "ajustes"      # solo cambió un botón
+        assert modo_vigia("issues", {"revisar": "a"}, {"revisar": "b"}) == "manual" and modo_vigia("issues", None, {"revisar": "b"}) == "ajustes"
+        print("cadena: 33 pruebas ok (pedidos, freno, parar, sin traducción; no relanza traducciones repetidas; alterna idiomas; ve los dos motores)")
     else:
         print(__doc__)
