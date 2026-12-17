@@ -3,6 +3,141 @@
   "turno": "",
   "dia": "2026-12-17",
   "fecha": "2026-12-17",
+  "nombre": "20261216-2259-c1-en-estafas-timos-y-trampas",
+  "idioma": "en",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "50022079033",
+  "ok": true,
+  "duracion": 63.64,
+  "palabras": 232,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "api",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 13.02,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 6,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 6,
+   "descartada": 0,
+   "piezas_en_biblioteca": 371
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 13.023,
+   "principal_usd": 4.1787,
+   "por_etapa": {
+    "Decorados": 5.0849,
+    "Animación": 2.7538,
+    "Crítico": 0.6685,
+    "Sonido": 0.2077,
+    "Verificación de datos": 0.1294
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató calle 1849",
+     "usd": 1.1884
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató mente balanza",
+     "usd": 1.1645
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató redacción diario 1849",
+     "usd": 0.999
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató plaza amanecer 1849",
+     "usd": 0.7009
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1 gancho",
+     "usd": 0.693
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató café 1849",
+     "usd": 0.598
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2 la pregunta",
+     "usd": 0.5821
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3 escalada",
+     "usd": 0.5739
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4 mecanismo",
+     "usd": 0.4891
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató avenida banco 1849",
+     "usd": 0.4341
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5 cambio y remate",
+     "usd": 0.4156
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.3118
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del short",
+     "usd": 0.2077
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.2006
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.1562
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.1294
+    }
+   ],
+   "n_ayudantes": 16
+  },
+  "pedido": "p-vnebvyhf",
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-17/20261216-2259-c1-en-estafas-timos-y-trampas.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-17/20261216-2259-c1-en-estafas-timos-y-trampas.jpg",
+  "titulos": [
+   "He asked strangers for their watches. They said yes.",
+   "The 1849 scam that gave \"con man\" its name",
+   "Why saying no to a stranger feels so rude"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-17",
+  "fecha": "2026-12-17",
   "nombre": "20261217-v2101-en-estafas-timos-y-trampas",
   "idioma": "en",
   "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
