@@ -22,7 +22,7 @@
   },
   {
    "archivo": "audio/caballos.mp3",
-   "palabra": 15,
+   "palabra": 17,
    "antes": 0,
    "db": -8,
    "recorta": 1.8
@@ -122,12 +122,6 @@
    "db": 2
   },
   {
-   "archivo": "audio/ting.mp3",
-   "palabra": 172,
-   "antes": 0.05,
-   "db": -2
-  },
-  {
    "archivo": "audio/murmullo.mp3",
    "palabra": 182,
    "antes": 0.05,
@@ -162,9 +156,9 @@
   },
   {
    "archivo": "audio/acorde_final.mp3",
-   "palabra": 228,
+   "palabra": 230,
    "antes": 0.05,
-   "db": -2
+   "db": -5
   }
  ]
 }

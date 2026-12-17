@@ -62,7 +62,7 @@ export default [
     plato: 'plaza', de: 'p220', multitudes: ['agentes', 'gente'],
     camara: [
       { a: [0.4, 1.0, 0.8], plano: 'americano', lado: 0, altura: 2, focal: 38, empuje: 0.03 },
-      { t: 'p224', a: [0.4, 2.2, 0.0], alto: 11, apunta: 0.5, lado: 0, altura: 5, focal: 30, dur: 3.0, mov: 'suave', empuje: 0.0 },
+      { t: 'p224', a: [0.4, 2.0, 0.0], alto: 6.5, apunta: 0.5, lado: 0, altura: 4, focal: 32, dur: 3.0, mov: 'suave', empuje: 0.0 },
     ],
     actores: {
       timador: { en: 'timador', mira: 'der', pose: 'cruzados', expresion: 'guino', cara: [0.5, 0],

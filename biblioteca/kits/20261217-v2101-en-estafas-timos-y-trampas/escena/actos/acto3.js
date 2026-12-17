@@ -1,0 +1,95 @@
+// acto3 — planos 11-16: la pizarra del escriba (de noche): el mecanismo de nueve meses. 28,4–42,4 s.
+import { suave, esconde, T as w } from '../ayudas.js';
+
+
+export default [
+  // 11 · «Verás, una teoría seria dice que lo calcularon, aunque nadie lo ha probado»
+  { plato: 'calculo', de: 'p89', transicion: 'fundido',
+    camara: [
+      { a: 'obispo', plano: 'medio', lado: -6, focal: 35 },
+      { t: 'p97', a: [-2.0, 1.9, -3.4], alto: 3.6, focal: 35, mov: 'suave', dur: 0.9 },
+    ],
+    actores: {
+      obispo: { en: 'obispo', mira: 'izq', pose: 'pensar', expresion: 'pensativo',
+        acciones: [{ t: 'p97', expresion: 'guino', pose: 'senalar' }] },
+    },
+    efectos: [{ tipo: 'bombilla', sobre: 'obispo', t: 'p93' }, { tipo: 'interrogacion', sobre: 'obispo', t: 'p98', hasta: 'p101f' }],
+    alFotograma: (tl, { piezas }) => { esconde(piezas.calendario_dic); } },
+
+  // 12 · «Según ella, creían que su vida empezó»
+  { plato: 'calculo', de: 'p102',
+    camara: [
+      { pos: [-2.0, 2.1, 1.2], mira: [-2.0, 1.9, -3.3], focal: 22 },
+    ],
+    actores: {
+      obispo: { en: [-2.8, 0, -2.9], mira: 'izq', pose: 'senalar', expresion: 'contento' },
+    },
+    efectos: [{ tipo: 'brillos', en: 'punto_ini', t: 'p108', dur: 1.2 }],
+    alFotograma: (tl, { piezas }) => { esconde(piezas.calendario_dic); } },
+
+  // 13 · «y terminó el mismo día, un veinticinco de marzo» (la bolita roja llega a la verde)
+  { plato: 'calculo', de: 'p109',
+    camara: [
+      { pos: [-2.0, 2.1, 1.2], mira: [-2.0, 1.9, -3.3], focal: 22 },
+    ],
+    actores: {
+      obispo: { en: [-2.8, 0, -2.9], mira: 'izq', pose: 'senalar', expresion: 'contento',
+        acciones: [{ t: 'p116', pose: 'celebrar', expresion: 'orgulloso' }] },
+    },
+    efectos: [{ tipo: 'destello', en: 'punto_ini', t: 'p116' }],
+    alFotograma: (tl, { t, piezas }) => {
+      esconde(piezas.calendario_dic);
+      const f = piezas.punto_fin; if (!f) return;
+      const k = suave(t, w('p112'), w('p114'));
+      f.position.x = -0.6 + (-3.4 - -0.6) * k; f.position.y = 2.3 - 0.0 * k; f.position.z = -3.3 + 0.12 * k;
+    } },
+
+  // 14 · «Así que bastaba sumar nueve meses» (nueve hojas del calendario que vuelan)
+  { plato: 'calculo', de: 'p118',
+    camara: [
+      { pos: [1.4, 1.5, 0.4], mira: [2.6, 1.5, -3.4], focal: 38 },
+      { t: 'p124', pos: [1.9, 1.5, -0.4], mira: [2.7, 1.5, -3.4], focal: 38, mov: 'suave', dur: 1.4 },
+    ],
+    actores: {
+      obispo: { en: [1.5, 0, -2.5], mira: 'der', pose: 'frotar', expresion: 'serio',
+        acciones: [{ t: 'p122', expresion: 'contento' }] },
+    },
+    efectos: [{ tipo: 'velocidad', en: [2.85, 1.7, -3.1], t: 'p119', dur: 2.0 }],
+    alFotograma: (tl, { t, piezas }) => {
+      esconde(piezas.calendario_dic);
+      const cal = piezas.calendario; if (!cal) return;
+      for (let i = 0; i < 9; i++) {
+        const h = cal.userData.partes && cal.userData.partes['hoja' + i]; if (!h) continue;
+        const t0 = w('p119') + i * 0.2;
+        h.rotation.x = -3.0 * suave(t, t0, t0 + 0.28);
+      }
+    } },
+
+  // 15 · «igual que el doctor con una fecha de parto» (aparece el doctor)
+  { plato: 'calculo', de: 'p127',
+    camara: [
+      { pos: [2.55, 1.5, 1.2], mira: [2.55, 1.5, -3.0], focal: 24 },
+      { t: 'p131', pos: [2.6, 1.5, 0.6], mira: [2.6, 1.5, -3.0], focal: 28, mov: 'suave', dur: 1.0 },
+    ],
+    actores: {
+      obispo: { en: [1.85, 0, -2.4], mira: 'der', pose: 'alto', expresion: 'contento',
+        acciones: [{ t: 'p128', expresion: 'sorpresa', pose: 'encoger' }] },
+      doctor: { en: [3.15, 0, -2.4], mira: 'izq', pose: 'senalar', expresion: 'contento', objeto: 'pergamino', visible: false,
+        acciones: [{ t: 'p128', visible: true, bote: true }] },
+    },
+    efectos: [{ tipo: 'polvo', en: [3.15, 0, -2.4], t: 'p128' }, { tipo: 'exclamacion', sobre: 'obispo', t: 'p128' }],
+    alFotograma: (tl, { piezas }) => { esconde(piezas.calendario); piezas.calendario_dic.visible = true; } },
+
+  // 16 · «Y el veinticinco de diciembre habría salido solito»
+  { plato: 'calculo', de: 'p136',
+    camara: [
+      { pos: [2.5, 1.5, 0.6], mira: [2.8, 1.5, -3.4], focal: 26 },
+      { t: 'p140', pos: [2.6, 1.5, 0.2], mira: [2.8, 1.5, -3.4], focal: 26, mov: 'suave', dur: 1.2 },
+    ],
+    actores: {
+      obispo: { en: [1.9, 0, -2.6], mira: 'der', pose: 'jarras', expresion: 'pillo',
+        acciones: [{ t: 'p141', expresion: 'guino', pose: 'alto' }] },
+    },
+    efectos: [{ tipo: 'brillos', en: [2.85, 1.2, -3.2], t: 'p142', dur: 1.5 }, { tipo: 'notas', sobre: 'obispo', t: 'p141' }],
+    alFotograma: (tl, { piezas }) => { esconde(piezas.calendario); piezas.calendario_dic.visible = true; } },
+];

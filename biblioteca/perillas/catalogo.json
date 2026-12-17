@@ -20210,6 +20210,425 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "escritorio-590641b4": {
+   "nombre": "escritorio",
+   "desc": "escritorio — el taller de copistas (Alejandría, Egipto, 200)",
+   "huella": "590641b4",
+   "origen": "20261217-v2101-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     1,
+     0
+    ],
+    "mesa": [
+     0,
+     0,
+     -1
+    ],
+    "libro_a": [
+     -0.68,
+     0.9,
+     -1
+    ],
+    "libro_b": [
+     0.68,
+     0.9,
+     -1
+    ],
+    "sabio": [
+     -1.8,
+     0,
+     -0.2
+    ],
+    "maestro": [
+     2.2,
+     0,
+     0.8
+    ],
+    "puerta": [
+     3.7,
+     0,
+     0.8
+    ],
+    "fulano": [
+     -1.2,
+     0,
+     1.3
+    ],
+    "mengano": [
+     0,
+     0,
+     1.5
+    ],
+    "zutano": [
+     1.2,
+     0,
+     1.3
+    ],
+    "ventana": [
+     2.5,
+     1.8,
+     -3.5
+    ],
+    "cartel_mayo": [
+     -2.8,
+     0.55,
+     -0.3
+    ],
+    "cartel_abril": [
+     -2.2,
+     0.55,
+     1.5
+    ],
+    "cartel_enero": [
+     -0.6,
+     0.55,
+     0.5
+    ],
+    "cartel_marzo": [
+     2.3,
+     0.55,
+     1.5
+    ]
+   },
+   "carteles": {
+    "cartel_mayo": "MAY 20",
+    "cartel_abril": "APRIL",
+    "cartel_enero": "JANUARY",
+    "cartel_marzo": "MARCH"
+   },
+   "piezas_con_nombre": [
+    "obelisco",
+    "faraon",
+    "puerta",
+    "mesa_taller",
+    "libro_a",
+    "libro_b",
+    "tintero",
+    "pluma",
+    "cartel_mayo",
+    "cartel_abril",
+    "cartel_enero",
+    "cartel_marzo"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "dunas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "escritorio-libro.js",
+    "escritorio-escritura.js",
+    "escritorio-cartel.js",
+    "escritorio-sala.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "egipto",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "historia",
+    "falta": []
+   }
+  },
+  "fiesta-de2cfd28": {
+   "nombre": "fiesta",
+   "desc": "fiesta — la sala del festejo (Ciudad de México, México, 2026)",
+   "huella": "de2cfd28",
+   "origen": "20261217-v2101-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "pastel": [
+     0,
+     0.78,
+     -1.6
+    ],
+    "calendario": [
+     0,
+     2,
+     -3.45
+    ],
+    "obispo": [
+     -2.2,
+     0,
+     0.4
+    ],
+    "gente": [
+     0,
+     0,
+     1.2
+    ],
+    "mesa": [
+     0,
+     0,
+     -1.6
+    ],
+    "ventana_izq": [
+     -3,
+     1.75,
+     -3.5
+    ],
+    "ventana_der": [
+     3,
+     1.75,
+     -3.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "calendario",
+    "pastel"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "montanas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "gente",
+    "gente_izq",
+    "gente_fondo_izq",
+    "gente_fondo_der"
+   ],
+   "piezas_propias": [
+    "calendario.js",
+    "fiesta-calendario.js",
+    "fiesta-pastel.js",
+    "fiesta-globos.js",
+    "fiesta-papelpicado.js",
+    "fiesta-pinata.js",
+    "fiesta-confeti.js",
+    "fiesta-regalos.js",
+    "fiesta-prolongacion.js",
+    "fiesta-sol.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "mexico",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "monasterio-6cfaa7ca": {
+   "nombre": "monasterio",
+   "desc": "monasterio — la celda de Dionisio (Roma, Italia, 525)",
+   "huella": "6cfaa7ca",
+   "origen": "20261217-v2101-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "monje": [
+     -0.6,
+     0,
+     0.3
+    ],
+    "abaco": [
+     0.3,
+     0.78,
+     0.55
+    ],
+    "ventana": [
+     -0.6,
+     2.15,
+     -2.8
+    ],
+    "estrella": [
+     -0.6,
+     2.45,
+     -3.1
+    ],
+    "cartel": [
+     0.95,
+     2.2,
+     -2.75
+    ],
+    "mesa": [
+     0.55,
+     0.78,
+     0.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "ventana",
+    "estrella",
+    "cartel_ano1",
+    "mesa",
+    "abaco"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "monasterio-abaco.js",
+    "monasterio-cartel.js",
+    "monasterio-estrella.js",
+    "monasterio-ventana.js",
+    "monasterio-vigas.js",
+    "monasterio-rollo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "italia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "carcel",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "historia",
+    "falta": []
+   }
+  },
+  "palacio-de0d63a8": {
+   "nombre": "palacio",
+   "desc": "palacio — la sala del trono (Jerusalén, Judea, 4 a. C.)",
+   "huella": "de0d63a8",
+   "origen": "20261217-v2101-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "atardecer",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -1
+    ],
+    "trono": [
+     0,
+     0,
+     -3.2
+    ],
+    "herodes": [
+     0,
+     0.25,
+     -3
+    ],
+    "corona_final": [
+     1.4,
+     0,
+     -2
+    ],
+    "monje": [
+     2.4,
+     0,
+     0.4
+    ],
+    "cartel_4ac": [
+     2.05,
+     1.5,
+     -3.3
+    ],
+    "cartel_ano1": [
+     6.5,
+     1.5,
+     -3.3
+    ],
+    "velas": [
+     4.25,
+     1.6,
+     -3.3
+    ]
+   },
+   "carteles": {
+    "cartel_4ac": "4 A. C.",
+    "cartel_ano1": "YEAR 1"
+   },
+   "piezas_con_nombre": [
+    "trono",
+    "brasero1",
+    "cartel_4ac",
+    "vela1",
+    "vela2",
+    "vela3",
+    "vela4",
+    "cartel_ano1"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "palacio-vela.js",
+    "palacio-cartel.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "israel",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "historia",
+    "falta": []
+   }
   }
  }
 }

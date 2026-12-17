@@ -66,8 +66,8 @@ export default [
     plato: 'avenida', de: 'p105',
     transicion: 'fundido', multitudes: [],
     camara: [
-      { a: ['timador', 'senor'], alto: 4.4, apunta: 0.45, altura: 0, lado: -10, focal: 35, sigue: true, desplaza: [0, 0.1], empuje: 0.03 },
-      { t: 'p110', a: ['timador', 'senor'], alto: 3.6, apunta: 0.5, altura: -2, lado: 6, focal: 35, sigue: true, dur: 0.45, mov: 'suave', desplaza: [0, 0.1], empuje: 0.05 },
+      { a: ['timador', 'senor'], alto: 4.6, apunta: 0.45, altura: 8, lado: -10, focal: 35, sigue: true, desplaza: [0, -0.2], empuje: 0.03 },
+      { t: 'p110', a: ['timador', 'senor'], alto: 3.6, apunta: 0.5, altura: 6, lado: 6, focal: 35, sigue: true, dur: 0.45, mov: 'suave', desplaza: [0, -0.2], empuje: 0.05 },
     ],
     actores: {
       timador: {
@@ -96,8 +96,8 @@ export default [
   {
     plato: 'avenida', de: 'p112',
     camara: [
-      { a: 'timador', alto: 4.8, apunta: 0.45, altura: 2, lado: -16, focal: 28, sigue: true, desplaza: [0, 0.12], empuje: 0.02 },
-      { t: 'p112', a: 'timador', alto: 4.8, apunta: 0.45, altura: 2, lado: 14, focal: 28, sigue: true, mov: 'lineal', dur: 2.6, desplaza: [0, 0.12] },
+      { a: 'timador', alto: 3.4, apunta: 0.42, altura: 8, lado: -16, focal: 30, sigue: true, desplaza: [0, -0.2], empuje: 0.02 },
+      { t: 'p112', a: 'timador', alto: 3.4, apunta: 0.42, altura: 8, lado: 14, focal: 30, sigue: true, mov: 'lineal', dur: 2.6, desplaza: [0, -0.2] },
       { t: 'p120', a: 'senor', plano: 'primer', apunta: 0.8, lado: -8, altura: -2, focal: 40, empuje: 0.07 },
     ],
     sacudidas: [{ t: 'p120', fuerza: 0.9 }],

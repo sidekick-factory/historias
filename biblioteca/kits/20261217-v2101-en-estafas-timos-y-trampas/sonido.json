@@ -1,0 +1,179 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10,
+  "db": 0,
+  "entrada": 0.3,
+  "salida": 1.0
+ },
+ "efectos": [
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 0,
+   "antes": 0.05,
+   "db": -6
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 9,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/bonk.mp3",
+   "palabra": 12,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/hoja.mp3",
+   "palabra": 17,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 34,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/pluma.mp3",
+   "palabra": 55,
+   "antes": 0.05,
+   "db": -5
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 61,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 62,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 64,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 66,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/campana.mp3",
+   "palabra": 71,
+   "antes": 0.05,
+   "db": -5
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 81,
+   "antes": 0.05,
+   "db": 3
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 93,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 97,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/blip.mp3",
+   "palabra": 108,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 117,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/hoja.mp3",
+   "palabra": 120,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 128,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 143,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 154,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/brillo.mp3",
+   "palabra": 162,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/caida.mp3",
+   "palabra": 170,
+   "antes": 0.05,
+   "db": 1
+  },
+  {
+   "archivo": "audio/puf.mp3",
+   "palabra": 175,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/puf.mp3",
+   "palabra": 177,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/caida.mp3",
+   "palabra": 191,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 201,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/campana.mp3",
+   "palabra": 220,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/bonk.mp3",
+   "palabra": 224,
+   "antes": 0.05,
+   "db": 2
+  }
+ ]
+}
