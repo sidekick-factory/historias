@@ -65,7 +65,7 @@ export default {
     // en medio: alfombra, mesa baja, portátil y lo de encima
     ['alfombra', { en: [0.2, 0.012, -1.0], ancho: 3.0, largo: 2.3, gira: 90, color: '#2c4fa8', borde: '#f2c230', motivo: '#e23b3b' }],
     ['mesa_simple', { en: [0.45, 0, -0.75], ancho: 1.15, fondo: 0.6, alto: MESA, color: '#8a5a32', id: 'mesa' }],
-    ['portatil', { en: [0.15, MESA, -0.75], gira: -12, escala: 1.4, pantalla: 'texto', texto: 'MY PROFILE', acento: '#ffd23f', fondo: '#7a1020', luz: true, colorLuz: '#ffb0a0', fuerza: 0.9, alcance: 2.2, id: 'portatil' }],
+    ['portatil', { en: [0.15, MESA, -0.75], gira: -12, escala: 1.4, pantalla: 'texto', texto: 'MI PERFIL', acento: '#ffd23f', fondo: '#7a1020', luz: true, colorLuz: '#ffb0a0', fuerza: 0.9, alcance: 2.2, id: 'portatil' }],
     ['libros', { en: [0.72, MESA, -0.62], n: 3, semilla: 2 }],
     ['sobre', { en: [0.6, MESA + 0.012, -0.8], escala: 0.55, gira: [-90, 0, 0], id: 'sobre' }],
     // junto al sofá: la papelera y lo que no entró

@@ -1,5 +1,4 @@
 {
- "duracion": 63.03,
  "musica": {
   "archivo": "audio/musica.mp3",
   "desde": 10.0,
@@ -15,112 +14,112 @@
   },
   {
    "archivo": "audio/crack.mp3",
-   "palabra": 16,
+   "palabra": 19,
    "antes": 0.05,
    "db": 1
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 17,
+   "palabra": 21,
    "antes": 0.15,
    "db": -5
   },
   {
    "archivo": "audio/denegado.mp3",
-   "palabra": 41,
+   "palabra": 44,
    "antes": 0.05,
    "db": 1
   },
   {
    "archivo": "audio/teclado.mp3",
-   "palabra": 47,
+   "palabra": 50,
    "antes": 0.05,
    "db": -2
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 57,
+   "palabra": 61,
    "antes": 0.1,
    "db": -5
   },
   {
    "archivo": "audio/risa.mp3",
-   "palabra": 59,
+   "palabra": 63,
    "antes": 0.05,
    "db": -2
   },
   {
    "archivo": "audio/clic.mp3",
-   "palabra": 72,
+   "palabra": 76,
    "antes": 0.05
   },
   {
    "archivo": "audio/ding.mp3",
-   "palabra": 73,
+   "palabra": 77,
    "antes": 0.05,
    "db": -2
   },
   {
    "archivo": "audio/pop.mp3",
-   "palabra": 82,
+   "palabra": 86,
    "antes": 0.05
   },
   {
    "archivo": "audio/ding.mp3",
-   "palabra": 95,
+   "palabra": 99,
    "antes": 0.05
   },
   {
    "archivo": "audio/ding.mp3",
-   "palabra": 98,
+   "palabra": 102,
    "antes": 0.05,
    "db": -1
   },
   {
    "archivo": "audio/pop.mp3",
-   "palabra": 107,
+   "palabra": 111,
    "antes": 0.05,
    "db": -2
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 114,
+   "palabra": 117,
    "antes": 0.05,
    "db": -5
   },
   {
    "archivo": "audio/boing.mp3",
-   "palabra": 121,
+   "palabra": 124,
    "antes": 0.05,
    "db": -2
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 131,
+   "palabra": 137,
    "antes": 0.1,
    "db": -5
   },
   {
    "archivo": "audio/denegado.mp3",
-   "palabra": 147,
+   "palabra": 150,
    "antes": 0.05,
    "db": 1
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 151,
+   "palabra": 154,
    "antes": 0.1,
    "db": -2
   },
   {
    "archivo": "audio/silbido.mp3",
-   "palabra": 157,
+   "palabra": 159,
    "antes": 0.1,
    "db": -3
   },
   {
    "archivo": "audio/puerta.mp3",
-   "palabra": 168,
+   "palabra": 169,
    "antes": 0.05,
    "recorta": 1.2,
    "db": -2
@@ -158,18 +157,18 @@
   },
   {
    "archivo": "audio/palanca.mp3",
-   "palabra": 199,
+   "palabra": 201,
    "antes": 0.05,
    "db": 2
   },
   {
    "archivo": "audio/apagon.mp3",
-   "palabra": 203,
+   "palabra": 204,
    "antes": 0.05
   },
   {
    "archivo": "audio/trombon.mp3",
-   "palabra": 224,
+   "palabra": 223,
    "antes": 0.05,
    "recorta": 1.6,
    "db": -7

@@ -31,7 +31,7 @@ export default {
     // valla, postes de la luz, publicidad
     ['valla', { fila: { desde: [-46, 0, -5.2], hasta: [46, 0, -5.2], n: 24 }, tipo: 'madera' }],
     ['calle_poste', { fila: { desde: [-35, 0, -6.6], hasta: [35, 0, -6.6], n: 6 }, vano: 14 }],
-    ['cartel', { en: [11, 0, -8.6], texto: 'LOTTERY $2', tipo: 'dos_postes', ancho: 3.4, altoCartel: 1.5, alto: 3.4, fondo: '#1f5fbf', colorTexto: '#ffe36a' }],
+    ['cartel', { en: [11, 0, -8.6], texto: 'LOTERÍA $2', tipo: 'dos_postes', ancho: 3.4, altoCartel: 1.5, alto: 3.4, fondo: '#1f5fbf', colorTexto: '#ffe36a' }],
     // granjas
     ['calle_granero', { en: [-9, 0, -17], gira: 6, id: 'granero' }],
     ['calle_granero', { en: [27, 0, -24], gira: -10, escala: 0.9, silo: false }],
@@ -56,7 +56,7 @@ export default {
     ['flores', { dispersa: { n: 12, zona: [-24, 8.5, 24, 10.5], semilla: 4, escala: [0.7, 1.1] }, colores: ['#ffd23f', '#ffffff', '#ff7a45', '#c05cf0'] }],
     ['roca', { en: [-6, 0, 5.4], tam: 0.45, semilla: 3 }],
     ['roca', { en: [14.5, 0, 6.3], tam: 0.6, semilla: 5, musgo: true }],
-    ['buzon', { en: [-9, 0, 5.1], color: '#2456c8', texto: 'US MAIL' }],
+    ['buzon', { en: [-9, 0, 5.1], color: '#2456c8', texto: 'CORREO EUA' }],
   ],
   banco: {
     centro: [0, 0, 0], amplitud: 14, figurantes: [[0, 0, 60], [3, 0, 60]],

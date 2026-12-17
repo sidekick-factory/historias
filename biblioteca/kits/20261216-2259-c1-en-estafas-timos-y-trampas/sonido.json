@@ -1,0 +1,170 @@
+{
+ "duracion": 64.0,
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 9.0,
+  "db": 0,
+  "entrada": 0.3,
+  "salida": 1.2
+ },
+ "efectos": [
+  {
+   "archivo": "audio/ting.mp3",
+   "palabra": 9,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/silbido_aire.mp3",
+   "palabra": 14,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/caballos.mp3",
+   "palabra": 15,
+   "antes": 0,
+   "db": -8,
+   "recorta": 1.8
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 22,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/pasos.mp3",
+   "palabra": 33,
+   "antes": 0,
+   "db": -8,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 40,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/acorde_suspense.mp3",
+   "palabra": 58,
+   "antes": 0.05,
+   "db": -6
+  },
+  {
+   "archivo": "audio/ting.mp3",
+   "palabra": 69,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/risita.mp3",
+   "palabra": 74,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/ting.mp3",
+   "palabra": 89,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/campana.mp3",
+   "palabra": 100,
+   "antes": 0,
+   "db": -9,
+   "recorta": 2.0
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 116,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido_aire.mp3",
+   "palabra": 120,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/risa_multitud.mp3",
+   "palabra": 123,
+   "antes": 0.05,
+   "db": -4,
+   "recorta": 2.2
+  },
+  {
+   "archivo": "audio/bloop.mp3",
+   "palabra": 126,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido_aire.mp3",
+   "palabra": 142,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/gong.mp3",
+   "palabra": 145,
+   "antes": 0.05,
+   "db": 0,
+   "recorta": 1.7
+  },
+  {
+   "archivo": "audio/thud.mp3",
+   "palabra": 160,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/ting.mp3",
+   "palabra": 172,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/murmullo.mp3",
+   "palabra": 182,
+   "antes": 0.05,
+   "db": -6,
+   "recorta": 2.8
+  },
+  {
+   "archivo": "audio/silbato_policia.mp3",
+   "palabra": 199,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/maquina_escribir.mp3",
+   "palabra": 201,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/sello_imprenta.mp3",
+   "palabra": 207,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/risa_multitud.mp3",
+   "palabra": 214,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 2.2
+  },
+  {
+   "archivo": "audio/acorde_final.mp3",
+   "palabra": 228,
+   "antes": 0.05,
+   "db": -2
+  }
+ ]
+}

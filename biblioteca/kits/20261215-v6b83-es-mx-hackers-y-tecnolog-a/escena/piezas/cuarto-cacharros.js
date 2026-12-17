@@ -58,7 +58,7 @@ function texPoster({ titulo, c1, c2, c3 }) {
   });
 }
 registrar('cuarto_poster', { mundo: 'comun', desc: 'Póster de pared (0,6×0,8 m): luna, montañas y un título. Trasera en z = 0, origen en su centro, con chinchetas.',
-  op: { ancho: 0.62, titulo: 'NIGHT MODE', c1: '#2a0f5e', c2: '#d7268a', c3: '#ffd23f' } }, (o) => {
+  op: { ancho: 0.62, titulo: 'MODO NOCTURNO', c1: '#2a0f5e', c2: '#d7268a', c3: '#ffd23f' } }, (o) => {
   const p = new Pieza('cuarto_poster');
   const w = o.ancho, h = w * 4 / 3;
   p.plano({ tam: [w, h], en: [0, 0, 0.012], textura: texPoster(o), tinta: true });

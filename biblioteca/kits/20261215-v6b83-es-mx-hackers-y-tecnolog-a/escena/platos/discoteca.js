@@ -40,7 +40,7 @@ export default {
     ['cartel', { en: [4.4, 1.6, -2.97], tipo: 'pared', texto: 'LIVE\nMIX', ancho: 1.1, altoCartel: 1.5, fondo: '#ff4fa8', colorTexto: '#ffffff' }],
     ['cartel', { en: [6.0, 1.5, -2.97], tipo: 'pared', texto: '21+', ancho: 1.0, altoCartel: 1.3, fondo: '#5a3cff', colorTexto: '#ffffff' }],
     ['cartel', { en: [-7.7, 1.55, -2.97], tipo: 'pared', texto: 'VIP', ancho: 1.1, altoCartel: 0.9, fondo: '#f2c230', colorTexto: '#3a0a5a' }],
-    ['cartel', { en: [7.7, 1.55, -2.97], tipo: 'pared', texto: 'OPEN', ancho: 1.1, altoCartel: 0.9, fondo: '#2fe4a8', colorTexto: '#102a4a' }],
+    ['cartel', { en: [7.7, 1.55, -2.97], tipo: 'pared', texto: 'ABIERTO', ancho: 1.1, altoCartel: 0.9, fondo: '#2fe4a8', colorTexto: '#102a4a' }],
     // calle: acera, bordillo y carretera
     ['carretera', { en: [0, 0.01, 11], largo: 90, ancho: 8, aceras: false, color: '#3a3358' }],
     ['coche', { en: [-16, 0, 9.4], color: '#e0409a', faros: true }],

@@ -18474,6 +18474,1742 @@
     "fuente": "ficha",
     "falta": []
    }
+  },
+  "banco-84803873": {
+   "nombre": "banco",
+   "desc": "banco — la sucursal de la Hamburger Sparkasse (Hamburgo, Alemania Occidental, 1984)",
+   "huella": "84803873",
+   "origen": "20261215-1227-c1-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -1.2
+    ],
+    "banquero": [
+     0,
+     0,
+     -1.4
+    ],
+    "calculadora": [
+     1.3,
+     0.85,
+     -1.1
+    ],
+    "caja": [
+     -1,
+     0.85,
+     -1.1
+    ],
+    "factura": [
+     0.2,
+     1,
+     -1.1
+    ]
+   },
+   "carteles": {
+    "rotulo": "SPARKASSE",
+    "calculadora": "134.634"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "cajas",
+    "rotulo",
+    "reloj",
+    "mostrador",
+    "mampara",
+    "caja",
+    "factura",
+    "calculadora",
+    "fajos"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "banco-mampara.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1984,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "banco",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "calle-df069e8c": {
+   "nombre": "calle",
+   "desc": "calle — una calle de barrio con buzón, tienda y banco (Hamburgo, Alemania Occidental, 1984)",
+   "huella": "df069e8c",
+   "origen": "20261215-1227-c1-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     1.5,
+     0,
+     -1.5
+    ],
+    "buzon": [
+     -2,
+     0,
+     -1
+    ],
+    "tienda": [
+     0.5,
+     0,
+     -2
+    ],
+    "banco": [
+     5.5,
+     0,
+     -5
+    ],
+    "vecino": [
+     -1,
+     0,
+     -0.8
+    ],
+    "melena": [
+     1.2,
+     0,
+     -0.5
+    ],
+    "mostrador": [
+     0.5,
+     0.95,
+     -1.9
+    ],
+    "tras_mostrador": [
+     0.5,
+     0,
+     -2.45
+    ],
+    "cliente": [
+     0.5,
+     0,
+     -1
+    ],
+    "puerta_banco": [
+     5.5,
+     0.48,
+     -3
+    ]
+   },
+   "carteles": {
+    "cartel_pagina": "PÁGINA",
+    "cartel@1": "LADEN",
+    "banco": "SPARKASSE",
+    "buzon": "POST"
+   },
+   "piezas_con_nombre": [
+    "fachada_tienda",
+    "tienda",
+    "cartel_pagina",
+    "banco",
+    "buzon",
+    "farola_a",
+    "farola_b"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "calle-foco.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1984,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "banco",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "correos-5f5ac49f": {
+   "nombre": "correos",
+   "desc": "correos — la oficina de la Deutsche Bundespost (Bonn, Alemania Occidental, 1984)",
+   "huella": "5f5ac49f",
+   "origen": "20261215-1227-c1-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -1.2
+    ],
+    "funcionario": [
+     0,
+     0,
+     -1.2
+    ],
+    "papelera": [
+     1.5,
+     0,
+     -1
+    ],
+    "cartel": [
+     -1.9,
+     1.8,
+     -2.9
+    ],
+    "monitor": [
+     1.6,
+     1.2,
+     -2.9
+    ],
+    "escritorio": [
+     0,
+     0,
+     -0.65
+    ],
+    "carta": [
+     0.45,
+     0.78,
+     -0.65
+    ],
+    "buzon": [
+     3.3,
+     0,
+     -1.4
+    ]
+   },
+   "carteles": {
+    "monitor": "BTX",
+    "cartel@1": "DEUTSCHE BUNDESPOST",
+    "cartel@2": "POSTAMT 1 · BONN",
+    "cartel@3": "BTX · BILDSCHIRMTEXT",
+    "ordenador@1": "BTX",
+    "buzon": "POST",
+    "cartel@4": "PRIVAT"
+   },
+   "piezas_con_nombre": [
+    "cartel",
+    "monitor",
+    "reloj",
+    "mapa",
+    "escritorio",
+    "papelera",
+    "buzon"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "correos-cartel.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1984,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "prensa-ccca1572": {
+   "nombre": "prensa",
+   "desc": "prensa — la sala de una rueda de prensa (Hamburgo, Alemania Occidental, 1984)",
+   "huella": "ccca1572",
+   "origen": "20261215-1227-c1-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "amanecer",
+   "marcas": {
+    "atril": [
+     0,
+     0.5,
+     -1.5
+    ],
+    "reportera": [
+     1.5,
+     0,
+     -0.3
+    ],
+    "tarima": [
+     -0.6,
+     0,
+     -1.6
+    ]
+   },
+   "carteles": {
+    "pancarta": "PRESSE",
+    "tele": "134.634 DM"
+   },
+   "piezas_con_nombre": [
+    "tarima",
+    "pancarta",
+    "atril",
+    "ventana_izq",
+    "ventana_der",
+    "tele",
+    "cam_der",
+    "cam_izq",
+    "cam_der2",
+    "cam_escena"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad"
+   ],
+   "multitudes": [
+    "publico",
+    "de_pie"
+   ],
+   "piezas_propias": [
+    "prensa-camara.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1984,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "sotano-2b536b7f": {
+   "nombre": "sotano",
+   "desc": "sotano — el sótano del club de aficionados (Hamburgo, Alemania Occidental, 1984)",
+   "huella": "2b536b7f",
+   "origen": "20261215-1227-c1-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "mesa": [
+     0,
+     0,
+     -1.6
+    ],
+    "melena": [
+     -0.9,
+     0,
+     -0.5
+    ],
+    "gafas": [
+     0.9,
+     0,
+     -0.5
+    ],
+    "sofa": [
+     -2.2,
+     0,
+     -2
+    ],
+    "reloj": [
+     2.2,
+     1.8,
+     -2.95
+    ],
+    "precio": [
+     1.15,
+     0.76,
+     -1.75
+    ],
+    "olivetti": [
+     0,
+     0.75,
+     -1.6
+    ],
+    "rele": [
+     0.46,
+     0.75,
+     -1.66
+    ],
+    "calculadora": [
+     -1.25,
+     0.76,
+     -1.85
+    ],
+    "ventana": [
+     0.3,
+     1.8,
+     -3
+    ]
+   },
+   "carteles": {
+    "olivetti": "HASPA",
+    "calculadora": "13.504",
+    "precio": "9,97 DM",
+    "cartel@1": "CLUB DEL CAOS"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "mesa",
+    "olivetti",
+    "rele",
+    "calculadora",
+    "precio",
+    "reloj"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "sotano-rele.js",
+    "sotano-cables.js",
+    "sotano-manta.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1984,
+    "supuesto": false,
+    "pais": "alemania",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "calle-6a48b71a": {
+   "nombre": "calle",
+   "desc": "Una carretera de EE. UU. entre Michigan y Massachusetts (2005): vía llana de dos carriles entre campos de trigo, granero rojo con silo, post",
+   "huella": "6a48b71a",
+   "origen": "20261215-v6b83-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "inicio": [
+     -14,
+     0,
+     0
+    ],
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "fin": [
+     14,
+     0,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "LOTERÍA $2",
+    "senal": "55",
+    "buzon@1": "CORREO EUA"
+   },
+   "piezas_con_nombre": [
+    "coche",
+    "granero",
+    "senal",
+    "farola_a",
+    "farola_b"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "calle-coche.js",
+    "calle-granero.js",
+    "calle-poste.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "cuarto-46349414": {
+   "nombre": "cuarto",
+   "desc": "El cuarto de un chaval de 19 años (Los Ángeles, EE. UU., 2005)",
+   "huella": "46349414",
+   "origen": "20261215-v6b83-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "samy": [
+     0.4,
+     0,
+     -1.2
+    ],
+    "cama": [
+     -2.1,
+     0,
+     -1.4
+    ],
+    "mesa": [
+     -0.45,
+     0,
+     -2.1
+    ],
+    "pc_cerca": [
+     -0.7,
+     1.08,
+     -2.1
+    ],
+    "pc_frente": [
+     -0.7,
+     1.1,
+     -0.2
+    ],
+    "tv": [
+     -0.75,
+     1.91,
+     -2.49
+    ]
+   },
+   "carteles": {
+    "pc": "javascript"
+   },
+   "piezas_con_nombre": [
+    "tv_millon",
+    "tv_200",
+    "tv_400",
+    "escritorio",
+    "pc",
+    "silla",
+    "papelera",
+    "lampara_pie",
+    "cama",
+    "mesilla",
+    "ventana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cuarto-contador.js",
+    "cuarto-techo.js",
+    "cuarto-cacharros.js",
+    "cuarto-ropa.js",
+    "palabra-javascript.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "discoteca-941fd7af": {
+   "nombre": "discoteca",
+   "desc": "La puerta de una discoteca de noche (Los Ángeles, EE. UU., 2005)",
+   "huella": "941fd7af",
+   "origen": "20261215-v6b83-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "portero": [
+     1.2,
+     0,
+     0
+    ],
+    "navegador": [
+     -1.8,
+     0,
+     0.6
+    ],
+    "puerta_m": [
+     0,
+     0,
+     -3
+    ],
+    "cola": [
+     -5,
+     0,
+     2.5
+    ],
+    "cuerda_m": [
+     0,
+     0,
+     0.8
+    ]
+   },
+   "carteles": {
+    "cartel@1": "DJ 404",
+    "cartel@2": "FRI\n10PM",
+    "cartel@3": "LIVE\nMIX",
+    "cartel@4": "21+",
+    "cartel@5": "VIP",
+    "cartel@6": "ABIERTO",
+    "senal@1": "CLUB →",
+    "cartel@7": "GUEST\nLIST"
+   },
+   "piezas_con_nombre": [
+    "puerta",
+    "neon",
+    "cuerda",
+    "farola_izq",
+    "farola_der"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "cola"
+   ],
+   "piezas_propias": [
+    "palabra-javascript.js",
+    "discoteca-fachada.js",
+    "discoteca-puerta.js",
+    "discoteca-neon.js",
+    "discoteca-cuerda.js",
+    "discoteca-alfombra.js",
+    "discoteca-foco.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "oficina-1e80f97d": {
+   "nombre": "oficina",
+   "desc": "La oficina de soporte de una gran empresa tecnológica de California (2019): blanca, luminosa y minimalista. Sin logos.",
+   "huella": "1e80f97d",
+   "origen": "20261215-v6b83-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "clerk": [
+     0,
+     0,
+     -0.6
+    ],
+    "mostrador": [
+     0,
+     0,
+     -1.2
+    ],
+    "palanca": [
+     2.2,
+     0,
+     -1
+    ],
+    "estado": [
+     1.1,
+     1.9,
+     -3.9
+    ],
+    "centro": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "carteles": {
+    "cartel_support": "SEGURIDAD",
+    "pizarra@1": "FILTRO ACTIVO"
+   },
+   "piezas_con_nombre": [
+    "techo",
+    "respaldo",
+    "estado",
+    "cartel_support",
+    "mostrador",
+    "ordenador_mostrador",
+    "formularios",
+    "palanca",
+    "alfombra_palanca"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "apple-estado.js",
+    "apple-palanca.js",
+    "apple-mostrador.js",
+    "apple-formularios.js",
+    "apple-cola.js",
+    "apple-listones.js",
+    "apple-puesto.js",
+    "apple-techo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2019,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "california",
+    "institucion": "oficina_empresa",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "salon-6f4233d4": {
+   "nombre": "salon",
+   "desc": "el salón acogedor de alguien normal (planos 17 de noche y 23 al amanecer). Ficha en planos.md.",
+   "huella": "6f4233d4",
+   "origen": "20261215-v6b83-es-mx-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "vecina": [
+     -0.5,
+     0,
+     -1.2
+    ],
+    "papelera": [
+     -1.55,
+     0,
+     -1.6
+    ],
+    "portatil": [
+     0.15,
+     0.45,
+     -0.75
+    ],
+    "sofa": [
+     0,
+     0,
+     -2.45
+    ],
+    "mesa": [
+     0.45,
+     0,
+     -0.75
+    ],
+    "ventana": [
+     -2.05,
+     1.5,
+     -2.9
+    ],
+    "tele": [
+     2.65,
+     0.55,
+     -2.8
+    ],
+    "puerta": [
+     -3.4,
+     0,
+     1.2
+    ]
+   },
+   "carteles": {
+    "portatil": "MI PERFIL"
+   },
+   "piezas_con_nombre": [
+    "ventana",
+    "sofa",
+    "lampara",
+    "tele",
+    "mesa",
+    "portatil",
+    "sobre",
+    "papelera"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "sobre.js",
+    "salon-mueble.js",
+    "salon-puf.js",
+    "salon-radiador.js",
+    "salon-bolas.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2005,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": true,
+    "fuente": "ficha",
+    "falta": []
+   }
+  },
+  "escritorio-2377d645": {
+   "nombre": "escritorio",
+   "desc": "escritorio — el taller de copistas (Alejandría, Egipto, 200)",
+   "huella": "2377d645",
+   "origen": "20261216-0557-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     1,
+     0
+    ],
+    "mesa": [
+     0,
+     0,
+     -1
+    ],
+    "libro_a": [
+     -0.68,
+     0.9,
+     -1
+    ],
+    "libro_b": [
+     0.68,
+     0.9,
+     -1
+    ],
+    "sabio": [
+     -1.8,
+     0,
+     -0.2
+    ],
+    "maestro": [
+     2.2,
+     0,
+     0.8
+    ],
+    "puerta": [
+     3.7,
+     0,
+     0.8
+    ],
+    "fulano": [
+     -1.2,
+     0,
+     1.3
+    ],
+    "mengano": [
+     0,
+     0,
+     1.5
+    ],
+    "zutano": [
+     1.2,
+     0,
+     1.3
+    ],
+    "ventana": [
+     2.5,
+     1.8,
+     -3.5
+    ],
+    "cartel_mayo": [
+     -2.8,
+     0.55,
+     -0.3
+    ],
+    "cartel_abril": [
+     -2.2,
+     0.55,
+     1.5
+    ],
+    "cartel_enero": [
+     -0.6,
+     0.55,
+     0.5
+    ],
+    "cartel_marzo": [
+     2.3,
+     0.55,
+     1.5
+    ]
+   },
+   "carteles": {
+    "cartel_mayo": "20 MAYO",
+    "cartel_abril": "ABRIL",
+    "cartel_enero": "ENERO",
+    "cartel_marzo": "MARZO"
+   },
+   "piezas_con_nombre": [
+    "obelisco",
+    "faraon",
+    "puerta",
+    "mesa_taller",
+    "libro_a",
+    "libro_b",
+    "tintero",
+    "pluma",
+    "cartel_mayo",
+    "cartel_abril",
+    "cartel_enero",
+    "cartel_marzo"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "dunas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "escritorio-libro.js",
+    "escritorio-escritura.js",
+    "escritorio-cartel.js",
+    "escritorio-sala.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "egipto",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "historia",
+    "falta": []
+   }
+  },
+  "fiesta-52be33bc": {
+   "nombre": "fiesta",
+   "desc": "fiesta — la sala del festejo (Ciudad de México, México, 2026)",
+   "huella": "52be33bc",
+   "origen": "20261216-0557-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "pastel": [
+     0,
+     0.78,
+     -1.6
+    ],
+    "calendario": [
+     0,
+     2,
+     -3.45
+    ],
+    "obispo": [
+     -2.2,
+     0,
+     0.4
+    ],
+    "gente": [
+     0,
+     0,
+     1.2
+    ],
+    "mesa": [
+     0,
+     0,
+     -1.6
+    ],
+    "ventana_izq": [
+     -3,
+     1.75,
+     -3.5
+    ],
+    "ventana_der": [
+     3,
+     1.75,
+     -3.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "calendario",
+    "pastel"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "montanas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "gente",
+    "gente_izq",
+    "gente_fondo_izq",
+    "gente_fondo_der"
+   ],
+   "piezas_propias": [
+    "calendario.js",
+    "fiesta-calendario.js",
+    "fiesta-pastel.js",
+    "fiesta-globos.js",
+    "fiesta-papelpicado.js",
+    "fiesta-pinata.js",
+    "fiesta-confeti.js",
+    "fiesta-regalos.js",
+    "fiesta-prolongacion.js",
+    "fiesta-sol.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "mexico",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "monasterio-04869f0c": {
+   "nombre": "monasterio",
+   "desc": "monasterio — la celda de Dionisio (Roma, Italia, 525)",
+   "huella": "04869f0c",
+   "origen": "20261216-0557-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "monje": [
+     -0.6,
+     0,
+     0.3
+    ],
+    "abaco": [
+     0.3,
+     0.78,
+     0.55
+    ],
+    "ventana": [
+     -0.6,
+     2.15,
+     -2.8
+    ],
+    "estrella": [
+     -0.6,
+     2.45,
+     -3.1
+    ],
+    "cartel": [
+     0.95,
+     2.2,
+     -2.75
+    ],
+    "mesa": [
+     0.55,
+     0.78,
+     0.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "ventana",
+    "estrella",
+    "cartel_ano1",
+    "mesa",
+    "abaco"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "monasterio-abaco.js",
+    "monasterio-cartel.js",
+    "monasterio-estrella.js",
+    "monasterio-ventana.js",
+    "monasterio-vigas.js",
+    "monasterio-rollo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "italia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "carcel",
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "historia",
+    "falta": []
+   }
+  },
+  "palacio-808db562": {
+   "nombre": "palacio",
+   "desc": "palacio — la sala del trono (Jerusalén, Judea, 4 a. C.)",
+   "huella": "808db562",
+   "origen": "20261216-0557-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "atardecer",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -1
+    ],
+    "trono": [
+     0,
+     0,
+     -3.2
+    ],
+    "herodes": [
+     0,
+     0.25,
+     -3
+    ],
+    "corona_final": [
+     1.4,
+     0,
+     -2
+    ],
+    "monje": [
+     2.4,
+     0,
+     0.4
+    ],
+    "cartel_4ac": [
+     2.05,
+     1.5,
+     -3.3
+    ],
+    "cartel_ano1": [
+     6.5,
+     1.5,
+     -3.3
+    ],
+    "velas": [
+     4.25,
+     1.6,
+     -3.3
+    ]
+   },
+   "carteles": {
+    "cartel_4ac": "4 A. C.",
+    "cartel_ano1": "AÑO 1"
+   },
+   "piezas_con_nombre": [
+    "trono",
+    "brasero1",
+    "cartel_4ac",
+    "vela1",
+    "vela2",
+    "vela3",
+    "vela4",
+    "cartel_ano1"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "palacio-vela.js",
+    "palacio-cartel.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": false,
+    "pais": "israel",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "historia",
+    "falta": []
+   }
+  },
+  "avenida-d8984663": {
+   "nombre": "avenida",
+   "desc": "avenida del banco, Nueva York, EE. UU., 1849",
+   "huella": "d8984663",
+   "origen": "20261216-2259-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "timador": [
+     -3,
+     0,
+     1
+    ],
+    "fila_ini": [
+     0,
+     0,
+     1
+    ],
+    "fila_fin": [
+     9,
+     0,
+     1
+    ],
+    "saco": [
+     -2.4,
+     0,
+     1.4
+    ],
+    "rico2": [
+     4,
+     0,
+     1
+    ],
+    "banco": [
+     4.5,
+     0,
+     -11
+    ],
+    "escalinata": [
+     4.5,
+     0,
+     -5.5
+    ]
+   },
+   "carteles": {
+    "banco": "BANK",
+    "cartel@1": "HATTER",
+    "cartel@2": "TEA & SPICE"
+   },
+   "piezas_con_nombre": [
+    "banco",
+    "casa_izq",
+    "saco"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "ricos"
+   ],
+   "piezas_propias": [],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": "banco",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "cafe-45aedcda": {
+   "nombre": "cafe",
+   "desc": "cafe — café de Nueva York, EE. UU., 1849: sala de madera oscura y papel verde botella, mesa redonda con mantel, dos tazas y una vela.",
+   "huella": "45aedcda",
+   "origen": "20261216-2259-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "amigo": [
+     -0.7,
+     0,
+     0
+    ],
+    "senor": [
+     0.7,
+     0,
+     0.1
+    ],
+    "mesa": [
+     0,
+     0.75,
+     0.4
+    ],
+    "taza_amigo": [
+     -0.22,
+     0.75,
+     0.52
+    ],
+    "taza_senor": [
+     0.22,
+     0.75,
+     0.46
+    ],
+    "vela": [
+     0,
+     0.75,
+     0.3
+    ]
+   },
+   "carteles": {
+    "cartel@1": "COFFEE HOUSE"
+   },
+   "piezas_con_nombre": [
+    "mesa",
+    "taza_amigo",
+    "taza_senor",
+    "vela_mesa",
+    "silla_amigo",
+    "silla_senor",
+    "botellero",
+    "cuadro",
+    "ventana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cafe-taza.js",
+    "cafe-cafetera.js",
+    "cafe-botellero.js",
+    "cafe-perchero.js",
+    "cafe-periodico.js",
+    "cafe-viga.js",
+    "cafe-escupidera.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "calle-ec2f6b4d": {
+   "nombre": "calle",
+   "desc": "calle de Nueva York, EE. UU., 1849: calle empedrada con aceras, casas de ladrillo de tres y cuatro pisos con tiendas,",
+   "huella": "ec2f6b4d",
+   "origen": "20261216-2259-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "timador": [
+     -1.6,
+     0,
+     0
+    ],
+    "senor": [
+     1.2,
+     0,
+     0.4
+    ],
+    "paso": [
+     -5,
+     0,
+     0.5
+    ],
+    "farola": [
+     3.5,
+     0,
+     -2
+    ],
+    "calleFondo": [
+     0,
+     0,
+     -12
+    ],
+    "carro_ini": [
+     5,
+     0,
+     -6
+    ]
+   },
+   "carteles": {
+    "kiosco@1": "NEWS",
+    "tablon@1": "NOTICE"
+   },
+   "piezas_con_nombre": [
+    "acera",
+    "farola",
+    "carro"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "peatonesFondo",
+    "peatonesFondoDer",
+    "gentePuestos",
+    "genteQuiosco"
+   ],
+   "piezas_propias": [
+    "calle-casaladrillo.js",
+    "calle-carro.js",
+    "calle-acera.js",
+    "calle-iglesia.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "plaza-c8fc5e52": {
+   "nombre": "plaza",
+   "desc": "plaza con quiosco de prensa, Nueva York, EE. UU., 1849",
+   "huella": "c8fc5e52",
+   "origen": "20261216-2259-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "amanecer",
+   "marcas": {
+    "corro": [
+     0,
+     0,
+     1
+    ],
+    "timador": [
+     0.4,
+     0,
+     0.8
+    ],
+    "agente_izq": [
+     -0.9,
+     0,
+     0.8
+    ],
+    "agente_der": [
+     1.7,
+     0,
+     0.8
+    ],
+    "gente": [
+     0,
+     0,
+     3
+    ],
+    "cartel_alto": [
+     0,
+     4.5,
+     -2.2
+    ]
+   },
+   "carteles": {
+    "kiosco": "NEWS",
+    "cartel_con": "CONFIDENCE"
+   },
+   "piezas_con_nombre": [
+    "kiosco",
+    "cartel_con"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "ricos",
+    "gente",
+    "agentes"
+   ],
+   "piezas_propias": [
+    "plaza-casa.js",
+    "plaza-fuente.js",
+    "plaza-diarios.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "redaccion-3475d01c": {
+   "nombre": "redaccion",
+   "desc": "redacción de un diario, Nueva York, EE. UU., 1849 (editor con pluma, prensa de imprenta, periódico en un caballete)",
+   "huella": "3475d01c",
+   "origen": "20261216-2259-c1-en-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "editor": [
+     -0.8,
+     0,
+     0.5
+    ],
+    "diario": [
+     1.5,
+     1.2,
+     0
+    ],
+    "escritorio": [
+     -0.8,
+     0,
+     1
+    ],
+    "prensa": [
+     -2,
+     0,
+     -1.7
+    ],
+    "centro": [
+     0.3,
+     1.1,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "EXTRA!",
+    "tablon@1": "NEWS"
+   },
+   "piezas_con_nombre": [
+    "prensa",
+    "diario",
+    "mesa"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "redaccion-imprenta.js",
+    "redaccion-diario.js",
+    "redaccion-cuerda.js",
+    "redaccion-tintero.js",
+    "redaccion-papel.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-17",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }

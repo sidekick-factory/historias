@@ -12,7 +12,7 @@ import acto3 from './actos/acto3.js';
 import acto4 from './actos/acto4.js';
 
 crearCorto({
-  duracion: 62.8,
+  duracion: 63.09,
   palabras: './palabras.json',
   platos: { cuarto, oficina, salon, discoteca, calle },
   reparto,

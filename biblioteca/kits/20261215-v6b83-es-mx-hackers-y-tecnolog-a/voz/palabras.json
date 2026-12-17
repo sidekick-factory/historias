@@ -1,1364 +1,1364 @@
 [
  {
   "i": 0,
-  "texto": "A",
+  "texto": "Un",
   "ini": 0.0,
-  "fin": 0.026
+  "fin": 0.126
  },
  {
   "i": 1,
-  "texto": "nineteen-year-old",
-  "ini": 0.026,
-  "fin": 0.724
+  "texto": "joven",
+  "ini": 0.136,
+  "fin": 0.402
  },
  {
   "i": 2,
-  "texto": "got",
-  "ini": 0.778,
-  "fin": 0.874
+  "texto": "de",
+  "ini": 0.412,
+  "fin": 0.48
  },
  {
   "i": 3,
-  "texto": "a",
-  "ini": 0.874,
-  "fin": 0.896
+  "texto": "diecinueve",
+  "ini": 0.49,
+  "fin": 0.952
  },
  {
   "i": 4,
-  "texto": "million",
-  "ini": 0.896,
-  "fin": 1.325
+  "texto": "años",
+  "ini": 0.962,
+  "fin": 1.257
  },
  {
   "i": 5,
-  "texto": "MySpace",
-  "ini": 1.325,
-  "fin": 1.766
+  "texto": "logró",
+  "ini": 1.267,
+  "fin": 1.474
  },
  {
   "i": 6,
-  "texto": "friend",
-  "ini": 1.766,
-  "fin": 1.948
+  "texto": "un",
+  "ini": 1.484,
+  "fin": 1.592
  },
  {
   "i": 7,
-  "texto": "requests",
-  "ini": 1.948,
-  "fin": 2.378
+  "texto": "millón",
+  "ini": 1.602,
+  "fin": 1.857
  },
  {
   "i": 8,
-  "texto": "in",
-  "ini": 2.388,
-  "fin": 2.496
+  "texto": "de",
+  "ini": 1.867,
+  "fin": 1.926
  },
  {
   "i": 9,
-  "texto": "a",
-  "ini": 2.496,
-  "fin": 2.55
+  "texto": "solicitudes",
+  "ini": 1.936,
+  "fin": 2.546
  },
  {
   "i": 10,
-  "texto": "day",
-  "ini": 2.55,
-  "fin": 2.872
+  "texto": "en",
+  "ini": 2.556,
+  "fin": 2.634
  },
  {
   "i": 11,
-  "texto": "by",
-  "ini": 3.054,
-  "fin": 3.183
+  "texto": "MySpace",
+  "ini": 2.644,
+  "fin": 3.146
  },
  {
   "i": 12,
-  "texto": "breaking",
-  "ini": 3.194,
-  "fin": 3.57
+  "texto": "en",
+  "ini": 3.155,
+  "fin": 3.244
  },
  {
   "i": 13,
-  "texto": "one",
-  "ini": 3.58,
-  "fin": 3.785
+  "texto": "un",
+  "ini": 3.254,
+  "fin": 3.352
  },
  {
   "i": 14,
-  "texto": "word",
-  "ini": 3.795,
-  "fin": 3.989
+  "texto": "día",
+  "ini": 3.362,
+  "fin": 3.598
  },
  {
   "i": 15,
-  "texto": "in",
-  "ini": 3.989,
-  "fin": 4.042
+  "texto": "partiendo",
+  "ini": 3.834,
+  "fin": 4.247
  },
  {
   "i": 16,
-  "texto": "half",
-  "ini": 4.053,
-  "fin": 4.515
+  "texto": "una",
+  "ini": 4.257,
+  "fin": 4.434
  },
  {
   "i": 17,
-  "texto": "You",
-  "ini": 4.628,
-  "fin": 4.693
+  "texto": "palabra",
+  "ini": 4.444,
+  "fin": 4.798
  },
  {
   "i": 18,
-  "texto": "see",
-  "ini": 4.693,
-  "fin": 5.047
+  "texto": "a",
+  "ini": 4.808,
+  "fin": 4.827
  },
  {
   "i": 19,
-  "texto": "MySpace",
-  "ini": 5.263,
-  "fin": 5.703
+  "texto": "la",
+  "ini": 4.837,
+  "fin": 4.916
  },
  {
   "i": 20,
-  "texto": "let",
-  "ini": 5.714,
-  "fin": 5.821
+  "texto": "mitad",
+  "ini": 4.926,
+  "fin": 5.309
  },
  {
   "i": 21,
-  "texto": "everybody",
-  "ini": 5.929,
-  "fin": 6.273
+  "texto": "MySpace",
+  "ini": 5.358,
+  "fin": 5.879
  },
  {
   "i": 22,
-  "texto": "decorate",
-  "ini": 6.337,
-  "fin": 6.734
+  "texto": "dejaba",
+  "ini": 5.889,
+  "fin": 6.194
  },
  {
   "i": 23,
-  "texto": "their",
-  "ini": 6.734,
-  "fin": 6.842
+  "texto": "que",
+  "ini": 6.204,
+  "fin": 6.332
  },
  {
   "i": 24,
-  "texto": "profile",
-  "ini": 6.852,
-  "fin": 7.346
+  "texto": "todos",
+  "ini": 6.341,
+  "fin": 6.617
  },
  {
   "i": 25,
-  "texto": "with",
-  "ini": 7.357,
-  "fin": 7.454
+  "texto": "decoraran",
+  "ini": 6.627,
+  "fin": 7.02
  },
  {
   "i": 26,
-  "texto": "their",
-  "ini": 7.454,
-  "fin": 7.583
+  "texto": "su",
+  "ini": 7.03,
+  "fin": 7.128
  },
  {
   "i": 27,
-  "texto": "own",
-  "ini": 7.583,
-  "fin": 7.733
+  "texto": "perfil",
+  "ini": 7.138,
+  "fin": 7.472
  },
  {
   "i": 28,
-  "texto": "code",
-  "ini": 7.733,
-  "fin": 8.077
+  "texto": "con",
+  "ini": 7.482,
+  "fin": 7.61
  },
  {
   "i": 29,
-  "texto": "So",
-  "ini": 8.23,
-  "fin": 8.402
+  "texto": "su",
+  "ini": 7.62,
+  "fin": 7.728
  },
  {
   "i": 30,
-  "texto": "it",
-  "ini": 8.402,
-  "fin": 8.488
+  "texto": "propio",
+  "ini": 7.738,
+  "fin": 8.043
  },
  {
   "i": 31,
-  "texto": "built",
-  "ini": 8.488,
-  "fin": 8.66
+  "texto": "código",
+  "ini": 8.053,
+  "fin": 8.466
  },
  {
   "i": 32,
-  "texto": "a",
-  "ini": 8.671,
-  "fin": 8.735
+  "texto": "Así",
+  "ini": 8.564,
+  "fin": 8.81
  },
  {
   "i": 33,
-  "texto": "filter",
-  "ini": 8.735,
-  "fin": 9.24
+  "texto": "que",
+  "ini": 8.82,
+  "fin": 8.928
  },
  {
   "i": 34,
-  "texto": "that",
-  "ini": 9.24,
-  "fin": 9.369
+  "texto": "creó",
+  "ini": 8.938,
+  "fin": 9.115
  },
  {
   "i": 35,
-  "texto": "deleted",
-  "ini": 9.369,
-  "fin": 9.798
+  "texto": "un",
+  "ini": 9.125,
+  "fin": 9.223
  },
  {
   "i": 36,
-  "texto": "every",
-  "ini": 9.927,
-  "fin": 10.206
+  "texto": "filtro",
+  "ini": 9.233,
+  "fin": 9.538
  },
  {
   "i": 37,
-  "texto": "dangerous",
-  "ini": 10.217,
-  "fin": 10.679
+  "texto": "que",
+  "ini": 9.548,
+  "fin": 9.636
  },
  {
   "i": 38,
-  "texto": "word",
-  "ini": 10.679,
-  "fin": 10.947
+  "texto": "borraba",
+  "ini": 9.646,
+  "fin": 9.941
  },
  {
   "i": 39,
-  "texto": "starting",
-  "ini": 11.12,
-  "fin": 11.56
+  "texto": "cada",
+  "ini": 9.951,
+  "fin": 10.167
  },
  {
   "i": 40,
-  "texto": "with",
-  "ini": 11.56,
-  "fin": 11.668
+  "texto": "palabra",
+  "ini": 10.177,
+  "fin": 10.502
  },
  {
   "i": 41,
-  "texto": "javascript",
-  "ini": 11.679,
-  "fin": 12.344
+  "texto": "peligrosa",
+  "ini": 10.512,
+  "fin": 11.023
  },
  {
   "i": 42,
-  "texto": "Then",
-  "ini": 12.498,
-  "fin": 12.573
+  "texto": "empezando",
+  "ini": 11.17,
+  "fin": 11.652
  },
  {
   "i": 43,
-  "texto": "a",
-  "ini": 12.573,
-  "fin": 12.627
+  "texto": "por",
+  "ini": 11.662,
+  "fin": 11.819
  },
  {
   "i": 44,
-  "texto": "kid",
-  "ini": 12.627,
-  "fin": 12.906
+  "texto": "javascript",
+  "ini": 11.829,
+  "fin": 12.448
  },
  {
   "i": 45,
-  "texto": "named",
-  "ini": 12.917,
-  "fin": 13.142
+  "texto": "Entonces",
+  "ini": 12.597,
+  "fin": 13.059
  },
  {
   "i": 46,
-  "texto": "Samy",
-  "ini": 13.153,
-  "fin": 13.507
+  "texto": "un",
+  "ini": 13.069,
+  "fin": 13.167
  },
  {
   "i": 47,
-  "texto": "typed",
-  "ini": 13.507,
-  "fin": 13.851
+  "texto": "chico",
+  "ini": 13.177,
+  "fin": 13.423
  },
  {
   "i": 48,
-  "texto": "that",
-  "ini": 14.001,
-  "fin": 14.173
+  "texto": "llamado",
+  "ini": 13.433,
+  "fin": 13.738
  },
  {
   "i": 49,
-  "texto": "word",
-  "ini": 14.184,
-  "fin": 14.367
+  "texto": "Samy",
+  "ini": 13.747,
+  "fin": 14.013
  },
  {
   "i": 50,
-  "texto": "with",
-  "ini": 14.367,
-  "fin": 14.463
+  "texto": "escribió",
+  "ini": 14.023,
+  "fin": 14.406
  },
  {
   "i": 51,
-  "texto": "a",
-  "ini": 14.463,
-  "fin": 14.495
+  "texto": "esa",
+  "ini": 14.416,
+  "fin": 14.583
  },
  {
   "i": 52,
-  "texto": "line",
-  "ini": 14.495,
-  "fin": 14.861
+  "texto": "palabra",
+  "ini": 14.593,
+  "fin": 14.928
  },
  {
   "i": 53,
-  "texto": "break",
-  "ini": 14.871,
-  "fin": 15.183
+  "texto": "con",
+  "ini": 14.937,
+  "fin": 15.095
  },
  {
   "i": 54,
-  "texto": "in",
-  "ini": 15.258,
-  "fin": 15.312
+  "texto": "un",
+  "ini": 15.105,
+  "fin": 15.203
  },
  {
   "i": 55,
-  "texto": "the",
-  "ini": 15.312,
-  "fin": 15.365
+  "texto": "salto",
+  "ini": 15.213,
+  "fin": 15.498
  },
  {
   "i": 56,
-  "texto": "middle",
-  "ini": 15.376,
-  "fin": 15.666
+  "texto": "de",
+  "ini": 15.508,
+  "fin": 15.587
  },
  {
   "i": 57,
-  "texto": "An",
-  "ini": 15.769,
-  "fin": 15.833
+  "texto": "línea",
+  "ini": 15.596,
+  "fin": 15.882
  },
  {
   "i": 58,
-  "texto": "engineer",
-  "ini": 15.844,
-  "fin": 16.209
+  "texto": "a",
+  "ini": 15.891,
+  "fin": 15.921
  },
  {
   "i": 59,
-  "texto": "laughed",
-  "ini": 16.22,
-  "fin": 16.617
+  "texto": "la",
+  "ini": 15.931,
+  "fin": 16.019
  },
  {
   "i": 60,
-  "texto": "That's",
-  "ini": 16.765,
-  "fin": 16.807
+  "texto": "mitad",
+  "ini": 16.029,
+  "fin": 16.413
  },
  {
   "i": 61,
-  "texto": "not",
-  "ini": 16.85,
-  "fin": 16.99
+  "texto": "Un",
+  "ini": 16.451,
+  "fin": 16.569
  },
  {
   "i": 62,
-  "texto": "a",
-  "ini": 16.99,
-  "fin": 17.012
+  "texto": "ingeniero",
+  "ini": 16.579,
+  "fin": 16.982
  },
  {
   "i": 63,
-  "texto": "hack",
-  "ini": 17.012,
-  "fin": 17.344
+  "texto": "se",
+  "ini": 16.992,
+  "fin": 17.1
  },
  {
   "i": 64,
-  "texto": "that's",
-  "ini": 17.438,
-  "fin": 17.567
+  "texto": "rio",
+  "ini": 17.11,
+  "fin": 17.395
  },
  {
   "i": 65,
-  "texto": "a",
-  "ini": 17.567,
-  "fin": 17.61
+  "texto": "Eso",
+  "ini": 17.562,
+  "fin": 17.768
  },
  {
   "i": 66,
-  "texto": "typo",
-  "ini": 17.61,
-  "fin": 18.126
+  "texto": "no",
+  "ini": 17.778,
+  "fin": 17.916
  },
  {
   "i": 67,
-  "texto": "His",
-  "ini": 18.315,
-  "fin": 18.401
+  "texto": "es",
+  "ini": 17.926,
+  "fin": 18.044
  },
  {
   "i": 68,
-  "texto": "page",
-  "ini": 18.401,
-  "fin": 18.723
+  "texto": "hackeo",
+  "ini": 18.054,
+  "fin": 18.408
  },
  {
   "i": 69,
-  "texto": "did",
-  "ini": 18.734,
-  "fin": 18.884
+  "texto": "es",
+  "ini": 18.555,
+  "fin": 18.702
  },
  {
   "i": 70,
-  "texto": "two",
-  "ini": 18.895,
-  "fin": 19.153
+  "texto": "una",
+  "ini": 18.712,
+  "fin": 18.85
  },
  {
   "i": 71,
-  "texto": "things",
-  "ini": 19.153,
-  "fin": 19.7
+  "texto": "errata",
+  "ini": 18.859,
+  "fin": 19.223
  },
  {
   "i": 72,
-  "texto": "It",
-  "ini": 19.874,
-  "fin": 19.938
+  "texto": "Su",
+  "ini": 19.322,
+  "fin": 19.499
  },
  {
   "i": 73,
-  "texto": "friended",
-  "ini": 19.938,
-  "fin": 20.218
+  "texto": "página",
+  "ini": 19.509,
+  "fin": 19.843
  },
  {
   "i": 74,
-  "texto": "him",
-  "ini": 20.228,
-  "fin": 20.4
+  "texto": "hacía",
+  "ini": 19.853,
+  "fin": 20.119
  },
  {
   "i": 75,
-  "texto": "and",
-  "ini": 20.614,
-  "fin": 20.668
+  "texto": "dos",
+  "ini": 20.128,
+  "fin": 20.305
  },
  {
   "i": 76,
-  "texto": "it",
-  "ini": 20.668,
-  "fin": 20.797
+  "texto": "cosas",
+  "ini": 20.315,
+  "fin": 20.748
  },
  {
   "i": 77,
-  "texto": "wrote",
-  "ini": 20.797,
-  "fin": 21.065
+  "texto": "Lo",
+  "ini": 20.857,
+  "fin": 20.975
  },
  {
   "i": 78,
-  "texto": "but",
-  "ini": 21.21,
-  "fin": 21.318
+  "texto": "agregaba",
+  "ini": 20.984,
+  "fin": 21.348
  },
  {
   "i": 79,
-  "texto": "most",
-  "ini": 21.318,
-  "fin": 21.575
+  "texto": "como",
+  "ini": 21.358,
+  "fin": 21.545
  },
  {
   "i": 80,
-  "texto": "of",
-  "ini": 21.575,
-  "fin": 21.651
+  "texto": "amigo",
+  "ini": 21.555,
+  "fin": 21.84
  },
  {
   "i": 81,
-  "texto": "all",
-  "ini": 21.651,
-  "fin": 21.898
+  "texto": "y",
+  "ini": 21.85,
+  "fin": 21.919
  },
  {
   "i": 82,
-  "texto": "Samy",
-  "ini": 22.073,
-  "fin": 22.524
+  "texto": "escribía",
+  "ini": 21.929,
+  "fin": 22.312
  },
  {
   "i": 83,
-  "texto": "is",
-  "ini": 22.535,
-  "fin": 22.642
+  "texto": "en",
+  "ini": 22.322,
+  "fin": 22.381
  },
  {
   "i": 84,
-  "texto": "my",
-  "ini": 22.642,
-  "fin": 22.782
+  "texto": "tu",
+  "ini": 22.391,
+  "fin": 22.47
  },
  {
   "i": 85,
-  "texto": "hero",
-  "ini": 22.793,
-  "fin": 23.179
+  "texto": "perfil",
+  "ini": 22.479,
+  "fin": 22.833
  },
  {
   "i": 86,
-  "texto": "on",
-  "ini": 23.179,
-  "fin": 23.265
+  "texto": "pero",
+  "ini": 22.959,
+  "fin": 23.117
  },
  {
   "i": 87,
-  "texto": "your",
-  "ini": 23.265,
-  "fin": 23.34
+  "texto": "sobre",
+  "ini": 23.126,
+  "fin": 23.343
  },
  {
   "i": 88,
-  "texto": "profile",
-  "ini": 23.34,
-  "fin": 23.899
+  "texto": "todo",
+  "ini": 23.353,
+  "fin": 23.628
  },
  {
   "i": 89,
-  "texto": "By",
-  "ini": 24.023,
-  "fin": 24.109
+  "texto": "Samy",
+  "ini": 23.835,
+  "fin": 24.13
  },
  {
   "i": 90,
-  "texto": "morning",
-  "ini": 24.12,
-  "fin": 24.496
+  "texto": "es",
+  "ini": 24.139,
+  "fin": 24.267
  },
  {
   "i": 91,
-  "texto": "two",
-  "ini": 24.66,
-  "fin": 24.811
+  "texto": "mi",
+  "ini": 24.277,
+  "fin": 24.415
  },
  {
   "i": 92,
-  "texto": "hundred",
-  "ini": 24.811,
-  "fin": 24.972
+  "texto": "héroe",
+  "ini": 24.425,
+  "fin": 24.68
  },
  {
   "i": 93,
-  "texto": "friend",
-  "ini": 24.972,
-  "fin": 25.133
+  "texto": "Para",
+  "ini": 24.779,
+  "fin": 24.956
  },
  {
   "i": 94,
-  "texto": "requests",
-  "ini": 25.144,
-  "fin": 25.756
+  "texto": "la",
+  "ini": 24.966,
+  "fin": 25.035
  },
  {
   "i": 95,
-  "texto": "An",
-  "ini": 25.93,
-  "fin": 26.005
+  "texto": "mañana",
+  "ini": 25.044,
+  "fin": 25.408
  },
  {
   "i": 96,
-  "texto": "hour",
-  "ini": 26.005,
-  "fin": 26.22
+  "texto": "doscientas",
+  "ini": 25.604,
+  "fin": 25.988
  },
  {
   "i": 97,
-  "texto": "later",
-  "ini": 26.22,
-  "fin": 26.542
+  "texto": "solicitudes",
+  "ini": 25.997,
+  "fin": 26.548
  },
  {
   "i": 98,
-  "texto": "four",
-  "ini": 26.67,
-  "fin": 26.818
+  "texto": "de",
+  "ini": 26.558,
+  "fin": 26.617
  },
  {
   "i": 99,
-  "texto": "hundred",
-  "ini": 26.818,
-  "fin": 27.14
+  "texto": "amistad",
+  "ini": 26.627,
+  "fin": 27.069
  },
  {
   "i": 100,
-  "texto": "It's",
-  "ini": 27.347,
-  "fin": 27.358
+  "texto": "Una",
+  "ini": 27.118,
+  "fin": 27.315
  },
  {
   "i": 101,
-  "texto": "official",
-  "ini": 27.411,
-  "fin": 27.884
+  "texto": "hora",
+  "ini": 27.325,
+  "fin": 27.482
  },
  {
   "i": 102,
-  "texto": "Samy",
-  "ini": 28.109,
-  "fin": 28.421
+  "texto": "después",
+  "ini": 27.492,
+  "fin": 27.934
  },
  {
   "i": 103,
-  "texto": "wrote",
-  "ini": 28.421,
-  "fin": 28.614
+  "texto": "cuatrocientas",
+  "ini": 28.061,
+  "fin": 28.789
  },
  {
   "i": 104,
-  "texto": "on",
-  "ini": 28.614,
-  "fin": 28.711
+  "texto": "Es",
+  "ini": 28.908,
+  "fin": 29.055
  },
  {
   "i": 105,
-  "texto": "his",
-  "ini": 28.711,
-  "fin": 28.797
+  "texto": "oficial",
+  "ini": 29.065,
+  "fin": 29.458
  },
  {
   "i": 106,
-  "texto": "blog",
-  "ini": 28.807,
-  "fin": 29.215
+  "texto": "escribió",
+  "ini": 29.665,
+  "fin": 30.048
  },
  {
   "i": 107,
-  "texto": "I'm",
-  "ini": 29.453,
-  "fin": 29.453
+  "texto": "Samy",
+  "ini": 30.058,
+  "fin": 30.343
  },
  {
   "i": 108,
-  "texto": "popular",
-  "ini": 29.507,
-  "fin": 30.055
+  "texto": "en",
+  "ini": 30.353,
+  "fin": 30.432
  },
  {
   "i": 109,
-  "texto": "The",
-  "ini": 30.249,
-  "fin": 30.314
+  "texto": "su",
+  "ini": 30.441,
+  "fin": 30.55
  },
  {
   "i": 110,
-  "texto": "engineers",
-  "ini": 30.314,
-  "fin": 30.808
+  "texto": "blog",
+  "ini": 30.559,
+  "fin": 30.796
  },
  {
   "i": 111,
-  "texto": "checked",
-  "ini": 30.808,
-  "fin": 31.108
+  "texto": "Soy",
+  "ini": 30.914,
+  "fin": 31.16
  },
  {
   "i": 112,
-  "texto": "their",
-  "ini": 31.119,
-  "fin": 31.259
+  "texto": "popular",
+  "ini": 31.17,
+  "fin": 31.642
  },
  {
   "i": 113,
-  "texto": "filter",
-  "ini": 31.259,
-  "fin": 31.806
+  "texto": "Los",
+  "ini": 31.711,
+  "fin": 31.878
  },
  {
   "i": 114,
-  "texto": "Still",
-  "ini": 31.948,
-  "fin": 32.238
+  "texto": "ingenieros",
+  "ini": 31.888,
+  "fin": 32.35
  },
  {
   "i": 115,
-  "texto": "blocking",
-  "ini": 32.249,
-  "fin": 32.7
+  "texto": "revisaron",
+  "ini": 32.36,
+  "fin": 32.782
  },
  {
   "i": 116,
-  "texto": "javascript",
-  "ini": 32.722,
-  "fin": 33.42
+  "texto": "su",
+  "ini": 32.792,
+  "fin": 32.901
  },
  {
   "i": 117,
-  "texto": "just",
-  "ini": 33.555,
-  "fin": 33.695
+  "texto": "filtro",
+  "ini": 32.91,
+  "fin": 33.294
  },
  {
   "i": 118,
-  "texto": "like",
-  "ini": 33.695,
-  "fin": 33.824
+  "texto": "Seguía",
+  "ini": 33.363,
+  "fin": 33.717
  },
  {
   "i": 119,
-  "texto": "always",
-  "ini": 33.834,
-  "fin": 34.457
+  "texto": "bloqueando",
+  "ini": 33.726,
+  "fin": 34.11
  },
  {
   "i": 120,
-  "texto": "So",
-  "ini": 34.59,
-  "fin": 34.708
+  "texto": "javascript",
+  "ini": 34.12,
+  "fin": 34.72
  },
  {
   "i": 121,
-  "texto": "how",
-  "ini": 34.708,
-  "fin": 34.837
+  "texto": "como",
+  "ini": 34.876,
+  "fin": 35.063
  },
  {
   "i": 122,
-  "texto": "can",
-  "ini": 34.837,
-  "fin": 34.945
+  "texto": "siempre",
+  "ini": 35.073,
+  "fin": 35.457
  },
  {
   "i": 123,
-  "texto": "one",
-  "ini": 34.945,
-  "fin": 35.138
+  "texto": "Entonces",
+  "ini": 35.555,
+  "fin": 36.116
  },
  {
   "i": 124,
-  "texto": "line",
-  "ini": 35.138,
-  "fin": 35.363
+  "texto": "cómo",
+  "ini": 36.273,
+  "fin": 36.45
  },
  {
   "i": 125,
-  "texto": "break",
-  "ini": 35.363,
-  "fin": 35.707
+  "texto": "le",
+  "ini": 36.46,
+  "fin": 36.538
  },
  {
   "i": 126,
-  "texto": "beat",
-  "ini": 35.718,
-  "fin": 35.975
+  "texto": "gana",
+  "ini": 36.548,
+  "fin": 36.764
  },
  {
   "i": 127,
-  "texto": "a",
-  "ini": 36.136,
-  "fin": 36.158
+  "texto": "un",
+  "ini": 36.774,
+  "fin": 36.882
  },
  {
   "i": 128,
-  "texto": "whole",
-  "ini": 36.168,
-  "fin": 36.469
+  "texto": "salto",
+  "ini": 36.892,
+  "fin": 37.158
  },
  {
   "i": 129,
-  "texto": "engineering",
-  "ini": 36.469,
-  "fin": 36.845
+  "texto": "de",
+  "ini": 37.168,
+  "fin": 37.246
  },
  {
   "i": 130,
-  "texto": "team",
-  "ini": 36.845,
-  "fin": 37.135
+  "texto": "línea",
+  "ini": 37.256,
+  "fin": 37.561
  },
  {
   "i": 131,
-  "texto": "You",
-  "ini": 37.319,
-  "fin": 37.394
+  "texto": "a",
+  "ini": 37.571,
+  "fin": 37.62
  },
  {
   "i": 132,
-  "texto": "see",
-  "ini": 37.404,
-  "fin": 37.813
+  "texto": "todo",
+  "ini": 37.63,
+  "fin": 37.856
  },
  {
   "i": 133,
-  "texto": "the",
-  "ini": 37.968,
-  "fin": 38.054
+  "texto": "un",
+  "ini": 37.866,
+  "fin": 37.994
  },
  {
   "i": 134,
-  "texto": "filter",
-  "ini": 38.065,
-  "fin": 38.376
+  "texto": "equipo",
+  "ini": 38.004,
+  "fin": 38.299
  },
  {
   "i": 135,
-  "texto": "was",
-  "ini": 38.376,
-  "fin": 38.473
+  "texto": "de",
+  "ini": 38.308,
+  "fin": 38.387
  },
  {
   "i": 136,
-  "texto": "a",
-  "ini": 38.473,
-  "fin": 38.516
+  "texto": "ingeniería",
+  "ini": 38.397,
+  "fin": 38.997
  },
  {
   "i": 137,
-  "texto": "bouncer",
-  "ini": 38.526,
-  "fin": 38.945
+  "texto": "El",
+  "ini": 39.095,
+  "fin": 39.243
  },
  {
   "i": 138,
-  "texto": "with",
-  "ini": 38.945,
-  "fin": 39.042
+  "texto": "filtro",
+  "ini": 39.253,
+  "fin": 39.567
  },
  {
   "i": 139,
-  "texto": "a",
-  "ini": 39.042,
-  "fin": 39.063
+  "texto": "era",
+  "ini": 39.577,
+  "fin": 39.705
  },
  {
   "i": 140,
-  "texto": "list",
-  "ini": 39.063,
-  "fin": 39.31
+  "texto": "un",
+  "ini": 39.715,
+  "fin": 39.803
  },
  {
   "i": 141,
-  "texto": "of",
-  "ini": 39.321,
-  "fin": 39.375
+  "texto": "cadenero",
+  "ini": 39.813,
+  "fin": 40.217
  },
  {
   "i": 142,
-  "texto": "banned",
-  "ini": 39.375,
-  "fin": 39.59
+  "texto": "con",
+  "ini": 40.226,
+  "fin": 40.374
  },
  {
   "i": 143,
-  "texto": "names",
-  "ini": 39.59,
-  "fin": 39.998
+  "texto": "una",
+  "ini": 40.384,
+  "fin": 40.512
  },
  {
   "i": 144,
-  "texto": "and",
-  "ini": 40.153,
-  "fin": 40.314
+  "texto": "lista",
+  "ini": 40.521,
+  "fin": 40.797
  },
  {
   "i": 145,
-  "texto": "it",
-  "ini": 40.454,
-  "fin": 40.518
+  "texto": "de",
+  "ini": 40.807,
+  "fin": 40.895
  },
  {
   "i": 146,
-  "texto": "only",
-  "ini": 40.529,
-  "fin": 40.776
+  "texto": "nombres",
+  "ini": 40.905,
+  "fin": 41.22
  },
  {
   "i": 147,
-  "texto": "stopped",
-  "ini": 40.787,
-  "fin": 41.238
+  "texto": "prohibidos",
+  "ini": 41.23,
+  "fin": 41.702
  },
  {
   "i": 148,
-  "texto": "the",
-  "ini": 41.238,
-  "fin": 41.292
+  "texto": "y",
+  "ini": 41.888,
+  "fin": 41.938
  },
  {
   "i": 149,
-  "texto": "exact",
-  "ini": 41.292,
-  "fin": 41.743
+  "texto": "solo",
+  "ini": 41.947,
+  "fin": 42.183
  },
  {
   "i": 150,
-  "texto": "spelling",
-  "ini": 41.743,
-  "fin": 42.151
+  "texto": "frenaba",
+  "ini": 42.193,
+  "fin": 42.538
  },
  {
   "i": 151,
-  "texto": "But",
-  "ini": 42.275,
-  "fin": 42.339
+  "texto": "la",
+  "ini": 42.547,
+  "fin": 42.626
  },
  {
   "i": 152,
-  "texto": "some",
-  "ini": 42.339,
-  "fin": 42.479
+  "texto": "escritura",
+  "ini": 42.636,
+  "fin": 43.019
  },
  {
   "i": 153,
-  "texto": "browsers",
-  "ini": 42.479,
-  "fin": 42.93
+  "texto": "exacta",
+  "ini": 43.029,
+  "fin": 43.442
  },
  {
   "i": 154,
-  "texto": "are",
-  "ini": 42.93,
-  "fin": 42.973
+  "texto": "Algunos",
+  "ini": 43.561,
+  "fin": 43.935
  },
  {
   "i": 155,
-  "texto": "more",
-  "ini": 42.973,
-  "fin": 43.209
+  "texto": "navegadores",
+  "ini": 43.944,
+  "fin": 44.407
  },
  {
   "i": 156,
-  "texto": "relaxed",
-  "ini": 43.209,
-  "fin": 43.757
+  "texto": "son",
+  "ini": 44.417,
+  "fin": 44.574
  },
  {
   "i": 157,
-  "texto": "They",
-  "ini": 43.941,
-  "fin": 44.038
+  "texto": "más",
+  "ini": 44.584,
+  "fin": 44.771
  },
  {
   "i": 158,
-  "texto": "read",
-  "ini": 44.049,
-  "fin": 44.349
+  "texto": "relajados",
+  "ini": 44.78,
+  "fin": 45.341
  },
  {
   "i": 159,
-  "texto": "java",
-  "ini": 44.51,
-  "fin": 44.951
+  "texto": "Leen",
+  "ini": 45.44,
+  "fin": 45.725
  },
  {
   "i": 160,
-  "texto": "a",
-  "ini": 45.08,
-  "fin": 45.133
+  "texto": "java",
+  "ini": 45.735,
+  "fin": 46.04
  },
  {
   "i": 161,
-  "texto": "line",
-  "ini": 45.133,
-  "fin": 45.466
+  "texto": "salto",
+  "ini": 46.226,
+  "fin": 46.501
  },
  {
   "i": 162,
-  "texto": "break",
-  "ini": 45.466,
-  "fin": 45.788
+  "texto": "de",
+  "ini": 46.511,
+  "fin": 46.589
  },
  {
   "i": 163,
-  "texto": "script",
-  "ini": 45.842,
-  "fin": 46.315
+  "texto": "línea",
+  "ini": 46.599,
+  "fin": 46.904
  },
  {
   "i": 164,
-  "texto": "as",
-  "ini": 46.454,
-  "fin": 46.583
+  "texto": "script",
+  "ini": 47.071,
+  "fin": 47.474
  },
  {
   "i": 165,
-  "texto": "one",
-  "ini": 46.583,
-  "fin": 46.862
+  "texto": "como",
+  "ini": 47.484,
+  "fin": 47.651
  },
  {
   "i": 166,
-  "texto": "word",
-  "ini": 46.873,
-  "fin": 47.206
+  "texto": "una",
+  "ini": 47.661,
+  "fin": 47.848
  },
  {
   "i": 167,
-  "texto": "and",
-  "ini": 47.379,
-  "fin": 47.475
+  "texto": "palabra",
+  "ini": 47.857,
+  "fin": 48.231
  },
  {
   "i": 168,
-  "texto": "waved",
-  "ini": 47.486,
-  "fin": 47.765
+  "texto": "y",
+  "ini": 48.388,
+  "fin": 48.457
  },
  {
   "i": 169,
-  "texto": "it",
-  "ini": 47.776,
-  "fin": 47.83
+  "texto": "lo",
+  "ini": 48.467,
+  "fin": 48.555
  },
  {
   "i": 170,
-  "texto": "in",
-  "ini": 47.841,
-  "fin": 48.045
+  "texto": "dejaron",
+  "ini": 48.565,
+  "fin": 48.909
  },
  {
   "i": 171,
-  "texto": "Like",
-  "ini": 48.238,
-  "fin": 48.324
+  "texto": "pasar",
+  "ini": 48.919,
+  "fin": 49.303
  },
  {
   "i": 172,
-  "texto": "a",
-  "ini": 48.324,
-  "fin": 48.367
+  "texto": "Como",
+  "ini": 49.381,
+  "fin": 49.568
  },
  {
   "i": 173,
-  "texto": "chain",
-  "ini": 48.367,
-  "fin": 48.679
+  "texto": "una",
+  "ini": 49.578,
+  "fin": 49.755
  },
  {
   "i": 174,
-  "texto": "letter",
-  "ini": 48.679,
-  "fin": 48.958
+  "texto": "cadena",
+  "ini": 49.765,
+  "fin": 50.06
  },
  {
   "i": 175,
-  "texto": "that",
-  "ini": 48.969,
-  "fin": 49.13
+  "texto": "que",
+  "ini": 50.07,
+  "fin": 50.158
  },
  {
   "i": 176,
-  "texto": "mails",
-  "ini": 49.13,
-  "fin": 49.527
+  "texto": "se",
+  "ini": 50.168,
+  "fin": 50.266
  },
  {
   "i": 177,
-  "texto": "itself",
-  "ini": 49.538,
-  "fin": 50.139
+  "texto": "manda",
+  "ini": 50.276,
+  "fin": 50.502
  },
  {
   "i": 178,
-  "texto": "open",
-  "ini": 50.28,
-  "fin": 50.506
+  "texto": "sola",
+  "ini": 50.512,
+  "fin": 50.798
  },
  {
   "i": 179,
-  "texto": "it",
-  "ini": 50.506,
-  "fin": 50.624
+  "texto": "la",
+  "ini": 51.013,
+  "fin": 51.121
  },
  {
   "i": 180,
-  "texto": "and",
-  "ini": 50.769,
-  "fin": 50.844
+  "texto": "abres",
+  "ini": 51.131,
+  "fin": 51.367
  },
  {
   "i": 181,
-  "texto": "it",
-  "ini": 50.844,
-  "fin": 50.919
+  "texto": "y",
+  "ini": 51.377,
+  "fin": 51.416
  },
  {
   "i": 182,
-  "texto": "copies",
-  "ini": 50.919,
-  "fin": 51.327
+  "texto": "se",
+  "ini": 51.426,
+  "fin": 51.544
  },
  {
   "i": 183,
-  "texto": "itself",
-  "ini": 51.338,
-  "fin": 51.8
+  "texto": "copia",
+  "ini": 51.554,
+  "fin": 51.83
  },
  {
   "i": 184,
-  "texto": "onto",
-  "ini": 51.853,
-  "fin": 52.036
+  "texto": "en",
+  "ini": 51.839,
+  "fin": 51.908
  },
  {
   "i": 185,
-  "texto": "your",
-  "ini": 52.036,
-  "fin": 52.133
+  "texto": "tu",
+  "ini": 51.918,
+  "fin": 51.997
  },
  {
   "i": 186,
-  "texto": "page",
-  "ini": 52.133,
-  "fin": 52.562
+  "texto": "página",
+  "ini": 52.007,
+  "fin": 52.41
  },
  {
   "i": 187,
-  "texto": "Twenty",
-  "ini": 52.737,
-  "fin": 52.984
+  "texto": "A",
+  "ini": 52.518,
+  "fin": 52.627
  },
  {
   "i": 188,
-  "texto": "hours",
-  "ini": 52.994,
-  "fin": 53.284
+  "texto": "las",
+  "ini": 52.636,
+  "fin": 52.804
  },
  {
   "i": 189,
-  "texto": "in",
-  "ini": 53.284,
-  "fin": 53.478
+  "texto": "veinte",
+  "ini": 52.813,
+  "fin": 53.059
  },
  {
   "i": 190,
-  "texto": "about",
-  "ini": 53.695,
-  "fin": 53.866
+  "texto": "horas",
+  "ini": 53.069,
+  "fin": 53.354
  },
  {
   "i": 191,
-  "texto": "a",
-  "ini": 53.877,
-  "fin": 53.899
+  "texto": "cerca",
+  "ini": 53.541,
+  "fin": 53.865
  },
  {
   "i": 192,
-  "texto": "million",
-  "ini": 53.899,
-  "fin": 54.285
+  "texto": "de",
+  "ini": 53.875,
+  "fin": 53.974
  },
  {
   "i": 193,
-  "texto": "profiles",
-  "ini": 54.296,
-  "fin": 54.833
+  "texto": "un",
+  "ini": 53.983,
+  "fin": 54.082
  },
  {
   "i": 194,
-  "texto": "had",
-  "ini": 54.833,
-  "fin": 55.058
+  "texto": "millón",
+  "ini": 54.092,
+  "fin": 54.347
  },
  {
   "i": 195,
-  "texto": "it",
-  "ini": 55.058,
-  "fin": 55.198
+  "texto": "de",
+  "ini": 54.357,
+  "fin": 54.426
  },
  {
   "i": 196,
-  "texto": "MySpace",
-  "ini": 55.312,
-  "fin": 55.742
+  "texto": "perfiles",
+  "ini": 54.436,
+  "fin": 54.888
  },
  {
   "i": 197,
-  "texto": "had",
-  "ini": 55.742,
-  "fin": 55.828
+  "texto": "la",
+  "ini": 54.898,
+  "fin": 54.977
  },
  {
   "i": 198,
-  "texto": "to",
-  "ini": 55.839,
-  "fin": 55.871
+  "texto": "tenían",
+  "ini": 54.987,
+  "fin": 55.4
  },
  {
   "i": 199,
-  "texto": "shut",
-  "ini": 55.871,
-  "fin": 56.096
+  "texto": "MySpace",
+  "ini": 55.468,
+  "fin": 56.039
  },
  {
   "i": 200,
-  "texto": "down",
-  "ini": 56.096,
-  "fin": 56.311
+  "texto": "tuvo",
+  "ini": 56.048,
+  "fin": 56.265
  },
  {
   "i": 201,
-  "texto": "its",
-  "ini": 56.311,
-  "fin": 56.44
+  "texto": "que",
+  "ini": 56.275,
+  "fin": 56.353
  },
  {
   "i": 202,
-  "texto": "own",
-  "ini": 56.451,
-  "fin": 56.666
+  "texto": "apagar",
+  "ini": 56.363,
+  "fin": 56.668
  },
  {
   "i": 203,
-  "texto": "website",
-  "ini": 56.676,
-  "fin": 57.17
+  "texto": "su",
+  "ini": 56.678,
+  "fin": 56.786
  },
  {
   "i": 204,
-  "texto": "to",
-  "ini": 57.245,
-  "fin": 57.331
+  "texto": "propio",
+  "ini": 56.796,
+  "fin": 57.061
  },
  {
   "i": 205,
-  "texto": "get",
-  "ini": 57.342,
-  "fin": 57.514
+  "texto": "sitio",
+  "ini": 57.071,
+  "fin": 57.386
  },
  {
   "i": 206,
-  "texto": "rid",
-  "ini": 57.525,
-  "fin": 57.632
+  "texto": "para",
+  "ini": 57.396,
+  "fin": 57.563
  },
  {
   "i": 207,
-  "texto": "of",
-  "ini": 57.632,
-  "fin": 57.696
+  "texto": "quitárselo",
+  "ini": 57.573,
+  "fin": 58.055
  },
  {
   "i": 208,
-  "texto": "it",
-  "ini": 57.696,
-  "fin": 57.847
+  "texto": "de",
+  "ini": 58.065,
+  "fin": 58.133
  },
  {
   "i": 209,
-  "texto": "The",
-  "ini": 57.971,
-  "fin": 58.025
+  "texto": "encima",
+  "ini": 58.143,
+  "fin": 58.517
  },
  {
   "i": 210,
-  "texto": "engineer",
-  "ini": 58.025,
-  "fin": 58.422
+  "texto": "El",
+  "ini": 58.646,
+  "fin": 58.783
  },
  {
   "i": 211,
-  "texto": "who",
-  "ini": 58.433,
-  "fin": 58.562
+  "texto": "ingeniero",
+  "ini": 58.793,
+  "fin": 59.206
  },
  {
   "i": 212,
-  "texto": "called",
-  "ini": 58.562,
-  "fin": 58.787
+  "texto": "que",
+  "ini": 59.216,
+  "fin": 59.305
  },
  {
   "i": 213,
-  "texto": "it",
-  "ini": 58.787,
-  "fin": 58.83
+  "texto": "dijo",
+  "ini": 59.314,
+  "fin": 59.531
  },
  {
   "i": 214,
-  "texto": "a",
-  "ini": 58.83,
-  "fin": 58.862
+  "texto": "errata",
+  "ini": 59.541,
+  "fin": 59.816
  },
  {
   "i": 215,
-  "texto": "typo",
-  "ini": 58.862,
-  "fin": 59.421
+  "texto": "pasó",
+  "ini": 59.826,
+  "fin": 60.081
  },
  {
   "i": 216,
-  "texto": "spent",
-  "ini": 59.637,
-  "fin": 59.895
+  "texto": "la",
+  "ini": 60.091,
+  "fin": 60.18
  },
  {
   "i": 217,
-  "texto": "the",
-  "ini": 59.895,
-  "fin": 59.959
+  "texto": "noche",
+  "ini": 60.19,
+  "fin": 60.455
  },
  {
   "i": 218,
-  "texto": "night",
-  "ini": 59.959,
-  "fin": 60.292
+  "texto": "limpiando",
+  "ini": 60.465,
+  "fin": 60.937
  },
  {
   "i": 219,
-  "texto": "cleaning",
-  "ini": 60.378,
-  "fin": 60.722
+  "texto": "El",
+  "ini": 61.036,
+  "fin": 61.193
  },
  {
   "i": 220,
-  "texto": "up",
-  "ini": 60.733,
-  "fin": 60.958
+  "texto": "error",
+  "ini": 61.203,
+  "fin": 61.439
  },
  {
   "i": 221,
-  "texto": "Turns",
-  "ini": 61.052,
-  "fin": 61.256
+  "texto": "era",
+  "ini": 61.449,
+  "fin": 61.567
  },
  {
   "i": 222,
-  "texto": "out",
-  "ini": 61.256,
-  "fin": 61.374
+  "texto": "de",
+  "ini": 61.577,
+  "fin": 61.665
  },
  {
   "i": 223,
-  "texto": "the",
-  "ini": 61.374,
-  "fin": 61.417
+  "texto": "MySpace",
+  "ini": 61.675,
+  "fin": 62.255
  },
  {
   "i": 224,
-  "texto": "typo",
-  "ini": 61.428,
-  "fin": 61.889
+  "texto": "no",
+  "ini": 62.413,
+  "fin": 62.57
  },
  {
   "i": 225,
-  "texto": "was",
-  "ini": 62.018,
-  "fin": 62.19
+  "texto": "de",
+  "ini": 62.58,
+  "fin": 62.658
  },
  {
   "i": 226,
-  "texto": "theirs",
-  "ini": 62.19,
-  "fin": 62.684
+  "texto": "Samy",
+  "ini": 62.668,
+  "fin": 62.993
  }
 ]

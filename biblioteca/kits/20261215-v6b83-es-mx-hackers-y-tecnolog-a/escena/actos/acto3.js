@@ -20,128 +20,128 @@ const lista = (plato, camara) => {
 
 // ---------------------------------------------------------------- plano 13
 const p13 = {
-  plato: 'discoteca', de: 'p131', transicion: 'fundido',
+  plato: 'discoteca', de: 'p137', transicion: 'fundido',
   camara: [
     { pos: [-2.0, 2.2, 10.5], mira: [-1.2, 1.9, -3], focal: 24, empuje: 0.03 },
-    { t: 'p136', a: 'portero', alto: 3.2, apunta: 0.55, lado: -14, altura: 2, focal: 40, dur: 0.3, empuje: 0.04 },
-    { t: 'p140', pos: [-0.6, 1.3, 3.2], mira: [1.0, 1.25, 0], focal: 36, dur: 0.25, empuje: 0.05 },
+    { t: 'p141', a: 'portero', alto: 3.2, apunta: 0.55, lado: -14, altura: 2, focal: 40, dur: 0.3, empuje: 0.04 },
+    { t: 'p144', pos: [-0.6, 1.3, 3.2], mira: [1.0, 1.25, 0], focal: 36, dur: 0.25, empuje: 0.05 },
   ],
   actores: {
     portero: { en: 'portero', mira: 'izq', pose: 'sostener', expresion: 'serio',
       acciones: [
-        { t: 'p137', cara: [0.5, -0.1] },
-        { t: 'p140', expresion: 'sospecha', cara: [0.35, -0.55], bote: true },
-        { t: 'p142', expresion: 'serio', cara: [0.6, 0], bote: true },
+        { t: 'p142', cara: [0.5, -0.1] },
+        { t: 'p144', expresion: 'sospecha', cara: [0.35, -0.55], bote: true },
+        { t: 'p146', expresion: 'serio', cara: [0.6, 0], bote: true },
       ] },
   },
   efectos: [
-    { tipo: 'brillos', en: [0, 3.4, -2.8], t: 'p131', dur: 1.2, n: 6 },
-    { tipo: 'brillos', junto: 'portero', t: 'p140', dur: 0.9, n: 4 },
+    { tipo: 'brillos', en: [0, 3.4, -2.8], t: 'p137', dur: 1.2, n: 6 },
+    { tipo: 'brillos', junto: 'portero', t: 'p144', dur: 0.9, n: 4 },
   ],
-  sacudidas: [{ t: 'p142', fuerza: 0.8 }],
+  sacudidas: [{ t: 'p146', fuerza: 0.8 }],
   alFotograma(_, { t, plato, camara }) { lista(plato, camara); },
 };
 
 // ---------------------------------------------------------------- plano 14: la palabra entera llega y el portero la rechaza
 const p14 = {
-  plato: 'discoteca', de: 'p144',
+  plato: 'discoteca', de: 'p148',
   camara: [
     { pos: [-0.5, 1.3, 4.9], mira: [0.2, 0.85, 0.5], focal: 28, empuje: 0.03 },
-    { t: 'p149', pos: [-0.3, 1.2, 4.5], mira: [0.0, 0.9, 1.0], focal: 26, dur: 0.25, empuje: 0.05 },
+    { t: 'p152', pos: [-0.3, 1.2, 4.5], mira: [0.0, 0.9, 1.0], focal: 26, dur: 0.25, empuje: 0.05 },
   ],
   actores: {
     portero: { en: 'portero', mira: 'izq', pose: 'sostener', expresion: 'serio',
       acciones: [
-        { t: 'p145', cara: [0.5, -0.5] },
-        { t: 'p146', expresion: 'enfado', cara: [0.6, 0] },
-        { t: 'p147', pose: 'alto', expresion: 'enfado', tiembla: true, dur: 0.4 },
+        { t: 'p148', cara: [0.5, -0.5] },
+        { t: 'p149', expresion: 'enfado', cara: [0.6, 0] },
+        { t: 'p150', pose: 'alto', expresion: 'enfado', tiembla: true, dur: 0.4 },
       ] },
   },
   efectos: [
-    { tipo: 'enfado', junto: 'portero', t: 'p146', dir: -1 },
-    { tipo: 'estrellas', en: [-0.1, 1.0, 1.4], t: 'p147+0.15', n: 4 },
+    { tipo: 'enfado', junto: 'portero', t: 'p149', dir: -1 },
+    { tipo: 'estrellas', en: [-0.1, 1.0, 1.4], t: 'p150+0.15', n: 4 },
   ],
   alFotograma(_, { t, plato, camara }) {
     const g = asegura(plato, 'pal_entera', ['palabra-javascript', { partida: 0, escala1: 1 }]);
-    const a = rampa(t, 'p144', 'p147'), r = rampa(t, 'p147+0.05', 'p148f');
+    const a = rampa(t, 'p148', 'p150'), r = rampa(t, 'p150+0.05', 'p151f');
     // llega desde la derecha (con su brinquito) y rebota al chocar con el brazo
     let x = lerp(3.6, -0.35, ease(a)) + 0.4 * ease(r), y = Math.abs(Math.sin(a * 11)) * 0.08 * (1 - r);
     let tilt = Math.sin(a * 11) * 5 * (1 - a) - 14 * Math.sin(r * Math.PI * 0.8);
-    if (t < T('p147')) lista(plato, camara);
+    if (t < T('p150')) lista(plato, camara);
     lleva(g, [x, y + 0.32, 1.45], { camara, escala: 0.85, gira: [0, 0, tilt] });
   },
 };
 
 // ---------------------------------------------------------------- plano 15: el navegador, relajado
 const p15 = {
-  plato: 'discoteca', de: 'p151',
+  plato: 'discoteca', de: 'p154',
   camara: [
     { a: 'portero', plano: 'medio', lado: -22, apunta: 0.6, focal: 35, empuje: 0.02 },
-    { t: 'p152', a: 'navegador', plano: 'medio', lado: 14, altura: -2, apunta: 0.6, focal: 38, dur: 0.3, empuje: 0.06 },
+    { t: 'p154', a: 'navegador', plano: 'medio', lado: 14, altura: -2, apunta: 0.6, focal: 38, dur: 0.3, empuje: 0.06 },
   ],
   actores: {
     portero: { en: 'portero', mira: 'izq', pose: 'alto', expresion: 'enfado' },
     navegador: { en: 'navegador', mira: 'der', pose: 'cruzados', expresion: 'contento', inclinacion: 4,
       acciones: [
-        { t: 'p153', pose: 'abajo', cara: [0.4, 0.1] },
-        { t: 'p155', expresion: 'guino', bote: true },
+        { t: 'p155', pose: 'abajo', cara: [0.4, 0.1] },
+        { t: 'p157', expresion: 'guino', bote: true },
       ] },
   },
   efectos: [
-    { tipo: 'brillos', junto: 'navegador', t: 'p153', dur: 1.2, n: 5 },
+    { tipo: 'brillos', junto: 'navegador', t: 'p155', dur: 1.2, n: 5 },
   ],
 };
 
 // ---------------------------------------------------------------- plano 16: la palabra partida pasa; el navegador la deja entrar
 const p16 = {
-  plato: 'discoteca', de: 'p157', transicion: 'barrido',
+  plato: 'discoteca', de: 'p159', transicion: 'barrido',
   camara: [
     { pos: [0.2, 1.35, 5.0], mira: [-0.7, 1.15, 0.9], focal: 30, empuje: 0.03 },
-    { t: 'p163', pos: [-0.2, 1.4, 5.2], mira: [-0.2, 1.2, -3], focal: 22, mov: 'suave', dur: 1.5, empuje: 0.03 },
-    { t: 'p168', pos: [-0.1, 1.4, 4.3], mira: [-0.1, 1.3, -3.4], focal: 22, mov: 'suave', dur: 0.9, empuje: 0.04 },
+    { t: 'p164', pos: [-0.2, 1.4, 5.2], mira: [-0.2, 1.2, -3], focal: 22, mov: 'suave', dur: 1.5, empuje: 0.03 },
+    { t: 'p169', pos: [-0.1, 1.4, 4.3], mira: [-0.1, 1.3, -3.4], focal: 22, mov: 'suave', dur: 0.9, empuje: 0.04 },
   ],
   actores: {
     navegador: { en: [-1.35, 0, 0.6], mira: 'der', pose: 'cruzados', expresion: 'contento',
       acciones: [
-        { t: 'p160', cara: [0.5, -0.1] },
-        { t: 'p164', pose: 'ofrecer', expresion: 'guino', bote: true },
-        { t: 'p168', pose: 'saludar', expresion: 'contento' },
+        { t: 'p162', cara: [0.5, -0.1] },
+        { t: 'p165', pose: 'ofrecer', expresion: 'guino', bote: true },
+        { t: 'p169', pose: 'saludar', expresion: 'contento' },
       ] },
     portero: { en: [0.95, 0, 0], mira: 'izq', pose: 'alto', expresion: 'enfado',
       acciones: [
-        { t: 'p165', pose: 'abajo', expresion: 'serio' },
-        { t: 'p168', expresion: 'sorpresa', bote: true },
+        { t: 'p166', pose: 'abajo', expresion: 'serio' },
+        { t: 'p169', expresion: 'sorpresa', bote: true },
       ] },
   },
   efectos: [
-    { tipo: 'exclamacion', sobre: 'portero', t: 'p168+0.1' },
-    { tipo: 'destello', en: [0, 1.5, -3.0], t: 'p169', escala: 0.9 },
-    { tipo: 'brillos', en: [0, 1.5, -3.0], t: 'p169', dur: 1.0, n: 8 },
-    { tipo: 'onda', en: [0, 1.3, -2.9], t: 'p167+0.1' },
+    { tipo: 'exclamacion', sobre: 'portero', t: 'p169+0.1' },
+    { tipo: 'destello', en: [0, 1.5, -3.0], t: 'p170', escala: 0.9 },
+    { tipo: 'brillos', en: [0, 1.5, -3.0], t: 'p170', dur: 1.0, n: 8 },
+    { tipo: 'onda', en: [0, 1.3, -2.9], t: 'p168+0.1' },
   ],
   alFotograma(_, { t, plato, piezas, camara }) {
     const g = asegura(plato, 'pal_partida', ['palabra-javascript', { partida: 1, escala1: 1 }]);
     // la puerta se abre hacia dentro
-    const a = suave(t, 'p167', 'p169') * 1.5;
+    const a = suave(t, 'p168', 'p170') * 1.5;
     const pu = piezas.puerta.userData.partes;
     pu.hoja_izq.rotation.y = a; pu.hoja_der.rotation.y = -a;
     // camino: llega por la derecha, la leen, y entra por la puerta
-    const ta = rampa(t, 'p157', 'p163'), tc = rampa(t, 'p164+0.1', 'p170f');
+    const ta = rampa(t, 'p159', 'p164'), tc = rampa(t, 'p165+0.1', 'p171f');
     let x = lerp(2.6, -0.3, ease(ta)), z = 1.3, y = 0;
     if (tc > 0) { const k = tc * tc * (3 - 2 * tc) * 0.4 + tc * 0.6; z = lerp(1.3, -4.2, k); x = lerp(-0.3, 0.05, tc); }
     y = (ta < 1 ? Math.abs(Math.sin(ta * 12)) * 0.07 : 0) + (tc > 0 ? Math.abs(Math.sin(tc * 14)) * 0.06 : 0);
-    const espera = ta >= 1 && tc === 0 ? Math.sin((t - T('p163')) * 7) * 3 : 0;
+    const espera = ta >= 1 && tc === 0 ? Math.sin((t - T('p164')) * 7) * 3 : 0;
     const tilt = (ta < 1 ? Math.sin(ta * 12) * 4 * (1 - ta) : espera) + (tc > 0 ? Math.sin(tc * 14) * 3 : 0);
     lleva(g, [x, y + 0.3, z], { camara, escala: 1.0, gira: [0, 0, tilt] });
-    if (t > T('p170f') + 0.02) g.visible = false;
+    if (t > T('p171f') + 0.02) g.visible = false;
   },
 };
 
 // ---------------------------------------------------------------- plano 17: la carta en cadena sale del buzón
 const BUZON = [-9, 1.05, 5.5];
-const SALIDAS = ['p171+0.15', 'p174', 'p175', 'p176', 'p177', 'p177+0.35'];
+const SALIDAS = ['p172+0.15', 'p174', 'p175', 'p176', 'p177', 'p177+0.35'];
 const p17 = {
-  plato: 'calle', de: 'p171', luz: 'atardecer', transicion: 'fundido',
+  plato: 'calle', de: 'p172', luz: 'atardecer', transicion: 'fundido',
   camara: [
     { pos: [-8.7, 1.25, 8.4], mira: [-9.0, 0.15, 4], focal: 28, empuje: 0.03 },
     { t: 'p175', pos: [-6.6, 1.8, 8.8], mira: [-4.6, 2.2, 2.5], focal: 28, mov: 'suave', dur: 1.5, empuje: 0.03 },

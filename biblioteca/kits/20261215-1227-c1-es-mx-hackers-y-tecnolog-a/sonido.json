@@ -1,0 +1,163 @@
+{
+ "duracion": 63.28,
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/tecleo.mp3",
+   "palabra": 4,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/flash.mp3",
+   "palabra": 7,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 10,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 14,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/contador.mp3",
+   "palabra": 17,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 19,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/bip.mp3",
+   "palabra": 28,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 36,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 45,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/clac.mp3",
+   "palabra": 48,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 64,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/modem.mp3",
+   "palabra": 79,
+   "antes": 0.05,
+   "db": -4,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/clac.mp3",
+   "palabra": 94,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/chispa.mp3",
+   "palabra": 96,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 112,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/clac.mp3",
+   "palabra": 124,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/ronquido.mp3",
+   "palabra": 127,
+   "antes": 0.05,
+   "db": -6
+  },
+  {
+   "archivo": "audio/pregunta.mp3",
+   "palabra": 131,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 141,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 147,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 177,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/pajaro.mp3",
+   "palabra": 178,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/flash.mp3",
+   "palabra": 195,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/cristal.mp3",
+   "palabra": 217,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/clac.mp3",
+   "palabra": 226,
+   "antes": 0.05,
+   "db": 2
+  }
+ ]
+}

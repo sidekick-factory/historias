@@ -30,7 +30,7 @@ function pantallaContador({ numero, rotulo, acento, fondo }) {
 }
 
 registrar('cuarto_contador', { mundo: 'actual', desc: 'Televisor de pared (espalda en z = 0, base en y = 0) con un contador gigante: `numero` y `rotulo` debajo. Emite y da su charco de luz.',
-  op: { ancho: 1.7, numero: '1,000,000', rotulo: 'FRIEND REQUESTS', acento: '#ffe14a', fondo: '#10205e', color: '#16171f', luz: true, colorLuz: '#a9c8ff', fuerza: 1.7 } }, (o) => {
+  op: { ancho: 1.7, numero: '1,000,000', rotulo: 'SOLICITUDES DE AMISTAD', acento: '#ffe14a', fondo: '#10205e', color: '#16171f', luz: true, colorLuz: '#a9c8ff', fuerza: 1.7 } }, (o) => {
   const p = new Pieza('cuarto_contador');
   const w = o.ancho, h = w * 0.58;
   p.caja({ tam: [w, h, 0.05], en: [0, 0, 0.035], color: o.color });
