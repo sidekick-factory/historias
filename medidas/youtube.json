@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-16",
+ "fecha": "2026-12-17",
  "videos": {
   "Xuxtn1dBF7c": {
    "idioma": "es",
@@ -38,7 +38,7 @@
   },
   "Rp5KCMvF22Y": {
    "idioma": "es",
-   "vistas": 2316,
+   "vistas": 2322,
    "megusta": 34,
    "comentarios": 0,
    "estado": "public"
@@ -73,24 +73,24 @@
   },
   "5JoWgIwx9X0": {
    "idioma": "es",
-   "vistas": 1343,
+   "vistas": 1346,
    "megusta": 40,
    "comentarios": 0,
    "estado": "public"
   },
   "dRZh6S9dsA4": {
    "idioma": "es",
-   "vistas": 1167,
+   "vistas": 1175,
    "megusta": 24,
    "comentarios": 0,
    "estado": "public"
   },
   "TRDB4kZl3uE": {
    "idioma": "es",
-   "vistas": 0,
-   "megusta": 0,
-   "comentarios": 0,
-   "estado": "private"
+   "vistas": 1490,
+   "megusta": 56,
+   "comentarios": 2,
+   "estado": "public"
   },
   "7_f63q0JNLI": {
    "idioma": "es",
@@ -183,6 +183,20 @@
    "comentarios": 0,
    "estado": "private"
   },
+  "Dd40UjGh06k": {
+   "idioma": "es",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "buQ0m4wqcdE": {
+   "idioma": "es",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
   "v1HtbCKRiW0": {
    "idioma": "en",
    "vistas": 1329,
@@ -213,21 +227,21 @@
   },
   "heDVD3j6bVY": {
    "idioma": "en",
-   "vistas": 1078,
+   "vistas": 1080,
    "megusta": 34,
    "comentarios": 0,
    "estado": "public"
   },
   "OJQvWh_Vpf0": {
    "idioma": "en",
-   "vistas": 411,
+   "vistas": 413,
    "megusta": 2,
    "comentarios": 0,
    "estado": "public"
   },
   "7rxsJ8seRV8": {
    "idioma": "en",
-   "vistas": 295,
+   "vistas": 298,
    "megusta": 6,
    "comentarios": 0,
    "estado": "public"
@@ -262,10 +276,10 @@
   },
   "pLRQbGIHYdw": {
    "idioma": "en",
-   "vistas": 0,
-   "megusta": 0,
+   "vistas": 962,
+   "megusta": 26,
    "comentarios": 0,
-   "estado": "private"
+   "estado": "public"
   },
   "NRrY2s2XI9Y": {
    "idioma": "en",
@@ -366,6 +380,20 @@
    "estado": "private"
   },
   "LInSvEj7KYc": {
+   "idioma": "en",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "SgM_zJOBUKE": {
+   "idioma": "en",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "yT1gI3GsSxE": {
    "idioma": "en",
    "vistas": 0,
    "megusta": 0,
