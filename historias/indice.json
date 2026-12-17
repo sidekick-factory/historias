@@ -1,6 +1,115 @@
 [
  {
   "turno": "",
+  "dia": "2026-12-17",
+  "fecha": "2026-12-17",
+  "nombre": "20261216-0557-c1-es-mx-estafas-timos-y-trampas",
+  "idioma": "es-MX",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "50011865757",
+  "ok": true,
+  "duracion": 61.154,
+  "palabras": 220,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "api",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 10.06,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 6,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 6,
+   "descartada": 0,
+   "piezas_en_biblioteca": 371
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 10.0609,
+   "principal_usd": 4.8152,
+   "por_etapa": {
+    "Decorados": 3.9814,
+    "Crítico": 0.9158,
+    "Sonido": 0.2195,
+    "Verificación de datos": 0.129
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató escritorio",
+     "usd": 0.8497
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató fiesta",
+     "usd": 0.7312
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató calculo",
+     "usd": 0.7179
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató monasterio",
+     "usd": 0.5997
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató roma",
+     "usd": 0.5915
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató palacio",
+     "usd": 0.4912
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.4476
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.2758
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo",
+     "usd": 0.2195
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.1925
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.129
+    }
+   ],
+   "n_ayudantes": 11
+  },
+  "pedido": "p-6m71heec",
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-17/20261216-0557-c1-es-mx-estafas-timos-y-trampas.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-17/20261216-0557-c1-es-mx-estafas-timos-y-trampas.jpg",
+  "titulos": [
+   "Jesús no nació el 25 de diciembre",
+   "De dónde salió la fecha de la Navidad",
+   "El cumpleaños con la fecha mal puesta"
+  ]
+ },
+ {
+  "turno": "",
   "dia": "2026-12-15",
   "fecha": "2026-12-15",
   "nombre": "20261215-v6b83-es-mx-hackers-y-tecnolog-a",
