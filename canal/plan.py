@@ -10,7 +10,7 @@ AQUI = Path(__file__).resolve().parent
 NICHOS = json.loads((AQUI / "nichos.json").read_text(encoding="utf-8"))
 
 a = argparse.ArgumentParser()
-for n in ("evento", "cron", "idioma", "idea", "nicho", "render", "carril"):
+for n in ("evento", "cron", "idioma", "idea", "nicho", "render", "carril", "retomar"):
     a.add_argument("--" + n, default="")
 o = a.parse_args()
 
@@ -107,7 +107,25 @@ nombre = (f"{hoy:%Y%m%d-%H%M}-c{o.carril.strip()}-{idioma.lower()}-{slug}" if o.
           else f"{hoy:%Y%m%d}-{(turno or 'm').lower()}-{idioma.lower()}-{slug}")
 # 7: en cadena y sin idea ni nicho pedidos, primero se termina lo que quedó a medias (su paquete guardado)
 retoma = ""
-if o.carril.strip().isdigit() and not o.idea.strip() and not o.nicho.strip() and os.environ.get("GH_TOKEN"):
+if o.retomar.strip():
+    # 17-dic: un pedido pide terminar ESTE paquete (nombre exacto), aunque ya se haya intentado dos veces: es a propósito
+    import sys
+    import retomar
+    nombre = o.retomar.strip()
+    if not re.fullmatch(r"\d{8}-\d{4}-c\d-[a-z0-9-]{3,80}", nombre):
+        sys.exit("::error title=Nombre de paquete raro::no se retoma")
+    art = retomar.artefacto_de(nombre) if os.environ.get("GH_TOKEN") else None
+    if not art:
+        sys.exit(f"::error title=No encuentro el paquete::{nombre} no está guardado o venció: no empiezo otro video en su lugar")
+    retoma = str(art)
+    _i = re.search(r"-c\d-(es-mx|es-es|en)-", nombre)
+    if _i:
+        idioma = {"es-mx": "es-MX", "es-es": "es-ES", "en": "en"}[_i.group(1)]
+    previo = next((json.loads(l) for l in (AQUI / "registro.jsonl").read_text(encoding="utf-8").splitlines() if f'"{nombre}"' in l), {})
+    corto = previo.get("nicho") or ""
+    nicho = next((x["nicho"] for x in NICHOS if corto and x["nicho"].startswith(corto)), corto or nicho)
+    idea = ""
+elif o.carril.strip().isdigit() and not o.idea.strip() and not o.nicho.strip() and os.environ.get("GH_TOKEN"):
     import retomar
     e = retomar.elegir(idioma)
     if e:

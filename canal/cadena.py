@@ -140,6 +140,8 @@ def orden_pedido(p, intento, previo, carril="1"):
     retoma = intento > 1 and previo and previo.get("nombre")
     idioma = (previo or {}).get("idioma") or p["idioma"] if retoma else p["idioma"]
     out = [f"carril={carril}", f"pedido={p['id']}", f"traducir={'si' if p['traducir'] else 'no'}"]
+    if p.get("retomar"):   # 17-dic: termina ESE paquete a medias (nombre exacto): no elige otro ni empieza de cero
+        return out + [f"retomar={p['retomar']}"]
     if idioma:
         out.append(f"idioma={idioma}")
     if p["tema"]:   # 16-dic: el tema va SIEMPRE, también en el segundo intento: sin él la fábrica retomaba «el paquete más nuevo» y podía hacer otro tema
@@ -500,6 +502,7 @@ if __name__ == "__main__":
         p, n, previo = siguiente_pedido(P, [R(1, "p-aaaa", "completed", "success")], [{"run": "1", "ok": False, "nombre": "x", "idioma": "es-MX"}], ya)
         assert n == 2 and orden_pedido(p, n, previo) == ["carril=1", "pedido=p-aaaa", "traducir=no", "idioma=es-MX", "idea=un tema"]   # 16-dic: el tema va también en el 2.º intento
         assert orden_pedido(P[1], 2, {"nombre": "x", "idioma": "en"}) == ["carril=1", "pedido=p-bbbb", "traducir=si", "idioma=en"]   # sin tema: retoma el paquete
+        assert orden_pedido(dict(P[0], retomar="20261216-0557-c1-es-mx-estafas"), 1, None) == ["carril=1", "pedido=p-aaaa", "traducir=no", "retomar=20261216-0557-c1-es-mx-estafas"]   # 17-dic: retomar por nombre, sin idea ni idioma
         assert orden_pedido(P[0], 1, None)[-1] == "idea=un tema" and orden_pedido(P[1], 1, None) == ["carril=1", "pedido=p-bbbb", "traducir=si", "idioma=en"]
         dos = [R(1, "p-aaaa", "completed", "failure"), R(2, "p-aaaa", "completed", "failure", cr="2026-12-15T10:00:00Z")]
         assert estado_pedido("p-aaaa", dos, [], ya)[0] == "fallo"

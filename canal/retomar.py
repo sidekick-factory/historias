@@ -81,6 +81,13 @@ def candidatos_a_retomar(reg, arts, idioma, fuera=frozenset()):
     return out
 
 
+def artefacto_de(nombre):
+    """17-dic: el paquete guardado MÁS NUEVO de un video por su nombre exacto (para terminarlo sí o sí). None si no hay o venció."""
+    arts = gh_json(f"repos/{REPO}/actions/artifacts?name=video-{nombre}&per_page=20").get("artifacts", [])
+    vivos = [(a["created_at"], a["id"]) for a in arts if not a.get("expired") and a.get("name") == f"video-{nombre}"]
+    return max(vivos)[1] if vivos else None
+
+
 def elegir(idioma):
     arts = gh_json(f"repos/{REPO}/actions/artifacts?per_page=100").get("artifacts", [])
     candidatos = candidatos_a_retomar(registro(), arts, idioma, descartados())

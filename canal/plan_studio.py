@@ -60,7 +60,9 @@ def pedidos_validos(lista, ahora=None):
             continue
         vistos.add(x["id"])
         out.append({"id": x["id"], "hora": hora, "tema": re.sub(r"[\s`\x00-\x1f]+", " ", str(x.get("tema") or "")).strip()[:300],
-                    "idioma": x.get("idioma") if x.get("idioma") in ("es-MX", "en") else "", "traducir": x.get("traducir") is not False})
+                    "idioma": x.get("idioma") if x.get("idioma") in ("es-MX", "en") else "", "traducir": x.get("traducir") is not False,
+                    # 17-dic: «retomar» = el nombre EXACTO de un paquete a medias que este pedido debe terminar (sí o sí, sin gastar desde cero)
+                    "retomar": str(x.get("retomar")) if re.fullmatch(r"\d{8}-\d{4}-c\d-[a-z0-9-]{3,80}", str(x.get("retomar") or "")) else ""})
     return sorted(out, key=lambda p: p["hora"])
 
 
