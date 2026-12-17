@@ -17,6 +17,7 @@ on:
       modelo: { description: 'Vacio: Sonnet. claude-opus-5-5 solo como respaldo', default: '' }
       pedido: { description: 'Numero de pedido de Studio (lo pone canal/cadena.py)', default: '' }
       traducir: { description: 'no = un solo idioma, nadie lo traduce despues', default: '' }
+      retomar: { description: 'Nombre exacto de un paquete a medias que hay que terminar (lo pone canal/cadena.py; vacio: normal)', default: '' }
 permissions:
   contents: write
   issues: write
@@ -52,7 +53,7 @@ jobs:
             --evento "${{ github.event_name }}" --cron "${{ github.event.schedule }}" \
             --idioma "${{ github.event.inputs.idioma }}" --idea "$IDEA_PEDIDA" \
             --nicho "${{ github.event.inputs.nicho }}" --render "${{ github.event.inputs.render }}" \
-            --carril "${{ github.event.inputs.carril }}" >> "$GITHUB_OUTPUT"
+            --carril "${{ github.event.inputs.carril }}" --retomar "${{ github.event.inputs.retomar }}" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - name: Retomar lo guardado (7)
         if: steps.plan.outputs.retoma != ''
