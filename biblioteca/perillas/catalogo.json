@@ -20629,6 +20629,1122 @@
     "fuente": "historia",
     "falta": []
    }
+  },
+  "estudio-70c6bfba": {
+   "nombre": "estudio",
+   "desc": "estudio — estudio de TV de una lotería (Pittsburgh, EE. UU., 1980). NUEVO.",
+   "huella": "70c6bfba",
+   "origen": "20261216-0450-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "presentador": [
+     -1.8,
+     0,
+     -1
+    ],
+    "maquina": [
+     0,
+     0,
+     -3
+    ],
+    "tramoyista": [
+     2.4,
+     0,
+     -1.6
+    ],
+    "entrada": [
+     4.5,
+     0,
+     1.5
+    ],
+    "premio": [
+     5.4,
+     1.6,
+     -1
+    ],
+    "publico": [
+     0,
+     0,
+     4.5
+    ],
+    "bombo0": [
+     -1.2,
+     1.62,
+     -3
+    ],
+    "bombo1": [
+     0,
+     1.62,
+     -3
+    ],
+    "bombo2": [
+     1.2,
+     1.62,
+     -3
+    ],
+    "boca0": [
+     -1.2,
+     2.98,
+     -3
+    ],
+    "boca1": [
+     0,
+     2.98,
+     -3
+    ],
+    "boca2": [
+     1.2,
+     2.98,
+     -3
+    ]
+   },
+   "carteles": {
+    "letrero": "LOTERÍA DE PENSILVANIA",
+    "cartel@1": "¡EN VIVO!",
+    "cartel@2": "SORTEO",
+    "premio": "$3.500.000",
+    "cartel@3": "SALIDA",
+    "cartel@4": "GRABANDO",
+    "televisor@1": "EN VIVO"
+   },
+   "piezas_con_nombre": [
+    "cortina",
+    "letrero",
+    "maquina",
+    "premio",
+    "puerta",
+    "tarima",
+    "camara_tv1",
+    "camara_tv2"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "pelota.js",
+    "estudio-sorteo_maquina.js",
+    "estudio-equipo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": 1980,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "noche-17f82590": {
+   "nombre": "noche",
+   "desc": "noche — el patio trasero de un estudio de TV de noche y plató de explicación (Pittsburgh, EE. UU., 1980). NUEVO.",
+   "huella": "17f82590",
+   "origen": "20261216-0450-c1-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "barril": [
+     -3,
+     0,
+     -2.5
+    ],
+    "ceniza": [
+     -3,
+     0,
+     -1.8
+    ],
+    "pintor": [
+     -1.5,
+     0,
+     -0.6
+    ],
+    "panel": [
+     0,
+     1.3,
+     -5
+    ],
+    "dado0": [
+     -1.4,
+     0,
+     -1.5
+    ],
+    "dado1": [
+     0,
+     0,
+     -1.5
+    ],
+    "dado2": [
+     1.4,
+     0,
+     -1.5
+    ],
+    "centro": [
+     0,
+     0,
+     -2.5
+    ],
+    "oro0": [
+     -1.55,
+     2.25,
+     -4.9
+    ],
+    "oro1": [
+     -0.65,
+     0.65,
+     -4.9
+    ],
+    "oro2": [
+     -0.15,
+     1.85,
+     -4.9
+    ],
+    "oro3": [
+     0.35,
+     1.05,
+     -4.9
+    ],
+    "oro4": [
+     0.95,
+     2.15,
+     -4.9
+    ],
+    "oro5": [
+     1.45,
+     0.45,
+     -4.9
+    ],
+    "oro6": [
+     -1.15,
+     1.35,
+     -4.9
+    ],
+    "oro7": [
+     1.65,
+     1.45,
+     -4.9
+    ]
+   },
+   "carteles": {
+    "cartel@1": "NO PARKING"
+   },
+   "piezas_con_nombre": [
+    "fachada",
+    "farola0",
+    "farola1",
+    "barril",
+    "ceniza",
+    "mil",
+    "dado0",
+    "dado1",
+    "dado2",
+    "camara_tv"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "pelota.js",
+    "noche-rejilla_mil.js",
+    "noche-dado_plomo.js",
+    "noche-barril.js",
+    "noche-ceniza.js",
+    "noche-camara_tv.js",
+    "noche-fachada.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": 1980,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "avenida-da2cbcea": {
+   "nombre": "avenida",
+   "desc": "avenida del banco, Nueva York, EE. UU., 1849",
+   "huella": "da2cbcea",
+   "origen": "20261217-v8d14-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "timador": [
+     -3,
+     0,
+     1
+    ],
+    "fila_ini": [
+     0,
+     0,
+     1
+    ],
+    "fila_fin": [
+     9,
+     0,
+     1
+    ],
+    "saco": [
+     -2.4,
+     0,
+     1.4
+    ],
+    "rico2": [
+     4,
+     0,
+     1
+    ],
+    "banco": [
+     4.5,
+     0,
+     -11
+    ],
+    "escalinata": [
+     4.5,
+     0,
+     -5.5
+    ]
+   },
+   "carteles": {
+    "banco": "BANCO",
+    "cartel@1": "SOMBRERERO",
+    "cartel@2": "TÉ Y ESPECIAS"
+   },
+   "piezas_con_nombre": [
+    "banco",
+    "casa_izq",
+    "saco"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "ricos"
+   ],
+   "piezas_propias": [],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": "banco",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "cafe-0370f785": {
+   "nombre": "cafe",
+   "desc": "cafe — café de Nueva York, EE. UU., 1849: sala de madera oscura y papel verde botella, mesa redonda con mantel, dos tazas y una vela.",
+   "huella": "0370f785",
+   "origen": "20261217-v8d14-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "amigo": [
+     -0.7,
+     0,
+     0
+    ],
+    "senor": [
+     0.7,
+     0,
+     0.1
+    ],
+    "mesa": [
+     0,
+     0.75,
+     0.4
+    ],
+    "taza_amigo": [
+     -0.22,
+     0.75,
+     0.52
+    ],
+    "taza_senor": [
+     0.22,
+     0.75,
+     0.46
+    ],
+    "vela": [
+     0,
+     0.75,
+     0.3
+    ]
+   },
+   "carteles": {
+    "cartel@1": "CAFÉ"
+   },
+   "piezas_con_nombre": [
+    "mesa",
+    "taza_amigo",
+    "taza_senor",
+    "vela_mesa",
+    "silla_amigo",
+    "silla_senor",
+    "botellero",
+    "cuadro",
+    "ventana"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "cafe-taza.js",
+    "cafe-cafetera.js",
+    "cafe-botellero.js",
+    "cafe-perchero.js",
+    "cafe-periodico.js",
+    "cafe-viga.js",
+    "cafe-escupidera.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "calle-f33ffc47": {
+   "nombre": "calle",
+   "desc": "calle de Nueva York, EE. UU., 1849: calle empedrada con aceras, casas de ladrillo de tres y cuatro pisos con tiendas,",
+   "huella": "f33ffc47",
+   "origen": "20261217-v8d14-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "timador": [
+     -1.6,
+     0,
+     0
+    ],
+    "senor": [
+     1.2,
+     0,
+     0.4
+    ],
+    "paso": [
+     -5,
+     0,
+     0.5
+    ],
+    "farola": [
+     3.5,
+     0,
+     -2
+    ],
+    "calleFondo": [
+     0,
+     0,
+     -12
+    ],
+    "carro_ini": [
+     5,
+     0,
+     -6
+    ]
+   },
+   "carteles": {
+    "kiosco@1": "NOTICIAS",
+    "tablon@1": "AVISO"
+   },
+   "piezas_con_nombre": [
+    "acera",
+    "farola",
+    "carro"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "peatonesFondo",
+    "peatonesFondoDer",
+    "gentePuestos",
+    "genteQuiosco"
+   ],
+   "piezas_propias": [
+    "calle-casaladrillo.js",
+    "calle-carro.js",
+    "calle-acera.js",
+    "calle-iglesia.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "plaza-d43bc362": {
+   "nombre": "plaza",
+   "desc": "plaza con quiosco de prensa, Nueva York, EE. UU., 1849",
+   "huella": "d43bc362",
+   "origen": "20261217-v8d14-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "amanecer",
+   "marcas": {
+    "corro": [
+     0,
+     0,
+     1
+    ],
+    "timador": [
+     0.4,
+     0,
+     0.8
+    ],
+    "agente_izq": [
+     -0.9,
+     0,
+     0.8
+    ],
+    "agente_der": [
+     1.7,
+     0,
+     0.8
+    ],
+    "gente": [
+     0,
+     0,
+     3
+    ],
+    "cartel_alto": [
+     0,
+     4.5,
+     -2.2
+    ]
+   },
+   "carteles": {
+    "kiosco": "NOTICIAS",
+    "cartel_con": "CONFIANZA"
+   },
+   "piezas_con_nombre": [
+    "kiosco",
+    "cartel_con"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "ricos",
+    "gente",
+    "agentes"
+   ],
+   "piezas_propias": [
+    "plaza-casa.js",
+    "plaza-fuente.js",
+    "plaza-diarios.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "redaccion-4f4f4e60": {
+   "nombre": "redaccion",
+   "desc": "redacción de un diario, Nueva York, EE. UU., 1849 (editor con pluma, prensa de imprenta, periódico en un caballete)",
+   "huella": "4f4f4e60",
+   "origen": "20261217-v8d14-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "editor": [
+     -0.8,
+     0,
+     0.5
+    ],
+    "diario": [
+     1.5,
+     1.2,
+     0
+    ],
+    "escritorio": [
+     -0.8,
+     0,
+     1
+    ],
+    "prensa": [
+     -2,
+     0,
+     -1.7
+    ],
+    "centro": [
+     0.3,
+     1.1,
+     0
+    ]
+   },
+   "carteles": {
+    "cartel@1": "¡EXTRA!",
+    "tablon@1": "NOTICIAS"
+   },
+   "piezas_con_nombre": [
+    "prensa",
+    "diario",
+    "mesa"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "pueblo",
+    "pueblo"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "redaccion-imprenta.js",
+    "redaccion-diario.js",
+    "redaccion-cuerda.js",
+    "redaccion-tintero.js",
+    "redaccion-papel.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": 1849,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "calle-2c5129d8": {
+   "nombre": "calle",
+   "desc": "Calle romana, Roma, 354 d. C.: callejón de casas de ladrillo con la casa de un senador",
+   "huella": "2c5129d8",
+   "origen": "20261219-1345-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -1.2
+    ],
+    "sen": [
+     -1.1,
+     0,
+     -1.2
+    ],
+    "vec": [
+     1.1,
+     0,
+     -1.2
+    ],
+    "puerta": [
+     -2.2,
+     0.3,
+     -2.9
+    ],
+    "cartel": [
+     1,
+     3,
+     -3.9
+    ],
+    "puesto": [
+     4.4,
+     0,
+     -2.8
+    ]
+   },
+   "carteles": {
+    "cartelDic": "DEC 25"
+   },
+   "piezas_con_nombre": [
+    "domus",
+    "insulaA",
+    "insulaB",
+    "acera",
+    "puesto",
+    "banderines",
+    "cartelDic"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "calle-fachada.js",
+    "calle-extras.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": 2026,
+    "supuesto": true,
+    "pais": null,
+    "pais_libre": true,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "circo-484f0ab1": {
+   "nombre": "circo",
+   "desc": "Circo Máximo, Roma, 354 d. C.: pista de carreras con gradas, spina, obelisco, tarima y puerta de salida",
+   "huella": "484f0ab1",
+   "origen": "20261219-1345-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "tarima": [
+     0,
+     0.6,
+     4.5
+    ],
+    "pastel": [
+     1.5,
+     0.6,
+     4.3
+    ],
+    "carros": [
+     -24,
+     0,
+     0.4
+    ],
+    "carro1": [
+     -16,
+     0,
+     -1.1
+    ],
+    "carro2": [
+     -24,
+     0,
+     0.4
+    ],
+    "carro3": [
+     -32,
+     0,
+     1.9
+    ],
+    "salida": [
+     0,
+     0,
+     -13.4
+    ],
+    "puerta": [
+     0,
+     0,
+     -13
+    ],
+    "pista": [
+     0,
+     0,
+     1
+    ],
+    "spina": [
+     0,
+     1.06,
+     -4
+    ]
+   },
+   "carteles": {
+    "cartel@1": "NATALIS SOLIS INVICTI"
+   },
+   "piezas_con_nombre": [
+    "gradas",
+    "arcoSalida",
+    "puertaSalida",
+    "spinaIzq",
+    "spinaDer",
+    "obelisco",
+    "estandarte",
+    "estandarte2",
+    "estrado",
+    "pastel",
+    "carro1",
+    "tiro1",
+    "carro2",
+    "tiro2",
+    "carro3",
+    "tiro3"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "publico",
+    "publicoIzq",
+    "publicoDer"
+   ],
+   "piezas_propias": [
+    "circo-grada.js",
+    "circo-spina.js",
+    "circo-pastel.js",
+    "circo-tiro.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": [
+     "epoca",
+     "lugar"
+    ]
+   }
+  },
+  "foro-493246b6": {
+   "nombre": "foro",
+   "desc": "Foro Romano, Roma, 354 d. C.: plaza con templo y columnas",
+   "huella": "493246b6",
+   "origen": "20261219-1345-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "vec": [
+     0.75,
+     0,
+     0
+    ],
+    "sen": [
+     -0.75,
+     0,
+     0
+    ],
+    "templo": [
+     -5,
+     0,
+     -25
+    ],
+    "via": [
+     0,
+     0,
+     -8
+    ],
+    "sol": [
+     60,
+     20,
+     -300
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "templo",
+    "templo_menor",
+    "arco",
+    "portico_izq",
+    "portico_der",
+    "arcada_fondo",
+    "rostra",
+    "columna_honoraria",
+    "columna_rota",
+    "puesto"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [
+    "paseantes"
+   ],
+   "piezas_propias": [
+    "foro-arco.js",
+    "foro-portico.js",
+    "foro-arboles.js",
+    "foro-menudo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "iglesia",
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": [
+     "epoca",
+     "lugar"
+    ]
+   }
+  },
+  "prado-69946fa9": {
+   "nombre": "prado",
+   "desc": "Prado con columpio y una colina, Italia (campo cerca de Roma), 354 d. C.: escena de comparación",
+   "huella": "69946fa9",
+   "origen": "20261219-1345-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -6
+    ],
+    "colina": [
+     0,
+     0,
+     -20
+    ],
+    "sol": [
+     0,
+     7.5,
+     -20
+    ],
+    "columpio": [
+     4.8,
+     0,
+     -8
+    ],
+    "asiento": [
+     4.8,
+     0.57,
+     -8
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "colina",
+    "columpio"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "montanas",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "prado-columpio.js",
+    "prado-flor.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": "italia",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": [
+     "epoca"
+    ]
+   }
+  },
+  "scriptorio-51e16a65": {
+   "nombre": "scriptorio",
+   "desc": "Scriptorium, Roma, 354 d. C.: la mesa de un escriba con libros y un gran calendario",
+   "huella": "51e16a65",
+   "origen": "20261219-1345-c1-en-hackers-y-tecnolog-a",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "mesa": [
+     -1.1,
+     0.78,
+     -1.9
+    ],
+    "vec": [
+     1,
+     0,
+     -1.45
+    ],
+    "calendario": [
+     -0.3,
+     2.1,
+     -3.15
+    ],
+    "libro": [
+     -1,
+     0.9,
+     -1.75
+    ],
+    "centro": [
+     0,
+     0,
+     -1.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "calendario",
+    "reloj",
+    "ventana",
+    "mesa",
+    "libro"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "scriptorio-calendario.js",
+    "scriptorio-libro354.js",
+    "scriptorio-rollos.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-19",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": [
+     "epoca",
+     "lugar"
+    ]
+   }
   }
  }
 }
