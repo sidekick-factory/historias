@@ -1,6 +1,136 @@
 [
  {
   "turno": "",
+  "dia": "2026-12-19",
+  "fecha": "2026-12-19",
+  "nombre": "20261219-1345-c1-en-hackers-y-tecnolog-a",
+  "idioma": "en",
+  "nicho": "Hackers y tecnología: un truco ridículamente simple que tumb",
+  "render": "github",
+  "run": "50549621782",
+  "ok": true,
+  "duracion": 63.248,
+  "palabras": 216,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 12.76,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 5,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 5,
+   "descartada": 0,
+   "piezas_en_biblioteca": 395
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 12.7613,
+   "principal_usd": 3.075,
+   "por_etapa": {
+    "Decorados": 5.9983,
+    "Animación": 2.568,
+    "Crítico": 0.7589,
+    "Verificación de datos": 0.1807,
+    "Sonido": 0.1803
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató circo",
+     "usd": 1.6741
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató scriptorio",
+     "usd": 1.5285
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató foro",
+     "usd": 1.1104
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató calle",
+     "usd": 1.0376
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató prado",
+     "usd": 0.6478
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3",
+     "usd": 0.619
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1",
+     "usd": 0.5952
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2",
+     "usd": 0.4715
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4",
+     "usd": 0.4692
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5",
+     "usd": 0.4131
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.3053
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico de imagen",
+     "usd": 0.2374
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico de guion",
+     "usd": 0.2163
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.1807
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo",
+     "usd": 0.1803
+    }
+   ],
+   "n_ayudantes": 15
+  },
+  "pedido": "p-retoma1",
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-19/20261219-1345-c1-en-hackers-y-tecnolog-a.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-19/20261219-1345-c1-en-hackers-y-tecnolog-a.jpg",
+  "titulos": [
+   "Christmas Landed on the Sun's Birthday. Who Copied Whom?",
+   "The Calendar Bug Behind December 25th",
+   "Pregnancy Math and the Sun's Birthday Party"
+  ]
+ },
+ {
+  "turno": "",
   "dia": "2026-12-17",
   "fecha": "2026-12-17",
   "nombre": "20261217-v8d14-es-mx-estafas-timos-y-trampas",
