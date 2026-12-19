@@ -66,7 +66,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # 7-dic: un paquete retomado cuya HISTORIA ya existe en este idioma (canal/temas.py) se descarta y se pide el siguiente
-          if [ -n "${{ steps.plan.outputs.retoma }}" ]; then
+          if [ -n "${{ steps.plan.outputs.retoma }}" ] && [ -z "${{ github.event.inputs.retomar }}" ]; then
             set +e; python3 canal/temas.py revisar "base/videos/${{ steps.plan.outputs.nombre }}" "${{ steps.plan.outputs.idioma }}"; R=$?; set -e
             if [ "$R" = "3" ]; then
               echo "${{ steps.plan.outputs.nombre }}" >> canal/descartados.txt
