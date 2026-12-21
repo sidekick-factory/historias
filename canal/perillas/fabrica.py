@@ -282,6 +282,44 @@ def ok_por_video() -> dict:
     return out
 
 
+def traduccion_de(video: str) -> str:
+    """21-dic: el video del que este es la traducción («» si es un original). Una traducción usa los MISMOS decorados que
+    su original, solo con los carteles traducidos: si se cosechan, el almacén se llena de copias (había 38 de 233)."""
+    try:
+        enc = json.loads(leer(KITS / video / "encargo.json") or "{}")
+        de = str((enc.get("conversion") or {}).get("de") or "")
+        if de:
+            return de
+    except (ValueError, AttributeError):
+        pass
+    m = re.match(r"^\d{8}-v([0-9a-f]{4})-", video)
+    if not m:
+        return ""
+    # el nombre de una traducción lleva las 4 primeras cifras del sha1 de su original (canal/convertir.py nombre())
+    for k in sorted(KITS.glob("*")) if KITS.is_dir() else []:
+        if k.name != video and hashlib.sha1(k.name.encode()).hexdigest()[:4] == m.group(1):
+            return k.name
+    return "?"
+
+
+def marcar_copias(cat: dict) -> int:
+    """Marca «copia_de» en los decorados que vinieron de una traducción y tienen su gemelo (mismo sitio) del original.
+    No borra nada: el reparto (preparar_platos.py) los salta, y el original sigue disponible."""
+    por_origen = {}
+    for pid, x in cat["platos"].items():
+        por_origen.setdefault(x.get("origen"), []).append(pid)
+    n = 0
+    for pid, x in cat["platos"].items():
+        de = traduccion_de(str(x.get("origen") or ""))
+        if not de or x.get("copia_de"):
+            continue
+        gemelos = [q for q in por_origen.get(de, []) if cat["platos"][q].get("nombre") == x.get("nombre")]
+        if gemelos:
+            x["copia_de"] = gemelos[0]
+            n += 1
+    return n
+
+
 def catalogo() -> dict:
     """biblioteca/perillas/<id>/ = el plató tal cual + sus piezas propias; catalogo.json = su esquema (marcas, carteles,
     colores de sala, luz) y CATALOGO.md = una línea por plató para la ficha. Solo entra lo que carga solo en node."""
@@ -291,6 +329,8 @@ def catalogo() -> dict:
     oks = ok_por_video()
     fuentes = []
     for kit in sorted(KITS.glob("*")) if KITS.is_dir() else []:
+        if traduccion_de(kit.name):               # 21-dic: una traducción no trae decorados nuevos, solo carteles traducidos
+            continue
         for p in sorted((kit / "escena" / "platos").glob("*.js")):
             fuentes.append((kit.name, p, kit / "escena"))
     for p in sorted((BIB / "platos").glob("*.js")):           # los de la biblioteca vieja que no dependen de nada
@@ -343,9 +383,11 @@ def catalogo() -> dict:
         vistos.add(huella)
         nuevos += 1
     shutil.rmtree(prueba, ignore_errors=True)
+    copias = marcar_copias(cat)
     escribir_json(CAT / "catalogo.json", cat)
     escribir_md()
-    print(f"catálogo: {len(cat['platos'])} platós ({nuevos} nuevos, {descartes} no cargan solos)")
+    print(f"catálogo: {len(cat['platos'])} platós ({nuevos} nuevos, {descartes} no cargan solos, "
+          f"{copias} copias de traducciones marcadas)")
     return cat
 
 
@@ -379,6 +421,8 @@ def escribir_md() -> None:
               "una sola, se pide una variante del más cercano o uno nuevo: la época y el lugar no se negocian; la luz, la "
               "hora, los carteles, los colores, el suelo, la gente y la cámara sí (son perillas).", ""]
     for pid, x in sorted(cat["platos"].items(), key=lambda kv: (not kv[1].get("video_ok"), kv[0])):
+        if x.get("copia_de"):                     # 21-dic: la copia de una traducción no se ofrece: está su original
+            continue
         lineas.append(linea_md(pid, x))
     (CAT / "CATALOGO.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
@@ -1267,6 +1311,18 @@ def probar() -> None:
          "planos": [{"frase": 1, "plato": "x", "actores": {"ana": {"en": "nada", "pose": "bailar"}}}]}
     e = validar(f, frases, L)
     assert any("no está en el catálogo" in x for x in e) and any("tiara" in x for x in e) and any("frases sin plano" in x for x in e), e
+
+    # 21-dic: las traducciones no traen decorados nuevos; sus copias se marcan y no se ofrecen
+    assert traduccion_de("20261217-v2101-en-estafas-timos-y-trampas") and not traduccion_de("20261216-0557-c1-es-mx-estafas")
+    c2 = {"platos": {"calle-a": {"nombre": "calle", "origen": "20261216-0557-c1-es-mx-x"},
+                     "calle-b": {"nombre": "calle", "origen": "20261217-v2101-en-x"},
+                     "bar-c": {"nombre": "bar", "origen": "20261217-v2101-en-x"}}}
+    _td = traduccion_de
+    globals()["traduccion_de"] = lambda v: "20261216-0557-c1-es-mx-x" if "-v2101-" in v else ""
+    try:
+        assert marcar_copias(c2) == 1 and c2["platos"]["calle-b"]["copia_de"] == "calle-a" and "copia_de" not in c2["platos"]["bar-c"]
+    finally:
+        globals()["traduccion_de"] = _td
 
     # capas duras: un plató del catálogo solo vale si calza en época, lugar e institución
     cat = leer_json(CAT / "catalogo.json", {"platos": {}})["platos"]
