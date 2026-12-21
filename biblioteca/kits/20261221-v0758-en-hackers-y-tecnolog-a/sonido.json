@@ -1,0 +1,164 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8,
+  "db": 0,
+  "entrada": 0.3,
+  "salida": 1.0
+ },
+ "efectos": [
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 3,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/polvo.mp3",
+   "palabra": 12,
+   "db": -4,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 22,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/bip_radio.mp3",
+   "palabra": 29,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/risa.mp3",
+   "palabra": 36,
+   "db": -2
+  },
+  {
+   "archivo": "audio/burla.mp3",
+   "palabra": 42,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ping.mp3",
+   "palabra": 58,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ping.mp3",
+   "palabra": 62,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 72,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/alarma.mp3",
+   "palabra": 75,
+   "db": -3,
+   "antes": 0.05,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/tictac.mp3",
+   "palabra": 85,
+   "db": -3,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/grillos.mp3",
+   "palabra": 94,
+   "db": -4,
+   "recorta": 3.5
+  },
+  {
+   "archivo": "audio/papeles.mp3",
+   "palabra": 101,
+   "db": -3,
+   "recorta": 2.2
+  },
+  {
+   "archivo": "audio/pregunta.mp3",
+   "palabra": 107,
+   "db": 0,
+   "antes": 0.05,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 113,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/estadio.mp3",
+   "palabra": 135,
+   "db": -2,
+   "antes": 0.1,
+   "recorta": 2.2
+  },
+  {
+   "archivo": "audio/chaching.mp3",
+   "palabra": 137,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 143,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/motor.mp3",
+   "palabra": 146,
+   "db": -2,
+   "recorta": 1.6
+  },
+  {
+   "archivo": "audio/claxon.mp3",
+   "palabra": 148,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/servidores.mp3",
+   "palabra": 150,
+   "db": -6,
+   "recorta": 2.5
+  },
+  {
+   "archivo": "audio/chaching.mp3",
+   "palabra": 159,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/trombon.mp3",
+   "palabra": 181,
+   "db": -2,
+   "recorta": 2.4
+  },
+  {
+   "archivo": "audio/vitores.mp3",
+   "palabra": 185,
+   "db": -1,
+   "antes": 0.05,
+   "recorta": 2.0
+  },
+  {
+   "archivo": "audio/brillos.mp3",
+   "palabra": 202,
+   "db": -2,
+   "antes": 0.05
+  }
+ ]
+}
