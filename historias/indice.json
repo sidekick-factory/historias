@@ -1,6 +1,125 @@
 [
  {
   "turno": "",
+  "dia": "2026-12-21",
+  "fecha": "2026-12-21",
+  "nombre": "20261219-2217-c1-es-mx-hackers-y-tecnolog-a",
+  "idioma": "es-MX",
+  "nicho": "Hackers y tecnología: un truco ridículamente simple que tumb",
+  "render": "github",
+  "run": "50793698606",
+  "ok": true,
+  "duracion": 55.545,
+  "palabras": 201,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 4.91,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 4,
+   "reutilizada": 0,
+   "adaptada": 0,
+   "nueva": 4,
+   "descartada": 0,
+   "piezas_en_biblioteca": 411
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 4.9076,
+   "principal_usd": 1.3089,
+   "por_etapa": {
+    "Animación": 1.799,
+    "Decorados": 1.6231,
+    "Sonido": 0.1226,
+    "Verificación de datos": 0.054
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató garaje",
+     "usd": 0.5681
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2",
+     "usd": 0.4692
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató estacionamiento",
+     "usd": 0.4105
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5",
+     "usd": 0.3785
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3",
+     "usd": 0.3285
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1",
+     "usd": 0.3225
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4",
+     "usd": 0.3004
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató estacionamiento",
+     "usd": 0.1834
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató garaje",
+     "usd": 0.1749
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató calle ciudad",
+     "usd": 0.1549
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató nube servidores",
+     "usd": 0.1313
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo",
+     "usd": 0.1226
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.054
+    }
+   ],
+   "n_ayudantes": 13
+  },
+  "pedido": "p-retoma2",
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-21/20261219-2217-c1-es-mx-hackers-y-tecnolog-a.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-21/20261219-2217-c1-es-mx-hackers-y-tecnolog-a.jpg",
+  "titulos": [
+   "Les regalaron 16 millones de direcciones y se burlaron",
+   "El bloque vacío de internet que Amazon pagó 108 millones",
+   "Nadie lo usaba, y por eso valía una fortuna"
+  ]
+ },
+ {
+  "turno": "",
   "dia": "2026-12-19",
   "fecha": "2026-12-19",
   "nombre": "20261219-vfb25-es-mx-hackers-y-tecnolog-a",
