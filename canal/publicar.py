@@ -159,6 +159,12 @@ def main():
         except (OSError, ValueError, AttributeError):
             conv_de = ""
         coste += conv_coste
+    # 21-dic: una traducción usa los mismos decorados que su original (solo cambian los carteles). Antes se contaban como
+    # «nuevos» y la pantalla Biblioteca de Studio parecía peor de lo que era.
+    if conv_de:
+        n_pl = len([p for p in (v / "escena" / "platos").glob("*.js")]) if (v / "escena" / "platos").is_dir() else 0
+        uso = {"platos": n_pl, "reutilizada": n_pl, "adaptada": 0, "nueva": 0, "descartada": 0, "fuente": "traduccion",
+               **({"piezas_en_biblioteca": uso["piezas_en_biblioteca"]} if "piezas_en_biblioteca" in uso else {})}
     registro = {"turno": os.environ.get("TURNO", ""), "dia": fecha, "fecha": fecha, "nombre": nombre, "idioma": idioma, "nicho": nicho[:60], "render": render,
                 "run": os.environ.get("GITHUB_RUN_ID"), "ok": master.is_file(), "duracion": voz.get("duracion"),
                 "palabras": voz.get("palabras"), "kaggle": tiempos,

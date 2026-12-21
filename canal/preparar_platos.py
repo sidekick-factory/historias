@@ -20,6 +20,11 @@ de 106 decorados de esa biblioteca no tenían sus piezas guardadas, así que no 
 Prioridad entre los que calzan: los ya revisados con fotos («probado»), los que salieron en un video aprobado, los más
 usados. Nunca uno que vino de este mismo video. Deja V/biblioteca-preasignada.json y .md (el .md es el que lee el agente).
 
+21-dic: «mirar antes de crear». Antes de escribir planos.md el agente pide el MENÚ del almacén para la época y el país
+de su historia (`menu`): ve los decorados que ya existen y, cuando una escena puede pasar en uno de ellos sin forzar la
+historia, lo elige en planos.md («### calle — … (Chicago, 1925) · almacén: calle-1a2b3c4d»). El reparto lo respeta.
+
+    python canal/preparar_platos.py menu <carpeta del video>      # antes de planos.md: qué decorados ya existen
     python canal/preparar_platos.py <carpeta del video>
     python canal/preparar_platos.py probar
 """
@@ -111,12 +116,11 @@ def epoca_del_video(v, fichas: dict):
             anios[a] += 1
         if p:
             paises[p] += 1
-    extra = ""
-    for f in ("guion.txt", "encargo.json"):
-        if (v / f).is_file():
-            extra += " " + (v / f).read_text(encoding="utf-8", errors="replace")
-    anio = anios.most_common(1)[0][0] if anios else contexto.anio_de(extra)
-    pais = paises.most_common(1)[0][0] if paises else contexto.lugar_de(extra)[0]
+    # 21-dic: solo el guion, y con prudencia. El encargo trae el nombre del video («20261219-1345-…» se leía como el año
+    # 1345), la fecha de hoy (una historia fenicia quedaba «de 2026») y el idioma («inglés» se leía como Reino Unido).
+    extra = (v / "guion.txt").read_text(encoding="utf-8", errors="replace") if (v / "guion.txt").is_file() else ""
+    anio = anios.most_common(1)[0][0] if anios else contexto.anio_dominante(extra)
+    pais = paises.most_common(1)[0][0] if paises else contexto.lugar_dominante(extra)[0]
     return anio, pais
 
 
@@ -132,7 +136,8 @@ def pedido(v, nombre: str, ficha: str, de_la_historia=(None, None)) -> dict:
         pais = pais or de_la_historia[1]
     t = contexto.norm(ficha)
     ambito = "interior" if re.search(r"\binterior|\bsala de\b|\bhabitacion|\bdespacho|\btaller", t) else (
-        "exterior" if re.search(r"\bexterior|\bcalle|\bavenida|\bplaza|\bmuelle|\bpuerto|\bcampo\b", t) else None)
+        "exterior" if re.search(r"\bexterior|\bcalle|\bavenida|\bplaza|\bmuelle|\bpuerto|\bcampo\b|\bfachada|"
+                                r"\bcampus|\bjardin|\bparque|\bplaya|\bcarretera|\bpatio\b", t) else None)
     # la institución sale del NOMBRE y del TÍTULO del sitio, no de las viñetas: «un banco del patio» es un asiento,
     # no un banco de dinero
     return {"anio": anio, "pais": pais, "institucion": contexto.institucion_de(titulo, nombre),
@@ -149,6 +154,8 @@ def almacen() -> dict:
     out = {}
     for pid, x in cat.items():
         if not (ALMACEN / pid / "plato.js").is_file():
+            continue
+        if x.get("copia_de"):                    # 21-dic: copia de una traducción; se ofrece su original
             continue
         capas = x.get("contexto") or contexto.extraer(pid, x)
         out[pid] = {**x, "capas": capas}
@@ -170,6 +177,11 @@ def candidatos(nombre: str, ped: dict, alm: dict, nombre_video: str) -> list:
         # el mismo tipo (calle con calle, cocina con cocina). Una calle de época no sirve de cocina aunque calce el año.
         if ped.get("institucion"):
             if capas.get("institucion") != ped["institucion"]:
+                continue
+            # 21-dic: misma institución pero otro tipo de sitio (un «campus» contra una «oficina»): solo si los dos dicen
+            # que son del mismo ámbito. Antes la fachada de un campus recibía el interior de una oficina.
+            if _tipo(str(x.get("nombre") or pid)) != _tipo(nombre) and (
+                    not ped.get("ambito") or ped.get("ambito") != capas.get("ambito")):
                 continue
         elif _tipo(str(x.get("nombre") or pid)) != _tipo(nombre):
             continue
@@ -284,6 +296,24 @@ def origenes():
         return {}
 
 
+ELEGIDO = re.compile(r"almac[eé]n:\s*`?([a-z0-9_]+-[0-9a-f]{8})`?", re.I)
+
+
+def elegido(ficha: str) -> str:
+    """21-dic: el decorado del almacén que el director eligió desde el menú («almacén: calle-1a2b3c4d»), o ''."""
+    m = ELEGIDO.search(ficha or "")
+    return m.group(1).lower() if m else ""
+
+
+def del_menu(ped: dict, capas: dict) -> bool:
+    """Lo mismo que pide el menú: misma época y (mismo país, cualquier país o plató de explicación)."""
+    if capas.get("abstracto"):
+        return True
+    if capas.get("anio") is None or ped.get("anio") is None or not contexto.misma_epoca(ped["anio"], capas["anio"]):
+        return False
+    return bool(capas.get("pais_libre")) or contexto.norm(capas.get("pais") or "") == contexto.norm(ped.get("pais") or "?")
+
+
 def asignar(v, piezas, nombre_video, orig=None, alm=None):
     orig = orig or {}
     alm = alm if alm is not None else (almacen() if contexto else {})
@@ -301,6 +331,14 @@ def asignar(v, piezas, nombre_video, orig=None, alm=None):
             continue
         if alm:
             ped = pedido(v, p, fichas.get(p, ""), historia)
+            pick = elegido(fichas.get(p, ""))
+            x = alm.get(pick) if pick else None
+            if x and not (str(x.get("origen") or "").startswith(nombre_video[:13]) and nombre_video[:13]) \
+                    and del_menu(ped, x["capas"]):
+                plan[p] = {"hacer": "usar", "pid": pick, "motivo": "lo eligió el director desde el menú del almacén",
+                           "marcas": sorted((x.get("marcas") or {})), "carteles": x.get("carteles") or {},
+                           "probado": bool(x.get("probado")), "respaldo": [], "pedido": ped}
+                continue
             cand = candidatos(p, ped, alm, nombre_video)
             if cand:
                 pid, motivo, x = cand[0]
@@ -394,6 +432,69 @@ def escribir(v, plan):
         t += ["", "Avisos:"] + [f"- {a}" for a in avisos]
     (v / "biblioteca-preasignada.md").write_text("\n".join(t) + "\n", encoding="utf-8")
     return "\n".join(t)
+
+
+def menu(v, alm=None, maximo=30, anio=None, pais=None) -> str:
+    """21-dic: «mirar antes de crear». Los decorados del almacén que sirven para la época y el país de ESTA historia
+    (los que diga el director; si no los dice, del guion), para que los tenga delante ANTES de escribir planos.md. Deja
+    V/biblioteca-menu.md y devuelve el texto. Sin almacén o sin época/país claros, lo dice y no propone nada."""
+    alm = alm if alm is not None else (almacen() if contexto else {})
+    # solo el guion: el encargo trae fechas de hoy («2026-12-…») y el idioma («inglés»), que no son la historia
+    texto = (v / "guion.txt").read_text(encoding="utf-8", errors="replace") if (v / "guion.txt").is_file() else ""
+    if anio is None and contexto:
+        anio = contexto.anio_dominante(texto, 1)
+    if pais and contexto:
+        pais = contexto.lugar_de(pais)[0] or contexto.norm(pais).strip()
+    elif contexto:
+        pais = contexto.lugar_dominante(texto, 1)[0]
+    ped = {"anio": anio, "pais": pais}
+    filas = []
+    for pid, x in alm.items():
+        if str(x.get("origen") or "").startswith(v.name[:13]) and v.name[:13]:
+            continue
+        c = x["capas"]
+        if c.get("abstracto") or (anio is not None and pais and del_menu(ped, c)):
+            filas.append((not c.get("abstracto"), not x.get("video_ok"), -len(x.get("usos") or []), pid, x))
+    filas.sort(key=lambda t: t[:4])
+    vistos, unicas = set(), []                  # el mismo decorado guardado dos veces se ofrece una sola
+    for f in filas:
+        clave = (f[4].get("nombre"), " ".join(str(f[4].get("desc") or "").split())[:80])
+        if clave not in vistos:
+            vistos.add(clave)
+            unicas.append(f)
+    filas = unicas
+    sitios = [f for f in filas if f[0]][:maximo]
+    explic = [f for f in filas if not f[0]][:8]
+    t = ["# Menú del almacén para esta historia (léelo ANTES de escribir planos.md)", ""]
+    if anio is None or not pais:
+        t += ["No se pudo saber con seguridad la época o el país de la historia. Vuelve a pedir el menú diciéndolos: "
+              f"`python3 ../canal/preparar_platos.py menu videos/{v.name} <año> <país o ciudad>` (por ejemplo "
+              "`… 1925 chicago` o `… -44 roma`)."]
+    else:
+        t += [f"Historia de **{pais}, hacia {anio}**. Estos decorados ya existen, cargan solos y salen casi gratis. "
+              "Si una escena de tu historia puede pasar en uno de ellos **sin forzar la historia**, elígelo: ponle a tu "
+              "plató el mismo tipo de sitio y escribe al final de su título `· almacén: <id>`, por ejemplo "
+              "`### oficina — la oficina del banco (Chicago, 1925) · almacén: oficina-1a2b3c4d`. Mira su foto antes "
+              "de elegirlo. La historia y la calidad mandan: si ninguno encaja, crea el tuyo como siempre.", ""]
+        if not sitios:
+            t.append("(No hay todavía decorados de esta época y este país.)")
+        for _a, _b, _c, pid, x in sitios:
+            c = x["capas"]
+            foto = f" · foto `../biblioteca/perillas/{pid}/{x['foto']}`" if x.get("foto") else ""
+            libre = " · comodín (cualquier país)" if c.get("comodin") or (c.get("pais_libre") and c.get("pais")) else ""
+            t.append(f"- `{pid}` · {x.get('nombre')} · {'interior' if x.get('interior') else 'exterior'} · "
+                     f"{c.get('anio')} · {' '.join(str(x.get('desc') or '').split())[:110]}{libre}"
+                     f" · marcas: {', '.join(list(x.get('marcas') or {})[:6]) or '—'}{foto}" + (" · ✔" if x.get("video_ok") else ""))
+    if explic:
+        t += ["", "Platós de explicación (sin época ni país; sirven en cualquier historia):"]
+        for *_k, pid, x in explic:
+            t.append(f"- `{pid}` · {x.get('nombre')} · {' '.join(str(x.get('desc') or '').split())[:100]}")
+    out = "\n".join(t) + "\n"
+    try:
+        (v / "biblioteca-menu.md").write_text(out, encoding="utf-8")
+    except OSError:
+        pass
+    return out
 
 
 def probar():
@@ -554,12 +655,73 @@ Duración 58 s. 20 planos, 3 platós (calle, juzgado, mente).
         assert asignar(v5, [], v5.name, alm=alm)["juzgado"]["hacer"] != "variante"
         PERILLAS_JS = guardado
         n += 4
+        # 21-dic: la época de la historia no sale del encargo (nombre del video y fecha de hoy)
+        v10 = d / "20261219-1345-c1-en"
+        v10.mkdir()
+        (v10 / "encargo.json").write_text('{"nombre": "20261219-1345-c1-en", "idioma": "inglés", "dia": "2026-12-19"}')
+        (v10 / "planos.md").write_text("## Los platós\n\n### taberna — la taberna del puerto\n- Interior.\n")
+        assert epoca_del_video(v10, fichas_de_planos((v10 / "planos.md").read_text())) == (None, None)
+        n += 1
+        # 21-dic: «mirar antes de crear». El menú de una historia de París 1890 ofrece la calle de París y la mente, no
+        # el juzgado de Nueva York 1920
+        v8 = d / "20261221-mn34-es"
+        v8.mkdir()
+        (v8 / "guion.txt").write_text("En 1890, en París, un estafador vendió la torre. París no lo podía creer.\n")
+        m = menu(v8, alm)
+        assert "`calle-paris`" in m and "`mente-1`" in m and "`juzgado-ny`" not in m, m
+        assert (v8 / "biblioteca-menu.md").is_file() and "francia, hacia 1890" in m
+        # el director dice la época y el lugar (el guion puede no decirlos): «1888 paris»
+        (v8 / "guion.txt").write_text("Un estafador vendió la torre.\n")
+        assert "Vuelve a pedir el menú" in menu(v8, alm)
+        m2 = menu(v8, alm, anio=1888, pais="paris")
+        assert "`calle-paris`" in m2 and "francia, hacia 1888" in m2, m2
+        n += 2
+        # el director lo eligió en planos.md: se usa ese, aunque el plató se llame de otra forma
+        (v8 / "planos.md").write_text("## Los platós\n\n### avenida — la avenida de la torre (París, 1892) · almacén: "
+                                      "calle-paris\n- Exterior.\n")
+        assert elegido("### avenida — x · almacén: `calle-paris`") == ""          # un id de verdad lleva su huella
+        assert elegido("### avenida — x · almacén: calle-1a2b3c4d") == "calle-1a2b3c4d"
+        alm_h = {("calle-1a2b3c4d" if k == "calle-paris" else k): x for k, x in alm.items()}
+        (v8 / "planos.md").write_text("## Los platós\n\n### avenida — la avenida de la torre (París, 1892) · almacén: "
+                                      "calle-1a2b3c4d\n- Exterior.\n")
+        pl8 = asignar(v8, [], v8.name, alm=alm_h)
+        assert pl8["avenida"]["hacer"] == "usar" and pl8["avenida"]["pid"] == "calle-1a2b3c4d", pl8
+        # pero no si es de otra época (el menú no lo habría ofrecido)
+        (v8 / "planos.md").write_text("## Los platós\n\n### avenida — la avenida (París, 1960) · almacén: "
+                                      "calle-1a2b3c4d\n- Exterior.\n")
+        assert asignar(v8, [], v8.name, alm=alm_h)["avenida"]["hacer"] == "nuevo"
+        n += 4
+        # una copia de traducción no se ofrece; un campus (exterior) no recibe una oficina (interior) de la misma empresa
+        cat_alm["platos"]["juzgado-ny-copia"] = {**cat_alm["platos"]["juzgado-ny"], "copia_de": "juzgado-ny"}
+        (ALMACEN / "juzgado-ny-copia").mkdir()
+        (ALMACEN / "juzgado-ny-copia" / "plato.js").write_text("export default {};\n")
+        cat_alm["platos"]["oficina-sv"] = {"nombre": "oficina", "desc": "oficina de una tecnológica (Mountain View, 2014)",
+                                           "interior": True, "marcas": {}, "carteles": {}, "origen": "otro"}
+        (ALMACEN / "oficina-sv").mkdir()
+        (ALMACEN / "oficina-sv" / "plato.js").write_text("export default {};\n")
+        (ALMACEN / "catalogo.json").write_text(json.dumps(cat_alm, ensure_ascii=False))
+        alm3 = almacen()
+        assert "juzgado-ny-copia" not in alm3 and "oficina-sv" in alm3
+        v9 = d / "20261221-op56-es"
+        v9.mkdir()
+        (v9 / "planos.md").write_text("## Los platós\n\n### campus — la fachada del campus tecnológico (Palo Alto, 2015)\n"
+                                      "- Exterior.\n")
+        assert asignar(v9, [], v9.name, alm=alm3)["campus"]["hacer"] == "nuevo"
+        n += 2
     print(f"preparar_platos: {n} pruebas ok (almacén: época, lugar e institución; usa tal cual o variante con perillas)")
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["probar"]:
         probar()
+    elif sys.argv[1:2] == ["menu"] and len(sys.argv) > 2:
+        v = Path(sys.argv[2])
+        if not v.is_dir() or contexto is None:
+            print("sin carpeta de video o sin almacén: no hay menú; crea los platós como siempre")
+            sys.exit(0)
+        a = sys.argv[3] if len(sys.argv) > 3 else ""
+        print(menu(v, anio=int(a) if re.fullmatch(r"-?\d{1,4}", a) else None,
+                   pais=" ".join(sys.argv[4:]) or None))
     elif len(sys.argv) > 1:
         v = Path(sys.argv[1])
         if not v.is_dir():

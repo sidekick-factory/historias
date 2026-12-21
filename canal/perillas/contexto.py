@@ -111,6 +111,10 @@ for _pais, _palabras in _MUNDO.items():
     for _w in _palabras:
         if _w.strip() not in _AMBIGUAS:
             LUGARES.setdefault(_w.strip(), _pais.strip())
+# 21-dic: lugares que solo cuentan como PALABRA ENTERA (con ella, «Roma» no se confunde con «romántica»). Las historias
+# de la Roma antigua quedaban sin lugar y sus decorados no se reutilizaban nunca.
+EXACTOS = {"roma": "italia", "romano": "italia", "romana": "italia", "romanos": "italia", "pompeya": "italia",
+           "cartago": "tunez", "esparta": "grecia", "babilonia": "irak", "mesopotamia": "irak"}
 
 # institución o función del sitio -> etiqueta (lo que NO se puede confundir)
 INSTITUCIONES = {
@@ -139,6 +143,13 @@ COMUNES = ("calle", "cocina", "salon", "cuarto", "bano", "casa", "patio", "plaza
            "ring", "gimnasio", "tiro", "guarida", "torre", "cadena", "hoy", "corte", "filtro", "porteria")
 
 
+# 21-dic: DECORADOS COMODÍN. Un interior corriente de hoy (cocina, cuarto, oficina sin marca, garaje…) se ve igual en
+# cualquier país: lo que cambia son los carteles y los colores, y eso lo arreglan las perillas. Antes una cocina de 2014
+# fichada en EE. UU. no servía para una historia de México de 2016, y se construía otra igual.
+COMODIN_INTERIORES = ("cocina", "salon", "cuarto", "bano", "casa", "dormitorio", "habitacion", "piso", "departamento",
+                      "apartamento", "garaje", "estacionamiento", "pasillo", "ascensor", "sotano", "escritorio",
+                      "oficina", "gimnasio", "cafeteria", "comedor", "recepcion", "sala", "estudio")
+
 CIUDADES = {"paris", "chicago", "nueva york", "bayonne", "boston", "berkeley", "washington", "texas", "california",
             "hannover", "hanover", "constantinopla", "tiro", "calcuta", "martinica", "hanoi", "moscu", "londres",
             "cardiff", "madrid", "tokio", "pekin"}
@@ -152,9 +163,13 @@ def norm(s) -> str:
 def anio_de(texto: str):
     """El año que nombra un texto, o None. «años veinte» = 1920; «a. C.» en negativo; «de hoy» = actual."""
     t = norm(texto)
-    m = re.search(r"\b(\d{3,4})\s*(?:a\.?\s*c\.?|antes de cristo)", t)
+    m = re.search(r"\b(\d{1,4})\s*(?:a\.\s*c\b\.?|ac\b|antes de cristo)", t)
     if m:
         return -int(m.group(1))
+    # 21-dic: «Roma, 354 d. C.» quedaba sin época (solo se leían años de 4 cifras) y el decorado no se reutilizaba nunca
+    m = re.search(r"\b(\d{1,4})\s*(?:d\.\s*c\b\.?|dc\b|despues de cristo)", t)
+    if m:
+        return int(m.group(1))
     m = re.search(r"\b(1[0-9]{3}|20[0-4][0-9])\b", t)
     if m:
         return int(m.group(1))
@@ -179,8 +194,8 @@ def lugar_de(texto: str, por_posicion: bool = False):
     # va antes que sus carteles; «un banco de Riga» con un cartel en chino quedaba fichado en China). Sin él, como siempre.
     pais = ciudad = None
     mejor = cmejor = None
-    for nombre, p in LUGARES.items():
-        m = re.search(r"\b" + re.escape(nombre), t)
+    for nombre, p in list(LUGARES.items()) + list(EXACTOS.items()):
+        m = re.search(r"\b" + re.escape(nombre) + (r"\b" if nombre in EXACTOS else ""), t)
         if m:
             if not por_posicion:
                 pais = pais or p
@@ -277,8 +292,8 @@ def lugar_dominante(texto: str, minimo: int = 2):
     from collections import Counter
     t = norm(texto)
     cuenta, ciudades = Counter(), {}
-    for nombre, pa in LUGARES.items():
-        n = len(re.findall(r"\b" + re.escape(nombre), t))
+    for nombre, pa in list(LUGARES.items()) + list(EXACTOS.items()):
+        n = len(re.findall(r"\b" + re.escape(nombre) + (r"\b" if nombre in EXACTOS else ""), t))
         if n:
             cuenta[pa] += n
             if nombre in CIUDADES:
@@ -362,16 +377,21 @@ def extraer(pid: str, x: dict) -> dict:
             if anio is not None and pais is not None:
                 break
     comun = inst is None and nombre.split("_")[0] in COMUNES
-    supuesto = pais_libre = False
+    supuesto = pais_libre = comodin = False
     if not abstracto and comun:
         if anio is None:                 # un sitio común sin ninguna pista de época es el de hoy (queda marcado)
             anio, supuesto = HOY, True
         if pais is None:                 # una cocina sin pista de país sirve en cualquier país (los carteles se giran)
             pais_libre = True
+    # comodín: interior corriente de hoy, sin institución, con la época SABIDA (no supuesta). El país queda anotado,
+    # pero no limita: sirve en cualquier país de la misma época.
+    if (not abstracto and inst is None and x.get("interior") and anio is not None and not supuesto
+            and anio >= HOY - TOLERANCIA_HOY and nombre.split("_")[0] in COMODIN_INTERIORES):
+        pais_libre = comodin = True
     falta = [] if abstracto else [k for k, v in (("epoca", anio), ("lugar", pais if not pais_libre else "libre"))
                                   if v is None]
     return {"anio": anio, "supuesto": supuesto, "pais": pais, "pais_libre": pais_libre, "ciudad": ciudad,
-            "institucion": inst, "abstracto": abstracto,
+            "institucion": inst, "abstracto": abstracto, "comodin": comodin,
             "ambito": "interior" if x.get("interior") else "exterior", "comun": comun,
             "fuente": fuente, "falta": falta}
 
@@ -525,7 +545,23 @@ def probar() -> None:
     assert institucion_de("la oficina del sheriff (Texas)") == "policia"
     assert institucion_de("Campus tecnológico de Silicon Valley, 2014", "campus-x") == "oficina_empresa"
     assert institucion_de("una oficina de abogados junto al juzgado") == "juzgado"   # lo concreto gana a «oficina de»
-    print("contexto: 41 pruebas ok")
+    # 21-dic: años de antes y después de Cristo, Roma como palabra entera y los decorados comodín
+    assert anio_de("Foro Romano, Roma, 354 d. C.") == 354 and anio_de("en el 44 a. C.") == -44
+    assert lugar_de("Foro Romano, Roma, 354 d. C.", por_posicion=True)[0] == "italia"
+    assert lugar_de("una canción romántica")[0] is None
+    x = extraer("circo-x", {"nombre": "circo", "desc": "Circo Máximo, Roma, 354 d. C.: pista de carreras", "interior": False})
+    assert x["anio"] == 354 and x["pais"] == "italia" and not x["falta"], x
+    co = extraer("cocina-x", {"nombre": "cocina", "desc": "cocina de un piso de Chicago (2014)", "interior": True})
+    assert co["comodin"] and co["pais_libre"] and co["pais"] == "eeuu", co
+    assert calza({"anio": 2016, "pais": "mexico", "institucion": None, "ambito": "interior"}, co)[0]
+    assert not calza({"anio": 1950, "pais": "mexico", "institucion": None, "ambito": "interior"}, co)[0]
+    vieja = extraer("cocina-y", {"nombre": "cocina", "desc": "cocina de una granja de Texas (1930)", "interior": True})
+    assert not vieja["comodin"] and vieja["pais"] == "eeuu" and not vieja["pais_libre"], vieja
+    calle = extraer("calle-z", {"nombre": "calle", "desc": "una calle de Chicago (2014)", "interior": False})
+    assert not calle["comodin"] and not calle["pais_libre"], calle         # una calle lleva la ciudad encima: no es comodín
+    fbi2 = extraer("oficina-f", {"nombre": "oficina", "desc": "despacho del FBI (2010)", "interior": True})
+    assert not fbi2["comodin"], fbi2                                        # una institución nunca es comodín
+    print("contexto: 52 pruebas ok")
 
 
 def main() -> None:

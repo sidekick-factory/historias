@@ -1,5 +1,17 @@
 ## Almacén de decorados (Kresko): usar antes de crear
 
+**Mirar antes de crear (21-dic).** Con el guion terminado y ANTES de escribir `planos.md` (puerta 4), pide el menú del
+almacén diciendo el año y el lugar de tu historia:
+`python3 ../canal/preparar_platos.py menu videos/<este video> <año> <país o ciudad>` (ej.: `… 1925 chicago`,
+`… -44 roma`, `… 2016 mexico`). Deja `V/biblioteca-menu.md` con los decorados que ya existen de esa época y ese país,
+los **comodín** (interiores corrientes de hoy que sirven en cualquier país) y los de explicación.
+- Si una escena puede pasar en uno de ellos **sin cambiar la historia**, elígelo: mira su foto, usa ese tipo de sitio y
+  escribe al final del título de tu plató `· almacén: <id>`, así:
+  `### oficina — la oficina del banco (Chicago, 1925) · almacén: oficina-1a2b3c4d`. El programa lo copia tal cual.
+- Nunca cambies la historia, la época ni el lugar para que encaje un decorado. Si ninguno sirve, créalo como siempre.
+- Un decorado elegido así se trata como «USAR TAL CUAL» (abajo): se fotografía con tus cámaras y, si no sirve, se hace
+  nuevo y se explica en el informe.
+
 **OBLIGATORIO: la lista de platós la arma un programa, no tú.**
 - Al terminar la puerta 4 (planos.md), y siempre antes de lanzar constructores, ejecuta
   `python3 ../canal/preparar_platos.py videos/<este video>` (si el video es retomado ya está hecho: lee
