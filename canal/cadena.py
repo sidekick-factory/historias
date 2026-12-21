@@ -96,9 +96,30 @@ def id_pedido(run):
     return m.group(1) if m else None
 
 
-def estado_pedido(pid, runs, reg, ahora):
+# ---- 21-dic-2026 · Retomar sola lo cortado por tiempo (lo pidió Stephano: «Que las retome sola») ----
+# historia.yml corta a los 345 min. Una corrida cancelada que duró al menos esto fue el tope de GitHub (o un límite del plan
+# que la dejó esperando), no «Parar este video». Esas se retoman solas DESDE SU PAQUETE (retomar=<nombre>): no empiezan de cero.
+TOPE_CORRIDA_MIN = 330
+RETOMA_SOLA_DESDE = "2026-12-21T23:00:00Z"   # las cortadas de antes siguen como estaban (algunas ya se terminaron a mano)
+MAX_INTENTOS_RETOMA = 3                      # desde lo guardado: un intento más que lo normal (2), porque no se gasta de más
+
+
+def cortada_por_tiempo(run, parar=frozenset()):
+    """21-dic: la corrida terminó cancelada por el tope de horas, no porque Studio la mandó parar. Pura."""
+    if run.get("conclusion") != "cancelled" or str(run.get("id")) in parar or (run.get("updated_at") or "") < RETOMA_SOLA_DESDE:
+        return False
+    try:
+        ini = datetime.strptime(run.get("run_started_at") or run["created_at"], "%Y-%m-%dT%H:%M:%SZ")
+        fin = datetime.strptime(run["updated_at"], "%Y-%m-%dT%H:%M:%SZ")
+    except (KeyError, TypeError, ValueError):
+        return False
+    return fin - ini >= timedelta(minutes=TOPE_CORRIDA_MIN)
+
+
+def estado_pedido(pid, runs, reg, ahora, parar=frozenset()):
     """(estado, intentos, última corrida). Estados: nuevo, haciendo, listo, parado, esperar (acaba de terminar mal) , repetir, fallo.
-    Pura: no hay nada que anotar en ningún lado; el id va en el nombre de la corrida y de ahí se sabe todo."""
+    Pura: no hay nada que anotar en ningún lado; el id va en el nombre de la corrida y de ahí se sabe todo.
+    21-dic: una cortada por tiempo (no por «Parar») se repite desde su paquete; parar = ids que Studio mandó parar."""
     mias = sorted((r for r in runs if id_pedido(r) == pid), key=lambda r: r.get("created_at") or "")
     if not mias:
         return "nuevo", 0, None
@@ -108,17 +129,23 @@ def estado_pedido(pid, runs, reg, ahora):
     por_run = {str(x.get("run")): x for x in reg}
     if any((por_run.get(str(r.get("id"))) or {}).get("ok") for r in mias):
         return "listo", len(mias), ult
+    # 21-dic: su historia ya salió bien en otra corrida (por ejemplo, retomada con el botón): no se vuelve a hacer
+    salieron = {x.get("nombre") for x in reg if x.get("ok") and x.get("nombre")}
+    if any((por_run.get(str(r.get("id"))) or {}).get("nombre") in salieron for r in mias):
+        return "listo", len(mias), ult
     # una corrida que termina bien y no deja línea en el registro solo descartó un paquete repetido: no cuenta como intento
     intentos = sum(1 for r in mias if str(r.get("id")) in por_run or r.get("conclusion") != "success")
-    if ult.get("conclusion") == "cancelled":
+    guardada = bool((por_run.get(str(ult.get("id"))) or {}).get("nombre"))   # dejó registro y paquete: se puede seguir desde ahí
+    if ult.get("conclusion") == "cancelled" and not (guardada and cortada_por_tiempo(ult, parar)):
         return "parado", intentos, ult
     fin = datetime.strptime(ult["updated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     if ahora - fin < timedelta(minutes=5):
         return "esperar", intentos, ult
-    return ("repetir" if intentos < 2 and len(mias) < 6 else "fallo"), intentos, ult
+    tope = MAX_INTENTOS_RETOMA if guardada else 2
+    return ("repetir" if intentos < tope and len(mias) < 6 else "fallo"), intentos, ult
 
 
-def siguiente_pedido(pedidos, runs, reg, ahora, solo_nuevos=False):
+def siguiente_pedido(pedidos, runs, reg, ahora, solo_nuevos=False, parar=frozenset()):
     """El primer pedido que toca lanzar: (pedido, intento, registro del intento anterior) o None. Pura.
     16-dic: con solo_nuevos (el vigía se despertó porque Studio guardó algo) no se repite ninguno: el segundo intento espera a la vuelta del reloj o a «Reintentar ahora»."""
     por_run = {str(x.get("run")): x for x in reg}
@@ -128,20 +155,23 @@ def siguiente_pedido(pedidos, runs, reg, ahora, solo_nuevos=False):
         # nunca dos veces el mismo: ni si el registro ya lo tiene, ni si es más viejo que lo que GitHub deja ver
         if p["id"] in hechos or (vista_desde and p.get("hora") and p["hora"].strftime("%Y-%m-%dT%H:%M:%SZ") < vista_desde):
             continue
-        e, n, ult = estado_pedido(p["id"], runs, reg, ahora)
+        e, n, ult = estado_pedido(p["id"], runs, reg, ahora, parar)
         if e == "nuevo" or (e == "repetir" and not solo_nuevos):
             return p, n + 1, por_run.get(str((ult or {}).get("id")))
     return None
 
 
-def orden_pedido(p, intento, previo, carril="1"):
+def orden_pedido(p, intento, previo, carril="1", paquete=False):
     """Los datos de la corrida de un pedido. El segundo intento, si el primero dejó su paquete, no empieza de cero: va sin tema
-    y con su idioma, y la fábrica retoma ese paquete (canal/retomar.py elige el más nuevo a medias de ese idioma)."""
+    y con su idioma, y la fábrica retoma ese paquete (canal/retomar.py elige el más nuevo a medias de ese idioma).
+    21-dic: con paquete=True (su paquete sigue guardado) se retoma ESE paquete por su nombre exacto: sigue desde donde quedó."""
     retoma = intento > 1 and previo and previo.get("nombre")
     idioma = (previo or {}).get("idioma") or p["idioma"] if retoma else p["idioma"]
     out = [f"carril={carril}", f"pedido={p['id']}", f"traducir={'si' if p['traducir'] else 'no'}"]
     if p.get("retomar"):   # 17-dic: termina ESE paquete a medias (nombre exacto): no elige otro ni empieza de cero
         return out + [f"retomar={p['retomar']}"]
+    if retoma and paquete and re.fullmatch(r"\d{8}-\d{4}-c\d-[a-z0-9-]{3,80}", previo["nombre"]):
+        return out + [f"retomar={previo['nombre']}"]
     if idioma:
         out.append(f"idioma={idioma}")
     if p["tema"]:   # 16-dic: el tema va SIEMPRE, también en el segundo intento: sin él la fábrica retomaba «el paquete más nuevo» y podía hacer otro tema
@@ -171,11 +201,20 @@ def atender_pedidos(carril="1", solo_nuevos=False):
     reg = registro()
     if not runs or not reg:
         raise RuntimeError("no pude leer las corridas o el registro")
-    s = siguiente_pedido(pedidos, runs, reg, datetime.now(timezone.utc), solo_nuevos)
+    parar = {str(i) for i in (todo.get("parar") if isinstance(todo.get("parar"), list) else [])}
+    s = siguiente_pedido(pedidos, runs, reg, datetime.now(timezone.utc), solo_nuevos, parar)
     if not s:
         return False
     p, intento, previo = s
-    gh("workflow", "run", "historia.yml", "-R", REPO, *[y for x in orden_pedido(p, intento, previo, carril) for y in ("-f", x)])
+    paquete = False
+    if intento > 1 and (previo or {}).get("nombre"):
+        import retomar   # 21-dic: si su paquete sigue guardado, se termina desde ahí (no se gasta de nuevo lo ya hecho)
+        paquete = retomar.artefacto_de(previo["nombre"]) is not None
+        ult = estado_pedido(p["id"], runs, reg, datetime.now(timezone.utc), parar)[2]
+        if not paquete and ult and ult.get("conclusion") == "cancelled":
+            print(f"pedido {p['id']}: se cortó por tiempo pero su paquete ya no está; no empiezo de cero")
+            return False
+    gh("workflow", "run", "historia.yml", "-R", REPO, *[y for x in orden_pedido(p, intento, previo, carril, paquete) for y in ("-f", x)])
     print(f"pedido {p['id']} (intento {intento}): lanzado{'' if p['traducir'] else ', sin traducción'}")
     antes = sum(1 for r in runs if id_pedido(r) == p["id"])
     esperar_visible(lambda rs: sum(1 for r in rs if id_pedido(r) == p["id"]) > antes)
@@ -526,6 +565,30 @@ if __name__ == "__main__":
         assert modo_vigia("schedule", None, None) == "reloj" and modo_vigia("workflow_dispatch", None, None) == "manual"
         assert modo_vigia("issues", {"plan": {}, "revisar": "a"}, {"plan": {"x": 1}, "revisar": "a"}) == "ajustes"      # solo cambió un botón
         assert modo_vigia("issues", {"revisar": "a"}, {"revisar": "b"}) == "manual" and modo_vigia("issues", None, {"revisar": "b"}) == "ajustes"
-        print("cadena: 33 pruebas ok (pedidos, freno, parar, sin traducción; no relanza traducciones repetidas; alterna idiomas; ve los dos motores)")
+        # 21-dic: retomar sola lo cortado por tiempo, desde su paquete, sin rehacer ni lanzar dos veces
+        T = lambda i, pid, fin, ini, c="cancelled", st="completed": {"id": i, "display_title": f"Historia carril 1 · pedido {pid}", "status": st, "conclusion": c, "created_at": ini, "run_started_at": ini, "updated_at": fin}
+        tarde = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
+        corte = T(71, "p-aaaa", "2026-12-22T06:00:00Z", "2026-12-22T00:13:00Z")             # 5 h 47: el tope
+        reg71 = [{"run": "71", "ok": False, "nombre": "20261222-0013-c1-en-estafas", "idioma": "en"}]
+        assert cortada_por_tiempo(corte) and not cortada_por_tiempo(corte, {"71"})          # «Parar este video» manda
+        assert not cortada_por_tiempo(T(70, "p-aaaa", "2026-12-22T01:00:00Z", "2026-12-22T00:13:00Z"))   # parada corta: la paró alguien
+        assert not cortada_por_tiempo(T(69, "p-aaaa", "2026-12-20T06:00:00Z", "2026-12-20T00:13:00Z"))   # las de antes del 21-dic no cambian
+        assert estado_pedido("p-aaaa", [corte], reg71, tarde)[0] == "repetir"
+        assert estado_pedido("p-aaaa", [corte], reg71, tarde, {"71"})[0] == "parado"
+        assert estado_pedido("p-aaaa", [corte], [], tarde)[0] == "parado"                   # sin registro no hay paquete: no empieza de cero
+        assert estado_pedido("p-aaaa", [corte], reg71, datetime(2026, 12, 22, 6, 2, tzinfo=timezone.utc))[0] == "esperar"
+        p, n, previo = siguiente_pedido(P[:1], [corte], reg71, tarde)
+        assert orden_pedido(p, n, previo, "1", paquete=True) == ["carril=1", "pedido=p-aaaa", "traducir=no", "retomar=20261222-0013-c1-en-estafas"]
+        assert orden_pedido(p, n, previo)[-1] == "idea=un tema"                               # sin paquete, como antes
+        corte2 = T(72, "p-aaaa", "2026-12-22T11:50:00Z", "2026-12-22T06:05:00Z")
+        reg72 = reg71 + [{"run": "72", "ok": False, "nombre": "20261222-0013-c1-en-estafas", "idioma": "en"}]
+        assert estado_pedido("p-aaaa", [corte, corte2], reg72, tarde)[:2] == ("repetir", 2)   # desde lo guardado: un intento más
+        corte3 = T(73, "p-aaaa", "2026-12-22T17:50:00Z", "2026-12-22T12:05:00Z")
+        assert estado_pedido("p-aaaa", [corte, corte2, corte3], reg72 + [{"run": "73", "ok": False, "nombre": "20261222-0013-c1-en-estafas"}],
+                             datetime(2026, 12, 22, 18, 30, tzinfo=timezone.utc))[0] == "fallo"   # tres intentos y no insiste más
+        assert estado_pedido("p-aaaa", [corte, T(74, "p-aaaa", "", "2026-12-22T06:05:00Z", None, "in_progress")], reg71, tarde)[0] == "haciendo"   # nunca dos a la vez
+        hecha = reg71 + [{"run": "99", "ok": True, "nombre": "20261222-0013-c1-en-estafas", "pedido": "p-otro"}]
+        assert estado_pedido("p-aaaa", [corte], hecha, tarde)[0] == "listo"                   # ya terminada con el botón: no se rehace
+        print("cadena: 47 pruebas ok (retoma sola lo cortado por tiempo; pedidos, freno, parar, sin traducción; no relanza traducciones repetidas; alterna idiomas; ve los dos motores)")
     else:
         print(__doc__)
