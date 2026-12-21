@@ -1,0 +1,28 @@
+name: Retomar una historia cortada
+# 21-dic-2026 · El boton de retomar. Para una historia que se corto (el tope de 5 h 45 de GitHub, el limite del plan de
+# Claude, una API sin saldo o caida): baja su paquete guardado («video-<nombre>») y la termina desde la ultima puerta hecha.
+# No empieza de cero: lo ya hecho (guion, voz, decorados, escenas) no se rehace ni se vuelve a pagar.
+# Vacio = la ultima historia que se corto. El resumen de esta corrida dice cual retomo, que ya tenia y cuales mas hay.
+run-name: Retomar ${{ github.event.inputs.nombre || 'la ultima historia cortada' }}
+on:
+  workflow_dispatch:
+    inputs:
+      nombre: { description: 'Nombre de la historia (vacio: la ultima que se corto)', default: '' }
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: retomar
+  cancel-in-progress: false
+jobs:
+  retomar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: canal }
+      - name: Elegir la historia cortada y lanzarla desde lo guardado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOMBRE: ${{ github.event.inputs.nombre }}   # en variable: es texto escrito a mano
+        run: python3 canal/retomar.py boton "$NOMBRE"

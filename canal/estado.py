@@ -37,6 +37,9 @@ def main(salida):
             regs.append(json.loads(l))
         except ValueError:
             pass
+    hechos = {str(r.get("nombre")) for r in regs if r.get("ok")}
+    from datetime import date, timedelta
+    hace7, con_boton = (date.today() - timedelta(days=6)).isoformat(), set()
     regs = regs[::-1][:40]
     piezas = lee(RAIZ / "biblioteca" / "indice.json", {}).get("piezas", {})
     activas = [p for p in piezas.values() if p.get("estado") != "retirada" and not p.get("plantilla")]
@@ -51,6 +54,10 @@ def main(salida):
         color = "#2e7d32" if r.get("ok") else "#c62828"
         run = r.get("run")
         enlace = f'<a href="https://github.com/{REPO}/actions/runs/{run}">ver corrida</a>' if run else ""
+        if not r.get("ok") and str(r.get("nombre", "")) not in hechos and str(r.get("fecha", "")) >= hace7 \
+                and r.get("nombre") not in con_boton:   # 21-dic: botón de retomar (el paquete dura 7 días), una vez por historia
+            con_boton.add(r.get("nombre"))
+            enlace += f' · <a href="https://github.com/{REPO}/actions/workflows/retomar.yml">retomar</a>'
         filas.append(f'<tr><td>{html.escape(str(r.get("fecha", "")))}</td><td>{html.escape(str(r.get("nombre", ""))[:34])}</td>'
                      f'<td style="color:{color}">{"listo" if r.get("ok") else "no terminó"}</td>'
                      f'<td>{html.escape(str(r.get("render")))} → {html.escape(str(r.get("render_real")))}</td>'

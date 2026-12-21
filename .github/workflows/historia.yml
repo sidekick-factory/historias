@@ -2,7 +2,7 @@ name: Historia del dia
 # Hace un short animado de principio a fin con la fabrica de base/ (guion, voz, escenas 3D, sonido, critica, master)
 # y lo deja para aprobar. El cerebro es Claude con el plan del dueno (CLAUDE_CODE_OAUTH_TOKEN); la voz, Edge TTS (gratis);
 # el render final, aqui mismo sin tarjeta (render=github) o en Kaggle con tarjeta (render=kaggle).
-run-name: Historia ${{ github.event.inputs.carril && format('carril {0}', github.event.inputs.carril) || 'del dia' }}${{ github.event.inputs.pedido && format(' · pedido {0}', github.event.inputs.pedido) || '' }}
+run-name: Historia ${{ github.event.inputs.carril && format('carril {0}', github.event.inputs.carril) || 'del dia' }}${{ github.event.inputs.pedido && format(' · pedido {0}', github.event.inputs.pedido) || '' }}${{ github.event.inputs.retomar && format(' · retoma {0}', github.event.inputs.retomar) || '' }}
 on:
   # 5 (3-dic-2026): ya no hay horarios. La fabrica va en cadena: cada carril, al terminar una historia, pide la
   # siguiente (canal/cadena.py), y el vigia (vigia.yml) arranca los carriles que no tienen ninguna corrida viva.

@@ -3,6 +3,7 @@ paquete «video-<nombre>» de una corrida anterior) y lo termina, en vez de gast
 
     python canal/retomar.py elegir <idioma>                 # imprime nombre=… y art=… del pendiente (o nada)
     python canal/retomar.py traer <art_id> <carpeta>        # baja el paquete y lo deja listo para «producir»
+    python canal/retomar.py boton [nombre]                  # 21-dic: el botón «Retomar una historia cortada» (retomar.yml)
 
 Pendiente = el registro dice que esa historia no dejó video, se intentó una sola vez, su paquete no venció y su hueco
 (carril-idioma-nicho) no lo terminó ya otra tanda (5-dic: así no se rehace la misma historia).
@@ -88,6 +89,109 @@ def artefacto_de(nombre):
     return max(vivos)[1] if vivos else None
 
 
+# ---- 21-dic-2026 · El botón «Retomar una historia cortada» (.github/workflows/retomar.yml) ----
+# Para una historia que se cortó por el tope de horas de GitHub, el límite del plan de Claude o una API sin saldo o caída.
+# Termina ESA historia desde su paquete guardado (lo ya hecho no se rehace ni se vuelve a pagar). A diferencia de la retoma
+# automática, no importa cuántas veces se intentó: apretar el botón es a propósito.
+NOMBRE_OK = re.compile(r"\d{8}-\d{4}-c\d-[a-z0-9-]{3,80}")   # el mismo que exige canal/plan.py para «retomar»
+VIVAS = ("queued", "in_progress", "waiting", "requested", "pending")
+PUERTAS = ((1, "investigacion.md", "investigación"), (2, "guion.txt", "guion"), (3, "voz/palabras.json", "voz"),
+           (4, "planos.md", "planos"), (5, "escena/actos", "escenas armadas"), (6, "audio/mezcla.wav", "sonido"),
+           (7, "renders/previa.mp4", "previa"))
+
+
+def cortadas(reg, arts, fuera=frozenset()):
+    """Historias cortadas que el botón puede retomar, la más nueva primero. Pura.
+    Cortada = nunca salió bien con ese nombre y su paquete «video-<nombre>» sigue guardado (GitHub lo guarda 7 días)."""
+    ultima, ok = {}, set()
+    for x in reg:
+        n = x.get("nombre") or ""
+        if n:
+            ultima[n] = x
+            if x.get("ok"):
+                ok.add(n)
+    vivos = {}
+    for a in arts:
+        nom = a.get("name") or ""
+        n = nom[6:] if nom.startswith("video-") else ""
+        if n and not a.get("expired") and (n not in vivos or a["created_at"] > vivos[n][0]):
+            vivos[n] = (a["created_at"], a["id"])
+    out = [{"nombre": n, "art": vivos[n][1], "guardado": vivos[n][0], "registro": x}
+           for n, x in ultima.items() if n not in ok and n not in fuera and n in vivos and NOMBRE_OK.fullmatch(n)]
+    return sorted(out, key=lambda c: c["guardado"], reverse=True)
+
+
+def en_marcha(nombre, pedido, runs):
+    """La corrida viva que ya está haciendo o retomando esta historia (o None). Pura: así el botón no la lanza dos veces."""
+    for r in runs:
+        t = r.get("display_title") or ""
+        if r.get("status") in VIVAS and (f"retoma {nombre}" in t or (pedido and f"pedido {pedido}" in t)):
+            return r
+    return None
+
+
+def orden_boton(c):
+    """Los datos de la corrida que termina la historia c. Pura. Mismo carril y pedido que tenía: al salir bien, el pedido de
+    Studio queda hecho y la traducción sale como siempre."""
+    x = c["registro"]
+    out = ["carril=1", f"retomar={c['nombre']}", f"traducir={'no' if x.get('sin_traduccion') else 'si'}"]
+    if x.get("pedido"):
+        out.append(f"pedido={x['pedido']}")
+    return out
+
+
+def resumen(c):
+    """Lo que ya estaba hecho y lo que gastó, en palabras simples (para el resumen de la corrida del botón). Pura."""
+    x = c["registro"]
+    g = x.get("gasto") or {}
+    etapas = ", ".join(sorted((g.get("por_etapa") or {}).keys())) or "sin datos"
+    return [f"### Retomando «{c['nombre']}»",
+            f"- Paquete guardado: {c['guardado'][:16].replace('T', ' ')} UTC (se termina desde ahí; no empieza de cero)",
+            f"- Ya estaba hecho y no se rehace: {etapas}",
+            f"- Lo que ya gastó (no se vuelve a pagar): {round(float(g.get('total_usd') or x.get('coste_claude_usd') or 0), 2)} USD de uso",
+            f"- Idioma: {x.get('idioma', '?')} · pedido de Studio: {x.get('pedido') or 'ninguno'}"]
+
+
+def boton(nombre=""):
+    nombre = (nombre or "").strip()
+    sumario = os.environ.get("GITHUB_STEP_SUMMARY")
+
+    def decir(lineas, error=False):
+        print("\n".join(lineas))
+        if sumario:
+            with open(sumario, "a", encoding="utf-8") as f:
+                f.write("\n".join(lineas) + "\n")
+        if error:
+            sys.exit(1)
+
+    if nombre and not NOMBRE_OK.fullmatch(nombre):
+        decir([f"::error title=Nombre raro::«{nombre[:80]}» no es un nombre de historia (ejemplo: 20261221-1133-c1-en-estafas-timos-y-trampas)"], True)
+    arts = gh_json(f"repos/{REPO}/actions/artifacts?per_page=100").get("artifacts", [])
+    lista = cortadas(registro(), arts, descartados())
+    if nombre:
+        lista = [c for c in lista if c["nombre"] == nombre]
+        if not lista:
+            decir([f"::error title=No la puedo retomar::«{nombre}» ya salió bien, ya se descartó o su paquete venció (se guardan 7 días). No empiezo otra en su lugar."], True)
+    if not lista:
+        decir(["No hay ninguna historia cortada con su paquete guardado: no hay nada que retomar."])
+        return
+    c = lista[0]
+    runs = gh_json(f"repos/{REPO}/actions/workflows/historia.yml/runs?per_page=50").get("workflow_runs")
+    if runs is None:
+        decir(["::error title=No pude ver las corridas::no lanzo nada para no hacer la misma historia dos veces"], True)
+    viva = en_marcha(c["nombre"], c["registro"].get("pedido"), runs)
+    if viva:
+        decir([f"«{c['nombre']}» ya está en marcha: {viva.get('html_url', '')}. No lanzo otra."])
+        return
+    r = subprocess.run(["gh", "workflow", "run", "historia.yml", "-R", REPO, *[y for x in orden_boton(c) for y in ("-f", x)]],
+                       capture_output=True, text=True)
+    if r.returncode:
+        decir([f"::error title=No pude lanzarla::{(r.stderr or r.stdout).strip()[:200]}"], True)
+    otras = [o["nombre"] for o in lista[1:6]]
+    decir(resumen(c) + ["", f"Lanzada en «Historia del dia» como «retoma {c['nombre']}»."]
+          + ([f"Otras cortadas que se pueden retomar: {', '.join(otras)}"] if otras else []))
+
+
 def elegir(idioma):
     arts = gh_json(f"repos/{REPO}/actions/artifacts?per_page=100").get("artifacts", [])
     candidatos = candidatos_a_retomar(registro(), arts, idioma, descartados())
@@ -136,5 +240,7 @@ if __name__ == "__main__":
             print(f"nombre={e[0]}\nart={e[1]}")
     elif len(sys.argv) > 3 and sys.argv[1] == "traer":
         traer(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) > 1 and sys.argv[1] == "boton":
+        boton(sys.argv[2] if len(sys.argv) > 2 else "")
     else:
         print(__doc__)
