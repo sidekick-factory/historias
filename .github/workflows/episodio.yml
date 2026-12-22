@@ -9,6 +9,7 @@ on:
     inputs:
       accion: { description: 'avanzar | pausar | seguir | estado | armar', required: true, default: 'avanzar' }
       id: { description: 'Episodio (vacío = el que toque)', required: false, default: '' }
+  push: { paths: ['canal/episodios/*.json'] }
   schedule:
     - cron: '7,37 * * * *'   # vigía: si una vuelta se cortó, la siguiente sigue donde quedó (solo corre en main)
 permissions:
