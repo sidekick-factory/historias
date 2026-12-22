@@ -381,12 +381,15 @@ def miniatura(partes: list[Path], titulo: str, salida: Path, tmp: Path) -> Path:
         raise RuntimeError("no salió ningún cuadro para la miniatura")
     mejor = max(cands)[1]
     lineas = textwrap.wrap(str(titulo or "").upper(), 20)[:3]
-    txt = tmp / "mi-titulo.txt"
-    txt.write_text("\n".join(lineas), encoding="utf-8")
     tam = 96 if len(lineas) <= 2 else 78
-    vf = ("eq=contrast=1.12:saturation=1.3,drawbox=x=0:y=ih*0.55:w=iw:h=ih*0.45:color=black@0.45:t=fill,"
-          f"drawtext=fontfile={FUENTE}:textfile={txt}:fontsize={tam}:fontcolor=white:borderw=7:bordercolor=black:"
-          "line_spacing=8:x=(w-text_w)/2:y=h-text_h-40")
+    # una línea por drawtext: algunas versiones de ffmpeg dibujan el salto de línea como un cuadradito
+    vf = "eq=contrast=1.12:saturation=1.3,drawbox=x=0:y=ih*0.55:w=iw:h=ih*0.45:color=black@0.45:t=fill"
+    for k, linea in enumerate(lineas):
+        txt = tmp / f"mi-titulo-{k}.txt"
+        txt.write_text(linea, encoding="utf-8")
+        abajo = 30 + (len(lineas) - 1 - k) * int(tam * 1.2)
+        vf += (f",drawtext=fontfile={FUENTE}:textfile={txt}:fontsize={tam}:fontcolor=white:borderw=7:bordercolor=black:"
+               f"y_align=font:x=(w-text_w)/2:y=h-{int(tam * 1.2)}-{abajo}")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mejor), "-vf", vf, "-frames:v", "1", "-q:v", "2", str(salida)],
                    check=True)
     return salida
