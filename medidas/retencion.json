@@ -2,7 +2,7 @@
  "fecha": "2026-12-21",
  "videos": {},
  "avisos": [
-  "es: la llave de YouTube no tiene permiso de Analytics: hay que volver a autorizarla con «yt-analytics.readonly» ({\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 379383599771 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=379383599771 then retry. If you enabled this)",
-  "en: la llave de YouTube no tiene permiso de Analytics: hay que volver a autorizarla con «yt-analytics.readonly» ({\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 379383599771 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=379383599771 then retry. If you enabled this)"
+  "es: la llave de YouTube no tiene permiso de Analytics: hay que volver a autorizarla con «yt-analytics.readonly»",
+  "en: la llave de YouTube no tiene permiso de Analytics: hay que volver a autorizarla con «yt-analytics.readonly»"
  ]
 }
