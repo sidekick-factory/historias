@@ -1,0 +1,34 @@
+name: Muestra de voz (Gemini)
+# 22-dic-2026: pide a Gemini las voces de la muestra (presentador mapache, historia y audición de voces) y las deja en el
+# Release «muestras» (no es YouTube: nada se publica). Corre solo en la rama muestra-voz.
+on:
+  push:
+    branches: [muestra-voz]
+  workflow_dispatch:
+concurrency:
+  group: muestra-voz
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Voces
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python canal/voz_gemini.py probar
+          python canal/voz_gemini.py lote canal/muestra/pedido.json /tmp/muestra-voz
+          tar czf /tmp/muestra-voz.tgz -C /tmp muestra-voz
+          ls -la /tmp/muestra-voz
+      - name: Guardar en el Release «muestras»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view muestras >/dev/null 2>&1 || gh release create muestras --prerelease --title "Muestras (no publicar)" --notes "Pruebas internas de voz y video. No es YouTube."
+          gh release upload muestras /tmp/muestra-voz.tgz --clobber
