@@ -113,10 +113,10 @@ def medir(gh: Path) -> dict:
             cuerpo = e.read().decode("utf-8", "replace")[:300]
             que = ("la llave de YouTube no tiene permiso de Analytics: hay que volver a autorizarla con «yt-analytics.readonly»"
                    if e.code in (401, 403) else f"YouTube respondió {e.code}")
-            out["avisos"].append(f"{idioma}: {que} ({cuerpo})")
+            out["avisos"].append(f"{idioma}: {que}")
             continue
         except Exception as e:  # sin red, sin secretos…
-            out["avisos"].append(f"{idioma}: no se pudo medir ({e})")
+            out["avisos"].append(f"{idioma}: no se pudo medir ({type(e).__name__})")
             continue
         for s in lista:
             b = base.get(s["video"])
