@@ -13,6 +13,9 @@ solo vuelve a dibujar cada historia en 16:9 (sin IA) y las une con tarjetas habl
     python canal/episodio.py armar <id> <carpeta con las partes> <salida>   tarjetas + partes + sonido parejo + capítulos
     python canal/episodio.py completar <indice.json>           suma historias nuevas del tema a los episodios que las esperan
     python canal/episodio.py publicado <id> <url base>          anota dónde se ve el episodio (vista previa, no YouTube)
+    python canal/episodio.py vertical <short.mp4> <salida.mp4>  historia vieja sin paquete: el Short centrado, fondo difuminado
+    python canal/episodio.py modo <id> <historia> <modo>        anota cómo se hizo la parte (p. ej. «vertical»)
+    python canal/episodio.py enlazar <id>                       pone el enlace al episodio en la descripción de sus Shorts
     python canal/episodio.py calidad <mp4> [segundos esperados]  control de calidad de un video (json)
     python canal/episodio.py probar                              prueba interna
 
@@ -30,6 +33,8 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import textwrap
+import urllib.request
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -42,11 +47,23 @@ ESPERA_NUEVAS_H = 72   # cuánto espera un episodio a sus historias nuevas antes
 VOCES = {"es": "es-MX-JorgeNeural", "en": "en-US-AndrewMultilingualNeural"}
 FUENTE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 TEXTOS = {
-    "es": {"intro": "{titulo}. Del más tonto al más genial. Quédate hasta el número uno.",
-           "puente": "Número {n}.", "fin": "¿Cuál te pareció el más loco? Te leo en los comentarios."},
-    "en": {"intro": "{titulo}. From the dumbest to the most brilliant. Stay for number one.",
+    "es": {"intro": "{titulo}. {k} historias de verdad, y la última es de las mejores. Quédate hasta el final.",
+           "puente": "Número {n}.", "fin": "¿Cuál te pareció la más loca? Te leo en los comentarios."},
+    "en": {"intro": "{titulo}. {k} true stories, and the last one is one of the best. Stay until the end.",
            "puente": "Number {n}.", "fin": "Which one was the craziest? Tell me in the comments."},
 }
+# 22-dic: el narrador une una historia con la que viene, nombrándola (así es un programa y no una recopilación)
+PUENTES = {
+    "es": ["Si eso te sorprendió, espera al número {n}: {t}.", "Ahora vamos con el número {n}: {t}.",
+           "Y esto se pone todavía mejor. Número {n}: {t}.", "Agárrate, porque el número {n} es otra cosa: {t}.",
+           "Seguimos. Número {n}: {t}.", "Esta no la vas a creer. Número {n}: {t}."],
+    "en": ["If that surprised you, wait for number {n}: {t}.", "Now on to number {n}: {t}.",
+           "And it only gets better. Number {n}: {t}.", "Hold on, because number {n} is something else: {t}.",
+           "Moving on. Number {n}: {t}.", "You won't believe this one. Number {n}: {t}."],
+}
+ULTIMO = {"es": "Y llegamos al número uno: {t}.", "en": "And here's number one: {t}."}
+ENLACE = {"es": "▶ Historia completa y más en el episodio: https://youtu.be/{v}",
+          "en": "▶ Watch the full episode: https://youtu.be/{v}"}
 
 
 def ahora() -> str:
@@ -284,26 +301,150 @@ def tarjeta(texto: str, grande: str, voz: str, salida: Path, tmp: Path, fondo: P
     return salida
 
 
-def armar(eid: str, partes_dir: Path, salida: Path) -> dict:
+# ------------------------------------------------------------------ 22-dic: orden, narrador, avance, miniatura, Short viejo
+def retencion_por_nombre(ret: dict) -> dict:
+    """{nombre de la historia: % visto del Short} desde medidas/retencion.json (pura)."""
+    out = {}
+    for v in (ret or {}).get("videos", {}).values():
+        if isinstance(v, dict) and v.get("nombre") and isinstance(v.get("pct_visto"), (int, float)) and not v.get("largo"):
+            out[v["nombre"]] = max(out.get(v["nombre"], 0), float(v["pct_visto"]))
+    return out
+
+
+def fuerza(partes: list[dict], pct: dict) -> list[dict]:
+    """Orden por fuerza (pura): la más vista primero, la segunda al final y el resto de más a menos en el medio.
+    Sin ningún dato medido se deja como estaba; una sin dato cuenta como la del medio."""
+    if len(partes) < 3 or not any(p["historia"] in pct for p in partes):
+        return list(partes)
+    vals = sorted(pct[p["historia"]] for p in partes if p["historia"] in pct)
+    neutro = vals[(len(vals) - 1) // 2]
+    orden = sorted(partes, key=lambda p: -pct.get(p["historia"], neutro))
+    return [orden[0]] + orden[2:] + [orden[1]]
+
+
+def puente(lang: str, n: int, titulo: str, i: int) -> str:
+    """La frase del narrador antes de la historia número `n` (pura)."""
+    t = re.sub(r"[.!?…\s]+$", "", str(titulo or "").strip())[:70]
+    if not t:
+        return TEXTOS.get(lang, TEXTOS["en"])["puente"].format(n=n)
+    if n == 1:
+        return ULTIMO.get(lang, ULTIMO["en"]).format(t=t)
+    lista = PUENTES.get(lang, PUENTES["en"])
+    return lista[i % len(lista)].format(n=n, t=t)
+
+
+def avance(partes: list[Path], tmp: Path) -> Path | None:
+    """Unos 15 s con un momento de cada una de las 3 primeras historias (las más fuertes), para enganchar desde el inicio."""
+    clips = []
+    for i, p in enumerate(partes[:3]):
+        d = _dur(p)
+        if d < 12:
+            continue
+        c = tmp / f"av-{i}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{d * 0.42:.2f}", "-t", "5", "-i", str(p), "-vf",
+                        "scale=1920:1080,setsar=1,fps=30,fade=t=in:st=0:d=0.25,fade=t=out:st=4.7:d=0.3",
+                        "-af", "afade=t=in:st=0:d=0.25,afade=t=out:st=4.7:d=0.3", "-c:v", "libx264", "-crf", "20",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-ac", "2", str(c)], check=True)
+        clips.append(c)
+    if len(clips) < 2:
+        return None
+    lista = tmp / "av.txt"
+    lista.write_text("".join(f"file '{c.name}'\n" for c in clips), encoding="utf-8")
+    sal = tmp / "00-avance.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(sal)],
+                   check=True, cwd=tmp)
+    return sal
+
+
+def _puntaje(jpg: Path) -> float:
+    """Qué tan llamativo es un cuadro: color + contraste (de ffmpeg signalstats)."""
+    o = _ff(["ffmpeg", "-v", "error", "-i", str(jpg), "-vf", "signalstats,metadata=print:file=-", "-f", "null", "-"])
+    v = dict(re.findall(r"lavfi\.signalstats\.(SATAVG|YHIGH|YLOW)=([\d.]+)", o))
+    try:
+        return float(v["SATAVG"]) + (float(v["YHIGH"]) - float(v["YLOW"])) / 2
+    except (KeyError, ValueError):
+        return 0.0
+
+
+def miniatura(partes: list[Path], titulo: str, salida: Path, tmp: Path) -> Path:
+    """Elige el cuadro más llamativo de las 2 historias más fuertes y le pone el título grande (1280x720)."""
+    cands = []
+    for i, p in enumerate(partes[:2]):
+        d = _dur(p)
+        for j, f in enumerate((0.2, 0.35, 0.5, 0.65, 0.8)):
+            c = tmp / f"mi-{i}-{j}.jpg"
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{d * f:.2f}", "-i", str(p), "-frames:v", "1",
+                                "-vf", "scale=1280:720", str(c)])
+            if r.returncode == 0 and c.is_file():
+                cands.append((_puntaje(c), c))
+    if not cands:
+        raise RuntimeError("no salió ningún cuadro para la miniatura")
+    mejor = max(cands)[1]
+    lineas = textwrap.wrap(str(titulo or "").upper(), 20)[:3]
+    txt = tmp / "mi-titulo.txt"
+    txt.write_text("\n".join(lineas), encoding="utf-8")
+    tam = 96 if len(lineas) <= 2 else 78
+    vf = ("eq=contrast=1.12:saturation=1.3,drawbox=x=0:y=ih*0.55:w=iw:h=ih*0.45:color=black@0.45:t=fill,"
+          f"drawtext=fontfile={FUENTE}:textfile={txt}:fontsize={tam}:fontcolor=white:borderw=7:bordercolor=black:"
+          "line_spacing=8:x=(w-text_w)/2:y=h-text_h-40")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mejor), "-vf", vf, "-frames:v", "1", "-q:v", "2", str(salida)],
+                   check=True)
+    return salida
+
+
+def de_vertical(entrada: Path, salida: Path) -> Path:
+    """Historia vieja sin paquete: su Short tal cual, centrado sobre su propio fondo difuminado (1920x1080, sin IA)."""
+    fc = ("[0:v]split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=28:3,"
+          "eq=brightness=-0.16:saturation=1.15[f];[b]scale=-2:1080[c];[f][c]overlay=(W-w)/2:0,fps=30,setsar=1[v]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(entrada), "-filter_complex", fc, "-map", "[v]", "-map", "0:a:0",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000",
+                    "-ac", "2", "-movflags", "+faststart", str(salida)], check=True)
+    return salida
+
+
+def con_enlace(desc: str, lang: str, video: str) -> str | None:
+    """Descripción del Short con el enlace al episodio al final; None si ya lo tiene (pura)."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video or ""):
+        raise ValueError("id de YouTube inválido")
+    if f"youtu.be/{video}" in (desc or ""):
+        return None
+    linea = ENLACE.get(lang, ENLACE["en"]).format(v=video)
+    return ((desc or "").rstrip() + "\n\n" + linea).strip()
+
+
+def armar(eid: str, partes_dir: Path, salida: Path, retencion: Path | None = None) -> dict:
     ep = leer(eid)
     lang = ep["idioma"][:2]
     voz, tx = VOCES.get(lang, VOCES["en"]), TEXTOS.get(lang, TEXTOS["en"])
     tmp = salida.parent / f"tmp-{eid}"
     tmp.mkdir(parents=True, exist_ok=True)
+    # orden por fuerza: lo que más retuvo como Short va primero y la segunda al final
+    if retencion and retencion.is_file():
+        try:
+            ep["partes"] = fuerza(ep["partes"], retencion_por_nombre(json.loads(retencion.read_text(encoding="utf-8"))))
+        except (ValueError, KeyError) as e:
+            print(f"aviso: no pude ordenar por fuerza ({e})")
     partes = [partes_dir / f"{p['historia']}.mp4" for p in ep["partes"]]
     faltan = [p.name for p in partes if not p.is_file()]
     if faltan:
         sys.exit(f"faltan partes: {', '.join(faltan)}")
     portada = tmp / "00-fondo.jpg"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", str(partes[-1]), "-frames:v", "1", str(portada)], check=False)
-    piezas, tramos = [tarjeta(tx["intro"].format(titulo=ep["titulo"]), ep["titulo"], voz, tmp / "00-intro.mp4", tmp, portada)], []
-    tramos.append(("Intro", _dur(piezas[0])))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", str(partes[0]), "-frames:v", "1", str(portada)], check=False)
+    piezas, tramos = [], []
+    av = avance(partes, tmp)
+    if av:
+        piezas.append(av)
+        tramos.append(("Avance" if lang == "es" else "Coming up", _dur(av)))
+    intro = tarjeta(tx["intro"].format(titulo=ep["titulo"], k=len(partes)), ep["titulo"], voz, tmp / "00-intro.mp4", tmp, portada)
+    piezas.append(intro)
+    tramos.append(("Intro", _dur(intro)))
     total = len(partes)
     for i, (p, meta) in enumerate(zip(partes, ep["partes"])):
         n = total - i
         foto = tmp / f"{i + 1:02d}-fondo.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.5", "-i", str(p), "-frames:v", "1", str(foto)], check=False)
-        c = tarjeta(tx["puente"].format(n=n), f"#{n}", voz, tmp / f"{i + 1:02d}-tarjeta.mp4", tmp, foto)
+        frase = puente(lang, n, meta.get("titulo", ""), i)
+        c = tarjeta(frase, f"#{n}", voz, tmp / f"{i + 1:02d}-tarjeta.mp4", tmp, foto)
         piezas += [c, p]
         tramos.append((f"#{n} · {meta.get('titulo') or meta['historia']}", _dur(c) + _dur(p)))
     fin = tarjeta(tx["fin"], "?", voz, tmp / "99-fin.mp4", tmp, portada)
@@ -317,9 +458,14 @@ def armar(eid: str, partes_dir: Path, salida: Path) -> dict:
     subprocess.run(["ffmpeg", "-v", "error", "-y", *entradas, "-filter_complex", filtro, "-map", "[v]", "-map", "[a]",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", str(salida)], check=True)
+    # vista previa liviana pero nítida (720p): Studio igual muestra el completo en 1080p
     previa = salida.with_name(salida.stem + "-previa.mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(salida), "-vf", "scale=640:-2", "-c:v", "libx264", "-crf", "30",
-                    "-c:a", "aac", "-b:a", "96k", str(previa)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(salida), "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "26",
+                    "-preset", "medium", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(previa)], check=True)
+    try:
+        miniatura(partes, ep["titulo"], salida.with_suffix(".jpg"), tmp)
+    except (RuntimeError, subprocess.CalledProcessError) as e:
+        print(f"aviso: miniatura automática no salió ({e})")
     cal = calidad(salida, sum(d for _, d in tramos))
     ep["capitulos"] = capitulos(tramos)
     ep["duracion"] = round(sum(d for _, d in tramos), 1)
@@ -328,6 +474,54 @@ def armar(eid: str, partes_dir: Path, salida: Path) -> dict:
     guardar(ep)
     print(json.dumps({"estado": ep["estado"], "duracion": ep["duracion"], "fallos": cal["fallos"]}, ensure_ascii=False))
     print(ep["capitulos"])
+    return ep
+
+
+def enlazar(eid: str) -> dict:
+    """Pone en la descripción de cada Short del episodio el enlace al episodio en YouTube. Solo cuando ya está publicado
+    (campo «youtube») y Stephano lo pide desde Studio. La API de YouTube no deja tocar el botón de video relacionado de
+    los Shorts: lo que sí deja es la descripción."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import subir_youtube as sy
+    ep = leer(eid)
+    vid = ep.get("youtube", "")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid or ""):
+        sys.exit("el episodio todavía no está en YouTube (falta su id)")
+    lang = ep["idioma"][:2]
+    shorts = {}
+    for linea in (RAIZ / "canal" / "subidas.jsonl").read_text(encoding="utf-8").splitlines():
+        try:
+            r = json.loads(linea)
+        except ValueError:
+            continue
+        if r.get("ok") and r.get("video"):
+            shorts[r.get("nombre")] = r["video"]
+    tok = sy.token(lang)
+    hechos, fallos = list(ep.get("enlazados", [])), []
+    for p in ep["partes"]:
+        sid = shorts.get(p["historia"])
+        if not sid or sid in hechos:
+            continue
+        try:
+            q = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={sid}",
+                                       headers={"Authorization": f"Bearer {tok}"})
+            item = json.load(urllib.request.urlopen(q, timeout=60))["items"][0]
+            nueva = con_enlace(item["snippet"].get("description", ""), lang, vid)
+            if nueva is not None:
+                sn = {k: item["snippet"][k] for k in ("title", "categoryId", "tags", "defaultLanguage") if k in item["snippet"]}
+                sn["description"] = nueva
+                cuerpo = json.dumps({"id": sid, "snippet": sn}).encode()
+                q = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=snippet", data=cuerpo, method="PUT",
+                                           headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+                urllib.request.urlopen(q, timeout=60).read()
+            hechos.append(sid)
+        except Exception as e:  # noqa: BLE001 - se anota y se sigue con el resto
+            fallos.append(f"{p['historia']}: {str(e)[:160]}")
+    ep["enlazados"] = hechos
+    if fallos:
+        ep["enlace_fallos"] = fallos
+    guardar(ep)
+    print(json.dumps({"enlazados": len(hechos), "fallos": fallos}, ensure_ascii=False))
     return ep
 
 
@@ -374,7 +568,23 @@ def probar() -> None:
     completar([e3], ind, datetime(2026, 12, 26, tzinfo=timezone.utc))
     assert e3["faltan"] == 0 and e3["estado"] == "partes-listas" and e3["avisos"]  # pasó la espera: sigue con 2
     assert del_tema("Estafas, timos y trampas de dinero: un engaño", "Estafas, timos y trampas") and not del_tema("Espías", "Estafas")
-    print("episodio: 17/17 ok")
+    # 22-dic: orden por fuerza, narrador y enlace
+    ps = [{"historia": x} for x in ("a", "b", "c", "d", "e")]
+    assert [p["historia"] for p in fuerza(ps, {"a": 40, "b": 70, "c": 55, "d": 61, "e": 30})] == ["b", "c", "a", "e", "d"]
+    assert [p["historia"] for p in fuerza(ps, {})] == ["a", "b", "c", "d", "e"]           # sin datos no toca nada
+    assert [p["historia"] for p in fuerza(ps[:2], {"b": 90})] == ["a", "b"]               # con 2 no hay medio
+    assert fuerza(ps, {"c": 80, "a": 50})[0]["historia"] == "c"                          # sin dato = la del medio
+    assert retencion_por_nombre({"videos": {"x": {"nombre": "h", "pct_visto": 61.1}, "y": {"nombre": "e", "largo": True, "pct_visto": 9}}}) == {"h": 61.1}
+    assert puente("es", 1, "El último gran truco!", 3) == "Y llegamos al número uno: El último gran truco."
+    assert puente("en", 4, "", 0) == "Number 4." and "número 3" in puente("es", 3, "Algo", 1)
+    assert con_enlace("Hola", "es", "abcdefghijk").endswith("https://youtu.be/abcdefghijk")
+    assert con_enlace("x https://youtu.be/abcdefghijk", "en", "abcdefghijk") is None
+    try:
+        con_enlace("", "es", "javascript:x")
+        raise AssertionError("id malo")
+    except ValueError:
+        pass
+    print("episodio: 26/26 ok")
 
 
 if __name__ == "__main__":
@@ -398,8 +608,18 @@ if __name__ == "__main__":
             print(f"id={s[0]}\nhistoria={s[1]}")
     elif a[0] == "marcar" and len(a) >= 4:
         marcar(a[1], a[2], a[3], a[4] if len(a) > 4 else "")
-    elif a[0] == "armar" and len(a) == 4:
-        armar(a[1], Path(a[2]), Path(a[3]))
+    elif a[0] == "armar" and len(a) in (4, 5):
+        armar(a[1], Path(a[2]), Path(a[3]), Path(a[4]) if len(a) == 5 else None)
+    elif a[0] == "vertical" and len(a) == 3:
+        de_vertical(Path(a[1]), Path(a[2]))
+    elif a[0] == "enlazar" and len(a) == 2:
+        enlazar(a[1])
+    elif a[0] == "modo" and len(a) == 4:
+        ep = leer(a[1])
+        for p in ep["partes"]:
+            if p["historia"] == a[2]:
+                p["modo"] = a[3][:20]
+        guardar(ep)
     elif a[0] == "completar" and len(a) == 2:
         eps = todos()
         cambiados = completar(eps, json.loads(Path(a[1]).read_text(encoding="utf-8")))

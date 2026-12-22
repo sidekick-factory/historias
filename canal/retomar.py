@@ -208,6 +208,30 @@ def traer(art, carpeta):
     v = Path(carpeta)
     v.mkdir(parents=True, exist_ok=True)
     zipfile.ZipFile(io.BytesIO(r.stdout)).extractall(v)
+    _preparar(v)
+
+
+def traer_guardado(nombre, carpeta):
+    """22-dic: el paquete guardado PARA SIEMPRE en el Release «paquetes» (los artefactos vencen a los 7 días). False si no está."""
+    import tarfile
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        r = subprocess.run(["gh", "release", "download", "paquetes", "-R", REPO, "-p", f"{nombre}.tgz", "-D", t],
+                           capture_output=True, text=True)
+        tgz = Path(t) / f"{nombre}.tgz"
+        if r.returncode or not tgz.is_file():
+            return False
+        v = Path(carpeta)
+        v.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(tgz) as tf:
+            seguros = [m for m in tf.getmembers() if not m.name.startswith(("/", "..")) and ".." not in Path(m.name).parts
+                       and (m.isfile() or m.isdir())]
+            tf.extractall(v, members=seguros)
+    _preparar(v)
+    return True
+
+
+def _preparar(v):
     dentro = v / v.name                       # por si el paquete trae la carpeta del video dentro
     if not (v / "encargo.json").exists() and (dentro / "encargo.json").exists():
         for x in dentro.iterdir():
@@ -240,6 +264,8 @@ if __name__ == "__main__":
             print(f"nombre={e[0]}\nart={e[1]}")
     elif len(sys.argv) > 3 and sys.argv[1] == "traer":
         traer(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) > 3 and sys.argv[1] == "traer-guardado":
+        sys.exit(0 if traer_guardado(sys.argv[2], sys.argv[3]) else 4)
     elif len(sys.argv) > 1 and sys.argv[1] == "boton":
         boton(sys.argv[2] if len(sys.argv) > 2 else "")
     else:
