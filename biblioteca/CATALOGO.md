@@ -168,6 +168,8 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-ibm-4dae3cce24.js` · plato · ibm · en prueba · atardecer, barril, caja, cajas, calc_ibm, calculadora, camara_seguridad, carretilla, carretilla_oro, cartel · foto del video `biblioteca/fotos/plato-ibm-4dae3cce24.jpg`
 - `biblioteca/platos/plato-intel-6bf3126ee0.js` · plato · intel · en prueba · abstracto, alfombra, arbol, archivador, archivo, baldosa, cajas, cajas_chips, calculadora, calvo
 - `biblioteca/platos/plato-intel-b749e52c57.js` · plato · intel · en prueba · abstracto, alfombra, arbol, archivador, archivo, baldosa, cajas, cajas_chips, calculadora, calvo
+- `biblioteca/platos/plato-junta-3e10edeadb.js` · plato · junta · en prueba · alfombra, archivador, balanza, caja, caja_fuerte, candelabro, cartel, contrato, cuadro, escritorio
+- `biblioteca/platos/plato-junta-7085fc2a66.js` · plato · junta · en prueba · alfombra, archivador, balanza, caja, caja_fuerte, candelabro, cartel, contrato, cuadro, escritorio
 - `biblioteca/platos/plato-juzgado-1b53ddd0e4.js` · plato · juzgado · en prueba · estafas, juzgado, timos, tram · foto del video `biblioteca/fotos/plato-juzgado-1b53ddd0e4.jpg`
 - `biblioteca/platos/plato-juzgado-25ee53e641.js` · plato · juzgado · en prueba · alfombra, americano, balanza, banco_madera, barandilla_der, barandilla_izq, boina, caja, candelabro, cartel · foto del video `biblioteca/fotos/plato-juzgado-25ee53e641.jpg`
 - `biblioteca/platos/plato-juzgado-76b0a93bf0.js` · plato · juzgado · en prueba · alfombra, azul, balanza, bandera_azul, bandera_eeuu, banquillo_obj, cartel, cinco_rayas, ciudad, cuadro · foto del video `biblioteca/fotos/plato-juzgado-76b0a93bf0.jpg`
@@ -207,6 +209,7 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-monasterio-66085b17ac.js` · plato · monasterio · en prueba · abaco, alfombra, barril, cama, candelabro, cruz, cubo, estafas, estante, estrella · foto del video `biblioteca/fotos/plato-monasterio-66085b17ac.jpg`
 - `biblioteca/platos/plato-morgue-58e1f59712.js` · plato · morgue · en prueba · abajo, agente, archivador, asco, ayuda_der, ayuda_izq, baldosa, banco, boina, caja · foto del video `biblioteca/fotos/plato-morgue-58e1f59712.jpg`
 - `biblioteca/platos/plato-morgue-ecec867062.js` · plato · morgue · en prueba · abajo, agente, archivador, asco, ayuda_der, ayuda_izq, baldosa, banco, boina, caja · foto del video `biblioteca/fotos/plato-morgue-ecec867062.jpg`
+- `biblioteca/platos/plato-muelle-0a508f409d.js` · plato · muelle · en prueba · aduana, amanecer, bandera, banderines, barco, barril, barriles, caja, caricatura, carro
 - `biblioteca/platos/plato-muelle-90fbdf58dd.js` · plato · muelle · en prueba · estafas, muelle, timos, tram · foto del video `biblioteca/fotos/plato-muelle-90fbdf58dd.jpg`
 - `biblioteca/platos/plato-muelle-c65acb5141.js` · plato · muelle · en prueba · abajo, adoquin, amanecer, americano, arbol, arbusto, asco, atardecer, banco, banderines
 - `biblioteca/platos/plato-muelle-base-7864f51e2c.js` · plato · muelle__base · en prueba · atardecer, barril, barriles, base, baules, caja, cartel, cartel_muelle, cofre, colinas · foto del video `biblioteca/fotos/plato-muelle-base-7864f51e2c.jpg`
@@ -221,6 +224,8 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-noticias-4577414ef9.js` · plato · noticias · en prueba · alfombra, baldosa, caja, cartel, codigo, conjunto, fondo, grafica, hackers, interior_frio · foto del video `biblioteca/fotos/plato-noticias-4577414ef9.jpg`
 - `biblioteca/platos/plato-noticias-b1876c83a7.js` · plato · noticias · en prueba · alfombra, baldosa, caja, cartel, codigo, conjunto, fondo, grafica, hackers, interior_frio · foto del video `biblioteca/fotos/plato-noticias-b1876c83a7.jpg`
 - `biblioteca/platos/plato-nube-0e34fb6d0e.js` · plato · nube · en prueba · baldosa, camara_seguridad, cartel, comprador, detalle, hackers, interior_frio, lampara, maletin, maletin_abierto · foto del video `biblioteca/fotos/plato-nube-0e34fb6d0e.jpg`
+- `biblioteca/platos/plato-obra-1c3e14dc17.js` · plato · obra · en prueba · adoquin, americano, andamio_der, andamio_izq, arbol, banderines, barril, boina, bonete, caja
+- `biblioteca/platos/plato-obra-3ee14f8d33.js` · plato · obra · en prueba · adoquin, americano, andamio_der, andamio_izq, arbol, banderines, barril, boina, bonete, caja
 - `biblioteca/platos/plato-oficina-098c5298cb.js` · plato · oficina · en prueba · abstracto, alfombra, americano, archivador, atril, baldosa, cactus, caja, cartel, carton
 - `biblioteca/platos/plato-oficina-1a610d8cbd.js` · plato · oficina · en prueba · abstracto, archivador, auriculares, baldosa, caja, cartel, carton, cuadro, escritorio, estante · foto del video `biblioteca/fotos/plato-oficina-1a610d8cbd.jpg`
 - `biblioteca/platos/plato-oficina-21040c0095.js` · plato · oficina · en prueba · estafas, oficina, timos, tram · foto del video `biblioteca/fotos/plato-oficina-21040c0095.jpg`
@@ -266,9 +271,12 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-redaccion-38db125616.js` · plato · redaccion · en prueba · alerta, alfombra, cactus, ciudad, codigo, cuadro, escritorio, estanteria, fondo, hackers · foto del video `biblioteca/fotos/plato-redaccion-38db125616.jpg`
 - `biblioteca/platos/plato-redaccion-52c7ca034d.js` · plato · redaccion · en prueba · estafas, redaccion, timos, tram · foto del video `biblioteca/fotos/plato-redaccion-52c7ca034d.jpg`
 - `biblioteca/platos/plato-redaccion-669305d714.js` · plato · redaccion · en prueba · alfombra, barril, caja, candelabro, cartel, cuadro, detalle, diario, escritorio, estafas
+- `biblioteca/platos/plato-redaccion-a494a58ec9.js` · plato · redaccion · en prueba · detalle, diario, estafas, noche, periodico, prensa, redaccion, timos, trampas, vbee · foto del video `biblioteca/fotos/plato-redaccion-a494a58ec9.jpg`
 - `biblioteca/platos/plato-redaccion-e51d7a2f83.js` · plato · redaccion · en prueba · estafas, redaccion, timos, tram · foto del video `biblioteca/fotos/plato-redaccion-e51d7a2f83.jpg`
 - `biblioteca/platos/plato-redaccion-base-887cb2d798.js` · plato · redaccion__base · en prueba · archivador, archivadores, base, cartel, ciudad, escritorio, estafas, fondo, interior_calido, lampara_flexo · foto del video `biblioteca/fotos/plato-redaccion-base-887cb2d798.jpg`
+- `biblioteca/platos/plato-restaurante-7f1a784711.js` · plato · restaurante · en prueba · alfombra, banco, camarero, candelabro, cartel, celebrar, chaleco, chistera, ciudad, codicia
 - `biblioteca/platos/plato-restaurante-a87d2bed84.js` · plato · restaurante · en prueba · estafas, restaurante, timos, tram · foto del video `biblioteca/fotos/plato-restaurante-a87d2bed84.jpg`
+- `biblioteca/platos/plato-restaurante-e0a7d35bd2.js` · plato · restaurante · en prueba · alfombra, banco, camarero, candelabro, cartel, celebrar, chaleco, chistera, ciudad, codicia
 - `biblioteca/platos/plato-restaurante-base-3cc9960a8c.js` · plato · restaurante__base · en prueba · alfombra, anfora, aparador, banco_madera, barril, base, caja, cartel, copa, copas · foto del video `biblioteca/fotos/plato-restaurante-base-3cc9960a8c.jpg`
 - `biblioteca/platos/plato-ring-3799b1f7dd.js` · plato · ring · en prueba · abajo, alfombra, banderines, caja, calvo, campana, cartel, ciudad, coleta, corona · foto del video `biblioteca/fotos/plato-ring-3799b1f7dd.jpg`
 - `biblioteca/platos/plato-rio-ef62fc670b.js` · plato · rio · en prueba · arbol, arbusto, bosque, colina, colinas, flores, hierba, historia, hojas, juncos · foto del video `biblioteca/fotos/plato-rio-ef62fc670b.jpg`
@@ -407,3 +415,5 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/escenas/escena-20261219-1345-c1-en-hackers-y-tecnolog-a-5e525a73bd.js` · escena · 20261219-1345-c1-en-hackers-y-tecnolog-a · en prueba · hackers, tecnolog
 - `biblioteca/escenas/escena-20261219-2217-c1-es-mx-hackers-y-tecnolo-75fa23f206.js` · escena · 20261219-2217-c1-es-mx-hackers-y-tecnolog-a · en prueba · hackers, tecnolog · foto del video `biblioteca/fotos/escena-20261219-2217-c1-es-mx-hackers-y-tecnolo-75fa23f206.jpg`
 - `biblioteca/escenas/escena-20261219-vfb25-es-mx-hackers-y-tecnolog--ba0c00f81e.js` · escena · 20261219-vfb25-es-mx-hackers-y-tecnolog-a · en prueba · hackers, tecnolog
+- `biblioteca/escenas/escena-20261221-1133-c1-en-estafas-timos-y-tram-62d082161e.js` · escena · 20261221-1133-c1-en-estafas-timos-y-trampas · en prueba · estafas, timos, trampas
+- `biblioteca/escenas/escena-20261221-vbee0-es-mx-estafas-timos-y-tra-a56d327e61.js` · escena · 20261221-vbee0-es-mx-estafas-timos-y-trampas · en prueba · estafas, timos, trampas, vbee
