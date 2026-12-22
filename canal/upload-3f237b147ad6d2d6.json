@@ -1,0 +1,22 @@
+{
+ "id": "prueba-estafas-es",
+ "idioma": "es-MX",
+ "titulo": "Estafas ridículamente geniales (prueba)",
+ "estado": "activo",
+ "creado": "2026-12-22T00:33:26Z",
+ "partes": [
+  {
+   "historia": "20261216-0557-c1-es-mx-estafas-timos-y-trampas",
+   "estado": "pendiente",
+   "intentos": 0,
+   "run": ""
+  },
+  {
+   "historia": "20261217-v8d14-es-mx-estafas-timos-y-trampas",
+   "estado": "pendiente",
+   "intentos": 0,
+   "run": ""
+  }
+ ],
+ "actualizado": "2026-12-22T00:33:26Z"
+}
