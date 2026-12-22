@@ -43,7 +43,12 @@ jobs:
             pausar|seguir) python3 canal/episodio.py "$A" "$ID"; echo "guardar=1" >> "$GITHUB_OUTPUT"; echo "fin=1" >> "$GITHUB_OUTPUT" ;;
             estado) python3 canal/episodio.py estado | tee -a "$GITHUB_STEP_SUMMARY"; echo "fin=1" >> "$GITHUB_OUTPUT" ;;
             armar) echo "armar=$ID" >> "$GITHUB_OUTPUT" ;;
-            *) python3 canal/episodio.py siguiente | tee /tmp/sig.txt
+            *) # primero suma a los episodios las historias nuevas de su tema que ya salieron (y pone títulos a las partes)
+               if curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/historias/indice.json" -o /tmp/indice.json; then
+                 python3 canal/episodio.py completar /tmp/indice.json | tee /tmp/compl.txt
+                 if [ -s /tmp/compl.txt ]; then echo "guardar=1" >> "$GITHUB_OUTPUT"; fi
+               fi
+               python3 canal/episodio.py siguiente | tee /tmp/sig.txt
                if [ -s /tmp/sig.txt ]; then cat /tmp/sig.txt >> "$GITHUB_OUTPUT"
                else  # nada que dibujar: ¿hay alguno con todas sus partes listas?
                  L=$(python3 -c "import json,glob;print(next((json.load(open(f))['id'] for f in sorted(glob.glob('canal/episodios/*.json')) if json.load(open(f)).get('estado')=='partes-listas'),''))")
@@ -141,6 +146,18 @@ jobs:
           PY
           echo "guardar=1" >> "$GITHUB_OUTPUT"
         id: unirfallo
+      - name: Dejar el episodio a la vista en Studio (Releases del repositorio, NO YouTube)
+        id: vista
+        if: steps.unir.outcome == 'success'
+        continue-on-error: true
+        run: |
+          ID="${{ steps.orden.outputs.armar }}"; cd /tmp/ep
+          ffmpeg -v error -y -ss 2 -i "$ID.mp4" -frames:v 1 -vf scale=1280:-2 "$ID.jpg"
+          gh release view episodios -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create episodios -R "$GITHUB_REPOSITORY" --prerelease --title "Episodios · vista previa" \
+              --notes "Videos de episodios para ver y descargar desde Kresko Studio. No están publicados en YouTube."
+          gh release upload episodios -R "$GITHUB_REPOSITORY" --clobber "$ID.mp4" "$ID-previa.mp4" "$ID.jpg"
+          cd "$GITHUB_WORKSPACE" && python3 canal/episodio.py publicado "$ID" "https://github.com/$GITHUB_REPOSITORY/releases/download/episodios"
       - name: Guardar el episodio para aprobar (30 días, no se publica)
         if: steps.unir.outcome == 'success'
         uses: actions/upload-artifact@v4

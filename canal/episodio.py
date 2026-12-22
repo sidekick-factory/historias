@@ -11,12 +11,19 @@ solo vuelve a dibujar cada historia en 16:9 (sin IA) y las une con tarjetas habl
     python canal/episodio.py siguiente                          (vigía) qué historia toca dibujar: id=… historia=… o nada
     python canal/episodio.py marcar <id> <historia> <estado> [run]   pendiente | dibujando | lista | fallo
     python canal/episodio.py armar <id> <carpeta con las partes> <salida>   tarjetas + partes + sonido parejo + capítulos
+    python canal/episodio.py completar <indice.json>           suma historias nuevas del tema a los episodios que las esperan
+    python canal/episodio.py publicado <id> <url base>          anota dónde se ve el episodio (vista previa, no YouTube)
     python canal/episodio.py calidad <mp4> [segundos esperados]  control de calidad de un video (json)
     python canal/episodio.py probar                              prueba interna
 
 Calidad, porque en un video largo un error cuesta más: cada parte y el episodio entero pasan por el mismo control
 (tamaño 1920x1080, que tenga sonido, duración esperada, sin negros ni imagen congelada más de 2 s, volumen parejo).
 Lo que no pasa queda en «revisar» y no se sube nada sin tu aprobación.
+
+Material nuevo (22-dic): un episodio puede pedir más historias de las que hay. Guarda «tema», «meta» (cuántas lleva) y
+«faltan» (cuántas nuevas espera). Studio pide esas historias a la fábrica como un pedido normal; cuando salen, `completar`
+las suma solas al episodio (mismo idioma y tema, hechas después de crear el episodio). Así cada episodio deja Shorts nuevos
+y la biblioteca crece. Si a los 3 días no llegaron todas, el episodio sigue con las que tiene (mínimo 2).
 """
 from __future__ import annotations
 
@@ -31,6 +38,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 DIR = RAIZ / "canal" / "episodios"
 ESTADOS = ("pendiente", "dibujando", "lista", "fallo")
 MAX_INTENTOS = 3
+ESPERA_NUEVAS_H = 72   # cuánto espera un episodio a sus historias nuevas antes de seguir con las que tiene
 VOCES = {"es": "es-MX-JorgeNeural", "en": "en-US-AndrewMultilingualNeural"}
 FUENTE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 TEXTOS = {
@@ -67,8 +75,8 @@ def guardar(ep: dict) -> None:
 def nuevo(eid: str, idioma: str, titulo: str, historias: list[str]) -> dict:
     if ruta(eid).exists():
         sys.exit(f"el episodio {eid} ya existe")
-    if not 2 <= len(historias) <= 12:
-        sys.exit("un episodio lleva de 2 a 12 historias")
+    if not 1 <= len(historias) <= 12:
+        sys.exit("un episodio lleva de 1 a 12 historias ya hechas (y las nuevas que pida)")
     ep = {"id": eid, "idioma": idioma, "titulo": titulo.strip()[:100], "estado": "activo", "creado": ahora(),
           "partes": [{"historia": h, "estado": "pendiente", "intentos": 0, "run": ""} for h in historias]}
     guardar(ep)
@@ -103,7 +111,8 @@ def elegir(eps: list[dict], ahora_dt: datetime | None = None) -> tuple[str, str]
 def resumen(ep: dict) -> str:
     n = {s: sum(1 for p in ep["partes"] if p["estado"] == s) for s in ESTADOS}
     return (f"{ep['id']} · {ep['estado']} · {n['lista']}/{len(ep['partes'])} listas"
-            + (f" · dibujando 1" if n["dibujando"] else "") + (f" · {n['fallo']} con fallo" if n["fallo"] else ""))
+            + (f" · dibujando 1" if n["dibujando"] else "") + (f" · {n['fallo']} con fallo" if n["fallo"] else "")
+            + (f" · espera {ep['faltan']} nuevas" if ep.get("faltan") else ""))
 
 
 def todos() -> list[dict]:
@@ -123,10 +132,66 @@ def marcar(eid: str, historia: str, estado: str, run: str = "") -> None:
             break
     else:
         sys.exit(f"{historia} no está en {eid}")
-    if all(p["estado"] == "lista" for p in ep["partes"]) and ep["estado"] == "activo":
-        ep["estado"] = "partes-listas"
+    listo_para_unir(ep)
     guardar(ep)
     print(resumen(ep))
+
+
+def listo_para_unir(ep: dict) -> bool:
+    """Si todas sus partes están listas y no espera historias nuevas, pasa a «partes-listas» (pura)."""
+    if ep.get("estado") == "activo" and not ep.get("faltan") and ep.get("partes") \
+            and all(p["estado"] == "lista" for p in ep["partes"]):
+        ep["estado"] = "partes-listas"
+        return True
+    return False
+
+
+# ------------------------------------------------------------------ material nuevo
+def _norm(t: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFD", str(t or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def del_tema(nicho: str, tema: str) -> bool:
+    """¿La historia (por su nicho) es del tema del episodio? Compara la parte antes de «:» sin tildes (pura)."""
+    a, b = _norm(str(nicho).split(":")[0]), _norm(str(tema).split(":")[0])
+    return bool(a and b) and (a.startswith(b[:24]) or b.startswith(a[:24]))
+
+
+def completar(eps: list[dict], indice: list[dict], cuando: datetime | None = None) -> list[str]:
+    """Suma a cada episodio que espera historias nuevas las que ya salieron (pura salvo la hora). Devuelve los ids cambiados.
+    También pone el título de cada parte (para los capítulos de YouTube)."""
+    t = cuando or datetime.now(timezone.utc)
+    usadas = {p["historia"] for e in eps for p in e.get("partes", [])}
+    titulos = {h.get("nombre"): ((h.get("titulos") or [""])[0] or "") for h in indice or [] if isinstance(h, dict)}
+    cambiados = []
+    for e in sorted(eps, key=lambda e: e.get("creado", "")):
+        antes = json.dumps(e, sort_keys=True)
+        for p in e.get("partes", []):
+            if not p.get("titulo") and titulos.get(p["historia"]):
+                p["titulo"] = titulos[p["historia"]][:90]
+        faltan = int(e.get("faltan") or 0)
+        if faltan > 0 and e.get("estado") in ("activo", "pausado"):
+            lang, desde = str(e.get("idioma", ""))[:2], str(e.get("creado", ""))[:10]
+            nuevas = [h for h in indice or [] if isinstance(h, dict) and h.get("ok") and h.get("nombre") not in usadas
+                      and str(h.get("idioma", ""))[:2] == lang and str(h.get("fecha", "")) >= desde
+                      and del_tema(h.get("nicho", ""), e.get("tema", ""))]
+            for h in sorted(nuevas, key=lambda h: h.get("nombre", ""))[:faltan]:
+                e["partes"].append({"historia": h["nombre"], "titulo": titulos.get(h["nombre"], "")[:90],
+                                    "estado": "pendiente", "intentos": 0, "run": "", "nueva": True})
+                usadas.add(h["nombre"])
+                faltan -= 1
+            hasta = e.get("esperar_hasta")
+            if faltan > 0 and hasta and t > datetime.strptime(hasta, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) \
+                    and len(e["partes"]) >= 2:
+                e.setdefault("avisos", []).append(f"no llegaron {faltan} historias nuevas a tiempo: sigue con {len(e['partes'])}")
+                faltan = 0
+            e["faltan"] = faltan
+        listo_para_unir(e)
+        if json.dumps(e, sort_keys=True) != antes:
+            cambiados.append(e["id"])
+    return cambiados
 
 
 # ------------------------------------------------------------------ calidad
@@ -293,7 +358,23 @@ def probar() -> None:
             raise AssertionError(malo_id)
         except SystemExit:
             pass
-    print("episodio: 11/11 ok")
+    # material nuevo: suma solo del mismo idioma y tema, hechas después de crearlo, y une recién cuando no espera nada
+    ind = [{"nombre": "n1", "ok": True, "idioma": "es-MX", "fecha": "2026-12-23", "nicho": "Estafas, timos y trampas: x", "titulos": ["T1"]},
+           {"nombre": "n2", "ok": True, "idioma": "en", "fecha": "2026-12-23", "nicho": "Estafas, timos y trampas: x"},
+           {"nombre": "n3", "ok": True, "idioma": "es-MX", "fecha": "2026-12-23", "nicho": "Espías y misterios"},
+           {"nombre": "n4", "ok": True, "idioma": "es-MX", "fecha": "2026-12-01", "nicho": "Estafas, timos y trampas"},
+           {"nombre": "h1", "ok": True, "idioma": "es-MX", "fecha": "2026-12-20", "titulos": ["Vieja"]}]
+    e3 = {"id": "ep-c", "idioma": "es-MX", "tema": "Estafas, timos y trampas", "estado": "activo", "creado": "2026-12-22T00:00:00Z",
+          "faltan": 2, "esperar_hasta": "2026-12-25T00:00:00Z", "partes": [{"historia": "h1", "estado": "lista"}]}
+    assert completar([e3], ind, datetime(2026, 12, 23, tzinfo=timezone.utc)) == ["ep-c"]
+    assert [p["historia"] for p in e3["partes"]] == ["h1", "n1"] and e3["faltan"] == 1 and e3["partes"][0]["titulo"] == "Vieja"
+    e3["partes"][1]["estado"] = "lista"
+    completar([e3], ind, datetime(2026, 12, 23, tzinfo=timezone.utc))
+    assert e3["estado"] == "activo"                                               # todavía espera 1 nueva
+    completar([e3], ind, datetime(2026, 12, 26, tzinfo=timezone.utc))
+    assert e3["faltan"] == 0 and e3["estado"] == "partes-listas" and e3["avisos"]  # pasó la espera: sigue con 2
+    assert del_tema("Estafas, timos y trampas de dinero: un engaño", "Estafas, timos y trampas") and not del_tema("Espías", "Estafas")
+    print("episodio: 17/17 ok")
 
 
 if __name__ == "__main__":
@@ -319,6 +400,21 @@ if __name__ == "__main__":
         marcar(a[1], a[2], a[3], a[4] if len(a) > 4 else "")
     elif a[0] == "armar" and len(a) == 4:
         armar(a[1], Path(a[2]), Path(a[3]))
+    elif a[0] == "completar" and len(a) == 2:
+        eps = todos()
+        cambiados = completar(eps, json.loads(Path(a[1]).read_text(encoding="utf-8")))
+        for e in eps:
+            if e["id"] in cambiados:
+                guardar(e)
+                print("cambio " + resumen(e))
+    elif a[0] == "publicado" and len(a) == 3:
+        ep = leer(a[1])
+        base = a[2].rstrip("/")
+        if not base.startswith("https://github.com/"):
+            sys.exit("la dirección tiene que ser de github.com")
+        ep.update(video=f"{base}/{ep['id']}.mp4", previa=f"{base}/{ep['id']}-previa.mp4", miniatura=f"{base}/{ep['id']}.jpg")
+        guardar(ep)
+        print(resumen(ep))
     elif a[0] == "calidad" and len(a) >= 2:
         print(json.dumps(calidad(Path(a[1]), float(a[2]) if len(a) > 2 else None), ensure_ascii=False, indent=1))
     else:
