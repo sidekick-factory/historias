@@ -1,6 +1,6 @@
 name: Medir retencion (YouTube Analytics)
 # 22-dic: qué parte de cada video mira la gente, dónde se va y de dónde llega (Shorts, sugeridos, búsqueda…).
-# Solo lee YouTube. Deja medidas/retencion.json y la página estado/numeros.html en gh-pages.
+# Solo lee YouTube. Deja medidas/retencion.json y la página estado/numeros.html en gh-pages. API encendida el 22-dic.
 on:
   schedule:
     - cron: '23 13 * * *'
