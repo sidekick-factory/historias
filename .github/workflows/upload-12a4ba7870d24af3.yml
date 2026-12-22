@@ -1,0 +1,38 @@
+name: Muestra de voz (libre y gratis)
+# 22-dic-2026: voces de la muestra (presentador mapache, historia y audición) con Chatterbox, libre (MIT) y gratis: corre
+# en la máquina de GitHub, sin llaves ni pagos. Copia el timbre de voces gratis de Edge (o de la voz de Stephano).
+# Deja todo en el Release «muestras» (no es YouTube: nada se publica). Corre solo en la rama muestra-voz.
+on:
+  push:
+    branches: [muestra-voz]
+  workflow_dispatch:
+concurrency:
+  group: muestra-voz
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar (versión sin tarjeta de video, más liviana)
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 edge-tts
+          python canal/voz_libre.py probar
+      - name: Voces
+        run: |
+          python canal/voz_libre.py lote canal/muestra/pedido-libre.json /tmp/muestra-voz
+          tar czf /tmp/muestra-voz.tgz -C /tmp muestra-voz
+          ls -la /tmp/muestra-voz
+      - name: Guardar en el Release «muestras»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view muestras >/dev/null 2>&1 || gh release create muestras --prerelease --title "Muestras (no publicar)" --notes "Pruebas internas de voz y video. No es YouTube."
+          gh release upload muestras /tmp/muestra-voz.tgz --clobber
