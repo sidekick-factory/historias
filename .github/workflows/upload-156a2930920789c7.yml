@@ -1,0 +1,39 @@
+name: Medir retencion (YouTube Analytics)
+# 22-dic: qué parte de cada video mira la gente, dónde se va y de dónde llega (Shorts, sugeridos, búsqueda…).
+# Solo lee YouTube. Deja medidas/retencion.json y la página estado/numeros.html en gh-pages.
+on:
+  schedule:
+    - cron: '23 13 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/medir-retencion.yml', 'canal/retencion.py']
+permissions:
+  contents: write
+concurrency:
+  group: medir-retencion
+  cancel-in-progress: false
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_ES: ${{ secrets.YT_REFRESH_ES }}
+      YT_REFRESH_EN: ${{ secrets.YT_REFRESH_EN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: gh }
+      - name: Probar y medir
+        run: |
+          python3 canal/retencion.py probar
+          python3 canal/retencion.py medir gh
+          python3 canal/retencion.py pagina gh
+      - name: Guardar en gh-pages
+        working-directory: gh
+        run: |
+          git config user.name "fabrica-bot"; git config user.email "fabrica-bot"
+          git add medidas/retencion.json medidas/retencion-historial.jsonl estado/numeros.html
+          git commit -q -m "Retencion de YouTube $(date -u +%F)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase origin gh-pages && git push -q origin HEAD:gh-pages && break; sleep 5; done
