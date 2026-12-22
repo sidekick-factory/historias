@@ -1,0 +1,16 @@
+{
+ "piezas": [
+  {
+   "nombre": "presentador-intro",
+   "texto": "¡Bienvenidos a Historias con Truco! Hoy traigo estafas tan ridículas… que funcionaron. Y la primera es de un señor de Nueva York que pedía relojes de oro a desconocidos… y se los daban. Mira esto.",
+   "motor": "edge",
+   "voz": "es-MX-JorgeNeural"
+  },
+  {
+   "nombre": "presentador-cierre",
+   "texto": "¿Tú le habrías dado tu reloj? Te leo en los comentarios. Y quédate, que la siguiente es todavía más loca.",
+   "motor": "edge",
+   "voz": "es-MX-JorgeNeural"
+  }
+ ]
+}
