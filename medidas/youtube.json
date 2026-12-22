@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-21",
+ "fecha": "2026-12-22",
  "videos": {
   "Xuxtn1dBF7c": {
    "idioma": "es",
@@ -31,14 +31,14 @@
   },
   "zV_O8ftg_ak": {
    "idioma": "es",
-   "vistas": 1210,
+   "vistas": 1211,
    "megusta": 23,
    "comentarios": 0,
    "estado": "public"
   },
   "Rp5KCMvF22Y": {
    "idioma": "es",
-   "vistas": 2330,
+   "vistas": 2333,
    "megusta": 34,
    "comentarios": 0,
    "estado": "public"
@@ -101,8 +101,8 @@
   },
   "4jfwTCExrkU": {
    "idioma": "es",
-   "vistas": 618,
-   "megusta": 39,
+   "vistas": 2207,
+   "megusta": 76,
    "comentarios": 0,
    "estado": "public"
   },
@@ -192,7 +192,7 @@
   },
   "buQ0m4wqcdE": {
    "idioma": "es",
-   "vistas": 1679,
+   "vistas": 1682,
    "megusta": 32,
    "comentarios": 1,
    "estado": "public"
@@ -206,8 +206,8 @@
   },
   "PF4tJC1_KzI": {
    "idioma": "es",
-   "vistas": 340,
-   "megusta": 7,
+   "vistas": 403,
+   "megusta": 11,
    "comentarios": 0,
    "estado": "public"
   },
@@ -233,6 +233,13 @@
    "estado": "private"
   },
   "7IZTovBIrjc": {
+   "idioma": "es",
+   "vistas": 0,
+   "megusta": 0,
+   "comentarios": 0,
+   "estado": "private"
+  },
+  "00bB4I7L9EQ": {
    "idioma": "es",
    "vistas": 0,
    "megusta": 0,
@@ -276,14 +283,14 @@
   },
   "OJQvWh_Vpf0": {
    "idioma": "en",
-   "vistas": 413,
+   "vistas": 414,
    "megusta": 2,
    "comentarios": 0,
    "estado": "public"
   },
   "7rxsJ8seRV8": {
    "idioma": "en",
-   "vistas": 301,
+   "vistas": 302,
    "megusta": 6,
    "comentarios": 0,
    "estado": "public"
@@ -325,15 +332,15 @@
   },
   "NRrY2s2XI9Y": {
    "idioma": "en",
-   "vistas": 1062,
+   "vistas": 1063,
    "megusta": 22,
    "comentarios": 0,
    "estado": "public"
   },
   "FMeGS84yRn4": {
    "idioma": "en",
-   "vistas": 913,
-   "megusta": 11,
+   "vistas": 1150,
+   "megusta": 19,
    "comentarios": 0,
    "estado": "public"
   },
@@ -346,8 +353,8 @@
   },
   "KvGnKRIGmc4": {
    "idioma": "en",
-   "vistas": 88,
-   "megusta": 5,
+   "vistas": 1066,
+   "megusta": 20,
    "comentarios": 0,
    "estado": "public"
   },
@@ -444,7 +451,7 @@
   },
   "Bmpj_bi2-tc": {
    "idioma": "en",
-   "vistas": 1026,
+   "vistas": 1030,
    "megusta": 8,
    "comentarios": 2,
    "estado": "public"
