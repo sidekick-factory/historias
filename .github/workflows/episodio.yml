@@ -1,0 +1,164 @@
+name: Episodio largo (de a una historia)
+# 22-dic-2026. Arma un episodio horizontal de 8-10 min con historias ya hechas (canal/episodios/<id>.json).
+# NO usa IA ni el plan de Claude: cada vuelta vuelve a dibujar UNA historia en 16:9 desde su paquete, la guarda 30 días
+# y pide la vuelta siguiente sola. Pausar: accion=pausar (lo que se está dibujando termina, no empieza nada nuevo).
+# Cuando están todas, une las partes con las tarjetas habladas y deja el episodio para aprobar. No publica nada.
+run-name: Episodio ${{ github.event.inputs.accion || 'avanzar' }} ${{ github.event.inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      accion: { description: 'avanzar | pausar | seguir | estado | armar', required: true, default: 'avanzar' }
+      id: { description: 'Episodio (vacío = el que toque)', required: false, default: '' }
+  push: { paths: ['canal/episodios/*.json'] }
+  schedule:
+    - cron: '7,37 * * * *'   # vigía: si una vuelta se cortó, la siguiente sigue donde quedó (solo corre en main)
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: episodios          # nunca dos vueltas a la vez
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  RAMA: ${{ github.ref_name }}
+jobs:
+  vuelta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      PRODUCER_PUPPETEER_PROTOCOL_TIMEOUT_MS: '1800000'
+      PRODUCER_PLAYER_READY_TIMEOUT_MS: '300000'
+      PRODUCER_RENDER_READY_TIMEOUT_MS: '300000'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prueba de la lógica (sin red)
+        run: |
+          python3 canal/episodio.py probar
+          python3 canal/horizontal.py probar
+      - name: Órdenes que no dibujan (pausar, seguir, estado)
+        id: orden
+        run: |
+          A="${{ github.event.inputs.accion || 'avanzar' }}"; ID="${{ github.event.inputs.id }}"
+          case "$A" in
+            pausar|seguir) python3 canal/episodio.py "$A" "$ID"; echo "guardar=1" >> "$GITHUB_OUTPUT"; echo "fin=1" >> "$GITHUB_OUTPUT" ;;
+            estado) python3 canal/episodio.py estado | tee -a "$GITHUB_STEP_SUMMARY"; echo "fin=1" >> "$GITHUB_OUTPUT" ;;
+            armar) echo "armar=$ID" >> "$GITHUB_OUTPUT" ;;
+            *) python3 canal/episodio.py siguiente | tee /tmp/sig.txt
+               if [ -s /tmp/sig.txt ]; then cat /tmp/sig.txt >> "$GITHUB_OUTPUT"
+               else  # nada que dibujar: ¿hay alguno con todas sus partes listas?
+                 L=$(python3 -c "import json,glob;print(next((json.load(open(f))['id'] for f in sorted(glob.glob('canal/episodios/*.json')) if json.load(open(f)).get('estado')=='partes-listas'),''))")
+                 if [ -n "$L" ]; then echo "armar=$L" >> "$GITHUB_OUTPUT"; else echo "fin=1" >> "$GITHUB_OUTPUT"; echo "Nada que hacer."; fi
+               fi ;;
+          esac
+      - uses: actions/setup-node@v4
+        if: steps.orden.outputs.fin != '1'
+        with: { node-version: '24' }
+      - name: Herramientas
+        if: steps.orden.outputs.fin != '1'
+        run: |
+          timeout 600 sudo apt-get update -qq && timeout 900 sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          pip install -q edge-tts numpy
+      # ---------------------------------------------------------------- dibujar UNA historia en horizontal
+      - name: Marcar «dibujando» y traer el paquete de la historia
+        id: traer
+        if: steps.orden.outputs.historia != ''
+        run: |
+          H="${{ steps.orden.outputs.historia }}"; ID="${{ steps.orden.outputs.id }}"
+          python3 canal/episodio.py marcar "$ID" "$H" dibujando "$GITHUB_RUN_ID"
+          echo "guardar=1" >> "$GITHUB_OUTPUT"
+          # ¿ya quedó dibujada en una vuelta anterior? entonces no se rehace
+          YA=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=parte-$H-h&per_page=5" --jq '[.artifacts[]|select(.expired|not)]|length')
+          if [ "$YA" != "0" ]; then echo "ya=1" >> "$GITHUB_OUTPUT"; echo "$H ya estaba dibujada"; exit 0; fi
+          ART=$(python3 -c "import sys;sys.path.insert(0,'canal');import retomar;print(retomar.artefacto_de('$H') or '')")
+          if [ -z "$ART" ]; then echo "::error::$H no tiene paquete guardado (vence a los 7 días): no se puede dibujar"; exit 1; fi
+          python3 canal/retomar.py traer "$ART" "base/videos/$H"
+          test -f "base/videos/$H/audio/mezcla.wav" || { echo "::error::el paquete de $H no tiene el sonido final"; exit 1; }
+          python3 canal/horizontal.py preparar "base/videos/$H"
+          mv "base/videos/$H/escena" "base/videos/$H/escena-vertical" && mv "base/videos/$H/escena-h" "base/videos/$H/escena"
+          rm -f "base/videos/$H/renders/render.mp4"
+      - name: Dibujo en paralelo - plan
+        id: pp
+        if: steps.traer.outcome == 'success' && steps.traer.outputs.ya != '1'
+        continue-on-error: true
+        run: python3 canal/paralelo.py plan "base/videos/${{ steps.orden.outputs.historia }}"
+      - name: Dibujo en paralelo - guardar el plan para las ayudantes
+        if: steps.pp.outputs.ok == '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: { name: 'plan-${{ steps.pp.outputs.clave }}', path: /tmp/hfplan.tgz, retention-days: 1 }
+      - name: Dibujo en paralelo - pedir pedazos, esperar y pegar
+        id: pg
+        if: steps.pp.outputs.ok == '1'
+        continue-on-error: true
+        timeout-minutes: 180
+        run: python3 canal/paralelo.py pegar "base/videos/${{ steps.orden.outputs.historia }}" "${{ steps.pp.outputs.clave }}" "${{ steps.pp.outputs.n }}"
+      - name: Dibujo entero (si el reparto no salió)
+        if: steps.traer.outcome == 'success' && steps.traer.outputs.ya != '1' && steps.pg.outputs.listo != '1'
+        working-directory: base
+        run: python herramientas/manos.py render "videos/${{ steps.orden.outputs.historia }}"
+      - name: Sonido y control de calidad de la parte
+        id: parte
+        if: steps.traer.outcome == 'success' && steps.traer.outputs.ya != '1'
+        run: |
+          H="${{ steps.orden.outputs.historia }}"; V="base/videos/$H"
+          (cd base && python herramientas/mezcla.py "videos/$H")
+          mkdir -p /tmp/parte && cp "$V/renders/$H.mp4" "/tmp/parte/$H.mp4"
+          E=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V/audio/mezcla.wav")
+          python3 canal/episodio.py calidad "/tmp/parte/$H.mp4" "$E" | tee /tmp/parte/calidad.json
+          ffmpeg -v error -y -i "/tmp/parte/$H.mp4" -vf "fps=1/6,scale=480:-1,tile=4x3" -frames:v 1 "/tmp/parte/hoja.jpg" || true
+          python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/parte/calidad.json'))['ok'] else 3)"
+      - name: Guardar la parte (30 días)
+        if: steps.parte.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with: { name: 'parte-${{ steps.orden.outputs.historia }}-h', path: /tmp/parte, retention-days: 30 }
+      - name: Marcar cómo quedó la parte
+        if: always() && steps.traer.outputs.guardar == '1'
+        run: |
+          OK="${{ steps.parte.outcome == 'success' || steps.traer.outputs.ya == '1' }}"
+          python3 canal/episodio.py marcar "${{ steps.orden.outputs.id }}" "${{ steps.orden.outputs.historia }}" $([ "$OK" = "true" ] && echo lista || echo fallo) "$GITHUB_RUN_ID"
+      # ---------------------------------------------------------------- unir el episodio
+      - name: Unir el episodio (tarjetas, partes, sonido parejo, capítulos)
+        id: unir
+        if: steps.orden.outputs.armar != ''
+        run: |
+          set -o pipefail; ID="${{ steps.orden.outputs.armar }}"; mkdir -p /tmp/partes /tmp/ep
+          for H in $(python3 -c "import json;print(' '.join(p['historia'] for p in json.load(open('canal/episodios/$ID.json'))['partes']))"); do
+            A=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=parte-$H-h&per_page=5" --jq '[.artifacts[]|select(.expired|not)][0].id')
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$A/zip" > /tmp/z.zip && unzip -o -q /tmp/z.zip "$H.mp4" -d /tmp/partes
+          done
+          python3 canal/episodio.py armar "$ID" /tmp/partes "/tmp/ep/$ID.mp4" | tee /tmp/ep/resultado.txt
+          cp "canal/episodios/$ID.json" /tmp/ep/
+          ffmpeg -v error -y -i "/tmp/ep/$ID.mp4" -vf "fps=1/20,scale=480:-1,tile=5x4" -frames:v 1 /tmp/ep/hoja.jpg || true
+          echo "guardar=1" >> "$GITHUB_OUTPUT"
+          { echo "### Episodio $ID"; echo '```'; cat /tmp/ep/resultado.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Si el unido falló, queda para revisar (no se reintenta solo)
+        if: failure() && steps.unir.outcome == 'failure'
+        run: |
+          python3 - "${{ steps.orden.outputs.armar }}" <<'PY'
+          import sys; sys.path.insert(0, "canal"); import episodio as e
+          ep = e.leer(sys.argv[1]); ep["estado"] = "revisar"; e.guardar(ep); print(e.resumen(ep))
+          PY
+          echo "guardar=1" >> "$GITHUB_OUTPUT"
+        id: unirfallo
+      - name: Guardar el episodio para aprobar (30 días, no se publica)
+        if: steps.unir.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with: { name: 'episodio-${{ steps.orden.outputs.armar }}', path: /tmp/ep, retention-days: 30 }
+      # ---------------------------------------------------------------- guardar el estado y seguir solo
+      - name: Guardar el estado del episodio
+        if: always() && (steps.orden.outputs.guardar == '1' || steps.traer.outputs.guardar == '1' || steps.unir.outputs.guardar == '1' || steps.unirfallo.outputs.guardar == '1')
+        run: |
+          git config user.name "fabrica" && git config user.email "fabrica@users.noreply.github.com"
+          git add canal/episodios/*.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Episodios: estado (${GITHUB_RUN_ID})"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin "$RAMA" && git push -q origin "HEAD:$RAMA" && exit 0; sleep $((i*5)); done
+          exit 1
+      - name: Pedir la vuelta siguiente
+        if: always() && steps.orden.outputs.fin != '1'
+        run: |
+          git pull -q origin "$RAMA" || true
+          if [ -n "$(python3 canal/episodio.py siguiente)" ] || grep -lq '"estado": "partes-listas"' canal/episodios/*.json 2>/dev/null; then
+            gh workflow run episodio.yml -R "$GITHUB_REPOSITORY" --ref "$RAMA" -f accion=avanzar && echo "vuelta siguiente pedida"
+          fi
