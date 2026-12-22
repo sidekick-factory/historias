@@ -202,9 +202,9 @@ def tarjeta(texto: str, grande: str, voz: str, salida: Path, tmp: Path, fondo: P
     txt = tmp / (salida.stem + ".txt")
     txt.write_text(grande, encoding="utf-8")
     # se mueve todo el rato (el fondo cambia de tono y el texto late): una imagen quieta hace que la gente se vaya
-    tam = 240 if len(grande) <= 4 else 96
+    tam = 240 if len(grande) <= 4 else max(56, min(96, int(1750 / (0.6 * len(grande)))))
     vf = ("hue=h=t*25,"
-          f"drawtext=fontfile={FUENTE}:textfile={txt}:fontsize='{tam}+{tam}*0.1*sin(t*4)':fontcolor=white:borderw=8:bordercolor=0x1d1b26:"
+          f"drawtext=fontfile={FUENTE}:textfile={txt}:fontsize={tam}:fontcolor=white:borderw=8:bordercolor=0x1d1b26:"
           "x=(w-text_w)/2:y=(h-text_h)/2")
     if fondo and fondo.is_file():
         base = ["-loop", "1", "-framerate", "30", "-t", f"{dur:.2f}", "-i", str(fondo)]
