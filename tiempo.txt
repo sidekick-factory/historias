@@ -1,0 +1,1 @@
+TIEMPO render horizontal borrador (20 s): 1644 s
