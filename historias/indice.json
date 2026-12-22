@@ -3,6 +3,156 @@
   "turno": "",
   "dia": "2026-12-21",
   "fecha": "2026-12-21",
+  "nombre": "20261221-1133-c1-en-estafas-timos-y-trampas",
+  "idioma": "en",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "50920364636",
+  "ok": true,
+  "duracion": 62.807,
+  "palabras": 227,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 16.12,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 5,
+   "reutilizada": 0,
+   "adaptada": 1,
+   "nueva": 4,
+   "descartada": 0,
+   "piezas_en_biblioteca": 411
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 16.1232,
+   "principal_usd": 5.6685,
+   "por_etapa": {
+    "Decorados": 6.5692,
+    "Animación": 2.4798,
+    "Crítico": 0.9768,
+    "Verificación de datos": 0.2225,
+    "Sonido": 0.2064
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató restaurante (langostas)",
+     "usd": 1.4084
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató junta (oficina de cuentas)",
+     "usd": 1.3039
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató muelle (Vigo)",
+     "usd": 1.1737
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató obra (juzgado en obras)",
+     "usd": 0.999
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3 (planos 11-15)",
+     "usd": 0.5622
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2 (planos 6-10)",
+     "usd": 0.552
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5 (planos 20-25)",
+     "usd": 0.5098
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.4806
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4 (planos 16-19)",
+     "usd": 0.4556
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1 (planos 1-5)",
+     "usd": 0.4002
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató junta (oficina de cuentas)",
+     "usd": 0.3958
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató obra (juzgado en obras)",
+     "usd": 0.3844
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató restaurante (langostas)",
+     "usd": 0.381
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató muelle (Vigo)",
+     "usd": 0.3197
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.2486
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.2476
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.2225
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo (puerta 6)",
+     "usd": 0.2064
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató redacción (variante)",
+     "usd": 0.2032
+    }
+   ],
+   "n_ayudantes": 19
+  },
+  "pedido": "p-mxxdjcio",
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-21/20261221-1133-c1-en-estafas-timos-y-trampas.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-21/20261221-1133-c1-en-estafas-timos-y-trampas.jpg",
+  "titulos": [
+   "They billed a city $180K for 40 chairs",
+   "The 40-chair scam that cost NYC $12 million",
+   "Boss Tweed: the cartoon that caught him"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-21",
+  "fecha": "2026-12-21",
   "nombre": "20261221-v0758-en-hackers-y-tecnolog-a",
   "idioma": "en",
   "nicho": "Hackers y tecnología: un truco ridículamente simple que tumb",
