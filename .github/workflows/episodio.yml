@@ -122,7 +122,7 @@ jobs:
         id: unir
         if: steps.orden.outputs.armar != ''
         run: |
-          ID="${{ steps.orden.outputs.armar }}"; mkdir -p /tmp/partes /tmp/ep
+          set -o pipefail; ID="${{ steps.orden.outputs.armar }}"; mkdir -p /tmp/partes /tmp/ep
           for H in $(python3 -c "import json;print(' '.join(p['historia'] for p in json.load(open('canal/episodios/$ID.json'))['partes']))"); do
             A=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=parte-$H-h&per_page=5" --jq '[.artifacts[]|select(.expired|not)][0].id')
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$A/zip" > /tmp/z.zip && unzip -o -q /tmp/z.zip "$H.mp4" -d /tmp/partes
