@@ -1,0 +1,35 @@
+TÍTULOS (elige uno):
+1. Gastó 10 dólares y frenó un ciberataque mundial
+2. El dominio de 10 dólares que apagó WannaCry
+3. El virus que se apagó solo por un timbre
+
+DESCRIPCIÓN:
+En 2017, el virus WannaCry infectó más de 200 mil computadoras, hospitales incluidos. Un analista compró por unos 10 dólares una dirección sin sentido que estaba escrita en el virus, y el ataque se detuvo.
+Así funcionaba el "interruptor de apagado": el virus llamaba a un timbre que no existía y, si alguien contestaba, se iba.
+
+CRÉDITOS:
+Music: "Elegant Innovation Minimal" by Sevennotes, CC BY 3.0
+Sound: "Whoosh_Swish_01.wav" by www.bonson.ca, CC BY 4.0
+Sound: "siren-02-ambulance.ogg" by Lalks, CC BY 3.0
+Sound: "light switch.wav" by kwahmah_02, CC BY 3.0
+
+
+---
+Gastó diez dólares en una dirección de internet absurda y frenó un ciberataque mundial.
+Resulta que un viernes de mayo, un virus se metió en más de doscientas mil computadoras.
+Hospitales sin sistema, pantallas rojas pidiendo rescate, y médicos anotando a mano.
+Un joven analista abre el virus en su cuarto y descubre algo raro.
+Antes de atacar, el virus consulta una dirección hecha de puros garabatos.
+Esa dirección no existe, y nadie la ha comprado.
+«¿Diez dólares contra un ejército de computadoras?», se burla un colega. «¡Qué ridículo!»
+Los hospitales cancelan operaciones y desvían ambulancias.
+Él la compra, solo para ver qué computadoras la consultan.
+Y de pronto, las computadoras nuevas ya no se bloquean.
+Espera, ¿qué? ¿Cómo es posible?
+Verás, el virus tocaba esa dirección como un ladrón que toca el timbre de una casa inexistente.
+Si nadie abre, entra tranquilo.
+Pero si alguien abre, huye: seguro es una trampa.
+Según parece, era su truco para escapar de los laboratorios de pruebas, donde todo responde.
+En cuanto el joven compró la dirección, cada virus tocó el timbre y alguien contestó.
+Los virus salieron corriendo, y el colega dejó de reírse.
+Los hackers querían esquivar a los expertos, y terminaron apagados por diez dólares.
