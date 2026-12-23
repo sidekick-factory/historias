@@ -1,0 +1,33 @@
+Titles:
+1. He Killed a Worldwide Cyberattack for $10
+2. How a $10 Domain Stopped a Global Cyberattack
+3. The $10 Trick That Saved 200,000 Computers
+
+When a massive cyberattack took down hospitals worldwide, a guy in his bedroom accidentally stopped it with a ten-dollar web domain.
+Here is the crazy true story of
+
+Music: "Elegant Innovation Minimal" by Sevennotes, CC BY 3.0
+Sound: "Whoosh_Swish_01.wav" by www.bonson.ca, CC BY 4.0
+Sound: "siren-02-ambulance.ogg" by Lalks, CC BY 3.0
+Sound: "light switch.wav" by kwahmah_02, CC BY 3.0
+
+
+---
+He spent ten bucks on a ridiculous web address and stopped a worldwide cyberattack.
+One Friday in May, a virus got into more than two hundred thousand computers.
+Hospitals locked out, red screens demanding ransom, and doctors writing everything by hand.
+A young analyst opens the virus in their bedroom and spots something weird.
+Before attacking, the virus pings an address made of pure gibberish.
+That address doesn't exist, and nobody has bought it.
+"Ten bucks against an army of computers?" a coworker laughs. "That's ridiculous!"
+Hospitals cancel surgeries and divert ambulances.
+The analyst buys it, just to see which computers come knocking.
+And suddenly, new computers stop getting locked up.
+Wait, what? How is that possible?
+See, the virus knocked on that address like a burglar ringing the doorbell of a house that isn't there.
+No answer, and it walks right in.
+But if someone answers, it bolts: it's got to be a trap.
+Apparently, that was its trick to escape testing labs, where everything answers.
+Once the analyst bought it, every virus rang the bell, and somebody finally answered.
+The viruses bolted, and the mocking coworker stopped laughing.
+The hackers wanted to outsmart the experts, and a ten-dollar doorbell switched them off.
