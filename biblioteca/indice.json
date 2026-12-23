@@ -14049,7 +14049,8 @@
    "nombre": "calle",
    "archivo": "biblioteca/platos/plato-calle-60305b04b3.js",
    "origen": [
-    "20261219-2217-c1-es-mx-hackers-y-tecnolog-a"
+    "20261219-2217-c1-es-mx-hackers-y-tecnolog-a",
+    "20261221-v0758-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -14091,7 +14092,8 @@
    "nombre": "garaje",
    "archivo": "biblioteca/platos/plato-garaje-09cbe85ce4.js",
    "origen": [
-    "20261219-2217-c1-es-mx-hackers-y-tecnolog-a"
+    "20261219-2217-c1-es-mx-hackers-y-tecnolog-a",
+    "20261221-v0758-en-hackers-y-tecnolog-a"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -14972,6 +14974,150 @@
    "usos": [],
    "fallos": [],
    "entro": "2026-12-22"
+  },
+  "escena-20261221-v0758-en-hackers-y-tecnolog-a-3e467f4597": {
+   "tipo": "escena",
+   "nombre": "20261221-v0758-en-hackers-y-tecnolog-a",
+   "archivo": "biblioteca/escenas/escena-20261221-v0758-en-hackers-y-tecnolog-a-3e467f4597.js",
+   "origen": [
+    "20261221-v0758-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "hackers",
+    "tecnolog"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-23",
+   "foto": "biblioteca/fotos/escena-20261221-v0758-en-hackers-y-tecnolog-a-3e467f4597.jpg"
+  },
+  "plato-estacionamiento-c02edffa77": {
+   "tipo": "plato",
+   "nombre": "estacionamiento",
+   "archivo": "biblioteca/platos/plato-estacionamiento-c02edffa77.js",
+   "origen": [
+    "20261221-v0758-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "americano",
+    "arbol",
+    "arbusto",
+    "atardecer",
+    "banco_calle",
+    "banderines",
+    "cajero",
+    "camino",
+    "cartel",
+    "cartel_p",
+    "cartel_precio",
+    "charco",
+    "ciudad",
+    "coche",
+    "colinas",
+    "conjunto",
+    "contenedor",
+    "cuarto",
+    "dos_postes",
+    "estacionamiento",
+    "estacionamiento_baden",
+    "estacionamiento_cercado",
+    "estacionamiento_cono",
+    "estacionamiento_estadio",
+    "estacionamiento_flecha"
+   ],
+   "lineas": 151,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-23",
+   "foto": "biblioteca/fotos/plato-estacionamiento-c02edffa77.jpg"
+  },
+  "plato-nube-66cd3a32d3": {
+   "tipo": "plato",
+   "nombre": "nube",
+   "archivo": "biblioteca/platos/plato-nube-66cd3a32d3.js",
+   "origen": [
+    "20261221-v0758-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "baldosa",
+    "camara_seguridad",
+    "cartel",
+    "comprador",
+    "detalle",
+    "hackers",
+    "interior_frio",
+    "lampara",
+    "maletin",
+    "maletin_abierto",
+    "mesa",
+    "mesa_simple",
+    "monitor_pared",
+    "nube",
+    "nube_cables",
+    "nube_conductos",
+    "nube_franja",
+    "nube_luminaria",
+    "nube_maletin",
+    "pared",
+    "rack",
+    "rack_central",
+    "tabla",
+    "tecnolog"
+   ],
+   "lineas": 100,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-23",
+   "foto": "biblioteca/fotos/plato-nube-66cd3a32d3.jpg"
+  },
+  "plato-oficina-d50ac171f8": {
+   "tipo": "plato",
+   "nombre": "oficina",
+   "archivo": "biblioteca/platos/plato-oficina-d50ac171f8.js",
+   "origen": [
+    "20261221-v0758-en-hackers-y-tecnolog-a"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "abstracto",
+    "archivador",
+    "auriculares",
+    "baldosa",
+    "caja",
+    "cartel",
+    "carton",
+    "cuadro",
+    "escritorio",
+    "estante",
+    "flequillo",
+    "flexo",
+    "hackers",
+    "impresora",
+    "interior_frio",
+    "lampara_flexo",
+    "libros",
+    "maceta",
+    "mesa",
+    "oficina",
+    "ordenador",
+    "paisaje",
+    "papelera",
+    "pared",
+    "planta"
+   ],
+   "lineas": 91,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-23",
+   "foto": "biblioteca/fotos/plato-oficina-d50ac171f8.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -15092,9 +15238,12 @@
   "video-20261219-1345-c1-en-hackers-y-tecnolog-a@17333004930",
   "video-20261219-1345-c1-en-hackers-y-tecnolog-a@17336344548",
   "video-20261219-2217-c1-es-mx-hackers-y-tecnolog-a@17352729190",
+  "video-20261219-2217-c1-es-mx-hackers-y-tecnolog-a@17444479793",
   "video-20261219-vfb25-es-mx-hackers-y-tecnolog-a@17340490706",
+  "video-20261221-1133-c1-en-estafas-timos-y-trampas@17475908141",
   "video-20261221-1133-c1-en-estafas-timos-y-trampas@17496209794",
+  "video-20261221-v0758-en-hackers-y-tecnolog-a@17446733895",
   "video-20261221-vbee0-es-mx-estafas-timos-y-trampas@17498946272"
  ],
- "actualizado": "2026-12-22T07:46Z"
+ "actualizado": "2026-12-23T07:46Z"
 }
