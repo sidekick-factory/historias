@@ -1,16 +1,1 @@
-{
- "piezas": [
-  {
-   "nombre": "presentador-intro",
-   "texto": "¡Bienvenidos a Historias con Truco! Hoy traigo estafas tan ridículas… que funcionaron. Y la primera es de un señor de Nueva York que pedía relojes de oro a desconocidos… y se los daban. Mira esto.",
-   "motor": "edge",
-   "voz": "es-MX-JorgeNeural"
-  },
-  {
-   "nombre": "presentador-cierre",
-   "texto": "¿Tú le habrías dado tu reloj? Te leo en los comentarios. Y quédate, que la siguiente es todavía más loca.",
-   "motor": "edge",
-   "voz": "es-MX-JorgeNeural"
-  }
- ]
-}
+{"piezas": [{"nombre": "presentador-intro", "texto": "Esto es Historias con Truco. Hoy, estafas tan ridículas que nadie creería que funcionaron… pero funcionaron. Y la primera empieza en Nueva York, en mil ochocientos cuarenta y nueve, con un hombre que solo pedía una cosa: confianza.", "motor": "edge", "voz": "es-MX-JorgeNeural"}, {"nombre": "presentador-cierre", "texto": "¿Tú le habrías dado tu reloj? Déjamelo en los comentarios… pero no te vayas, porque la que sigue es todavía más loca.", "motor": "edge", "voz": "es-MX-JorgeNeural"}]}
