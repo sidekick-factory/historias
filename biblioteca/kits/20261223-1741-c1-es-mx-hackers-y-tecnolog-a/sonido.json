@@ -1,0 +1,167 @@
+{
+ "duracion": 60.39,
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/tecla.mp3",
+   "palabra": 0,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/ching.mp3",
+   "palabra": 1,
+   "antes": 0.05,
+   "db": 0,
+   "recorta": 0.9
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 8,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 12,
+   "antes": 0.05,
+   "db": 3
+  },
+  {
+   "archivo": "audio/alarma.mp3",
+   "palabra": 21,
+   "antes": 0.05,
+   "db": -4,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 33,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/tilin.mp3",
+   "palabra": 53,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/error.mp3",
+   "palabra": 70,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/tilin.mp3",
+   "palabra": 75,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/trombon.mp3",
+   "palabra": 88,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/sirena.mp3",
+   "palabra": 94,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 1.5
+  },
+  {
+   "archivo": "audio/ching.mp3",
+   "palabra": 98,
+   "antes": 0.05,
+   "db": 0,
+   "recorta": 0.9
+  },
+  {
+   "archivo": "audio/tilin.mp3",
+   "palabra": 112,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 116,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/timbre.mp3",
+   "palabra": 133,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/crujido.mp3",
+   "palabra": 141,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 146,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 147,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/tilin.mp3",
+   "palabra": 156,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/timbre.mp3",
+   "palabra": 164,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/timbre.mp3",
+   "palabra": 176,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 185,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/trombon.mp3",
+   "palabra": 189,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/clic.mp3",
+   "palabra": 201,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/ching.mp3",
+   "palabra": 203,
+   "antes": 0.05,
+   "db": 3,
+   "recorta": 0.9
+  }
+ ]
+}
