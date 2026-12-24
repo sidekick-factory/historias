@@ -9,8 +9,8 @@ los **comodín** (interiores corrientes de hoy que sirven en cualquier país) y 
   escribe al final del título de tu plató `· almacén: <id>`, así:
   `### oficina — la oficina del banco (Chicago, 1925) · almacén: oficina-1a2b3c4d`. El programa lo copia tal cual.
 - Nunca cambies la historia, la época ni el lugar para que encaje un decorado. Si ninguno sirve, créalo como siempre.
-- Un decorado elegido así se trata como «USAR TAL CUAL» (abajo): se fotografía con tus cámaras y, si no sirve, se hace
-  nuevo y se explica en el informe.
+- Un decorado elegido así se trata como «USAR» (abajo, con perillas): se fotografía con tus cámaras, se quitan o cambian
+  los objetos que no van, y solo si el sitio mismo no sirve se hace nuevo y se explica en el informe.
 
 **OBLIGATORIO: la lista de platós la arma un programa, no tú.**
 - Al terminar la puerta 4 (planos.md), y siempre antes de lanzar constructores, ejecuta
@@ -27,6 +27,18 @@ los **comodín** (interiores corrientes de hoy que sirven en cualquier país) y 
   no se reutiliza nunca donde corresponde.
 
 Lo que puede decir ese archivo:
+- **USAR (con perillas, 24-dic)**: el decorado calza en época, lugar y tipo de sitio. La base ya está en
+  `escena/platos/base/<plato>.js` (**no la toques**: paredes, suelo, medidas y marcas quedan como están, así nada se
+  mueve ni tiembla) y tu plató es `escena/platos/<plato>.js` = `perillas(base, { })`.
+  - **Nunca lo descartes por traer objetos de otra historia.** Es lo normal: un decorado se hizo para otro video. Lo que
+    no va (una pantalla, dinero, papeles, un cartel, una persona de relleno) se quita con `quitar`; un texto se cambia con
+    `carteles`; un color con `colores`; lo que falte se pone con `extras` en sus marcas.
+  - Arma tus planos con **sus** marcas, pon tus cámaras en su `banco.camaras`, fotografíalo y **mira** las fotos.
+  - Solo se hace NUEVO si el **sitio mismo** no es el de tu historia (otro tipo de lugar, paredes o ventanas que no se
+    arreglan con perillas). Explica en el informe qué tenía el sitio que no servía.
+  - Apúntalo como `"como": "usada"` (o `"adaptada"` si quitaste o pusiste objetos).
+- **Crear sigue estando bien** cuando la escena es muy específica y no hay nada parecido: ese decorado entra al almacén y
+  el próximo video lo encuentra. Así, cuanto más crece la biblioteca, menos cuesta cada video.
 - **USAR TAL CUAL**: el decorado ya está copiado en `escena/platos/<plato>.js` con sus piezas, y carga. **No lo
   reescribas ni lo «adaptes»**: reescribirlo cuesta lo mismo que hacerlo nuevo, y eso es justo lo que el almacén evita.
   - Arma tus planos con **sus** marcas (el archivo dice cuáles son).

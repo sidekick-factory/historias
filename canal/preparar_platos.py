@@ -129,6 +129,11 @@ def pedido(v, nombre: str, ficha: str, de_la_historia=(None, None)) -> dict:
     titulo = ficha.splitlines()[0] if ficha else ""
     texto = f"{nombre} {ficha}"
     abstracto = contexto.abstracto_de(f"{nombre} {titulo}", nombre) or contexto.abstracto_de(texto, nombre)
+    # 24-dic: «### mente — la balanza de la confianza (escenario imaginario, Nueva York, 1849)» no contaba como plató de
+    # explicación por llevar un año, y cada estafa construía su «mente» de cero (~1,2 USD) habiendo tres en el almacén
+    if not abstracto and _tipo(nombre) in getattr(contexto, "ABSTRACTOS", ()) \
+            and re.search(r"imaginari|abstract|metafor|explicaci|simbolic", contexto.norm(titulo)):
+        abstracto = True
     anio = contexto.anio_de(titulo) or contexto.anio_de(texto)
     pais = contexto.lugar_de(titulo)[0] or contexto.lugar_de(texto)[0]
     if not abstracto:
@@ -162,8 +167,31 @@ def almacen() -> dict:
     return out
 
 
+# 24-dic: el mismo tipo de sitio con otro nombre. Antes «habitacion» no encontraba ningún «cuarto» del almacén, ni
+# «despacho» una «oficina», aunque fueran lo mismo.
+SINONIMOS = {"habitacion": "cuarto", "dormitorio": "cuarto", "despacho": "oficina", "avenida": "calle",
+             "callejon": "calle", "sala": "salon", "taberna": "bar", "cantina": "bar"}
+# 24-dic: «institución» que es solo una oficina corriente. Una oficina sin institución en la historia («la oficina enorme
+# de pantallas») no encontraba ninguna de las 10 oficinas del almacén porque estaban fichadas como «oficina_empresa».
+GENERICAS = {"oficina_empresa"}
+
+
 def _tipo(nombre: str) -> str:
-    return re.split(r"[-_]", nombre.lower())[0]
+    t = re.split(r"[-_]", nombre.lower())[0]
+    return SINONIMOS.get(t, t)
+
+
+def _inst(x):
+    """La institución que cuenta al comparar: una oficina de empresa cuenta como sitio común."""
+    return None if (x or None) in GENERICAS else (x or None)
+
+
+def _capas_cmp(ped: dict, capas: dict) -> dict:
+    """Las capas del decorado con la institución genérica igualada a la del pedido (si los dos son sitio común)."""
+    if _inst(ped.get("institucion")) is None and _inst(capas.get("institucion")) is None \
+            and (ped.get("institucion") or None) != (capas.get("institucion") or None):
+        return {**capas, "institucion": ped.get("institucion")}
+    return capas
 
 
 def candidatos(nombre: str, ped: dict, alm: dict, nombre_video: str) -> list:
@@ -172,10 +200,10 @@ def candidatos(nombre: str, ped: dict, alm: dict, nombre_video: str) -> list:
     for pid, x in alm.items():
         if str(x.get("origen") or "").startswith(nombre_video[:13]) and nombre_video[:13]:
             continue                                     # nunca un decorado que salió de este mismo video
-        capas = x["capas"]
+        capas = _capas_cmp(ped, x["capas"])
         # mismo TIPO de sitio: si es una institución, la misma institución; si es un sitio común o de explicación,
         # el mismo tipo (calle con calle, cocina con cocina). Una calle de época no sirve de cocina aunque calce el año.
-        if ped.get("institucion"):
+        if _inst(ped.get("institucion")):
             if capas.get("institucion") != ped["institucion"]:
                 continue
             # 21-dic: misma institución pero otro tipo de sitio (un «campus» contra una «oficina»): solo si los dos dicen
@@ -205,7 +233,7 @@ def variantes(nombre: str, ped: dict, alm: dict, nombre_video: str) -> list:
     for pid, x in alm.items():
         if str(x.get("origen") or "").startswith(nombre_video[:13]) and nombre_video[:13]:
             continue
-        capas = x["capas"]
+        capas = _capas_cmp(ped, x["capas"])
         if capas.get("abstracto") or capas.get("anio") is None or not (capas.get("pais") or capas.get("pais_libre")):
             continue
         # el mismo tipo de sitio por NOMBRE (despacho con despacho, calle con calle) y además la misma institución:
@@ -222,7 +250,9 @@ def variantes(nombre: str, ped: dict, alm: dict, nombre_video: str) -> list:
             continue
         # de otro país, solo interiores: una calle o una plaza llevan la ciudad encima (edificios, monumentos), y eso no
         # se arregla con carteles; una oficina o un juzgado de la misma época, sí
-        if not mismo_pais and not (ped.get("ambito") == "interior" and capas.get("ambito") in ("interior", None)
+        # 24-dic: una oficina o un cuarto sin «interior» escrito en su ficha también es interior
+        amb = ped.get("ambito") or ("interior" if _tipo(nombre) in getattr(contexto, "COMODIN_INTERIORES", ()) else None)
+        if not mismo_pais and not (amb == "interior" and capas.get("ambito") in ("interior", None)
                                    and (capas.get("ambito") == "interior" or x.get("interior"))):
             continue
         motivo = (f"mismo tipo de sitio; {'mismo país' if mismo_pais else 'otro país'}, "
@@ -374,7 +404,15 @@ def escribir(v, plan):
     avisos = []
     for p, x in plan.items():
         if x["hacer"] == "usar":
-            avisos += copiar(v, p, x["pid"])
+            # 24-dic: el decorado se usa con perillas (la base intacta, solo se cambian los objetos). Antes se copiaba
+            # «tal cual, sin adaptar», y si traía cosas de otra historia (la pantalla del estafador, fajos de billetes) el
+            # director lo descartaba entero y construía otro: 0 de 5 reusados con 425 decorados en el almacén.
+            if PERILLAS_JS.is_file() and not conflictos_piezas(v, x["pid"]) \
+                    and not (v / "escena" / "platos" / f"{p}.js").exists():
+                copiar_variante(v, p, x["pid"])
+                x["perillas"] = True
+            else:
+                avisos += copiar(v, p, x["pid"])
     for p, x in plan.items():
         if x["hacer"] != "variante":
             continue
@@ -391,6 +429,25 @@ def escribir(v, plan):
         if x["hacer"] == "terminar":
             t.append(f"- **{p}**: TERMINAR sobre `escena/platos/{p}.js` (ya trae {x['lineas']} líneas). No lo reescribas: "
                      f"solo completa lo que falte y corrige lo que la foto muestre mal.")
+        elif x["hacer"] == "usar" and x.get("perillas"):
+            carteles = ", ".join(f"`{k}` «{v}»" for k, v in x["carteles"].items())
+            t.append(
+                f"- **{p}**: USAR el decorado `{x['pid']}` del almacén ({x['motivo']}"
+                + ("; ya revisado con fotos" if x["probado"] else "") + "). "
+                f"Ya está copiado: la base en `escena/platos/base/{p}.js` (**no la toques**: paredes, suelo, medidas y "
+                f"marcas quedan como están, así nada se mueve ni tiembla) y tu plató en `escena/platos/{p}.js`, que es "
+                f"`perillas(base, {{ }})`. **No lo descartes por traer objetos de otra historia**: lo que no va (una "
+                f"pantalla, dinero, papeles, un cartel) se QUITA con `quitar`, un texto se cambia con `carteles`, un color "
+                f"con `colores`, y lo que falte se pone con `extras` en sus marcas (lista completa en la cabecera de "
+                f"`escena/perillas.js`). Tus planos se arman con SUS marcas: "
+                f"{', '.join(f'`{m}`' for m in x['marcas']) or '(las del archivo)'}."
+                + (f" Sus carteles: {carteles}." if carteles else "")
+                + f" Pon en su `banco.camaras` las cámaras de TUS planos, fotografíalo (`node banco.mjs platos/{p}.js`) y "
+                f"MIRA cada foto: si se ve el borde del decorado, corrige SOLO tu cámara; si sobra o falta un objeto, "
+                f"perillas. Solo si el SITIO mismo no es el de tu historia (otro tipo de lugar, paredes o ventanas que no "
+                f"se arreglan con perillas) se hace NUEVO: borra solo tu `escena/platos/{p}.js`, escríbelo entero y "
+                f"explica en el informe qué tenía el sitio que no servía (traer objetos de otra historia NO es motivo)."
+                + (f" Respaldo: `{x['respaldo'][0]}` del almacén." if x["respaldo"] else ""))
         elif x["hacer"] == "usar":
             carteles = ", ".join(f"`{k}` «{v}»" for k, v in x["carteles"].items())
             t.append(
@@ -499,7 +556,7 @@ def menu(v, alm=None, maximo=30, anio=None, pais=None) -> str:
 
 def probar():
     import tempfile
-    global ALMACEN
+    global ALMACEN, PERILLAS_JS
     cat = catalogo("""- `biblioteca/platos/plato-calle-7459.js` · plato · calle · en prueba · usada 2 · arbol, calle · foto
 - `biblioteca/platos/plato-calle-bec6.js` · plato · calle · en prueba · adoquin, calle · foto
 - `biblioteca/platos/plato-patio-9243.js` · plato · patio · en prueba · usada 2 · arbol · foto
@@ -568,9 +625,21 @@ Duración 58 s. 20 planos, 3 platós (calle, juzgado, mente).
         assert plan["mente"]["hacer"] == "usar" and plan["mente"]["pid"] == "mente-1"
         n += 3
         txt = escribir(v2, plan)
-        assert "USAR TAL CUAL" in txt and "No lo reescribas" in txt and "`puerta`" in txt
+        assert ("USAR TAL CUAL" in txt or "No lo descartes por traer objetos" in txt) and "`puerta`" in txt
         assert (v2 / "escena" / "platos" / "calle.js").is_file()
         assert (v2 / "escena" / "piezas" / "calle-paris-a.js").is_file()     # con sus piezas: carga solo
+        n += 3
+        # 24-dic: con perillas, el decorado usado queda como base intacta + perillas (se cambian solo los objetos)
+        if PERILLAS_JS.is_file():
+            assert (v2 / "escena" / "platos" / "base" / "calle.js").is_file()
+            assert "perillas(base" in (v2 / "escena" / "platos" / "calle.js").read_text(encoding="utf-8")
+            n += 1
+        # 24-dic: sinónimos de sitio y oficina de empresa = sitio común
+        assert pedido(v2, "mente", "### mente — la balanza (escenario imaginario, Nueva York, 1849)")["abstracto"]
+        assert not pedido(v2, "calle", "### calle — una calle de Nueva York (1849)")["abstracto"]
+        assert _tipo("habitacion") == "cuarto" and _tipo("despacho-x") == "oficina" and _tipo("calle") == "calle"
+        assert _capas_cmp({"institucion": None}, {"institucion": "oficina_empresa"})["institucion"] is None
+        assert _capas_cmp({"institucion": None}, {"institucion": "policia"})["institucion"] == "policia"
         n += 3
         # un video de Ámsterdam 1945 (Van Meegeren): la calle de París NO sirve, aunque sea una calle
         v3 = d / "20261210-cd34-es"
@@ -602,7 +671,7 @@ Duración 58 s. 20 planos, 3 platós (calle, juzgado, mente).
         n += 1
         # 11-dic: VARIANTE. Un tribunal de Londres 1925 no calza con el de Nueva York 1920 (otro país), pero es el mismo tipo
         # de sitio y la misma época: se usa de base y solo se giran sus perillas
-        global PERILLAS_JS
+        pass  # (PERILLAS_JS es global: ver el comienzo de probar)
         guardado = PERILLAS_JS
         PERILLAS_JS = d / "perillas.js"
         PERILLAS_JS.write_text("export function perillas(b, p) { return b; }\n")
