@@ -24155,6 +24155,346 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "banco_pueblo-5c468135": {
+   "nombre": "banco_pueblo",
+   "desc": "banco-pueblo: la calle principal de un pueblo de Ohio (Oberlin, EE. UU., 1904) con el banco de ladrillo claro y pórtico, tiendas de fachada ",
+   "huella": "5c468135",
+   "origen": "20261225-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -3
+    ],
+    "puerta_banco": [
+     0,
+     0,
+     -3.8
+    ],
+    "presidente": [
+     -0.9,
+     0,
+     -2.4
+    ],
+    "cassie": [
+     1.2,
+     0,
+     -1.4
+    ],
+    "calle": [
+     0,
+     0,
+     2.5
+    ]
+   },
+   "carteles": {
+    "pueblo_tienda@1": "GENERAL STORE",
+    "pueblo_tienda@2": "DRUGS",
+    "pueblo_tienda@3": "HARDWARE",
+    "pueblo_tienda@4": "BAKERY",
+    "buzon@1": "US MAIL",
+    "cartel@1": "FIRST ST"
+   },
+   "piezas_con_nombre": [
+    "banco"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "bosque",
+    "pueblo"
+   ],
+   "multitudes": [
+    "gente",
+    "gente2"
+   ],
+   "piezas_propias": [
+    "banco-pueblo-banco.js",
+    "banco-pueblo-casa.js",
+    "banco-pueblo-tienda.js",
+    "banco-pueblo-poste.js",
+    "banco-pueblo-abrevadero.js",
+    "banco-pueblo-iglesia.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1904,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "banco",
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "despacho_carnegie-88a891fa": {
+   "nombre": "despacho_carnegie",
+   "desc": "despacho-carnegie: despacho de un magnate del acero en su mansión de Nueva York, 1900 (EE. UU.): madera noble oscura, escritorio enorme con ",
+   "huella": "88a891fa",
+   "origen": "20261225-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "amanecer",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -0.8
+    ],
+    "carnegie": [
+     0.4,
+     0,
+     -1.4
+    ],
+    "escritorio": [
+     0,
+     0,
+     -0.9
+    ],
+    "ventana": [
+     -1.5,
+     0,
+     -3
+    ],
+    "tintero": [
+     -0.45,
+     0.78,
+     -0.62
+    ],
+    "contrato": [
+     -0.05,
+     0.78,
+     -0.8
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "ventana",
+    "escritorio",
+    "tintero",
+    "contrato"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo"
+   ],
+   "fondos": [
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "despacho-tintero.js",
+    "despacho-pagare.js",
+    "despacho-sillon.js",
+    "despacho-bandera.js",
+    "despacho-globo.js",
+    "despacho-panelado.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1900,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "oficina_newton-2723d607": {
+   "nombre": "oficina_newton",
+   "desc": "oficina-newton: despacho de un inversionista de Massachusetts (Brookline, EE. UU., 1904): madera oscura, escritorio con libro de cuentas, ve",
+   "huella": "2723d607",
+   "origen": "20261225-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "atardecer",
+   "marcas": {
+    "newton": [
+     0,
+     0,
+     -1.6
+    ],
+    "cassie": [
+     -0.7,
+     0,
+     0.6
+    ],
+    "escritorio": [
+     0,
+     0,
+     -1.2
+    ],
+    "centro": [
+     0,
+     0,
+     -0.4
+    ]
+   },
+   "carteles": {
+    "calculadora": "4.000"
+   },
+   "piezas_con_nombre": [
+    "pared_fondo",
+    "reloj",
+    "escritorio",
+    "libro",
+    "calculadora"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "oficina-boiserie.js",
+    "oficina-libro-cuentas.js",
+    "oficina-globo.js",
+    "oficina-perchero.js",
+    "oficina-ticker.js",
+    "oficina-techo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1904,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "restaurante-e3b8ed68": {
+   "nombre": "restaurante",
+   "desc": "restaurante — calle de Nueva York (EE. UU.) en 1900, de noche: un restaurante de fachada iluminada («RESTAURANT») con toldo de",
+   "huella": "e3b8ed68",
+   "origen": "20261225-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     1.5,
+     0,
+     -1.5
+    ],
+    "puerta_rest": [
+     0,
+     0,
+     -4
+    ],
+    "cocina": [
+     -4.5,
+     0,
+     -4.2
+    ],
+    "cola_ini": [
+     6,
+     0,
+     0.5
+    ],
+    "cola_fin": [
+     0.4,
+     0,
+     0.5
+    ],
+    "cliente1": [
+     -1.2,
+     0,
+     1.4
+    ],
+    "cliente2": [
+     0.2,
+     0,
+     1.2
+    ],
+    "cocinero": [
+     -4.5,
+     0,
+     -4.6
+    ]
+   },
+   "carteles": {
+    "kiosco@1": "NEWS",
+    "buzon@1": "MAIL"
+   },
+   "piezas_con_nombre": [
+    "acera",
+    "fachada",
+    "ventana_cocina",
+    "farola_izq",
+    "farola_der",
+    "farola_cen"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "cola_resto",
+    "cola"
+   ],
+   "piezas_propias": [
+    "restaurante-fachada.js",
+    "restaurante-cocina.js",
+    "restaurante-acera.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1900,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }
