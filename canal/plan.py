@@ -105,6 +105,19 @@ if not nicho:
 slug = re.sub(r"[^a-z0-9]+", "-", (nicho.split(":")[0]).lower())[:24].strip("-")
 nombre = (f"{hoy:%Y%m%d-%H%M}-c{o.carril.strip()}-{idioma.lower()}-{slug}" if o.carril.strip().isdigit()
           else f"{hoy:%Y%m%d}-{(turno or 'm').lower()}-{idioma.lower()}-{slug}")
+# 25-dic: dos historias sueltas el mismo día salían con el MISMO comienzo de nombre («AAAAMMDD-m-es…»): la segunda pisaba
+# el Short de la primera en gh-pages, su paquete no se guardaba y la biblioteca no le ofrecía los decorados de la primera
+# (preparar_platos descarta los de «este mismo video» mirando los primeros 13 caracteres del nombre). Si ese comienzo ya
+# está en el registro, se cambia la letra (n, o, p…) sin tocar el formato del nombre.
+if not o.carril.strip().isdigit():
+    try:
+        _usados = (AQUI / "registro.jsonl").read_text(encoding="utf-8")
+    except OSError:
+        _usados = ""
+    for _letra in "nopqrstuvwxyz":
+        if f'"nombre": "{nombre[:13]}' not in _usados:
+            break
+        nombre = f"{hoy:%Y%m%d}-{_letra}-{idioma.lower()}-{slug}"
 # 7: en cadena y sin idea ni nicho pedidos, primero se termina lo que quedó a medias (su paquete guardado)
 retoma = ""
 if o.retomar.strip():
