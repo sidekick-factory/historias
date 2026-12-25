@@ -1,0 +1,26 @@
+name: Rescatar paquete con nombre repetido
+# 25-dic-2026: dos historias del mismo día salieron con el mismo nombre; este guarda la segunda (run 51748497693)
+# en el Release «paquetes» con otro nombre. Solo corre en esta rama. No publica nada.
+on:
+  push:
+    branches: [rescate-paquete]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  rescate:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="$GITHUB_REPOSITORY"; N=20261225-brooklyn-estafas
+          AID=$(gh api "repos/$R/actions/runs/51748497693/artifacts" --jq '.artifacts[]|select(.name|startswith("video-"))|.id' | head -1)
+          echo "artefacto $AID"
+          rm -rf /tmp/pq && mkdir -p /tmp/pq
+          gh api "repos/$R/actions/artifacts/$AID/zip" > /tmp/pq.zip && unzip -q -o /tmp/pq.zip -d /tmp/pq
+          D=/tmp/pq; [ -d /tmp/pq/audio ] || D=$(dirname "$(find /tmp/pq -name mezcla.wav | head -1)")/..
+          ls "$D"
+          tar -czf "/tmp/$N.tgz" -C "$D" --exclude=./renders --exclude=./escena/motor --exclude=./escena/node_modules .
+          gh release upload paquetes -R "$R" --clobber "/tmp/$N.tgz"
+          echo "guardado $N" >> "$GITHUB_STEP_SUMMARY"
