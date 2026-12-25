@@ -1,26 +1,58 @@
 name: Rescatar paquete con nombre repetido
-# 25-dic-2026: dos historias del mismo día salieron con el mismo nombre; este guarda la segunda (run 51748497693)
-# en el Release «paquetes» con otro nombre. Solo corre en esta rama. No publica nada.
+# 25-dic-2026: dos historias del mismo día salieron con el mismo nombre (Cassie y Brooklyn). El paquete de Brooklyn ya
+# quedó en el Release «paquetes» (20261225-brooklyn-estafas.tgz). Este paso devuelve el Short de Cassie, que Brooklyn pisó
+# en gh-pages, a la galería de Studio con un nombre propio, y corrige el enlace de su lista (#93). Solo corre en esta rama.
+# No publica nada en YouTube ni en redes.
 on:
   push:
     branches: [rescate-paquete]
 permissions:
   contents: write
-  actions: read
+  issues: write
 jobs:
-  rescate:
+  cassie:
     runs-on: ubuntu-latest
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R="$GITHUB_REPOSITORY"; N=20261225-brooklyn-estafas
-          AID=$(gh api "repos/$R/actions/runs/51748497693/artifacts" --jq '.artifacts[]|select(.name|startswith("video-"))|.id' | head -1)
-          echo "artefacto $AID"
-          rm -rf /tmp/pq && mkdir -p /tmp/pq
-          gh api "repos/$R/actions/artifacts/$AID/zip" > /tmp/pq.zip && unzip -q -o /tmp/pq.zip -d /tmp/pq
-          D=/tmp/pq; [ -d /tmp/pq/audio ] || D=$(dirname "$(find /tmp/pq -name mezcla.wav | head -1)")/..
-          ls "$D"
-          tar -czf "/tmp/$N.tgz" -C "$D" --exclude=./renders --exclude=./escena/motor --exclude=./escena/node_modules .
-          gh release upload paquetes -R "$R" --clobber "/tmp/$N.tgz"
-          echo "guardado $N" >> "$GITHUB_STEP_SUMMARY"
+          set -e
+          R="$GITHUB_REPOSITORY"
+          VIEJO=20261225-m-es-mx-estafas-timos-y-trampas
+          NUEVO=20261225-z-es-mx-estafas-timos-y-trampas
+          D=historias/2026-12-25
+          C=bc8e755b4601b76cff3aac1f4d846e12ff9d07ee
+          git clone -q --filter=blob:none -b gh-pages "https://x-access-token:${GH_TOKEN}@github.com/$R.git" pg
+          cd pg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git show -s --format='%s %ci' "$C"
+          for e in mp4 jpg txt; do git show "$C:$D/$VIEJO.$e" > "$D/$NUEVO.$e"; done
+          head -c 200 "$D/$NUEVO.txt"; echo
+          ls -la "$D/$NUEVO".*
+          git show "$C:historias/indice.json" > /tmp/viejo.json
+          python3 - "$VIEJO" "$NUEVO" "$D" "$R" <<'EOF'
+          import json, sys
+          viejo, nuevo, d, r = sys.argv[1:5]
+          ent = next(x for x in json.load(open('/tmp/viejo.json')) if x.get('nombre') == viejo)
+          base = f"https://github.com/{r}/raw/gh-pages/{d}/{nuevo}"
+          ent.update({"nombre": nuevo, "mp4": base + ".mp4", "jpg": base + ".jpg", "issue": "93"})
+          lista = json.load(open('historias/indice.json'))
+          lista = [x for x in lista if x.get('nombre') != nuevo]
+          for x in lista:
+              if x.get('nombre') == viejo:
+                  x['issue'] = '94'
+          i = next((k for k, x in enumerate(lista) if x.get('nombre') == viejo), -1) + 1
+          lista.insert(i, ent)
+          open('historias/indice.json', 'w').write(json.dumps(lista[:300], ensure_ascii=False, indent=1))
+          print("entrada", i, ent.get('titulos'))
+          EOF
+          git add -A
+          git commit -q -m "Historia $NUEVO (Cassie, rescatada del nombre repetido)"
+          git push -q origin gh-pages
+          cd ..
+          gh issue view 93 -R "$R" --json body --jq .body > /tmp/cuerpo-antes.md
+          sed "s#$D/$VIEJO\.#$D/$NUEVO.#g" /tmp/cuerpo-antes.md > /tmp/cuerpo.md
+          diff /tmp/cuerpo-antes.md /tmp/cuerpo.md || true
+          gh issue edit 93 -R "$R" --body-file /tmp/cuerpo.md
+          echo "Cassie de vuelta en Studio como $NUEVO" >> "$GITHUB_STEP_SUMMARY"
