@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24",
+ "fecha": "2026-12-25",
  "videos": {
   "Xuxtn1dBF7c": {
    "idioma": "es",
@@ -24,7 +24,7 @@
   },
   "P28ZaJ-CKvM": {
    "idioma": "es",
-   "vistas": 1378,
+   "vistas": 1379,
    "megusta": 26,
    "comentarios": 0,
    "estado": "public"
@@ -101,7 +101,7 @@
   },
   "4jfwTCExrkU": {
    "idioma": "es",
-   "vistas": 3377,
+   "vistas": 3381,
    "megusta": 84,
    "comentarios": 0,
    "estado": "public"
@@ -115,24 +115,24 @@
   },
   "VGPBDjjFfBs": {
    "idioma": "es",
-   "vistas": 703,
-   "megusta": 25,
+   "vistas": 887,
+   "megusta": 28,
    "comentarios": 0,
    "estado": "public"
   },
   "9yETSsS2Upw": {
    "idioma": "es",
-   "vistas": 990,
-   "megusta": 17,
+   "vistas": 1214,
+   "megusta": 21,
    "comentarios": 0,
    "estado": "public"
   },
   "JJd_6KX8cbU": {
    "idioma": "es",
-   "vistas": 0,
-   "megusta": 0,
+   "vistas": 1146,
+   "megusta": 30,
    "comentarios": 0,
-   "estado": "private"
+   "estado": "public"
   },
   "T05IRmozX0s": {
    "idioma": "es",
@@ -206,7 +206,7 @@
   },
   "PF4tJC1_KzI": {
    "idioma": "es",
-   "vistas": 496,
+   "vistas": 498,
    "megusta": 13,
    "comentarios": 0,
    "estado": "public"
@@ -339,14 +339,14 @@
   },
   "NRrY2s2XI9Y": {
    "idioma": "en",
-   "vistas": 1069,
+   "vistas": 1071,
    "megusta": 22,
    "comentarios": 0,
    "estado": "public"
   },
   "FMeGS84yRn4": {
    "idioma": "en",
-   "vistas": 1159,
+   "vistas": 1163,
    "megusta": 19,
    "comentarios": 0,
    "estado": "public"
@@ -367,17 +367,17 @@
   },
   "C5m_Bh3VTHc": {
    "idioma": "en",
-   "vistas": 1302,
+   "vistas": 1311,
    "megusta": 49,
    "comentarios": 0,
    "estado": "public"
   },
   "CNo6HF5W0wo": {
    "idioma": "en",
-   "vistas": 0,
-   "megusta": 0,
-   "comentarios": 0,
-   "estado": "private"
+   "vistas": 945,
+   "megusta": 14,
+   "comentarios": 1,
+   "estado": "public"
   },
   "k1Jz7xR1NTk": {
    "idioma": "en",
@@ -458,7 +458,7 @@
   },
   "Bmpj_bi2-tc": {
    "idioma": "en",
-   "vistas": 1031,
+   "vistas": 1030,
    "megusta": 8,
    "comentarios": 2,
    "estado": "public"
