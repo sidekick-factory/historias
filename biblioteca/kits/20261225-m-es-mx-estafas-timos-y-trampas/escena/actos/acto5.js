@@ -1,101 +1,126 @@
-// acto5 · planos 22–24 (p176 → final): «y que no firmaba un pagaré desde hacía treinta años» (despacho de Carnegie, amanecer),
-// «Los banqueros, tan listos, nunca se lo preguntaron» y el remate «Les costó más de un millón… no hacer una sola pregunta».
-import { rampa, pulso, T } from '../ayudas.js';
+// acto5 (el remate): planos 21-24. Juzgado (1928) → Sing Sing → el puente al amanecer, con la caseta vacía.
+import { rampa, suave, pulso, T } from '../ayudas.js';
+import '../piezas/acto5-telarana.js';
 
-// P23: los cuatro, más juntos que en la marca (alternan z) para que se vean grandes en vertical
-const F = [[-1.0, 0, 1.75], [-0.33, 0, 2.15], [0.33, 0, 1.75], [1.0, 0, 2.15]];
-const AMANECER = { base: 'amanecer', sol: { az: -38, el: 20 } };
+// La telaraña de la caseta (la del plató es un cuadrado opaco): dos esquinas de la ventanilla, creadas la primera vez
+// que un plano las pide y ocultas en reposo para el resto de planos del plató.
+function telaranas(plato) {
+  for (const [id, x, espejo] of [['telaA5i', 2.5, false], ['telaA5d', 3.5, true]]) {
+    let g = plato.piezas[id];
+    if (!g) {
+      g = plato.pon(['acto5_telarana', { en: [x, 1.92, 8.84], id, tam: 0.95 }]);
+      if (espejo) g.scale.x = -1;
+      plato.reposo(g, { visible: false });
+    }
+    g.visible = true;
+  }
+}
+
+// luz del amanecer con más color (el preajuste solo es el más pálido del plató)
+const AMANECER = { base: 'amanecer', grado: { saturacion: 1.32, contraste: 1.08, vineta: 0.22 } };
 
 export default [
-  // ───────── P22 · p176 «y que no firmaba un pagaré desde hacía treinta años» ─────────
-  // Detalle del tintero seco con telarañas y el pagaré sin firma; en p183 ráfaga a Carnegie, que se encoge de hombros.
+  // ───────── 21 · p181–p187 · «En mil novecientos veintiocho, un juez lo condenó» ─────────
   {
-    plato: 'despacho-carnegie', de: 'p176', transicion: 'corte',
+    plato: 'juzgado', de: 'p181', transicion: 'fundido',
     camara: [
-      { a: 'tintero', alto: 1.25, apunta: 0.4, lado: 14, altura: 20, focal: 50, desplaza: [-0.14, 0.04], empuje: 0.06 },
-      { t: 'p183', a: 'carnegie', plano: 'medio', apunta: 0.7, lado: 6, altura: 2, focal: 40, dur: 0.35, empuje: 0.05 },
+      // la sala entera: el acusado de cara entre sus dos guardias y, al fondo, el juez bajo el calendario 1928
+      { a: ['parker', 'guardia1', 'guardia2'], plano: 'americano', focal: 28, altura: 3, empuje: 0.05 },
+      // al decir «un juez»: corte al medio del juez (calendario y bandera detrás); el mazo cae en «lo»
+      { t: 'p185', mov: 'corte', a: 'juez', plano: 'medio', focal: 32, apunta: 0.8, desplaza: [-0.1, -0.02], empuje: 0.06 },
     ],
+    sacudidas: [{ t: 'p187', fuerza: 1.8 }],
     actores: {
-      carnegie: {
-        en: 'carnegie', mira: 'izq', pose: 'alto', expresion: 'serio', habla: ['p176', 'p185f'],
-        acciones: [
-          { t: 'p179', expresion: 'neutro' },
-          { t: 'p183', pose: 'encoger', expresion: 'neutro' },
-        ],
-      },
+      juez: { en: 'juez', pose: 'sostener', expresion: 'serio', habla: ['p181', 'p188'],
+        acciones: [{ t: 'p186', expresion: 'enfado' }] },
+      parker: { en: 'parker', pose: 'abajo', expresion: 'miedo', miraA: 'juez',
+        acciones: [{ t: 'p184', expresion: 'miedo', tiembla: true, dur: 0.8 }, { t: 'p187', pose: 'taparse', expresion: 'grito', tiembla: true, dur: 0.6 }] },
+      guardia1: { en: [-0.95, 0, 1.15], mira: 'der', pose: 'jarras', expresion: 'serio' },
+      guardia2: { en: [0.95, 0, 1.15], mira: 'izq', pose: 'jarras', expresion: 'serio' },
     },
     efectos: [
-      { tipo: 'polvo', en: 'tintero', t: 'p180', n: 7, escala: 1.4 },
-      { tipo: 'brillos', en: 'contrato', t: 'p181', dur: 1.6, n: 4, escala: 0.8 },
+      { tipo: 'sudor', sobre: 'parker', t: 'p182', hasta: 'p188' },
+      { tipo: 'estrellas', en: [-0.55, 1.95, -2.1], t: 'p187', dur: 0.9, escala: 0.9 },
+      { tipo: 'exclamacion', sobre: 'parker', t: 'p187+0.05' },
     ],
-    // el pagaré tiembla un poco al decir «pagaré» (p181) y la pluma seca se menea
-    alFotograma(tl, { t, piezas }) {
-      const k = pulso(t, 'p181', 'p182+0.2');
-      const hoja = piezas.contrato?.userData?.partes?.hoja;
-      if (hoja) hoja.rotation.z = Math.sin(t * 38) * 0.05 * k;
-      const pluma = piezas.tintero?.userData?.partes?.pluma;
-      if (pluma) pluma.rotation.z = -0.35 + Math.sin(t * 20) * 0.04 * pulso(t, 'p179', 'p181');
+    alFotograma(_, { t, piezas }) {
+      const m = piezas.mazo.userData.partes.mazo;
+      const sube = suave(t, 'p183', 'p186f');
+      if (t < T('p187')) m.rotation.z = -0.4 - 0.55 * sube;
+      else m.rotation.z = -0.95 * (1 - rampa(t, 'p187', 'p187+0.07')) - 0.22 * pulso(t, 'p187+0.09', 'p187+0.32');
     },
   },
 
-  // ───────── P23 · p186 «Los banqueros, tan listos, nunca se lo preguntaron» ─────────
-  // Los cuatro banqueros en fila, de frente, cara larga y sudor, con la luz del amanecer en las ventanas.
+  // ───────── 22 · p188–p194 · «a cadena perpetua en Sing Sing» ─────────
   {
-    plato: 'banco-cleveland', de: 'p186', luz: AMANECER, transicion: 'fundido',
+    plato: 'juzgado', de: 'p188',
     camara: [
-      { a: [0, 0.55, 1.95], alto: 5.7, lado: 0, altura: 0, focal: 30, empuje: 0.04 },
+      { a: ['parker', 'guardia1', 'guardia2'], plano: 'entero', focal: 30, altura: 3, empuje: 0.04 },
+      // ráfaga hasta la reja: el cartel SING SING arriba, la hoja que se abre y Parker entrando
+      { t: 'p191', pos: [3.4, 1.6, 2.8], mira: [3.4, 1.9, -1.8], focal: 30, mov: 'rafaga', dur: 0.45, empuje: 0.04 },
     ],
     actores: {
-      flaco:     { en: F[0], mira: 'der', pose: 'abajo', expresion: 'neutro',
-                   acciones: [{ t: 'p188', expresion: 'triste' }, { t: 'p193', expresion: 'nervioso' }] },
-      gordo:     { en: F[1], mira: 'der', pose: 'cruzados', expresion: 'neutro',
-                   acciones: [{ t: 'p188', expresion: 'aburrido' }, { t: 'p190', expresion: 'triste' }] },
-      banquero3: { en: F[2], mira: 'izq', pose: 'cruzados', expresion: 'neutro',
-                   acciones: [{ t: 'p189', expresion: 'aburrido' }, { t: 'p191', pose: 'encoger', expresion: 'triste' }] },
-      banquero4: { en: F[3], mira: 'izq', pose: 'abajo', expresion: 'neutro',
-                   acciones: [{ t: 'p188', expresion: 'triste' }, { t: 'p192', expresion: 'miedo' }] },
+      parker: { en: [1.2, 0, 0.5], pose: 'taparse', expresion: 'llorando', mira: 'der',
+        acciones: [{ t: 'p188+0.1', anda: [3.4, 0, -1.2], dur: 1.55 }, { t: 'p192', tiembla: true, dur: 0.8 }] },
+      guardia1: { en: [0.35, 0, 0.9], mira: 'der', pose: 'jarras', expresion: 'serio',
+        acciones: [{ t: 'p188+0.1', anda: [2.55, 0, -0.5], dur: 1.55 }] },
+      guardia2: { en: [2.1, 0, 0.95], mira: 'der', pose: 'jarras', expresion: 'serio',
+        acciones: [{ t: 'p188+0.1', anda: [4.15, 0, -0.55], dur: 1.55 }] },
     },
     efectos: [
-      { tipo: 'sudor', sobre: 'flaco', t: 'p190', hasta: 'p194', escala: 1.2 },
-      { tipo: 'sudor', sobre: 'banquero4', t: 'p191', hasta: 'p194', escala: 1.2 },
-      { tipo: 'sudor', sobre: 'gordo', t: 'p192', hasta: 'p194', escala: 1.2 },
+      { tipo: 'sudor', sobre: 'parker', t: 'p188', hasta: 'p194f' },
+      { tipo: 'polvo', en: [3.4, 0, -1.0], t: 'p191+0.1', escala: 0.8 },
     ],
+    alFotograma(_, { t, piezas }) {
+      // la hoja de barrotes se abre hacia la sala al llegar Parker
+      piezas.reja.userData.partes.hoja.rotation.y = -1.25 * suave(t, 'p190', 'p192');
+    },
   },
 
-  // ───────── P24 · p194 «Les costó más de un millón de dólares no hacer una sola pregunta» ─────────
-  // El flaco abre las manos, vuelan los billetes (p198), la calculadora marca «-1.000.000» (p199) y, en p205, un «?» enorme sobre él.
+  // ───────── 23 · p195–p203 · «Ninguno de esos compradores cobró ni un solo peaje» ─────────
   {
-    plato: 'banco-cleveland', de: 'p194', luz: AMANECER, transicion: 'corte',
+    plato: 'puente', de: 'p195', luz: AMANECER, transicion: 'fundido',
     camara: [
-      { a: ['cliente', 'calc'], alto: 3.8, lado: -5, altura: 3, focal: 35, empuje: 0.05 },
-      { t: 'p199', a: 'calc', alto: 2.6, apunta: 0.5, lado: -8, altura: 4, focal: 35, dur: 0.3, empuje: 0.05 },
-      { t: 'p205', a: [0.6, 0.85, 0.6], alto: 3.9, lado: 0, altura: 0, focal: 38, dur: 0.3, empuje: 0.04 },
+      { pos: [-3.4, 1.5, 17.0], mira: [1.0, 1.0, 9.0], focal: 28, empuje: 0.06 },
     ],
     actores: {
-      flaco: { en: 'cliente', mira: 'der', pose: 'abajo', expresion: 'triste', habla: false,
-               acciones: [
-                 { t: 'p197', pose: 'abrir', expresion: 'miedo' },
-                 { t: 'p199', tiembla: true, dur: 0.5 },
-                 { t: 'p204', expresion: 'sorpresa' },
-               ] },
-      gordo: { en: 'cajero', mira: 'der', pose: 'abajo', expresion: 'neutro',
-               acciones: [{ t: 'p196', expresion: 'sorpresa' }, { t: 'p199', pose: 'taparse', expresion: 'grito' }] },
+      mateo: { en: [1.25, 0, 9.5], mira: 'der', agachado: true, pose: 'abajo', expresion: 'triste',
+        acciones: [{ t: 'p199', expresion: 'llorando' }, { t: 'p203', expresion: 'triste' }] },
+      nuevo1: { en: [-2.3, 0, 5.6], mira: 'der', pose: 'abajo', expresion: 'contento',
+        acciones: [{ t: 'p195', anda: [-1.6, 0, 11.0], dur: 2.7 }] },
+      nuevo2: { en: [-0.9, 0, 5.0], mira: 'der', pose: 'abajo', expresion: 'contento',
+        acciones: [{ t: 'p195+0.2', anda: [-0.3, 0, 10.8], dur: 2.5 }] },
+      extra1: { en: [0.2, 0, 4.2], mira: 'izq', pose: 'abajo', expresion: 'neutro',
+        acciones: [{ t: 'p195', anda: [-1.1, 0, 10.4], dur: 2.7 }] },
+      extra2: { en: [-3.4, 0, 6.8], mira: 'der', pose: 'abajo', expresion: 'neutro',
+        acciones: [{ t: 'p195+0.4', anda: [-2.6, 0, 11.6], dur: 2.3 }] },
     },
     efectos: [
-      { tipo: 'billetes', sobre: 'flaco', t: 'p198', dur: 1.7, n: 12, escala: 1.1, semilla: 3 },
-      { tipo: 'monedas', actor: 'flaco', ancla: 'manoDer', t: 'p199', n: 8 },
-      { tipo: 'interrogacion', sobre: 'flaco', t: 'p205', dur: 8, escala: 2.3 },
+      { tipo: 'zetas', sobre: 'mateo', t: 'p196', hasta: 'p203f' },
+      { tipo: 'polvo', en: [-0.6, 0, 10.6], t: 'p198', escala: 0.9 },
+      { tipo: 'polvo', en: [-1.2, 0, 11.6], t: 'p200+0.1', escala: 0.9 },
     ],
-    // la calculadora de atrezo sale oculta: aparece con «millón» (p199) con un pequeño bote
-    alFotograma(tl, { t, piezas }) {
-      const c = piezas.calcmenos;
-      if (!c) return;
-      if (t >= T('p199')) {
-        c.visible = true;
-        const k = rampa(t, 'p199', 'p199+0.25');
-        const s = 1.5 * (0.6 + 0.4 * k + 0.12 * Math.sin(k * Math.PI));
-        c.scale.setScalar(s);
-      }
+    alFotograma(_, { plato }) { telaranas(plato); },
+  },
+
+  // ───────── 24 · p204–p215 · «Compraron el Puente de Brooklyn, y se llevaron solo un papel falso» ─────────
+  {
+    plato: 'puente', de: 'p204', luz: AMANECER,
+    camara: [
+      { a: ['mateo', 'lucia'], plano: 'medio', focal: 40, apunta: 0.8, empuje: 0.05 },
+      // se abre despacio hasta el puente entero
+      { t: 'p213', dur: 0.9, mov: 'suave', a: ['mateo', 'lucia'], plano: 'entero', lado: 0, apunta: 0.55, focal: 28, empuje: 0.01 },
+    ],
+    actores: {
+      mateo: { en: [-1.0, 0, 10.5], mira: 'der', objeto: 'pergamino', mano: 'der', pose: 'sostener', expresion: 'triste',
+        acciones: [{ t: 'p211', expresion: 'nervioso' }, { t: 'p214', expresion: 'risa' }] },
+      lucia: { en: [-2.1, 0, 10.8], mira: 'der', pose: 'abajo', expresion: 'triste',
+        acciones: [{ t: 'p211', expresion: 'nervioso' }, { t: 'p214', expresion: 'sorpresa' }] },
     },
+    efectos: [
+      { tipo: 'sudor', sobre: 'mateo', t: 'p211', hasta: 'p215f' },
+      { tipo: 'brillos', actor: 'lucia', ancla: 'coronilla', t: 'p215', escala: 0.9, dur: 0.5 },
+    ],
+    alFotograma(_, { plato }) { telaranas(plato); },
   },
 ];

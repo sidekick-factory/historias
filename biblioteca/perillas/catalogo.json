@@ -24495,6 +24495,434 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "departamento-de30c118": {
+   "nombre": "departamento",
+   "desc": "departamento: el salón de un departamento de alquiler con balcón (Nueva York, EE. UU., 1900)",
+   "huella": "de30c118",
+   "origen": "20261225-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "mateo": [
+     0.4,
+     0,
+     0.5
+    ],
+    "lucia": [
+     -0.9,
+     0,
+     0.6
+    ],
+    "llave": [
+     0.7,
+     1.2,
+     0.9
+    ],
+    "sofa": [
+     0.3,
+     0,
+     -2.2
+    ],
+    "balcon": [
+     3.2,
+     0,
+     -1.8
+    ],
+    "marco": [
+     -2.82,
+     1.4,
+     -1
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "sofa",
+    "lampara_pie",
+    "marco",
+    "lampara_techo",
+    "puente",
+    "balcon"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "departamento-marco.js",
+    "departamento-hoja.js",
+    "departamento-molduras.js",
+    "departamento-balcon.js",
+    "departamento-charco.js",
+    "puente_brooklyn.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1900,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "juzgado-3dad5839": {
+   "nombre": "juzgado",
+   "desc": "juzgado: la sala de un juzgado penal de Brooklyn con la puerta de la celda (Nueva York, EE. UU., 1928)",
+   "huella": "3dad5839",
+   "origen": "20261225-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_frio",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0
+    ],
+    "juez": [
+     -0.8,
+     0.5,
+     -2.6
+    ],
+    "parker": [
+     0,
+     0,
+     0.8
+    ],
+    "guardia1": [
+     -1.4,
+     0,
+     1.2
+    ],
+    "guardia2": [
+     1.4,
+     0,
+     1.2
+    ],
+    "celda": [
+     3.4,
+     0,
+     -1.5
+    ],
+    "calendario": [
+     -1,
+     2.9,
+     -3.98
+    ],
+    "mazo": [
+     -0.2,
+     1.5,
+     -2.15
+    ]
+   },
+   "carteles": {
+    "calendario": "1928",
+    "celda": "SING SING"
+   },
+   "piezas_con_nombre": [
+    "ventanalFondo",
+    "lamparaCentro",
+    "estrado",
+    "mazo",
+    "balanza",
+    "calendario",
+    "bandera",
+    "reja",
+    "celda",
+    "mesaAcusado"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "juzgado-estrado.js",
+    "juzgado-mazo.js",
+    "juzgado-bandera.js",
+    "juzgado-reja.js",
+    "juzgado-ventanal.js",
+    "juzgado-friso.js"
+   ],
+   "foto": "foto.png",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1928,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": "juzgado",
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "muelle-b2987536": {
+   "nombre": "muelle",
+   "desc": "muelle: el muelle de llegada de inmigrantes del puerto de Nueva York (Nueva York, EE. UU., 1900)",
+   "huella": "b2987536",
+   "origen": "20261225-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     6
+    ],
+    "parker": [
+     -3.2,
+     0,
+     7
+    ],
+    "pareja": [
+     0.8,
+     0,
+     7.6
+    ],
+    "lucia": [
+     -0.3,
+     0,
+     7.8
+    ],
+    "nuevos": [
+     2.6,
+     0,
+     6.8
+    ],
+    "nuevos2": [
+     1.5,
+     0,
+     6.8
+    ],
+    "pasarela_arriba": [
+     5.5,
+     2.05,
+     5.2
+    ],
+    "pasarela_pie": [
+     1.2,
+     0,
+     5.2
+    ],
+    "multitud": [
+     -6,
+     0,
+     3.2
+    ],
+    "estatua": [
+     -22,
+     24,
+     -150
+    ],
+    "puente": [
+     -117,
+     22,
+     -175
+    ],
+    "vapor": [
+     10.6,
+     6,
+     -12
+    ],
+    "cartel": [
+     -9.2,
+     2,
+     1.8
+    ],
+    "cobertizo": [
+     28,
+     3,
+     3.7
+    ]
+   },
+   "carteles": {
+    "cartel": "BIENVENIDOS A AMÉRICA",
+    "cartel@1": "PERIODICOS"
+   },
+   "piezas_con_nombre": [
+    "vapor",
+    "pasarela",
+    "estatua",
+    "puente",
+    "velero1",
+    "farola1",
+    "farola2",
+    "cartel",
+    "cobertizo",
+    "puesto"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "migrantes",
+    "espera"
+   ],
+   "piezas_propias": [
+    "estatua_libertad.js",
+    "puente_brooklyn.js",
+    "muelle-vapor.js",
+    "muelle-cubierta.js",
+    "muelle-cobertizo.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1900,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "puente-6a9c0eef": {
+   "nombre": "puente",
+   "desc": "puente: el paseo peatonal del Puente de Brooklyn (Nueva York, EE. UU., 1900)",
+   "huella": "6a9c0eef",
+   "origen": "20261225-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "mateo": [
+     -1,
+     0,
+     10.5
+    ],
+    "lucia": [
+     -2.4,
+     0,
+     11
+    ],
+    "caseta": [
+     3,
+     0,
+     8.5
+    ],
+    "poli": [
+     -0.4,
+     0,
+     6.5
+    ],
+    "paseo": [
+     0,
+     0,
+     4
+    ],
+    "extra1": [
+     1.5,
+     0,
+     2
+    ],
+    "extra2": [
+     -1.5,
+     0,
+     2
+    ],
+    "torre": [
+     0,
+     0,
+     0
+    ],
+    "centro": [
+     0,
+     0,
+     6
+    ]
+   },
+   "carteles": {
+    "cartelPara": "PROHIBIDO PARAR",
+    "cartel@1": "BROOKLYN BRIDGE · 1883"
+   },
+   "piezas_con_nombre": [
+    "puente",
+    "caseta",
+    "farola1",
+    "farola2",
+    "farola3",
+    "bancoCalle",
+    "cajaHerr",
+    "cartelPara",
+    "barco1",
+    "barco2",
+    "barco3",
+    "barco4",
+    "farola4",
+    "bancoCalle2"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "puente_brooklyn.js",
+    "caseta_peaje.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1900,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": "nueva york",
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }

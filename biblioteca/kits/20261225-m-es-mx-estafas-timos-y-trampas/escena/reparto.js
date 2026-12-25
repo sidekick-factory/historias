@@ -1,14 +1,14 @@
-// El reparto fijo del vídeo (el mismo en todos los planos). Cassie es la única de morado.
+// El reparto (el mismo en todos los actos).
 export default {
-  cassie: { cuerpo: 'tunica', altura: 1.65, ropa: { color: '#9b2fc9', color2: '#f2d6ff', patron: 'liso', cinturon: '#5a1a78', cuello: '#ffffff' },
-    sombrero: 'sombrero', pelo: 'rizado', colorPelo: '#6b3a22' },
-  conocido: { cuerpo: 'tubo', altura: 1.75, ropa: { color: '#7f8794', patron: 'traje', corbata: '#2b3a55' }, sombrero: 'chistera', bigote: 'fino' },
-  flaco: { cuerpo: 'tubo', altura: 1.84, ancho: 0.9, ropa: { color: '#4a5d3a', patron: 'traje', corbata: '#c9962f' }, sombrero: 'chistera', gafas: 'redondas', bigote: 'fino' },
-  gordo: { cuerpo: 'tubo', altura: 1.7, ancho: 1.45, ropa: { color: '#1f3f8a', patron: 'chaleco', color2: '#e9d9a8' }, sombrero: 'chistera', bigote: 'grande' },
-  banquero3: { cuerpo: 'tubo', altura: 1.76, ropa: { color: '#3a3a4a', patron: 'traje', corbata: '#a52a3c' }, sombrero: 'sombrero', barba: 'corta' },
-  banquero4: { cuerpo: 'tubo', altura: 1.72, ropa: { color: '#6a2030', patron: 'traje', corbata: '#e9d9a8' }, sombrero: 'chistera', gafas: 'cuadradas' },
-  presidente: { cuerpo: 'tubo', altura: 1.65, ancho: 0.95, ropa: { color: '#d8c79a', patron: 'chaleco', color2: '#7a4a2a' }, sombrero: 'visera', gafas: 'redondas', pelo: 'calvo', barba: 'corta', colorBarba: '#cfc8b8' },
-  newton: { cuerpo: 'tubo', altura: 1.75, ropa: { color: '#1f8a4c', patron: 'traje', corbata: '#f2c230' }, sombrero: 'sombrero', bigote: 'grande', cejas: 'gruesas' },
-  carnegie: { cuerpo: 'tubo', altura: 1.55, ropa: { color: '#6b4a2b', patron: 'chaleco', color2: '#d8c79a' }, pelo: 'calvo', barba: 'larga', colorBarba: '#cfc8b8', gafas: 'redondas' },
-  cocinero: { cuerpo: 'tubo', altura: 1.7, ropa: { color: '#ffffff', patron: 'delantal', color2: '#e8e8e8' }, sombrero: 'cocinero', bigote: 'grande' },
+  mateo:   { cuerpo: 'tubo', altura: 1.72, ropa: { color: '#f28a1a', cinturon: '#5b3a29' }, sombrero: 'gorra', bigote: 'fino', cejas: 'gruesas', colorBarba: '#3a2a20', piernas: '#3b2f2a' },
+  lucia:   { cuerpo: 'tunica', altura: 1.62, ropa: { color: '#1fa59a', patron: 'liso' }, sombrero: 'cinta', pelo: 'coleta', colorPelo: '#2a1a14', pestanas: true },
+  parker:  { cuerpo: 'tubo', altura: 1.78, ropa: { color: '#4b2e63', color2: '#a58bc8', patron: 'rayas', cinturon: '#1a1020', corbata: '#d4a017' }, sombrero: 'sombrero', bigote: 'grande', cejas: 'gruesas', colorBarba: '#1a1218', piernas: '#1a1218' },
+  policia: { cuerpo: 'tubo', altura: 1.85, ropa: { color: '#2456c8', patron: 'botones', color2: '#f2c230', cinturon: '#1a1a2a' }, sombrero: 'policia', bigote: 'grande', cejas: 'gruesas', colorBarba: '#3a2a20', piernas: '#1c2a5a' },
+  juez:    { cuerpo: 'tunica', altura: 1.75, ropa: { color: '#1b1b24' }, pelo: 'rizado', colorPelo: '#eeeeee', gafas: 'redondas', cejas: 'gruesas' },
+  guardia1:{ cuerpo: 'tubo', altura: 1.82, ropa: { color: '#8f9aa8', patron: 'botones', color2: '#f2c230' }, sombrero: 'policia', cejas: 'gruesas', piernas: '#4a4f5c' },
+  guardia2:{ cuerpo: 'tubo', altura: 1.8, ropa: { color: '#8f9aa8', patron: 'botones', color2: '#f2c230' }, sombrero: 'policia', bigote: 'fino', piernas: '#4a4f5c' },
+  nuevo1:  { cuerpo: 'tubo', altura: 1.7, ropa: { color: '#8892a0', cinturon: '#3a3a44' }, sombrero: 'boina', cejas: 'gruesas', piernas: '#3a3a44' },
+  nuevo2:  { cuerpo: 'tunica', altura: 1.6, ropa: { color: '#e8b923' }, pelo: 'largo', colorPelo: '#6b3a1c' },
+  extra1:  { cuerpo: 'tubo', altura: 1.75, ropa: { color: '#7a8f3a', cinturon: '#3a2a20' }, sombrero: 'gorra', piernas: '#3a3a44' },
+  extra2:  { cuerpo: 'tubo', altura: 1.68, ropa: { color: '#a0524a', patron: 'cuadros', color2: '#e9d6c0' }, sombrero: 'boina', piernas: '#2a2a34' },
 };

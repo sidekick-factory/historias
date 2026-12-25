@@ -1,162 +1,133 @@
-// acto1 · planos 1-6 (palabras 0-44): el gancho y la caída del pagaré.
-//  P1 calle: Cassie deja caer el papel · P2 banco: el millón de dólares · P3 calle: sale de la mansión
-//  P4 el papel se le cae frente al conocido · P5 detalle del pagaré · P6 «Ay, no lo leas»
-import { T, rampa, suave, lleva, anclaDe, limita } from '../ayudas.js';
-
-const R = 1.065;                       // encimera del banco
-const SUELO = [0.2, 0.02, -0.2];       // donde reposa el pagaré (marca `papel`)
-const RAD = Math.PI / 180;
-
-// Caída del pagaré desde un punto (la mano) hasta SUELO: planea, se tumba y rebota. Función pura de t.
-function cae(pagare, t, t0, dur, ini, fin = SUELO) {
-  const k = rampa(t, t0, T(t0) + dur);
-  const kk = k * k;                                   // gravedad
-  const sway = Math.sin(k * Math.PI * 3) * 0.14 * (1 - k);
-  const tb = Math.max(0, t - (T(t0) + dur));         // tiempo tras tocar el suelo
-  const bote = 0.11 * Math.exp(-7 * tb) * Math.abs(Math.sin(tb * 13));
-  pagare.visible = true;
-  pagare.position.set(ini[0] + (fin[0] - ini[0]) * k + sway, ini[1] + (fin[1] - ini[1]) * kk + bote, ini[2] + (fin[2] - ini[2]) * k);
-  const tilt = (75 * (1 - k) + Math.sin(k * 11) * 22 * (1 - k)) * RAD;
-  pagare.rotation.set(tilt, (12 + 50 * (1 - k)) * RAD, Math.sin(k * 8) * 0.25 * (1 - k), 'YXZ');
-  pagare.scale.setScalar(0.65 + 0.35 * k);
-}
-
-// El papel sujeto en la mano (antes de caer): de cara a la cámara, inclinado.
-function enMano(pagare, camara, mano) {
-  lleva(pagare, mano, { camara, gira: [78, 0, 8], escala: 0.62 });
-}
+// acto1: planos 1-5 (gancho y situación). p0 → p41.
+// Plano 1-2: puente (dia). Planos 3-5: muelle (dia).
 
 export default [
-  // ───────── P1 · «Dejó caer un papel “sin querer”» · calle, medio bajo; el primer fotograma ya la enseña soltando el papel
+  // ── 1 · p0–p7 · «Le vendió el Puente de Brooklyn a inmigrantes» · Mateo clava un tablón de la caseta a medio armar
   {
-    plato: 'calle', de: 0, a: 'p6',
-    camara: [{ a: 'cassie', alto: 2.9, altura: -8, lado: 10, focal: 45, apunta: 0.5, empuje: 0.05 }],
-    actores: {
-      cassie: { en: 'cassie', mira: 'der', pose: 'abajo', expresion: 'neutro', objeto: null, habla: false,
-        acciones: [
-          { t: 'p3', expresion: 'sorpresa' },
-          { t: 'p4', expresion: 'pillo', pose: 'encoger' },
-          { t: 'p5', bote: true },
-        ] },
-      conocido: { en: 'conocido', mira: 'izq', pose: 'abajo', expresion: 'neutro', espaldas: true,
-        acciones: [{ t: 'p3', mira: 'der' }, { t: 'p5', espaldas: false, expresion: 'neutro', mira: 'izq' }] },
-    },
-    efectos: [{ tipo: 'brillos', sobre: 'cassie', t: 'p5', dur: 0.6, escala: 0.8 }],
-    alFotograma(_, { t, piezas, camara }) {
-      const p = piezas.pagare;
-      const mano = anclaDe('cassie', 'manoDer');
-      // sale de la mano y cae mientras dice «caer»; antes de eso (t = 0) ya está soltándose
-      cae(p, t, 0, 0.62, [mano[0], mano[1] + 0.05, mano[2] + 0.1], [-0.45, 0.02, -0.85]);
-    },
-  },
-
-  // ───────── P2 · «y los bancos le prestaron más de un millón de dólares» · banco, destello al entrar
-  {
-    plato: 'banco-cleveland', de: 'p6', a: 'p17', transicion: 'destello',
-    luz: 'interior_calido',
+    plato: 'puente', de: 'p0',
     camara: [
-      { a: ['cajero', 'cliente'], plano: 'americano', lado: -8, altura: 2, focal: 35, empuje: 0.05 },
-      { t: 'p12', a: ['cliente', 'calc'], plano: 'americano', lado: -10, altura: 3, focal: 35, dur: 0.5, empuje: 0.05 },
+      { pos: [1.1, 0.7, 19.0], mira: [1.6, 1.9, 6.0], focal: 24, empuje: 0.04 },
+      { t: 'p3', pos: [1.5, 0.8, 15.6], mira: [1.9, 1.6, 8.0], focal: 26, dur: 1.2, mov: 'suave', empuje: 0.05 },
     ],
     actores: {
-      gordo: { en: 'cajero', mira: 'izq', pose: 'empujar', expresion: 'codicia',
-        acciones: [{ t: 'p10', bote: true }, { t: 'p14', expresion: 'contento', pose: 'celebrar' }] },
-      cassie: { en: 'cliente', mira: 'der', pose: 'sostener', objeto: 'saco', expresion: 'contento',
-        acciones: [{ t: 'p10', bote: true }, { t: 'p14', expresion: 'risa', salta: 0.15 }] },
+      mateo: { en: [1.75, 0, 9.4], mira: 'der', pose: 'arriba', expresion: 'contento', objeto: 'martillo', mano: 'der',
+        acciones: [
+          { t: 'p3', pose: 'abajo' }, { t: 'p3+0.28', pose: 'arriba' },
+          { t: 'p5', pose: 'abajo' }, { t: 'p5+0.28', pose: 'arriba' },
+          { t: 'p7', pose: 'abajo' }, { t: 'p7+0.28', pose: 'arriba' },
+        ] },
+      lucia: { en: [0.9, 0, 9.5], mira: 'der', pose: 'alto', expresion: 'contento', objeto: 'pergamino',
+        acciones: [{ t: 'p5', expresion: 'risa', bote: true }] },
     },
     efectos: [
-      { tipo: 'billetes', en: [1.55, 1.6, 0.55], t: 'p14', n: 14 },
-      { tipo: 'monedas', actor: 'gordo', ancla: 'manoDer', t: 'p16', n: 12 },
+      { tipo: 'polvo', en: [2.0, 0.9, 9.0], t: 'p3' },
+      { tipo: 'polvo', en: [2.0, 0.9, 9.0], t: 'p5' },
+      { tipo: 'polvo', en: [2.0, 0.9, 9.0], t: 'p7' },
     ],
-    alFotograma(_, { t, piezas }) {
-      piezas.calc1.visible = t >= T('p12');
-      // los sacos van llegando uno tras otro por la ventanilla
-      const llega = (s, x, desde, hasta) => {
-        const k = rampa(t, desde, hasta);
-        s.visible = k > 0;
-        s.position.set(x, R, -0.25 + 0.55 * suave(t, desde, hasta));
-      };
-      llega(piezas.saco1, -0.2, 'p7', 'p8');
-      llega(piezas.saco2, 0.25, 'p9', 'p10');
-      llega(piezas.saco3, -0.6, 'p11', 'p12');
-      piezas.saco3.scale.setScalar(0.76);
+    sacudidas: [{ t: 'p3', fuerza: 0.5 }, { t: 'p5', fuerza: 0.5 }, { t: 'p7', fuerza: 0.5 }],
+    alFotograma(_, { plato, piezas }) {
+      // la caseta a medio armar: sin techo ni cartel (el plano 2 la enseña completa) y con el tablón que Mateo clava
+      const pa = piezas.caseta.userData.partes;
+      pa.techo.visible = false; pa.cartel.visible = false;
+      if (!piezas.tablonGancho) {
+        const g = plato.pon(['caja', { tam: [0.2, 1.5, 0.06], tipo: 'madera', color: '#e8bd7a', en: [2.3, 0.3, 8.9], id: 'tablonGancho' }]);
+        plato.reposo(g, { visible: false });
+      }
+      piezas.tablonGancho.visible = true;
     },
   },
 
-  // ───────── P3 · «Verás, Cassie salió de la mansión de Carnegie» · calle, fundido; general de la mansión, barrido hasta Cassie
+  // ── 2 · p8–p13 · «y los compradores quisieron cobrar peaje» · primer plano de la caseta con el cartel PEAJE; Mateo, moneda y codicia
   {
-    plato: 'calle', de: 'p17', a: 'p25', transicion: 'fundido',
+    plato: 'puente', de: 'p8', transicion: 'destello',
     camara: [
-      { a: 'hotel', alto: 24, apunta: 0.4, focal: 28, empuje: 0.02 },
-      { t: 'p20', a: 'cassie', plano: 'americano', altura: -4, focal: 32, sigue: true, dur: 0.9, mov: 'suave', empuje: 0.04 },
+      { pos: [2.3, 1.5, 13.4], mira: [2.3, 1.5, 8.8], focal: 28, empuje: 0.05 },
+      { t: 'p13', pos: [3.0, 2.0, 11.6], mira: [3.0, 2.1, 8.8], focal: 36, dur: 0.25, empuje: 0.06 },
     ],
     actores: {
-      cassie: { en: 'puerta_mansion', mira: 'der', pose: 'abajo', expresion: 'neutro', objeto: 'bolsa',
+      mateo: { en: [1.45, 0, 10.0], mira: 'der', pose: 'ofrecer', expresion: 'contento', objeto: 'moneda', mano: 'der',
         acciones: [
-          { t: 'p19', anda: [-0.8, 0, -1.2], dur: 1.8 },
-          { t: 'p22', expresion: 'pillo' },
+          { t: 'p10', expresion: 'codicia', bote: true },
+          { t: 'p12', pose: 'arriba' },
         ] },
     },
-    efectos: [{ tipo: 'polvo', en: [-0.8, 0, -1.2], t: 'p22+0.2' }],
-    alFotograma(_, { piezas }) { piezas.pagare.visible = false; },
+    efectos: [
+      { tipo: 'brillos', actor: 'mateo', ancla: 'manoDer', t: 'p10' },
+      { tipo: 'monedas', actor: 'mateo', ancla: 'manoDer', t: 'p12', n: 8 },
+    ],
   },
 
-  // ───────── P4 · «y frente a un conocido se le cayó» · americano de los dos; el pagaré se escurre en «cayó»
+  // ── 3 · p14–p19 · «Verás, lo conocían como George Parker» · Parker en el muelle; ráfaga a su cara en el nombre (p18)
   {
-    plato: 'calle', de: 'p25', a: 'p33',
-    camara: [{ a: ['cassie', 'conocido'], alto: 3.0, lado: 20, focal: 40, apunta: 0.5, empuje: 0.04 }],
+    plato: 'muelle', de: 'p14', transicion: 'fundido',
+    camara: [
+      { a: 'parker', plano: 'medio', lado: -30, altura: 3, apunta: 0.6, focal: 35, empuje: 0.04 },
+      { t: 'p18', a: 'parker', plano: 'primer', lado: -18, altura: 2, apunta: 0.88, focal: 40, empuje: 0.05 },
+    ],
     actores: {
-      cassie: { en: 'cassie', mira: 'der', pose: 'abajo', expresion: 'pillo', objeto: 'bolsa',
-        acciones: [{ t: 'p25', anda: [0.45, 0, -0.9], dur: 1.0 }, { t: 'p31', mira: 'der', expresion: 'pillo' }] },
-      conocido: { en: 'conocido', mira: 'izq', pose: 'abajo', expresion: 'neutro',
-        acciones: [{ t: 'p31', expresion: 'sorpresa', pose: 'senalar' }] },
+      parker: { en: 'parker', mira: 'der', pose: 'abajo', expresion: 'sospecha', objeto: 'maletin', mano: 'izq', cara: [0.9, 0.05],
+        acciones: [
+          { t: 'p16', expresion: 'pillo' },
+          { t: 'p18', expresion: 'pillo', cara: [0, 0], bote: true },
+          { t: 'p19', expresion: 'guino' },
+        ] },
     },
-    efectos: [{ tipo: 'exclamacion', sobre: 'conocido', t: 'p31' }],
-    alFotograma(_, { t, piezas, camara }) {
-      const p = piezas.pagare;
-      if (t < T('p32')) {
-        // lo lleva en la mano, medio colgando
-        enMano(p, camara, anclaDe('cassie', 'manoDer'));
-      } else {
-        const mano = anclaDe('cassie', 'manoDer');
-        cae(p, t, 'p32', 0.5, [mano[0], mano[1], mano[2] + 0.1]);
-      }
-    },
+    efectos: [
+      { tipo: 'brillos', sobre: 'parker', t: 'p19' },
+    ],
   },
 
-  // ───────── P5 · «un pagaré con su firma, falsa» · detalle del papel en el suelo
+  // ── 4 · p20–p27 · «y buscaba inmigrantes recién llegados a Nueva York» · la pareja baja por la pasarela; Parker los vigila
   {
-    plato: 'calle', de: 'p33', a: 'p39',
-    camara: [{ a: 'pagare', plano: 'detalle', altura: 70, lado: 12, focal: 50, empuje: 0.05 }],
+    plato: 'muelle', de: 'p20', transicion: { tipo: 'fundido', fotogramas: 4 },
+    camara: [
+      { pos: [4.7, 2.3, 10.0], mira: [3.8, 1.9, 5.2], focal: 30, empuje: 0.03 },
+      { t: 'p22', pos: [1.8, 2.1, 10.6], mira: [1.4, 1.0, 5.4], focal: 30, dur: 1.2, mov: 'suave', empuje: 0.03 },
+      { t: 'p25', pos: [0.6, 2.5, 12.6], mira: [0.3, 1.0, 5.0], focal: 30, dur: 0.5, mov: 'suave', empuje: 0.03 },
+    ],
     actores: {
-      cassie: { en: [0.7, 0, -1.4], mira: 'izq', pose: 'abajo', expresion: 'pillo', visible: true,
-        acciones: [{ t: 'p38', expresion: 'nervioso' }] },
+      mateo: { en: [3.9, 1.3, 5.0], mira: 'izq', pose: 'abajo', expresion: 'sorpresa', objeto: 'maletin', mano: 'der',
+        acciones: [
+          { t: 'p20', anda: 'pasarela_pie', dur: 2.0 },
+          { t: 'p26', anda: [0.7, 0, 6.6], dur: 0.9 },
+        ] },
+      lucia: { en: [4.7, 1.7, 5.3], mira: 'izq', pose: 'abajo', expresion: 'sorpresa', objeto: 'bolsa', mano: 'izq',
+        acciones: [
+          { t: 'p20', anda: [2.0, 0, 5.4], dur: 2.0 },
+          { t: 'p26', anda: [-0.3, 0, 6.8], dur: 0.9 },
+        ] },
+      parker: { en: [0.2, 0, 2.8], mira: 'der', pose: 'cruzados', expresion: 'sospecha',
+        acciones: [
+          { t: 'p22', expresion: 'pillo', cara: [0.8, 0] },
+          { t: 'p26', expresion: 'codicia' },
+        ] },
     },
-    efectos: [{ tipo: 'brillos', en: [0.05, 0.08, 0.03], t: 'p37', dur: 0.8, escala: 0.7 }],
-    alFotograma(_, { t, piezas, camara }) {
-      const p = piezas.pagare;
-      // en «falsa» una mano lo recoge: se alza y se va hacia arriba
-      const k = suave(t, 'p38+0.35', 'p38+0.8');
-      if (k > 0) {
-        p.position.set(SUELO[0] + 0.2 * k, SUELO[1] + 0.9 * k, SUELO[2] + 0.2 * k);
-        p.rotation.set(0.9 * k, 0.21, 0, 'YXZ');
-      }
-    },
+    efectos: [
+      { tipo: 'exclamacion', sobre: 'lucia', t: 'p21' },
+      { tipo: 'interrogacion', sobre: 'mateo', t: 'p24' },
+    ],
   },
 
-  // ───────── P6 · «“Ay, no lo leas”, dijo ella» · primer de Cassie con el papel al pecho
+  // ── 5 · p28–p41 · «El puente era lo primero enorme que veían, y él lo señalaba como suyo» · el puente al fondo a la izquierda
   {
-    plato: 'calle', de: 'p39', a: 'p45',
-    camara: [{ a: 'cassie', alto: 1.9, lado: -15, focal: 50, apunta: 0.74, empuje: 0.05 }],
+    plato: 'muelle', de: 'p28',
+    camara: [
+      { pos: [2.9, 1.0, 12.6], mira: [-60, 15, -150], focal: 28, empuje: 0.002 },
+      { t: 'p33', pos: [2.9, 3.4, 12.6], mira: [-105, 20, -175], focal: 55, dur: 0.3, empuje: 0 },
+      { t: 'p37', a: 'parker', plano: 'medio', lado: 14, altura: -4, apunta: 0.65, focal: 35, empuje: 0.05 },
+    ],
     actores: {
-      cassie: { en: 'cassie', mira: 'der', pose: 'sostener', expresion: 'nervioso', habla: ['p39', 'p44f'],
-        acciones: [{ t: 'p41', expresion: 'pillo' }, { t: 'p43', cara: [0.6, 0] }] },
-      conocido: { en: [2.3, 0, -1.6], mira: 'izq', pose: 'abajo', expresion: 'sorpresa',
-        acciones: [{ t: 'p42', expresion: 'sospecha' }] },
+      mateo: { en: [1.0, 0, 8.0], mira: 'izq', pose: 'abajo', expresion: 'sorpresa', cara: [0.9, 0.5],
+        acciones: [{ t: 'p31', pose: 'arriba', bote: true }, { t: 'p38', pose: 'abajo', expresion: 'contento' }] },
+      lucia: { en: [0.1, 0, 8.3], mira: 'izq', pose: 'abajo', expresion: 'sorpresa', cara: [0.9, 0.5],
+        acciones: [{ t: 'p31', pose: 'taparse' }, { t: 'p38', pose: 'abajo', expresion: 'contento' }] },
+      parker: { en: [2.3, 0, 7.8], mira: 'izq', pose: 'jarras', expresion: 'orgulloso',
+        acciones: [{ t: 'p36', pose: 'senalar', bote: true }] },
     },
-    efectos: [{ tipo: 'sudor', junto: 'cassie', t: 'p39', hasta: 'p41', dir: -1 }],
-    alFotograma(_, { piezas, camara }) {
-      lleva(piezas.pagare, anclaDe('cassie', 'pecho'), { camara, acerca: 0.1, gira: [80, 0, 6], escala: 0.5 });
-    },
+    efectos: [
+      { tipo: 'exclamacion', sobre: 'mateo', t: 'p31', dur: 0.45 },
+      { tipo: 'exclamacion', sobre: 'lucia', t: 'p31+0.05', dur: 0.45 },
+      { tipo: 'brillos', sobre: 'parker', t: 'p39' },
+    ],
   },
 ];
