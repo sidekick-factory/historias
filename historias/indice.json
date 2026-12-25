@@ -3,6 +3,140 @@
   "turno": "",
   "dia": "2026-12-25",
   "fecha": "2026-12-25",
+  "nombre": "20261225-m-es-mx-estafas-timos-y-trampas",
+  "idioma": "es-MX",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "51722539416",
+  "ok": true,
+  "duracion": 57.22,
+  "palabras": 207,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 1.74,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 6,
+   "reutilizada": 0,
+   "adaptada": 2,
+   "nueva": 4,
+   "descartada": 0,
+   "piezas_en_biblioteca": 440
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 1.7365,
+   "principal_usd": 0.2923,
+   "por_etapa": {
+    "Decorados": 0.73,
+    "Animación": 0.5618,
+    "Crítico": 0.1131,
+    "Sonido": 0.0254,
+    "Verificación de datos": 0.0139
+   },
+   "escenas": [
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3 (planos 13-18)",
+     "usd": 0.2212
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató banco-pueblo (Oberlin)",
+     "usd": 0.1417
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató despacho-carnegie",
+     "usd": 0.1402
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató banco-cleveland",
+     "usd": 0.1378
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató restaurante con fila",
+     "usd": 0.1202
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5 (planos 22-24)",
+     "usd": 0.1009
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2 (planos 7-12)",
+     "usd": 0.0989
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató calle (mansión Carnegie)",
+     "usd": 0.0959
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató oficina-newton",
+     "usd": 0.0942
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4 (planos 19-21)",
+     "usd": 0.0718
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1 (planos 1-6)",
+     "usd": 0.0689
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.0404
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.0392
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.0334
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido: música, efectos y mezcla",
+     "usd": 0.0254
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.0139
+    }
+   ],
+   "n_ayudantes": 16
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-25/20261225-m-es-mx-estafas-timos-y-trampas.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-25/20261225-m-es-mx-estafas-timos-y-trampas.jpg",
+  "titulos": [
+   "Se le cayó un papel falso y le prestaron millones",
+   "La hija secreta de Carnegie que nunca existió",
+   "Cassie Chadwick: el pagaré que nadie verificó"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-25",
+  "fecha": "2026-12-25",
   "nombre": "20261225-v826d-en-estafas-timos-y-trampas",
   "idioma": "en",
   "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
