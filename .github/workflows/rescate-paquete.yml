@@ -1,16 +1,16 @@
 name: Rescatar paquete con nombre repetido
-# 25-dic-2026: dos historias del mismo día salieron con el mismo nombre (Cassie y Brooklyn). El paquete de Brooklyn ya
-# quedó en el Release «paquetes» (20261225-brooklyn-estafas.tgz). Este paso devuelve el Short de Cassie, que Brooklyn pisó
-# en gh-pages, a la galería de Studio con un nombre propio, y corrige el enlace de su lista (#93). Solo corre en esta rama.
-# No publica nada en YouTube ni en redes.
+# 25-dic-2026: dos historias del mismo día salieron con el mismo nombre (Cassie y Brooklyn). Sus paquetes están a salvo en
+# el Release «paquetes». Este paso deja cada paquete como «video-<nombre>» con un nombre propio (Cassie = la «z» que ya
+# usa Studio, Brooklyn = la «m») y lanza «Convertir idioma» a inglés para cada uno, así cada traducción sale de su propia
+# historia. Solo corre en esta rama. No publica nada en YouTube ni en redes.
 on:
   push:
     branches: [rescate-paquete]
 permissions:
-  contents: write
-  issues: write
+  contents: read
+  actions: write
 jobs:
-  cassie:
+  paquetes:
     runs-on: ubuntu-latest
     steps:
       - env:
@@ -18,41 +18,31 @@ jobs:
         run: |
           set -e
           R="$GITHUB_REPOSITORY"
-          VIEJO=20261225-m-es-mx-estafas-timos-y-trampas
-          NUEVO=20261225-z-es-mx-estafas-timos-y-trampas
-          D=historias/2026-12-25
-          C=bc8e755b4601b76cff3aac1f4d846e12ff9d07ee
-          git clone -q --filter=blob:none -b gh-pages "https://x-access-token:${GH_TOKEN}@github.com/$R.git" pg
-          cd pg
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git show -s --format='%s %ci' "$C"
-          for e in mp4 jpg txt; do git show "$C:$D/$VIEJO.$e" > "$D/$NUEVO.$e"; done
-          head -c 200 "$D/$NUEVO.txt"; echo
-          ls -la "$D/$NUEVO".*
-          git show "$C:historias/indice.json" > /tmp/viejo.json
-          python3 - "$VIEJO" "$NUEVO" "$D" "$R" <<'EOF'
-          import json, sys
-          viejo, nuevo, d, r = sys.argv[1:5]
-          ent = next(x for x in json.load(open('/tmp/viejo.json')) if x.get('nombre') == viejo)
-          base = f"https://github.com/{r}/raw/gh-pages/{d}/{nuevo}"
-          ent.update({"nombre": nuevo, "mp4": base + ".mp4", "jpg": base + ".jpg", "issue": "93"})
-          lista = json.load(open('historias/indice.json'))
-          lista = [x for x in lista if x.get('nombre') != nuevo]
-          for x in lista:
-              if x.get('nombre') == viejo:
-                  x['issue'] = '94'
-          i = next((k for k, x in enumerate(lista) if x.get('nombre') == viejo), -1) + 1
-          lista.insert(i, ent)
-          open('historias/indice.json', 'w').write(json.dumps(lista[:300], ensure_ascii=False, indent=1))
-          print("entrada", i, ent.get('titulos'))
-          EOF
-          git add -A
-          git commit -q -m "Historia $NUEVO (Cassie, rescatada del nombre repetido)"
-          git push -q origin gh-pages
-          cd ..
-          gh issue view 93 -R "$R" --json body --jq .body > /tmp/cuerpo-antes.md
-          sed "s#$D/$VIEJO\.#$D/$NUEVO.#g" /tmp/cuerpo-antes.md > /tmp/cuerpo.md
-          diff /tmp/cuerpo-antes.md /tmp/cuerpo.md || true
-          gh issue edit 93 -R "$R" --body-file /tmp/cuerpo.md
-          echo "Cassie de vuelta en Studio como $NUEVO" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p cassie brooklyn
+          gh release download paquetes -R "$R" -p 20261225-m-es-mx-estafas-timos-y-trampas.tgz -O cassie.tgz
+          gh release download paquetes -R "$R" -p 20261225-brooklyn-estafas.tgz -O brooklyn.tgz
+          tar -xzf cassie.tgz -C cassie
+          tar -xzf brooklyn.tgz -C brooklyn
+          head -c 120 cassie/guion.txt; echo
+          head -c 120 brooklyn/guion.txt; echo
+          grep -q "Cassie" cassie/guion.txt
+          grep -q "Brooklyn" brooklyn/guion.txt
+          ls cassie/voz/palabras.json brooklyn/voz/palabras.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-20261225-z-es-mx-estafas-timos-y-trampas
+          path: cassie
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-20261225-m-es-mx-estafas-timos-y-trampas
+          path: brooklyn
+          retention-days: 7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="$GITHUB_REPOSITORY"
+          sleep 20
+          gh workflow run convertir.yml -R "$R" --ref main -f origen=20261225-z-es-mx-estafas-timos-y-trampas -f idioma=en
+          gh workflow run convertir.yml -R "$R" --ref main -f origen=20261225-m-es-mx-estafas-timos-y-trampas -f idioma=en
+          echo "Traducciones lanzadas: Cassie (z) y Brooklyn (m) a inglés" >> "$GITHUB_STEP_SUMMARY"
