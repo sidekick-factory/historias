@@ -23993,6 +23993,168 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "campamento-19add274": {
+   "nombre": "campamento",
+   "desc": "campamento — el campamento nocturno del geólogo (Wyoming, EE. UU., 1872): hoguera, tienda, tocón con las tres piedras, rama con frutas, tríp",
+   "huella": "19add274",
+   "origen": "20261224-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "hoguera": [
+     -1.6,
+     0,
+     -1
+    ],
+    "tocon": [
+     1.6,
+     0,
+     -0.8
+    ],
+    "geologo": [
+     0.3,
+     0,
+     0.4
+    ],
+    "rama": [
+     0.3,
+     1.2,
+     0.1
+    ],
+    "mesa_tocon": [
+     1.6,
+     0.55,
+     -0.8
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "tienda",
+    "hoguera",
+    "tocon",
+    "piedras",
+    "rama",
+    "teodolito"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "colinas"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "campamento-piedras.js",
+    "campamento-rama.js",
+    "campamento-percha.js",
+    "campamento-teodolito.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1872,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "londres-f0f130e0": {
+   "nombre": "londres",
+   "desc": "una calle de Londres (Reino Unido) al atardecer de 1871 con la joyería «GEMS · LEEDS KELLER» y su mostrador de calle con el cartel de saldo ",
+   "huella": "f0f130e0",
+   "origen": "20261224-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -1.4
+    ],
+    "mostrador_calle": [
+     0,
+     0,
+     -1
+    ],
+    "tendero": [
+     0,
+     0,
+     -1.8
+    ],
+    "primos": [
+     -1,
+     0,
+     0.5
+    ],
+    "primos2": [
+     1,
+     0,
+     0.5
+    ]
+   },
+   "carteles": {
+    "cartel_sale": "SALE",
+    "cartel_saldo": "BARGAIN",
+    "buzon": "POST",
+    "kiosco@1": "NEWS",
+    "senal@1": "LONDON W"
+   },
+   "piezas_con_nombre": [
+    "tienda",
+    "muestra",
+    "cartel_sale",
+    "cartel_saldo",
+    "mostrador",
+    "bandera",
+    "farola1",
+    "farola2",
+    "buzon"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "paseantes_izq",
+    "paseantes_der"
+   ],
+   "piezas_propias": [
+    "londres-casa.js",
+    "londres-tienda.js",
+    "londres-mostrador.js",
+    "londres-bandera.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-25",
+   "contexto": {
+    "anio": 1871,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }
