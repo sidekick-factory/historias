@@ -1,6 +1,134 @@
 [
  {
   "turno": "",
+  "dia": "2026-12-25",
+  "fecha": "2026-12-25",
+  "nombre": "20261224-m-es-mx-estafas-timos-y-trampas",
+  "idioma": "es-MX",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "51682607212",
+  "ok": true,
+  "duracion": 60.221,
+  "palabras": 211,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 0.0,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 5,
+   "reutilizada": 0,
+   "adaptada": 1,
+   "nueva": 4,
+   "descartada": 0,
+   "piezas_en_biblioteca": 434
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 10.3701,
+   "principal_usd": 2.7996,
+   "por_etapa": {
+    "Decorados": 3.295,
+    "Animación": 3.2103,
+    "Crítico": 0.7702,
+    "Sonido": 0.1886,
+    "Verificación de datos": 0.1064
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató londres",
+     "usd": 0.9203
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató joyeria",
+     "usd": 0.8632
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 1",
+     "usd": 0.7997
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 4",
+     "usd": 0.7724
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 2",
+     "usd": 0.6855
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató cerro",
+     "usd": 0.6844
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 3",
+     "usd": 0.5748
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató banco (almacén)",
+     "usd": 0.4408
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató campamento",
+     "usd": 0.3863
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto 5",
+     "usd": 0.3779
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico vuelta 1",
+     "usd": 0.329
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen vuelta 1",
+     "usd": 0.2408
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion vuelta 1",
+     "usd": 0.2005
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido del vídeo",
+     "usd": 0.1886
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.1064
+    }
+   ],
+   "n_ayudantes": 15
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-25/20261224-m-es-mx-estafas-timos-y-trampas.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-25/20261224-m-es-mx-estafas-timos-y-trampas.jpg",
+  "titulos": [
+   "El fraude de diamantes que engañó a los más ricos",
+   "Diamantes en hormiguer"
+  ]
+ },
+ {
+  "turno": "",
   "dia": "2026-12-23",
   "fecha": "2026-12-23",
   "nombre": "20261223-vf25e-en-hackers-y-tecnolog-a",
