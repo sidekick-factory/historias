@@ -15478,7 +15478,8 @@
    "nombre": "banco",
    "archivo": "biblioteca/platos/plato-banco-142a7342c5.js",
    "origen": [
-    "20261224-m-es-mx-estafas-timos-y-trampas"
+    "20261224-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v826d-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15519,7 +15520,8 @@
    "nombre": "campamento",
    "archivo": "biblioteca/platos/plato-campamento-fca950b031.js",
    "origen": [
-    "20261224-m-es-mx-estafas-timos-y-trampas"
+    "20261224-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v826d-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15561,7 +15563,8 @@
    "nombre": "cerro",
    "archivo": "biblioteca/platos/plato-cerro-be7dda4dca.js",
    "origen": [
-    "20261224-m-es-mx-estafas-timos-y-trampas"
+    "20261224-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v826d-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15602,7 +15605,8 @@
    "nombre": "joyeria",
    "archivo": "biblioteca/platos/plato-joyeria-96215f4f83.js",
    "origen": [
-    "20261224-m-es-mx-estafas-timos-y-trampas"
+    "20261224-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v826d-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15644,7 +15648,8 @@
    "nombre": "londres",
    "archivo": "biblioteca/platos/plato-londres-6470c5fb79.js",
    "origen": [
-    "20261224-m-es-mx-estafas-timos-y-trampas"
+    "20261224-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v826d-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15679,6 +15684,296 @@
    "usos": [],
    "fallos": [],
    "entro": "2026-12-25"
+  },
+  "escena-20261225-v826d-en-estafas-timos-y-trampa-e35ea5f172": {
+   "tipo": "escena",
+   "nombre": "20261225-v826d-en-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261225-v826d-en-estafas-timos-y-trampa-e35ea5f172.js",
+   "origen": [
+    "20261225-v826d-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-25"
+  },
+  "escena-20261225-m-es-mx-estafas-timos-y-trampas-064470c1b3": {
+   "tipo": "escena",
+   "nombre": "20261225-m-es-mx-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261225-m-es-mx-estafas-timos-y-trampas-064470c1b3.js",
+   "origen": [
+    "20261225-m-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "calle",
+    "estafas",
+    "restaurante",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 25,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-25"
+  },
+  "plato-banco-cleveland-c3225c3aef": {
+   "tipo": "plato",
+   "nombre": "banco-cleveland",
+   "archivo": "biblioteca/platos/plato-banco-cleveland-c3225c3aef.js",
+   "origen": [
+    "20261225-m-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abajo",
+    "abrir",
+    "alto",
+    "americano",
+    "banco",
+    "banco_madera",
+    "bancoc_retrato",
+    "cajas",
+    "cajas_cliente",
+    "cajas_seguridad",
+    "cajero",
+    "calc",
+    "calcmenos",
+    "calculadora",
+    "cartel",
+    "chaleco",
+    "chistera",
+    "cleveland",
+    "cliente",
+    "codicia",
+    "conjunto",
+    "contento",
+    "corta",
+    "cruzados",
+    "cuadradas"
+   ],
+   "lineas": 125,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-25"
+  },
+  "plato-banco-pueblo-92c00274d4": {
+   "tipo": "plato",
+   "nombre": "banco-pueblo",
+   "archivo": "biblioteca/platos/plato-banco-pueblo-92c00274d4.js",
+   "origen": [
+    "20261225-m-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "arbol",
+    "arbusto",
+    "arriba",
+    "banco",
+    "banco_calle",
+    "barril",
+    "barriles",
+    "boina",
+    "bosque",
+    "buzon",
+    "caja",
+    "camino",
+    "carro",
+    "cartel",
+    "chistera",
+    "colinas",
+    "estacas",
+    "estafas",
+    "estandarte",
+    "estrella",
+    "farola",
+    "flores",
+    "gorra",
+    "grito",
+    "grupo"
+   ],
+   "lineas": 138,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-25",
+   "foto": "biblioteca/fotos/plato-banco-pueblo-92c00274d4.jpg"
+  },
+  "plato-calle-ce6c5d4c8a": {
+   "tipo": "plato",
+   "nombre": "calle",
+   "archivo": "biblioteca/platos/plato-calle-ce6c5d4c8a.js",
+   "origen": [
+    "20261225-m-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "americano",
+    "arbol",
+    "arbusto",
+    "buzon",
+    "calle",
+    "calle_carruaje",
+    "calle_mansion",
+    "calle_pagare",
+    "carruaje",
+    "cartel",
+    "casa",
+    "chicago_hidrante",
+    "coche",
+    "detalle",
+    "estafas",
+    "farola",
+    "hotel",
+    "mansion",
+    "metal",
+    "pagare",
+    "pared",
+    "primer",
+    "timos",
+    "trampas",
+    "tranvia"
+   ],
+   "lineas": 84,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-25"
+  },
+  "plato-despacho-carnegie-2dd6fa34de": {
+   "tipo": "plato",
+   "nombre": "despacho-carnegie",
+   "archivo": "biblioteca/platos/plato-despacho-carnegie-2dd6fa34de.js",
+   "origen": [
+    "20261225-m-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "alto",
+    "amanecer",
+    "banco",
+    "calvo",
+    "carnegie",
+    "chaleco",
+    "ciudad",
+    "colinas",
+    "conjunto",
+    "contrato",
+    "cuadro",
+    "desp_bandera",
+    "desp_globo",
+    "desp_pagare",
+    "desp_panelado",
+    "desp_sillon",
+    "desp_tintero",
+    "despacho",
+    "encoger",
+    "escritorio",
+    "estafas",
+    "estanteria",
+    "fondo",
+    "jarron"
+   ],
+   "lineas": 100,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-25",
+   "foto": "biblioteca/fotos/plato-despacho-carnegie-2dd6fa34de.jpg"
+  },
+  "plato-oficina-newton-3a54cc1b0c": {
+   "tipo": "plato",
+   "nombre": "oficina-newton",
+   "archivo": "biblioteca/platos/plato-oficina-newton-3a54cc1b0c.js",
+   "origen": [
+    "20261225-m-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "adoquin",
+    "alfombra",
+    "americano",
+    "atardecer",
+    "calculadora",
+    "ciudad",
+    "colinas",
+    "cuadro",
+    "escritorio",
+    "estafas",
+    "estanteria",
+    "fondo",
+    "lampara",
+    "libro",
+    "libros",
+    "maceta",
+    "mapa",
+    "mesa",
+    "newton",
+    "oficina",
+    "oficina_boiserie",
+    "oficina_globo",
+    "oficina_libro_cuentas",
+    "oficina_perchero",
+    "oficina_techo"
+   ],
+   "lineas": 75,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-25",
+   "foto": "biblioteca/fotos/plato-oficina-newton-3a54cc1b0c.png"
+  },
+  "plato-restaurante-8bdeaa8784": {
+   "tipo": "plato",
+   "nombre": "restaurante",
+   "archivo": "biblioteca/platos/plato-restaurante-8bdeaa8784.js",
+   "origen": [
+    "20261225-m-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abajo",
+    "acera",
+    "adoquin",
+    "barril",
+    "barriles",
+    "boina",
+    "buzon",
+    "caja",
+    "carro",
+    "charco",
+    "chistera",
+    "ciudad",
+    "cubo",
+    "edificio",
+    "estafas",
+    "fachada",
+    "farola",
+    "farola_cen",
+    "farola_der",
+    "farola_izq",
+    "fila",
+    "gorro",
+    "heno",
+    "kiosco",
+    "liso"
+   ],
+   "lineas": 106,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-25",
+   "foto": "biblioteca/fotos/plato-restaurante-8bdeaa8784.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -15807,7 +16102,9 @@
   "video-20261221-vbee0-es-mx-estafas-timos-y-trampas@17498946272",
   "video-20261223-1741-c1-es-mx-hackers-y-tecnolog-a@17716625370",
   "video-20261223-vf25e-en-hackers-y-tecnolog-a@17715994761",
-  "video-20261224-m-es-mx-estafas-timos-y-trampas@17824210567"
+  "video-20261224-m-es-mx-estafas-timos-y-trampas@17824210567",
+  "video-20261225-m-es-mx-estafas-timos-y-trampas@17833033071",
+  "video-20261225-v826d-en-estafas-timos-y-trampas@17833054875"
  ],
- "actualizado": "2026-12-25T04:11Z"
+ "actualizado": "2026-12-25T07:34Z"
 }
