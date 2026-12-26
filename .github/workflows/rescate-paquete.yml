@@ -1,48 +1,27 @@
 name: Rescatar paquete con nombre repetido
-# 25-dic-2026: dos historias del mismo día salieron con el mismo nombre (Cassie y Brooklyn). Sus paquetes están a salvo en
-# el Release «paquetes». Este paso deja cada paquete como «video-<nombre>» con un nombre propio (Cassie = la «z» que ya
-# usa Studio, Brooklyn = la «m») y lanza «Convertir idioma» a inglés para cada uno, así cada traducción sale de su propia
-# historia. Solo corre en esta rama. No publica nada en YouTube ni en redes.
+# 26-dic-2026: guarda el paquete del banco falso (run 51839161866) en el Release «paquetes», para pasarlo a horizontal.
+# Solo corre en esta rama. No publica nada.
 on:
   push:
     branches: [rescate-paquete]
 permissions:
-  contents: read
-  actions: write
+  contents: write
+  actions: read
 jobs:
-  paquetes:
+  rescate:
     runs-on: ubuntu-latest
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -e
-          R="$GITHUB_REPOSITORY"
-          mkdir -p cassie brooklyn
-          gh release download paquetes -R "$R" -p 20261225-m-es-mx-estafas-timos-y-trampas.tgz -O cassie.tgz
-          gh release download paquetes -R "$R" -p 20261225-brooklyn-estafas.tgz -O brooklyn.tgz
-          tar -xzf cassie.tgz -C cassie
-          tar -xzf brooklyn.tgz -C brooklyn
-          head -c 120 cassie/guion.txt; echo
-          head -c 120 brooklyn/guion.txt; echo
-          grep -q "Cassie" cassie/guion.txt
-          grep -q "Brooklyn" brooklyn/guion.txt
-          ls cassie/voz/palabras.json brooklyn/voz/palabras.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: video-20261225-z-es-mx-estafas-timos-y-trampas
-          path: cassie
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        with:
-          name: video-20261225-m-es-mx-estafas-timos-y-trampas
-          path: brooklyn
-          retention-days: 7
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          R="$GITHUB_REPOSITORY"
-          sleep 20
-          gh workflow run convertir.yml -R "$R" --ref main -f origen=20261225-z-es-mx-estafas-timos-y-trampas -f idioma=en
-          gh workflow run convertir.yml -R "$R" --ref main -f origen=20261225-m-es-mx-estafas-timos-y-trampas -f idioma=en
-          echo "Traducciones lanzadas: Cassie (z) y Brooklyn (m) a inglés" >> "$GITHUB_STEP_SUMMARY"
+          R="$GITHUB_REPOSITORY"; N=20261225-banco-estafas
+          AID=$(gh api "repos/$R/actions/runs/51839161866/artifacts" --jq '.artifacts[]|select(.name|startswith("video-"))|.id' | head -1)
+          echo "artefacto $AID"
+          rm -rf /tmp/pq && mkdir -p /tmp/pq
+          gh api "repos/$R/actions/artifacts/$AID/zip" > /tmp/pq.zip && unzip -q -o /tmp/pq.zip -d /tmp/pq
+          D=/tmp/pq; [ -d /tmp/pq/audio ] || D=$(dirname "$(find /tmp/pq -name mezcla.wav | head -1)")/..
+          ls "$D"
+          grep -il "muncie" "$D"/guion* 2>/dev/null | head -3
+          tar -czf "/tmp/$N.tgz" -C "$D" --exclude=./renders --exclude=./escena/motor --exclude=./escena/node_modules .
+          gh release upload paquetes -R "$R" --clobber "/tmp/$N.tgz"
+          echo "guardado $N" >> "$GITHUB_STEP_SUMMARY"
