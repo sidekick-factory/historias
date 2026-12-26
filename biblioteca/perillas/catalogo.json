@@ -24923,6 +24923,283 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "calle-e78e7315": {
+   "nombre": "calle",
+   "desc": "calle — calle de ladrillo frente a los dos bancos de una ciudad pequeña (Muncie, Indiana, EE. UU., 1920): a la izquierda el banco nuevo",
+   "huella": "e78e7315",
+   "origen": "20261225-n-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "banco_nuevo": [
+     -5,
+     0,
+     0.15
+    ],
+    "banco_viejo": [
+     4.3,
+     0,
+     0.05
+    ],
+    "furgoneta": [
+     -8.5,
+     0,
+     4.5
+    ],
+    "acera": [
+     0,
+     0,
+     1.5
+    ],
+    "casero": [
+     5.7,
+     0,
+     0.35
+    ],
+    "estafador": [
+     -1,
+     0,
+     1.5
+    ],
+    "salida": [
+     4.3,
+     0,
+     0.45
+    ]
+   },
+   "carteles": {
+    "rotulo_banco": "MERCHANTS NATIONAL BANK",
+    "cartel_viejo": "SE RENTA",
+    "cartel_banco": "BANCO",
+    "calle_fachada@1": "DRUGS",
+    "calle_fachada@2": "HARDWARE",
+    "calle_fachada@3": "CAFE",
+    "calle_fachada@4": "SHOES",
+    "calle_fachada@5": "DRY GOODS",
+    "calle_fachada@6": "LUNCH",
+    "calle_fachada@7": "BARBER",
+    "calle_fachada@8": "HOTEL",
+    "buzon@1": "U.S. MAIL",
+    "kiosco@1": "NEWS"
+   },
+   "piezas_con_nombre": [
+    "banco_nuevo",
+    "rotulo_banco",
+    "fachada_vieja",
+    "cartel_viejo",
+    "cartel_banco",
+    "caja_fuerte",
+    "furgoneta"
+   ],
+   "sala": [],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [
+    "paseantes"
+   ],
+   "piezas_propias": [
+    "calle-fachada.js",
+    "calle-viejo.js",
+    "calle-letrero.js",
+    "calle-coche.js",
+    "calle-bordillo.js",
+    "calle-hidrante.js",
+    "calle-poste.js",
+    "calle-reloj.js",
+    "calle-bandera.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-26",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "india",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "banco",
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "taqueria-bc82a28b": {
+   "nombre": "taqueria",
+   "desc": "puesto de tacos al pastor con una fila larguísima, en una calle de barrio de la Ciudad de México (México, 2020), al atardecer.",
+   "huella": "bc82a28b",
+   "origen": "20261225-n-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "atardecer",
+   "marcas": {
+    "puesto": [
+     -2.8,
+     0,
+     -1.9
+    ],
+    "taquero": [
+     -3.05,
+     0,
+     -2.75
+    ],
+    "comal": [
+     -2.35,
+     1.2,
+     -1.95
+    ],
+    "fila_inicio": [
+     -2.6,
+     0,
+     -0.85
+    ],
+    "fila_fin": [
+     9.6,
+     0,
+     -9.2
+    ],
+    "transeunte": [
+     2.2,
+     0,
+     1
+    ],
+    "centro": [
+     2.5,
+     0,
+     -0.5
+    ]
+   },
+   "carteles": {
+    "cartel_tacos": "TACOS"
+   },
+   "piezas_con_nombre": [
+    "casa_puesto",
+    "puesto",
+    "cartel_tacos"
+   ],
+   "sala": [],
+   "fondos": [
+    "montanas",
+    "ciudad"
+   ],
+   "multitudes": [
+    "fila",
+    "fila_vuelta",
+    "gente"
+   ],
+   "piezas_propias": [
+    "taqueria-fachada.js",
+    "taqueria-puesto.js",
+    "taqueria-poste.js",
+    "taqueria-menudo.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-26",
+   "contexto": {
+    "anio": 2020,
+    "supuesto": false,
+    "pais": "mexico",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "trastienda-233ca6cb": {
+   "nombre": "trastienda",
+   "desc": "el cuarto trasero del edificio viejo de un banco, convertido en taller de estafador (Muncie, Indiana, EE. UU., 1920).",
+   "huella": "233ca6cb",
+   "origen": "20261225-n-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     0.6
+    ],
+    "pintor": [
+     -0.7,
+     0,
+     -0.4
+    ],
+    "pila": [
+     -2.1,
+     0,
+     -1.2
+    ],
+    "mesa": [
+     1.6,
+     0,
+     -1
+    ],
+    "cubo": [
+     2.25,
+     0,
+     -1.05
+    ]
+   },
+   "carteles": {
+    "cartel@1": "PRIVADO"
+   },
+   "piezas_con_nombre": [
+    "costal_pintado",
+    "rondanas",
+    "caballete",
+    "cubo_rojo",
+    "mesa",
+    "costal_abierto",
+    "cubo"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "trastienda-costal-rotulado.js",
+    "trastienda-costal-abierto.js",
+    "trastienda-rondanas.js",
+    "trastienda-caballete.js",
+    "trastienda-brocha.js",
+    "trastienda-lona.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-26",
+   "contexto": {
+    "anio": 1920,
+    "supuesto": false,
+    "pais": "india",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": "banco",
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }

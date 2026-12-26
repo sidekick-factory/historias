@@ -1,0 +1,14 @@
+{
+ "nombre": "20261225-n-es-mx-estafas-timos-y-trampas",
+ "idioma": "es-MX",
+ "idioma_nombre": "español de Latinoamérica (neutro, voz mexicana)",
+ "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente simple que funcionó, y el mecanismo psicológico o matemático que lo explica. Sin consejos de inversión.",
+ "idea": "Joseph 'Yellow Kid' Weil, años 1920: montó un banco falso entero en el edificio de un banco cerrado en Muncie, Indiana, con cómplices haciendo de cajeros, guardias y clientes, para convencer a inversores ricos de que era un banco de verdad.",
+ "fuente_url": "",
+ "fuente_fichero": "",
+ "duracion_objetivo": 58,
+ "duracion_max": 65.0,
+ "voz": "",
+ "modelo": "claude-sonnet-5-5",
+ "creado": "2026-12-25 19:54"
+}

@@ -1,0 +1,168 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 10.0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/papel.mp3",
+   "palabra": 0,
+   "antes": -0.1,
+   "db": -3
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 4,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 8,
+   "antes": 0.05,
+   "db": 0,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 12,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 15,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/puerta.mp3",
+   "palabra": 19,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/papel.mp3",
+   "palabra": 29,
+   "antes": -0.3,
+   "db": -3
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 34,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/boing.mp3",
+   "palabra": 35,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/pop.mp3",
+   "palabra": 61,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/boing.mp3",
+   "palabra": 74,
+   "antes": 0.05,
+   "db": -4
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 83,
+   "antes": 0.05,
+   "db": -3,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/monedas.mp3",
+   "palabra": 103,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/tictac.mp3",
+   "palabra": 105,
+   "antes": 0.05,
+   "db": -1
+  },
+  {
+   "archivo": "audio/gong.mp3",
+   "palabra": 114,
+   "antes": 0.05,
+   "db": 0,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 117,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/golpe.mp3",
+   "palabra": 123,
+   "antes": 0.05,
+   "db": 2
+  },
+  {
+   "archivo": "audio/caida.mp3",
+   "palabra": 130,
+   "antes": 0.05,
+   "db": 0,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/derrumbe.mp3",
+   "palabra": 133,
+   "antes": 0.05,
+   "db": 1,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/pregunta.mp3",
+   "palabra": 141,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 150,
+   "antes": 0.05,
+   "db": 0
+  },
+  {
+   "archivo": "audio/sarten.mp3",
+   "palabra": 162,
+   "antes": 0.05,
+   "db": -2
+  },
+  {
+   "archivo": "audio/tictac.mp3",
+   "palabra": 179,
+   "antes": 0.05,
+   "db": -3
+  },
+  {
+   "archivo": "audio/caja.mp3",
+   "palabra": 194,
+   "antes": 0.05,
+   "db": 0,
+   "recorta": 1.3
+  },
+  {
+   "archivo": "audio/pregunta.mp3",
+   "palabra": 201,
+   "antes": 0.05,
+   "db": 1
+  }
+ ]
+}

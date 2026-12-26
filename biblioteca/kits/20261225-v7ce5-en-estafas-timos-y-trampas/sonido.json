@@ -1,0 +1,165 @@
+{
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 8.0,
+  "db": 0,
+  "entrada": 0.2,
+  "salida": 1.5
+ },
+ "efectos": [
+  {
+   "archivo": "audio/martillo.mp3",
+   "palabra": 0,
+   "db": 2
+  },
+  {
+   "archivo": "audio/moneda.mp3",
+   "palabra": 11,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/bocina.mp3",
+   "palabra": 14,
+   "db": -5,
+   "antes": 0.05,
+   "recorta": 0.7
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 18,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 29,
+   "db": -3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/brillo.mp3",
+   "palabra": 43,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 52,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/moneda.mp3",
+   "palabra": 60,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 64,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/martillo.mp3",
+   "palabra": 75,
+   "db": -1,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbato.mp3",
+   "palabra": 78,
+   "db": -2,
+   "antes": 0.05,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 83,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/silbido.mp3",
+   "palabra": 92,
+   "db": -3,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/risa.mp3",
+   "palabra": 100,
+   "db": -2,
+   "antes": 0.05,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/moneda.mp3",
+   "palabra": 116,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/brillo.mp3",
+   "palabra": 124,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 128,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/acorde.mp3",
+   "palabra": 134,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/moneda.mp3",
+   "palabra": 156,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/sello.mp3",
+   "palabra": 161,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/ding.mp3",
+   "palabra": 177,
+   "db": -2,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/mazo.mp3",
+   "palabra": 195,
+   "db": 3,
+   "antes": 0.05,
+   "recorta": 1.2
+  },
+  {
+   "archivo": "audio/porton.mp3",
+   "palabra": 199,
+   "db": 0,
+   "antes": 0.05
+  },
+  {
+   "archivo": "audio/trombon.mp3",
+   "palabra": 220,
+   "db": -3,
+   "antes": 0.05,
+   "recorta": 1.0
+  },
+  {
+   "archivo": "audio/brillo.mp3",
+   "palabra": 227,
+   "db": -4,
+   "antes": 0.05
+  }
+ ]
+}

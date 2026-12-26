@@ -1,0 +1,14 @@
+{
+ "nombre": "20261225-m-es-mx-estafas-timos-y-trampas",
+ "idioma": "es-MX",
+ "idioma_nombre": "español de Latinoamérica (neutro, voz mexicana)",
+ "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente simple que funcionó, y el mecanismo psicológico o matemático que lo explica. Sin consejos de inversión.",
+ "idea": "Cassie Chadwick, Cleveland 1902: una mujer dejó caer a propósito un pagaré falso firmado por Andrew Carnegie y dejó creer que era su hija secreta; los banqueros, sin atreverse a preguntarle a Carnegie, le prestaron millones de dólares, hasta que un banco pidió cobrar y todo se vino abajo.",
+ "fuente_url": "",
+ "fuente_fichero": "",
+ "duracion_objetivo": 58,
+ "duracion_max": 65.0,
+ "voz": "",
+ "modelo": "claude-sonnet-5-5",
+ "creado": "2026-12-25 04:16"
+}
