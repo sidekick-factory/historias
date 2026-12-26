@@ -3,6 +3,135 @@
   "turno": "",
   "dia": "2026-12-25",
   "fecha": "2026-12-25",
+  "nombre": "20261225-n-es-mx-estafas-timos-y-trampas",
+  "idioma": "es-MX",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "51839161866",
+  "ok": true,
+  "duracion": 60.851,
+  "palabras": 218,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 18.61,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 5,
+   "reutilizada": 0,
+   "adaptada": 2,
+   "nueva": 3,
+   "descartada": 0,
+   "piezas_en_biblioteca": 454
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 18.6127,
+   "principal_usd": 5.3556,
+   "por_etapa": {
+    "Decorados": 6.3493,
+    "Animación": 5.4423,
+    "Crítico": 1.0733,
+    "Sonido": 0.246,
+    "Verificación de datos": 0.1462
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató banco (adaptar almacén)",
+     "usd": 2.1182
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató calle (nuevo)",
+     "usd": 1.7356
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2 (planos 7-12)",
+     "usd": 1.699
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1 (planos 1-6)",
+     "usd": 1.2269
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató taquería (nuevo)",
+     "usd": 1.2009
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4 (planos 18-21)",
+     "usd": 1.0049
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató trastienda (nuevo)",
+     "usd": 0.9891
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto5 (planos 22-25)",
+     "usd": 0.8661
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3 (planos 13-17)",
+     "usd": 0.6453
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítica técnica (vuelta 1)",
+     "usd": 0.6291
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató mente (adaptar almacén)",
+     "usd": 0.3054
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido completo del vídeo",
+     "usd": 0.246
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítica de guion (vuelta 1)",
+     "usd": 0.2318
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítica de imagen (vuelta 1)",
+     "usd": 0.2124
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.1462
+    }
+   ],
+   "n_ayudantes": 15
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-25/20261225-n-es-mx-estafas-timos-y-trampas.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-25/20261225-n-es-mx-estafas-timos-y-trampas.jpg",
+  "titulos": [
+   "Montó un banco falso entero para estafar a un millonario",
+   "El banco de mentira con cajeros pagados y costales de rondanas",
+   "Cincuenta costales de rondanas y un banco que no existía"
+  ]
+ },
+ {
+  "turno": "",
+  "dia": "2026-12-25",
+  "fecha": "2026-12-25",
   "nombre": "20261225-ve682-en-estafas-timos-y-trampas",
   "idioma": "en",
   "nicho": "",
