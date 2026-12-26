@@ -16244,7 +16244,8 @@
    "nombre": "banco",
    "archivo": "biblioteca/platos/plato-banco-cb5e10263b.js",
    "origen": [
-    "20261225-n-es-mx-estafas-timos-y-trampas"
+    "20261225-n-es-mx-estafas-timos-y-trampas",
+    "20261226-v0653-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -16637,6 +16638,178 @@
    "fallos": [],
    "entro": "2026-12-26",
    "foto": "biblioteca/fotos/escena-20261225-v7ce5-en-estafas-timos-y-trampa-d3c6da5851.jpg"
+  },
+  "escena-20261226-v0653-en-estafas-timos-y-trampa-a92574e8c4": {
+   "tipo": "escena",
+   "nombre": "20261226-v0653-en-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261226-v0653-en-estafas-timos-y-trampa-a92574e8c4.js",
+   "origen": [
+    "20261226-v0653-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "plato-calle-acaa4d546e": {
+   "tipo": "plato",
+   "nombre": "calle",
+   "archivo": "biblioteca/platos/plato-calle-acaa4d546e.js",
+   "origen": [
+    "20261226-v0653-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "americano",
+    "arbol",
+    "arbusto",
+    "banco",
+    "banco_calle",
+    "banco_nuevo",
+    "barril",
+    "boina",
+    "buzon",
+    "caja",
+    "caja_fuerte",
+    "calle",
+    "calle_bandera",
+    "calle_bordillo",
+    "calle_coche",
+    "calle_fachada",
+    "calle_hidrante",
+    "calle_letrero",
+    "calle_poste",
+    "calle_reloj",
+    "calle_viejo",
+    "camino",
+    "cartel",
+    "cartel_banco",
+    "cartel_viejo"
+   ],
+   "lineas": 138,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "plato-mente-235147c7bf": {
+   "tipo": "plato",
+   "nombre": "mente",
+   "archivo": "biblioteca/platos/plato-mente-235147c7bf.js",
+   "origen": [
+    "20261226-v0653-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "balanza",
+    "banco",
+    "banquito",
+    "estafas",
+    "mente",
+    "mente_charco",
+    "mente_flota",
+    "mente_neurona",
+    "noche",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 49,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26",
+   "foto": "biblioteca/fotos/plato-mente-235147c7bf.jpg"
+  },
+  "plato-taqueria-26b3d820fd": {
+   "tipo": "plato",
+   "nombre": "taqueria",
+   "archivo": "biblioteca/platos/plato-taqueria-26b3d820fd.js",
+   "origen": [
+    "20261226-v0653-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "abajo",
+    "adoquin",
+    "arbol",
+    "atardecer",
+    "banderines",
+    "cactus",
+    "caja",
+    "camino",
+    "carretera",
+    "cartel_tacos",
+    "carton",
+    "casa_puesto",
+    "charco",
+    "ciudad",
+    "coche",
+    "coleta",
+    "conjunto",
+    "contenedor",
+    "contento",
+    "cortina",
+    "enredadera",
+    "estafas",
+    "farola",
+    "fila",
+    "fila_vuelta"
+   ],
+   "lineas": 106,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26",
+   "foto": "biblioteca/fotos/plato-taqueria-26b3d820fd.jpg"
+  },
+  "plato-trastienda-be99f6a62e": {
+   "tipo": "plato",
+   "nombre": "trastienda",
+   "archivo": "biblioteca/platos/plato-trastienda-be99f6a62e.js",
+   "origen": [
+    "20261226-v0653-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "americano",
+    "banco",
+    "brazos_cruzados",
+    "caballete",
+    "caja",
+    "cartel",
+    "carton",
+    "contrato",
+    "costal_abierto",
+    "costal_pintado",
+    "cubo",
+    "cubo_rojo",
+    "delantal",
+    "escalera_mano",
+    "estafas",
+    "estante",
+    "fardo",
+    "fondo",
+    "gorra",
+    "gruesas",
+    "interior_calido",
+    "ladrillo",
+    "lampara",
+    "libros",
+    "madera"
+   ],
+   "lineas": 117,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26",
+   "foto": "biblioteca/fotos/plato-trastienda-be99f6a62e.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -16774,7 +16947,8 @@
   "video-20261225-v7ce5-en-estafas-timos-y-trampas@17864754190",
   "video-20261225-v826d-en-estafas-timos-y-trampas@17833054875",
   "video-20261225-ve682-en-estafas-timos-y-trampas@17864974271",
-  "video-20261225-z-es-mx-estafas-timos-y-trampas@17864681457"
+  "video-20261225-z-es-mx-estafas-timos-y-trampas@17864681457",
+  "video-20261226-v0653-en-estafas-timos-y-trampas@17890499587"
  ],
- "actualizado": "2026-12-26T01:24Z"
+ "actualizado": "2026-12-26T13:41Z"
 }
