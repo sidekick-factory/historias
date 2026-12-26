@@ -26,6 +26,7 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-banco-8849021e56.js` · plato · banco · en prueba · alfombra, atardecer, baldosa, banco, banco_madera, banco_montana, banco_pilastra, banco_poste, banco_reja, banco_rotulo · foto del video `biblioteca/fotos/plato-banco-8849021e56.png`
 - `biblioteca/platos/plato-banco-908cd279a1.js` · plato · banco · en prueba · baldosa, banco, caja, caja_registradora, cajas, cajas_seguridad, calculadora, cartel, contrato, cuadro · foto del video `biblioteca/fotos/plato-banco-908cd279a1.jpg`
 - `biblioteca/platos/plato-banco-b1ef965d2c.js` · plato · banco · en prueba · banco, estafas, timos, tram · foto del video `biblioteca/fotos/plato-banco-b1ef965d2c.jpg`
+- `biblioteca/platos/plato-banco-cb5e10263b.js` · plato · banco · en prueba · alfombra, banco, banco_cordon, banco_costal_rotulado, banco_escupidera, banco_madera, banco_pila_costales, banco_techo, cajeros, cartel
 - `biblioteca/platos/plato-banco-e12ed996e6.js` · plato · banco · en prueba · banco, estafas, timos, tram
 - `biblioteca/platos/plato-banco-cleveland-c3225c3aef.js` · plato · banco-cleveland · en prueba · abajo, abrir, alto, americano, banco, banco_madera, bancoc_retrato, cajas, cajas_cliente, cajas_seguridad
 - `biblioteca/platos/plato-banco-pueblo-92c00274d4.js` · plato · banco-pueblo · en prueba · arbol, arbusto, arriba, banco, banco_calle, barril, barriles, boina, bosque, buzon · foto del video `biblioteca/fotos/plato-banco-pueblo-92c00274d4.jpg`
@@ -51,6 +52,7 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-calle-1961cc14c5.js` · plato · calle · en prueba · arbol, arbusto, aviso, bosque, buzon, calle, calle_coche, calle_granero, calle_poste, camino · foto del video `biblioteca/fotos/plato-calle-1961cc14c5.jpg`
 - `biblioteca/platos/plato-calle-27a1f20f15.js` · plato · calle · en prueba · adoquin, arbol, arbusto, aviso, banco_calle, buzon, cabina, calle, calle_bordillo, calle_charcoluz · foto del video `biblioteca/fotos/plato-calle-27a1f20f15.jpg`
 - `biblioteca/platos/plato-calle-3902d9ef9f.js` · plato · calle · en prueba · adoquin, americano, arbol, baldosa, banco_calle, buzon, cabina, calle, calle_alcantarilla, calle_paso · foto del video `biblioteca/fotos/plato-calle-3902d9ef9f.jpg`
+- `biblioteca/platos/plato-calle-419a09d0f3.js` · plato · calle · en prueba · americano, arbol, arbusto, banco, banco_calle, banco_nuevo, barril, boina, buzon, caja
 - `biblioteca/platos/plato-calle-474ffb34a8.js` · plato · calle · en prueba · acera, adoquin, americano, anfora, antorcha, arbol, arbusto, baldosa, banco_madera, banderines
 - `biblioteca/platos/plato-calle-5c6b752420.js` · plato · calle · en prueba · adoquin, arbol, arcada, banco_calle, banderines, barril, barriles, buzon, caja, calle
 - `biblioteca/platos/plato-calle-5d07a4740c.js` · plato · calle · en prueba · calle, estafas, timos, tram · foto del video `biblioteca/fotos/plato-calle-5d07a4740c.jpg`
@@ -220,6 +222,7 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-mente-bfc529d74a.js` · plato · mente · en prueba · estafas, mente, timos, tram · foto del video `biblioteca/fotos/plato-mente-bfc529d74a.jpg`
 - `biblioteca/platos/plato-mente-eca4745fe0.js` · plato · mente · en prueba · balanza, baldosa, billete, caja, calculadora, cartel_precio, carton, cebo, conjunto, diamante · foto del video `biblioteca/fotos/plato-mente-eca4745fe0.jpg`
 - `biblioteca/platos/plato-mente-f7651872ee.js` · plato · mente · en prueba · estafas, mente, timos, tram · foto del video `biblioteca/fotos/plato-mente-f7651872ee.jpg`
+- `biblioteca/platos/plato-mente-fb34a8b825.js` · plato · mente · en prueba · balanza, banco, banquito, estafas, mente, mente_charco, mente_flota, mente_neurona, noche, timos · foto del video `biblioteca/fotos/plato-mente-fb34a8b825.jpg`
 - `biblioteca/platos/plato-mente-base-32347ac365.js` · plato · mente__base · en prueba · alfombra, balanza, base, colinas, diamante, estafas, lampara, libros, maceta, mente · foto del video `biblioteca/fotos/plato-mente-base-32347ac365.jpg`
 - `biblioteca/platos/plato-mente-base-9dad3be9bd.js` · plato · mente__base · en prueba · balanza, balanza_sitio, baldosa, base, billete, caja, calculadora, cartel_precio, carton, estafas · foto del video `biblioteca/fotos/plato-mente-base-9dad3be9bd.jpg`
 - `biblioteca/platos/plato-midway-8592b7ab6b.js` · plato · midway · en prueba · americano, antena_radio, arbol, arbusto, barco_jap, barril, caja, cartel, cartel_agua, colinas
@@ -230,6 +233,7 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-muelle-0a508f409d.js` · plato · muelle · en prueba · aduana, amanecer, bandera, banderines, barco, barril, barriles, caja, caricatura, carro
 - `biblioteca/platos/plato-muelle-8510b21c07.js` · plato · muelle · en prueba · abajo, americano, atardecer, banco_madera, barco, barril, barriles, boina, bolsa, caja
 - `biblioteca/platos/plato-muelle-90fbdf58dd.js` · plato · muelle · en prueba · estafas, muelle, timos, tram · foto del video `biblioteca/fotos/plato-muelle-90fbdf58dd.jpg`
+- `biblioteca/platos/plato-muelle-adb63b4daf.js` · plato · muelle · en prueba · abajo, americano, atardecer, banco_madera, barco, barril, barriles, boina, bolsa, caja
 - `biblioteca/platos/plato-muelle-c65acb5141.js` · plato · muelle · en prueba · abajo, adoquin, amanecer, americano, arbol, arbusto, asco, atardecer, banco, banderines
 - `biblioteca/platos/plato-muelle-base-7864f51e2c.js` · plato · muelle__base · en prueba · atardecer, barril, barriles, base, baules, caja, cartel, cartel_muelle, cofre, colinas · foto del video `biblioteca/fotos/plato-muelle-base-7864f51e2c.jpg`
 - `biblioteca/platos/plato-muralla-mar-45e69ff468.js` · plato · muralla_mar · en prueba · adarve, antorcha, armero, banderines, barril, brasero, cadena, cadena_lejos, caja, casa · foto del video `biblioteca/fotos/plato-muralla-mar-45e69ff468.jpg`
@@ -261,6 +265,7 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-oficina-6f14ad34d8.js` · plato · oficina · en prueba · alfombra, americano, archivador, caja, carpetas, carta, cartel, cartel_sdinet, carton, ciudad · foto del video `biblioteca/fotos/plato-oficina-6f14ad34d8.jpg`
 - `biblioteca/platos/plato-oficina-70540e3aba.js` · plato · oficina · en prueba · abstracto, alfombra, americano, archivador, banco_calle, cactus, caja, cartel, carton, ciudad · foto del video `biblioteca/fotos/plato-oficina-70540e3aba.jpg`
 - `biblioteca/platos/plato-oficina-90838a2414.js` · plato · oficina · en prueba · abstracto, alfombra, americano, archivador, calendario, cartel, cartel_fecha, ciudad, codigo, cuadro · foto del video `biblioteca/fotos/plato-oficina-90838a2414.jpg`
+- `biblioteca/platos/plato-oficina-bd353d56ed.js` · plato · oficina · en prueba · abstracto, alfombra, archivador, caja_fuerte, cartel, ciudad, contrato, cortina, cuadro, cuadro_puente
 - `biblioteca/platos/plato-oficina-d15d4c6152.js` · plato · oficina · en prueba · abstracto, alfombra, alfombra_palanca, americano, apple_cola, apple_estado, apple_formularios, apple_listones, apple_mostrador, apple_palanca · foto del video `biblioteca/fotos/plato-oficina-d15d4c6152.jpg`
 - `biblioteca/platos/plato-oficina-d50ac171f8.js` · plato · oficina · en prueba · abstracto, archivador, auriculares, baldosa, caja, cartel, carton, cuadro, escritorio, estante · foto del video `biblioteca/fotos/plato-oficina-d50ac171f8.jpg`
 - `biblioteca/platos/plato-oficina-e3a2865f2e.js` · plato · oficina · en prueba · usada 5 · alfombra, archivador, archivos, baldosa, caja, cartel, cartel_sdinet, carton, ciudad, colinas · foto del video `biblioteca/fotos/plato-oficina-e3a2865f2e.jpg`
@@ -291,6 +296,7 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-prensa-3afc20ed8e.js` · plato · prensa · en prueba · amanecer, atril, cam_der, cam_escena, cam_izq, ciudad, fondo, formacion, general, grupo · foto del video `biblioteca/fotos/plato-prensa-3afc20ed8e.jpg`
 - `biblioteca/platos/plato-pueblo-4edcfc0eaf.js` · plato · pueblo · en prueba · anden, anden_tablas, atardecer, banco_madera, banderines, barril, barriles, batiente, boina, cactus · foto del video `biblioteca/fotos/plato-pueblo-4edcfc0eaf.jpg`
 - `biblioteca/platos/plato-puente-1c50fb428b.js` · plato · puente · en prueba · agua, americano, banco_calle, banderines, barco, barril, caja, cartel, caseta, caseta_peaje
+- `biblioteca/platos/plato-puente-34506b3603.js` · plato · puente · en prueba · agua, americano, banco_calle, banderines, barco, barril, caja, cartel, caseta, caseta_peaje
 - `biblioteca/platos/plato-puerto-2cea1d5499.js` · plato · puerto · en prueba · arbol, banco, banco_madera, barco, barril, barriles, brasero, caja, canon, carro
 - `biblioteca/platos/plato-redaccion-028f600fbc.js` · plato · redaccion · en prueba · alfombra, barril, caja, candelabro, cartel, cuadro, detalle, diario, escritorio, estafas
 - `biblioteca/platos/plato-redaccion-38db125616.js` · plato · redaccion · en prueba · alerta, alfombra, cactus, ciudad, codigo, cuadro, escritorio, estanteria, fondo, hackers · foto del video `biblioteca/fotos/plato-redaccion-38db125616.jpg`
@@ -332,6 +338,7 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-taller-cad651b763.js` · plato · taller · en prueba · abstracto, banco, bandeja_limpia, bandeja_pintada, botes, caja, cartel, carton, conjunto, cuadro
 - `biblioteca/platos/plato-taller-e62b8d2ea8.js` · plato · taller · en prueba · alfombra, banco, banderines, barril, caballete, caballete_vacio, caja, carton, colinas, contento · foto del video `biblioteca/fotos/plato-taller-e62b8d2ea8.jpg`
 - `biblioteca/platos/plato-taller-base-619c88654b.js` · plato · taller__base · en prueba · abstracto, alfombra, base, cactus, caja, calculadora, cartel, carton, ciudad, cuadro · foto del video `biblioteca/fotos/plato-taller-base-619c88654b.jpg`
+- `biblioteca/platos/plato-taqueria-5a55454541.js` · plato · taqueria · en prueba · abajo, adoquin, arbol, atardecer, banderines, cactus, caja, camino, carretera, cartel_tacos · foto del video `biblioteca/fotos/plato-taqueria-5a55454541.jpg`
 - `biblioteca/platos/plato-techo-20cf988172.js` · plato · techo · en prueba · estafas, techo, timos, tram
 - `biblioteca/platos/plato-techo-d05c62cc5d.js` · plato · techo · en prueba · camino, ciudad, entero, estafas, farola, furgoneta, granja_tuberia, hormigon, orilla, rascacielos
 - `biblioteca/platos/plato-techo-base-d05c62cc5d.js` · plato · techo__base · en prueba · base, camino, ciudad, entero, estafas, farola, furgoneta, granja_tuberia, hormigon, orilla
@@ -344,6 +351,7 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/platos/plato-tienda-f469796f5a.js` · plato · tienda · en prueba · alfombra, americano, banco_madera, banderines, barril, caja, caja_registradora, cartel, carton, cofre · foto del video `biblioteca/fotos/plato-tienda-f469796f5a.jpg`
 - `biblioteca/platos/plato-tiro-6c4c1c97f5.js` · plato · tiro · en prueba · anfora, antorcha, arbol, barril, brasero, brecha, caja, casco, colinas, corta · foto del video `biblioteca/fotos/plato-tiro-6c4c1c97f5.jpg`
 - `biblioteca/platos/plato-torre-dbdcb2603c.js` · plato · torre · en prueba · aburrido, arbol, arbusto, banco, banco_calle, banderines, billete, boina, bosque, caja · foto del video `biblioteca/fotos/plato-torre-dbdcb2603c.jpg`
+- `biblioteca/platos/plato-trastienda-32e103475c.js` · plato · trastienda · en prueba · americano, banco, brazos_cruzados, caballete, caja, cartel, carton, contrato, costal_abierto, costal_pintado · foto del video `biblioteca/fotos/plato-trastienda-32e103475c.jpg`
 - `biblioteca/platos/plato-tribunal-99f94e236e.js` · plato · tribunal · en prueba · alfombra, balanza, banco_madera, bandera_der, bandera_izq, barandilla_der, barandilla_izq, boina, caja, ciudad · foto del video `biblioteca/fotos/plato-tribunal-99f94e236e.jpg`
 - `biblioteca/platos/plato-tribunal-a958bfa2bf.js` · plato · tribunal · en prueba · alfombra, amanecer, balanza, banco, banco_madera, banquillo, barandilla, cartel, ciudad, colinas · foto del video `biblioteca/fotos/plato-tribunal-a958bfa2bf.jpg`
 - `biblioteca/platos/plato-tribunales-81fa5560b5.js` · plato · tribunales · en prueba · adoquin, arbol, arbusto, atardecer, banco_calle, cartel, ciudad, colinas, edificio, escalinata · foto del video `biblioteca/fotos/plato-tribunales-81fa5560b5.jpg`
@@ -449,4 +457,9 @@ cero. Lee solo el archivo de la pieza elegida. Máximo 2 intentos de adaptar; si
 - `biblioteca/escenas/escena-20261224-m-es-mx-estafas-timos-y-trampas-cebdb71bc2.js` · escena · 20261224-m-es-mx-estafas-timos-y-trampas · en prueba · estafas, timos, trampas
 - `biblioteca/escenas/escena-20261225-m-es-mx-estafas-timos-y-trampas-064470c1b3.js` · escena · 20261225-m-es-mx-estafas-timos-y-trampas · en prueba · calle, estafas, restaurante, timos, trampas
 - `biblioteca/escenas/escena-20261225-m-es-mx-estafas-timos-y-trampas-d3c6da5851.js` · escena · 20261225-m-es-mx-estafas-timos-y-trampas · en prueba · estafas, timos, trampas · foto del video `biblioteca/fotos/escena-20261225-m-es-mx-estafas-timos-y-trampas-d3c6da5851.jpg`
+- `biblioteca/escenas/escena-20261225-n-es-mx-estafas-timos-y-trampas-488087e928.js` · escena · 20261225-n-es-mx-estafas-timos-y-trampas · en prueba · estafas, timos, trampas
+- `biblioteca/escenas/escena-20261225-v7ce5-en-estafas-timos-y-trampa-c27ba7625b.js` · escena · 20261225-v7ce5-en-estafas-timos-y-trampas · en prueba · estafas, timos, trampas · foto del video `biblioteca/fotos/escena-20261225-v7ce5-en-estafas-timos-y-trampa-c27ba7625b.jpg`
+- `biblioteca/escenas/escena-20261225-v7ce5-en-estafas-timos-y-trampa-d3c6da5851.js` · escena · 20261225-v7ce5-en-estafas-timos-y-trampas · en prueba · estafas, timos, trampas · foto del video `biblioteca/fotos/escena-20261225-v7ce5-en-estafas-timos-y-trampa-d3c6da5851.jpg`
 - `biblioteca/escenas/escena-20261225-v826d-en-estafas-timos-y-trampa-e35ea5f172.js` · escena · 20261225-v826d-en-estafas-timos-y-trampas · en prueba · estafas, timos, trampas
+- `biblioteca/escenas/escena-20261225-ve682-en-estafas-timos-y-trampa-b56fe29d5b.js` · escena · 20261225-ve682-en-estafas-timos-y-trampas · en prueba · calle, estafas, restaurante, timos, trampas
+- `biblioteca/escenas/escena-20261225-z-es-mx-estafas-timos-y-trampas-064470c1b3.js` · escena · 20261225-z-es-mx-estafas-timos-y-trampas · en prueba · calle, estafas, restaurante, timos, trampas

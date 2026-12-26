@@ -15730,7 +15730,9 @@
    "nombre": "banco-cleveland",
    "archivo": "biblioteca/platos/plato-banco-cleveland-c3225c3aef.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-ve682-en-estafas-timos-y-trampas",
+    "20261225-z-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15771,7 +15773,9 @@
    "nombre": "banco-pueblo",
    "archivo": "biblioteca/platos/plato-banco-pueblo-92c00274d4.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-ve682-en-estafas-timos-y-trampas",
+    "20261225-z-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15813,7 +15817,9 @@
    "nombre": "calle",
    "archivo": "biblioteca/platos/plato-calle-ce6c5d4c8a.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-ve682-en-estafas-timos-y-trampas",
+    "20261225-z-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15854,7 +15860,9 @@
    "nombre": "despacho-carnegie",
    "archivo": "biblioteca/platos/plato-despacho-carnegie-2dd6fa34de.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-ve682-en-estafas-timos-y-trampas",
+    "20261225-z-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15896,7 +15904,9 @@
    "nombre": "oficina-newton",
    "archivo": "biblioteca/platos/plato-oficina-newton-3a54cc1b0c.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-ve682-en-estafas-timos-y-trampas",
+    "20261225-z-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -15938,7 +15948,9 @@
    "nombre": "restaurante",
    "archivo": "biblioteca/platos/plato-restaurante-8bdeaa8784.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-ve682-en-estafas-timos-y-trampas",
+    "20261225-z-es-mx-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -16000,7 +16012,8 @@
    "nombre": "departamento",
    "archivo": "biblioteca/platos/plato-departamento-35083e6cf2.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -16042,7 +16055,8 @@
    "nombre": "juzgado",
    "archivo": "biblioteca/platos/plato-juzgado-a09c9dfdce.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -16084,7 +16098,8 @@
    "nombre": "muelle",
    "archivo": "biblioteca/platos/plato-muelle-8510b21c07.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -16125,7 +16140,8 @@
    "nombre": "oficina",
    "archivo": "biblioteca/platos/plato-oficina-3103e1e9f8.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -16167,7 +16183,8 @@
    "nombre": "puente",
    "archivo": "biblioteca/platos/plato-puente-1c50fb428b.js",
    "origen": [
-    "20261225-m-es-mx-estafas-timos-y-trampas"
+    "20261225-m-es-mx-estafas-timos-y-trampas",
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -16202,6 +16219,424 @@
    "usos": [],
    "fallos": [],
    "entro": "2026-12-25"
+  },
+  "escena-20261225-n-es-mx-estafas-timos-y-trampas-488087e928": {
+   "tipo": "escena",
+   "nombre": "20261225-n-es-mx-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261225-n-es-mx-estafas-timos-y-trampas-488087e928.js",
+   "origen": [
+    "20261225-n-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "plato-banco-cb5e10263b": {
+   "tipo": "plato",
+   "nombre": "banco",
+   "archivo": "biblioteca/platos/plato-banco-cb5e10263b.js",
+   "origen": [
+    "20261225-n-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "alfombra",
+    "banco",
+    "banco_cordon",
+    "banco_costal_rotulado",
+    "banco_escupidera",
+    "banco_madera",
+    "banco_pila_costales",
+    "banco_techo",
+    "cajeros",
+    "cartel",
+    "centro",
+    "conjunto",
+    "cortina",
+    "costal",
+    "costal_ventanilla",
+    "costales",
+    "despacho",
+    "detalle",
+    "entrada",
+    "espera",
+    "espera_sentado",
+    "estafador",
+    "estafas",
+    "fajos",
+    "fila"
+   ],
+   "lineas": 134,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "plato-calle-419a09d0f3": {
+   "tipo": "plato",
+   "nombre": "calle",
+   "archivo": "biblioteca/platos/plato-calle-419a09d0f3.js",
+   "origen": [
+    "20261225-n-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "americano",
+    "arbol",
+    "arbusto",
+    "banco",
+    "banco_calle",
+    "banco_nuevo",
+    "barril",
+    "boina",
+    "buzon",
+    "caja",
+    "caja_fuerte",
+    "calle",
+    "calle_bandera",
+    "calle_bordillo",
+    "calle_coche",
+    "calle_fachada",
+    "calle_hidrante",
+    "calle_letrero",
+    "calle_poste",
+    "calle_reloj",
+    "calle_viejo",
+    "camino",
+    "cartel",
+    "cartel_banco",
+    "cartel_viejo"
+   ],
+   "lineas": 138,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "plato-mente-fb34a8b825": {
+   "tipo": "plato",
+   "nombre": "mente",
+   "archivo": "biblioteca/platos/plato-mente-fb34a8b825.js",
+   "origen": [
+    "20261225-n-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "balanza",
+    "banco",
+    "banquito",
+    "estafas",
+    "mente",
+    "mente_charco",
+    "mente_flota",
+    "mente_neurona",
+    "noche",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 49,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26",
+   "foto": "biblioteca/fotos/plato-mente-fb34a8b825.jpg"
+  },
+  "plato-taqueria-5a55454541": {
+   "tipo": "plato",
+   "nombre": "taqueria",
+   "archivo": "biblioteca/platos/plato-taqueria-5a55454541.js",
+   "origen": [
+    "20261225-n-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "abajo",
+    "adoquin",
+    "arbol",
+    "atardecer",
+    "banderines",
+    "cactus",
+    "caja",
+    "camino",
+    "carretera",
+    "cartel_tacos",
+    "carton",
+    "casa_puesto",
+    "charco",
+    "ciudad",
+    "coche",
+    "coleta",
+    "conjunto",
+    "contenedor",
+    "contento",
+    "cortina",
+    "enredadera",
+    "estafas",
+    "farola",
+    "fila",
+    "fila_vuelta"
+   ],
+   "lineas": 106,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26",
+   "foto": "biblioteca/fotos/plato-taqueria-5a55454541.jpg"
+  },
+  "plato-trastienda-32e103475c": {
+   "tipo": "plato",
+   "nombre": "trastienda",
+   "archivo": "biblioteca/platos/plato-trastienda-32e103475c.js",
+   "origen": [
+    "20261225-n-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "americano",
+    "banco",
+    "brazos_cruzados",
+    "caballete",
+    "caja",
+    "cartel",
+    "carton",
+    "contrato",
+    "costal_abierto",
+    "costal_pintado",
+    "cubo",
+    "cubo_rojo",
+    "delantal",
+    "escalera_mano",
+    "estafas",
+    "estante",
+    "fardo",
+    "fondo",
+    "gorra",
+    "gruesas",
+    "interior_calido",
+    "ladrillo",
+    "lampara",
+    "libros",
+    "madera"
+   ],
+   "lineas": 117,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26",
+   "foto": "biblioteca/fotos/plato-trastienda-32e103475c.jpg"
+  },
+  "escena-20261225-ve682-en-estafas-timos-y-trampa-b56fe29d5b": {
+   "tipo": "escena",
+   "nombre": "20261225-ve682-en-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261225-ve682-en-estafas-timos-y-trampa-b56fe29d5b.js",
+   "origen": [
+    "20261225-ve682-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "calle",
+    "estafas",
+    "restaurante",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 25,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "escena-20261225-v7ce5-en-estafas-timos-y-trampa-c27ba7625b": {
+   "tipo": "escena",
+   "nombre": "20261225-v7ce5-en-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261225-v7ce5-en-estafas-timos-y-trampa-c27ba7625b.js",
+   "origen": [
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 22,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26",
+   "foto": "biblioteca/fotos/escena-20261225-v7ce5-en-estafas-timos-y-trampa-c27ba7625b.jpg"
+  },
+  "plato-muelle-adb63b4daf": {
+   "tipo": "plato",
+   "nombre": "muelle",
+   "archivo": "biblioteca/platos/plato-muelle-adb63b4daf.js",
+   "origen": [
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "abajo",
+    "americano",
+    "atardecer",
+    "banco_madera",
+    "barco",
+    "barril",
+    "barriles",
+    "boina",
+    "bolsa",
+    "caja",
+    "carro",
+    "cartel",
+    "chistera",
+    "cinta",
+    "ciudad",
+    "cobertizo",
+    "coleta",
+    "colina",
+    "colinas",
+    "dos_postes",
+    "estafas",
+    "estatua",
+    "estatua_libertad",
+    "fardo",
+    "farola"
+   ],
+   "lineas": 133,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "plato-oficina-bd353d56ed": {
+   "tipo": "plato",
+   "nombre": "oficina",
+   "archivo": "biblioteca/platos/plato-oficina-bd353d56ed.js",
+   "origen": [
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "abstracto",
+    "alfombra",
+    "archivador",
+    "caja_fuerte",
+    "cartel",
+    "ciudad",
+    "contrato",
+    "cortina",
+    "cuadro",
+    "cuadro_puente",
+    "escritorio",
+    "estafas",
+    "estante",
+    "estanteria",
+    "fondo",
+    "interior_calido",
+    "jarron",
+    "lampara",
+    "lampara_techo",
+    "libros",
+    "maceta",
+    "mapa",
+    "mesa",
+    "monedas",
+    "oficina"
+   ],
+   "lineas": 91,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "plato-puente-34506b3603": {
+   "tipo": "plato",
+   "nombre": "puente",
+   "archivo": "biblioteca/platos/plato-puente-34506b3603.js",
+   "origen": [
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "agua",
+    "americano",
+    "banco_calle",
+    "banderines",
+    "barco",
+    "barril",
+    "caja",
+    "cartel",
+    "caseta",
+    "caseta_peaje",
+    "ciudad",
+    "estafas",
+    "estandarte",
+    "estrella",
+    "fardo",
+    "farola",
+    "madera",
+    "obra",
+    "pared",
+    "puente",
+    "puente_brooklyn",
+    "saco",
+    "timos",
+    "trampas",
+    "valla"
+   ],
+   "lineas": 62,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "escena-20261225-z-es-mx-estafas-timos-y-trampas-064470c1b3": {
+   "tipo": "escena",
+   "nombre": "20261225-z-es-mx-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261225-z-es-mx-estafas-timos-y-trampas-064470c1b3.js",
+   "origen": [
+    "20261225-z-es-mx-estafas-timos-y-trampas"
+   ],
+   "idioma": "es",
+   "etiquetas": [
+    "calle",
+    "estafas",
+    "restaurante",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 25,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26"
+  },
+  "escena-20261225-v7ce5-en-estafas-timos-y-trampa-d3c6da5851": {
+   "tipo": "escena",
+   "nombre": "20261225-v7ce5-en-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261225-v7ce5-en-estafas-timos-y-trampa-d3c6da5851.js",
+   "origen": [
+    "20261225-v7ce5-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 22,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-26",
+   "foto": "biblioteca/fotos/escena-20261225-v7ce5-en-estafas-timos-y-trampa-d3c6da5851.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -16333,7 +16768,13 @@
   "video-20261224-m-es-mx-estafas-timos-y-trampas@17824210567",
   "video-20261225-m-es-mx-estafas-timos-y-trampas@17833033071",
   "video-20261225-m-es-mx-estafas-timos-y-trampas@17844849150",
-  "video-20261225-v826d-en-estafas-timos-y-trampas@17833054875"
+  "video-20261225-m-es-mx-estafas-timos-y-trampas@17864606758",
+  "video-20261225-n-es-mx-estafas-timos-y-trampas@17883409656",
+  "video-20261225-v7ce5-en-estafas-timos-y-trampas@17854508826",
+  "video-20261225-v7ce5-en-estafas-timos-y-trampas@17864754190",
+  "video-20261225-v826d-en-estafas-timos-y-trampas@17833054875",
+  "video-20261225-ve682-en-estafas-timos-y-trampas@17864974271",
+  "video-20261225-z-es-mx-estafas-timos-y-trampas@17864681457"
  ],
- "actualizado": "2026-12-25T14:15Z"
+ "actualizado": "2026-12-26T01:24Z"
 }
