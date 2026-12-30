@@ -1,6 +1,135 @@
 [
  {
   "turno": "",
+  "dia": "2026-12-30",
+  "fecha": "2026-12-30",
+  "nombre": "20261229-m-es-mx-estafas-timos-y-trampas",
+  "idioma": "es-MX",
+  "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente ",
+  "render": "github",
+  "run": "52658647557",
+  "ok": true,
+  "duracion": 61.59,
+  "palabras": 223,
+  "kaggle": "",
+  "render_real": "github",
+  "motor": "plan",
+  "modelo": "claude-sonnet-5-5",
+  "coste_claude_usd": 2.37,
+  "guion_por": "claude",
+  "kaggle_estado": null,
+  "cierre": "sin_revisar",
+  "cierre_revisiones": 1,
+  "cierre_coste_usd": 0.0,
+  "biblioteca_uso": {
+   "platos": 6,
+   "reutilizada": 0,
+   "adaptada": 2,
+   "nueva": 4,
+   "descartada": 0,
+   "piezas_en_biblioteca": 472
+  },
+  "kaggle_horas": 0,
+  "gasto": {
+   "total_usd": 2.3727,
+   "principal_usd": 0.5006,
+   "por_etapa": {
+    "Decorados": 1.1079,
+    "Animación": 0.5272,
+    "Crítico": 0.1682,
+    "Sonido": 0.036,
+    "Verificación de datos": 0.0327
+   },
+   "escenas": [
+    {
+     "etapa": "Decorados",
+     "que": "Plató campo (Iowa 1925)",
+     "usd": 0.4853
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató maquina (explicación)",
+     "usd": 0.1653
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto1 (campo, planos 1-7)",
+     "usd": 0.1455
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató londres (despacho Oscar)",
+     "usd": 0.1393
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto2 (Londres, planos 8-14)",
+     "usd": 0.1369
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató despacho (Home Office)",
+     "usd": 0.128
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató secreta (cámara secreta)",
+     "usd": 0.1267
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto4 (tribunal y remate)",
+     "usd": 0.1259
+    },
+    {
+     "etapa": "Animación",
+     "que": "Montar acto3 (máquina, planos 15-19)",
+     "usd": 0.1189
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico técnico",
+     "usd": 0.0859
+    },
+    {
+     "etapa": "Decorados",
+     "que": "Plató tribunal (Sioux City)",
+     "usd": 0.0634
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico guion",
+     "usd": 0.0449
+    },
+    {
+     "etapa": "Crítico",
+     "que": "Crítico imagen",
+     "usd": 0.0374
+    },
+    {
+     "etapa": "Sonido",
+     "que": "Sonido y mezcla del vídeo",
+     "usd": 0.036
+    },
+    {
+     "etapa": "Verificación de datos",
+     "que": "Verificar hechos del guion",
+     "usd": 0.0327
+    }
+   ],
+   "n_ayudantes": 15
+  },
+  "render_pedido": "github",
+  "mp4": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-30/20261229-m-es-mx-estafas-timos-y-trampas.mp4",
+  "jpg": "https://github.com/sidekick-factory/historias/raw/gh-pages/historias/2026-12-30/20261229-m-es-mx-estafas-timos-y-trampas.jpg",
+  "titulos": [
+   "Cobró a miles de granjeros por la herencia de un pirata",
+   "La herencia de Drake que nunca existió",
+   "Pagaron hasta el abogado del estafador"
+  ]
+ },
+ {
+  "turno": "",
   "dia": "2026-12-26",
   "fecha": "2026-12-26",
   "nombre": "20261226-v0653-en-estafas-timos-y-trampas",
