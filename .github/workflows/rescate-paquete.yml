@@ -41,7 +41,8 @@ jobs:
           echo "$SUMA  /tmp/$ID.mp4" | sha256sum -c -
           cp /tmp/partes/miniatura.jpg "/tmp/$ID.jpg"
           gh release upload episodios -R "$R" --clobber "/tmp/$ID.mp4" "/tmp/$ID.jpg"
-          SHA=$(gh api "repos/$R/contents/canal/episodios/$ID.json?ref=main" --jq .sha 2>/dev/null || true)
+          SHA=$(gh api "repos/$R/contents/canal/episodios/$ID.json?ref=main" --jq .sha 2>/dev/null | grep -Eo '^[0-9a-f]{40}$' || true)
+          EXTRA=(); [ -n "$SHA" ] && EXTRA=(-f "sha=$SHA")
           gh api -X PUT "repos/$R/contents/canal/episodios/$ID.json" -f message="Episodio para ver en Studio: $ID (no se publica)" \
-            -f content="$(base64 -w0 subir/episodio.json)" -f branch=main ${SHA:+-f sha=$SHA} --jq .commit.sha
+            -f content="$(base64 -w0 subir/episodio.json)" -f branch=main "${EXTRA[@]}" --jq .commit.sha
           echo "episodio $ID en Studio" >> "$GITHUB_STEP_SUMMARY"
