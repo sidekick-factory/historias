@@ -1,6 +1,8 @@
 name: Rescatar paquete con nombre repetido
-# 26-dic-2026: guarda el paquete del banco falso (run 51839161866) en el Release «paquetes», para pasarlo a horizontal.
-# Solo corre en esta rama. No publica nada.
+# 30-dic-2026: dos encargos, cada uno solo si su archivo está en esta rama (no publica nada en YouTube):
+#  subir/paquete.txt  -> «RUN NOMBRE»: guarda el paquete de esa corrida en el Release «paquetes» (para pasarla a horizontal)
+#  subir/episodio.txt -> línea 1 id, línea 2 sha256: une subir/ep-* (el episodio en pedazos), lo comprueba y lo deja en el
+#                        Release «episodios» con su miniatura, y escribe canal/episodios/<id>.json en main para verlo en Studio.
 on:
   push:
     branches: [rescate-paquete]
@@ -10,18 +12,35 @@ permissions:
 jobs:
   rescate:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+      - name: Paquete de una historia
+        if: hashFiles('subir/paquete.txt') != ''
         run: |
-          R="$GITHUB_REPOSITORY"; N=20261225-banco-estafas
-          AID=$(gh api "repos/$R/actions/runs/51839161866/artifacts" --jq '.artifacts[]|select(.name|startswith("video-"))|.id' | head -1)
+          R="$GITHUB_REPOSITORY"; read -r RUN N < subir/paquete.txt
+          AID=$(gh api "repos/$R/actions/runs/$RUN/artifacts" --jq '.artifacts[]|select(.name|startswith("video-"))|.id' | head -1)
           echo "artefacto $AID"
           rm -rf /tmp/pq && mkdir -p /tmp/pq
           gh api "repos/$R/actions/artifacts/$AID/zip" > /tmp/pq.zip && unzip -q -o /tmp/pq.zip -d /tmp/pq
           D=/tmp/pq; [ -d /tmp/pq/audio ] || D=$(dirname "$(find /tmp/pq -name mezcla.wav | head -1)")/..
           ls "$D"
-          grep -il "muncie" "$D"/guion* 2>/dev/null | head -3
           tar -czf "/tmp/$N.tgz" -C "$D" --exclude=./renders --exclude=./escena/motor --exclude=./escena/node_modules .
           gh release upload paquetes -R "$R" --clobber "/tmp/$N.tgz"
           echo "guardado $N" >> "$GITHUB_STEP_SUMMARY"
+      - name: Episodio para ver en Studio
+        if: hashFiles('subir/episodio.txt') != ''
+        run: |
+          set -e
+          R="$GITHUB_REPOSITORY"; ID=$(sed -n 1p subir/episodio.txt); SUMA=$(sed -n 2p subir/episodio.txt)
+          echo "$ID" | grep -Eq '^[a-z0-9-]+$'
+          ls subir/ep-* | sort > /tmp/partes.txt; echo "$(wc -l < /tmp/partes.txt) pedazos"
+          cat $(cat /tmp/partes.txt) > "/tmp/$ID.mp4"
+          echo "$SUMA  /tmp/$ID.mp4" | sha256sum -c -
+          cp subir/miniatura.jpg "/tmp/$ID.jpg"
+          gh release upload episodios -R "$R" --clobber "/tmp/$ID.mp4" "/tmp/$ID.jpg"
+          SHA=$(gh api "repos/$R/contents/canal/episodios/$ID.json?ref=main" --jq .sha 2>/dev/null || true)
+          gh api -X PUT "repos/$R/contents/canal/episodios/$ID.json" -f message="Episodio para ver en Studio: $ID (no se publica)" \
+            -f content="$(base64 -w0 subir/episodio.json)" -f branch=main ${SHA:+-f sha=$SHA} --jq .commit.sha
+          echo "episodio $ID en Studio" >> "$GITHUB_STEP_SUMMARY"
