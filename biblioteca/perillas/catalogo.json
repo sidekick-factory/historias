@@ -25200,6 +25200,378 @@
     "fuente": "catalogo",
     "falta": []
    }
+  },
+  "campo-7e6dd8e0": {
+   "nombre": "campo",
+   "desc": "un campo y granja de Iowa, EE. UU., 1925: patio de tierra con la mesa de feria de Oscar (cartel CUOTA DRAKE, hucha), el retrato de Drake en ",
+   "huella": "7e6dd8e0",
+   "origen": "20261229-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "dia",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -1
+    ],
+    "oscar": [
+     0,
+     0,
+     -1.8
+    ],
+    "mesa": [
+     0,
+     0,
+     -1
+    ],
+    "hiram": [
+     -1,
+     0,
+     0.4
+    ],
+    "vecino": [
+     1.3,
+     0,
+     0.5
+    ],
+    "buzon": [
+     3.4,
+     0,
+     0.3
+    ],
+    "cofre": [
+     -3.4,
+     0,
+     -2.2
+    ],
+    "retrato": [
+     3.2,
+     0,
+     -2.6
+    ],
+    "porche": [
+     -1,
+     0,
+     0.4
+    ],
+    "cola_ini": [
+     -9,
+     0,
+     1.2
+    ],
+    "cola_fin": [
+     -2.4,
+     0,
+     0.2
+    ]
+   },
+   "carteles": {
+    "cartel_vende": "SE VENDE",
+    "cartel_cuota": "CUOTA DRAKE"
+   },
+   "piezas_con_nombre": [
+    "granero",
+    "silo",
+    "casa",
+    "molino",
+    "cartel_vende",
+    "roble",
+    "mesa_oscar",
+    "cartel_cuota",
+    "hucha",
+    "retrato_drake",
+    "cofre",
+    "buzon"
+   ],
+   "sala": [],
+   "fondos": [
+    "colinas",
+    "colinas",
+    "bosque"
+   ],
+   "multitudes": [
+    "cola"
+   ],
+   "piezas_propias": [
+    "campo-granero.js",
+    "campo-silo.js",
+    "campo-casa.js",
+    "campo-bomba.js",
+    "campo-caballete.js",
+    "campo-cofre.js",
+    "campo-mesa.js",
+    "campo-extras.js",
+    "sobres.js"
+   ],
+   "foto": "foto.jpg",
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-30",
+   "contexto": {
+    "anio": 1925,
+    "supuesto": false,
+    "pais": "eeuu",
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": true,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "londres-50a4fece": {
+   "nombre": "londres",
+   "desc": "el despacho lujoso de un estafador en Londres, Reino Unido, 1925, de noche: papel burdeos con friso de nogal y filetes dorados, alfombra roj",
+   "huella": "50a4fece",
+   "origen": "20261229-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "interior_calido",
+   "marcas": {
+    "oscar": [
+     0,
+     0,
+     -1.2
+    ],
+    "escritorio": [
+     0,
+     0,
+     -2.4
+    ],
+    "coronel": [
+     2.1,
+     1.7,
+     -3.4
+    ],
+    "puerta": [
+     -2.6,
+     0,
+     0
+    ],
+    "centro": [
+     0,
+     0,
+     -1.5
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "cuadro_coronel",
+    "arana",
+    "escritorio",
+    "sillon",
+    "sobres_a",
+    "sobres_b",
+    "sobres_c",
+    "cofre_oro"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo"
+   ],
+   "fondos": [
+    "ciudad",
+    "ciudad"
+   ],
+   "multitudes": [],
+   "piezas_propias": [
+    "sobres.js",
+    "londres-retrato.js",
+    "londres-friso.js",
+    "londres-chimenea.js",
+    "londres-arana.js",
+    "londres-puerta.js",
+    "londres-bandeja.js",
+    "londres-sillon.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-30",
+   "contexto": {
+    "anio": 1925,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "maquina-9046c442": {
+   "nombre": "maquina",
+   "desc": "el vacío azul de la explicación (sin época ni país), con una máquina de refrescos que se traga monedas: plataforma redonda flotando entre es",
+   "huella": "9046c442",
+   "origen": "20261229-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": false,
+   "luz": "noche",
+   "marcas": {
+    "centro": [
+     0,
+     0,
+     -1
+    ],
+    "hiram": [
+     -1.4,
+     0,
+     1
+    ],
+    "maquina": [
+     0.42,
+     0,
+     -1.14
+    ],
+    "ranura": [
+     0.95,
+     1.25,
+     -0.45
+    ],
+    "tarro": [
+     -2.4,
+     0,
+     -1
+    ],
+    "cartel": [
+     -2.8,
+     1.6,
+     -3
+    ]
+   },
+   "carteles": {
+    "maquina": "REFRESCOS",
+    "cartel_no": "NO EXISTE",
+    "cartel_oculto": "LO ESCONDEN"
+   },
+   "piezas_con_nombre": [
+    "maquina",
+    "monedero",
+    "tarro",
+    "soporte",
+    "cartel_no",
+    "cartel_oculto"
+   ],
+   "sala": [],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "maquina-plataforma.js",
+    "maquina-tarro.js",
+    "maquina-monedero.js",
+    "maquina-flota.js",
+    "maquina-soporte.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-30",
+   "contexto": {
+    "anio": null,
+    "supuesto": false,
+    "pais": null,
+    "pais_libre": false,
+    "ciudad": null,
+    "institucion": null,
+    "abstracto": true,
+    "comodin": false,
+    "ambito": "exterior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
+  },
+  "secreta-836ba9d1": {
+   "nombre": "secreta",
+   "desc": "una cámara secreta de piedra con velas en Londres, Reino Unido, 1925 (fábula de los estafadores): sillares violeta, columnas, mesa larga con",
+   "huella": "836ba9d1",
+   "origen": "20261229-m-es-mx-estafas-timos-y-trampas",
+   "video_ok": false,
+   "interior": true,
+   "luz": "noche",
+   "marcas": {
+    "enc1": [
+     -1.7,
+     0,
+     -1
+    ],
+    "enc2": [
+     0,
+     0,
+     -1.9
+    ],
+    "enc3": [
+     1.7,
+     0,
+     -1
+    ],
+    "sello": [
+     0,
+     2.7,
+     -1.5
+    ],
+    "mesa": [
+     0,
+     0.78,
+     -1.35
+    ],
+    "trono": [
+     0,
+     0,
+     -3.7
+    ],
+    "centro": [
+     0,
+     0,
+     -1.4
+    ]
+   },
+   "carteles": {},
+   "piezas_con_nombre": [
+    "mesa_sec",
+    "sello_oro"
+   ],
+   "sala": [
+    "pared",
+    "suelo",
+    "techo",
+    "zocalo"
+   ],
+   "fondos": [],
+   "multitudes": [],
+   "piezas_propias": [
+    "secreta-sello.js",
+    "secreta-sigilo.js",
+    "secreta-arcada.js",
+    "secreta-nervios.js"
+   ],
+   "foto": null,
+   "usos": [],
+   "creado_en": "cosecha",
+   "entro": "2026-12-30",
+   "contexto": {
+    "anio": 1925,
+    "supuesto": false,
+    "pais": "reino unido",
+    "pais_libre": false,
+    "ciudad": "londres",
+    "institucion": null,
+    "abstracto": false,
+    "comodin": false,
+    "ambito": "interior",
+    "comun": false,
+    "fuente": "catalogo",
+    "falta": []
+   }
   }
  }
 }

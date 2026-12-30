@@ -1,0 +1,14 @@
+{
+ "nombre": "20261229-m-es-mx-estafas-timos-y-trampas",
+ "idioma": "es-MX",
+ "idioma_nombre": "español de Latinoamérica (neutro, voz mexicana)",
+ "nicho": "Estafas, timos y trampas de dinero: un engaño ridículamente simple que funcionó, y el mecanismo psicológico o matemático que lo explica. Sin consejos de inversión.",
+ "idea": "Oscar Hartzell, Iowa, años 1920: convenció a miles de granjeros del Medio Oeste de que la herencia de Sir Francis Drake seguía sin repartirse y que, pagando una pequeña cuota, recibirían una fortuna. Cobró durante años y nadie vio nunca un centavo.",
+ "fuente_url": "",
+ "fuente_fichero": "",
+ "duracion_objetivo": 58,
+ "duracion_max": 65.0,
+ "voz": "",
+ "modelo": "claude-sonnet-5-5",
+ "creado": "2026-12-30 02:00"
+}
