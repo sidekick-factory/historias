@@ -1,7 +1,7 @@
 name: Rescatar paquete con nombre repetido
 # 30-dic-2026: dos encargos, cada uno solo si su archivo está en esta rama (no publica nada en YouTube):
 #  subir/paquete.txt  -> «RUN NOMBRE»: guarda el paquete de esa corrida en el Release «paquetes» (para pasarla a horizontal)
-#  subir/episodio.txt -> línea 1 id, línea 2 sha256: une subir/ep-* (el episodio en pedazos), lo comprueba y lo deja en el
+#  subir/episodio.txt -> línea 1 id, línea 2 sha256: abre subir/*.zip (el episodio en pedazos ep-NN), lo comprueba y lo deja en el
 #                        Release «episodios» con su miniatura, y escribe canal/episodios/<id>.json en main para verlo en Studio.
 on:
   push:
@@ -35,10 +35,11 @@ jobs:
           set -e
           R="$GITHUB_REPOSITORY"; ID=$(sed -n 1p subir/episodio.txt); SUMA=$(sed -n 2p subir/episodio.txt)
           echo "$ID" | grep -Eq '^[a-z0-9-]+$'
-          ls subir/ep-* | sort > /tmp/partes.txt; echo "$(wc -l < /tmp/partes.txt) pedazos"
+          mkdir -p /tmp/partes; for z in subir/*.zip; do unzip -q -o "$z" -d /tmp/partes; done
+          ls /tmp/partes/ep-* | sort > /tmp/partes.txt; echo "$(wc -l < /tmp/partes.txt) pedazos"
           cat $(cat /tmp/partes.txt) > "/tmp/$ID.mp4"
           echo "$SUMA  /tmp/$ID.mp4" | sha256sum -c -
-          cp subir/miniatura.jpg "/tmp/$ID.jpg"
+          cp /tmp/partes/miniatura.jpg "/tmp/$ID.jpg"
           gh release upload episodios -R "$R" --clobber "/tmp/$ID.mp4" "/tmp/$ID.jpg"
           SHA=$(gh api "repos/$R/contents/canal/episodios/$ID.json?ref=main" --jq .sha 2>/dev/null || true)
           gh api -X PUT "repos/$R/contents/canal/episodios/$ID.json" -f message="Episodio para ver en Studio: $ID (no se publica)" \
