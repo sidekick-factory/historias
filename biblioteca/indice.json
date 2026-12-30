@@ -16876,7 +16876,8 @@
    "nombre": "despacho",
    "archivo": "biblioteca/platos/plato-despacho-8928437bf2.js",
    "origen": [
-    "20261229-m-es-mx-estafas-timos-y-trampas"
+    "20261229-m-es-mx-estafas-timos-y-trampas",
+    "20261230-v10cc-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -16914,7 +16915,8 @@
    "nombre": "londres",
    "archivo": "biblioteca/platos/plato-londres-0b8bc4decd.js",
    "origen": [
-    "20261229-m-es-mx-estafas-timos-y-trampas"
+    "20261229-m-es-mx-estafas-timos-y-trampas",
+    "20261230-v10cc-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -16997,7 +16999,8 @@
    "nombre": "secreta",
    "archivo": "biblioteca/platos/plato-secreta-6f0f0fed96.js",
    "origen": [
-    "20261229-m-es-mx-estafas-timos-y-trampas"
+    "20261229-m-es-mx-estafas-timos-y-trampas",
+    "20261230-v10cc-en-estafas-timos-y-trampas"
    ],
    "idioma": "es",
    "etiquetas": [
@@ -17069,6 +17072,173 @@
    "fallos": [],
    "entro": "2026-12-30",
    "foto": "biblioteca/fotos/plato-tribunal-f6c8e27412.jpg"
+  },
+  "escena-20261230-v10cc-en-estafas-timos-y-trampa-33c742b2eb": {
+   "tipo": "escena",
+   "nombre": "20261230-v10cc-en-estafas-timos-y-trampas",
+   "archivo": "biblioteca/escenas/escena-20261230-v10cc-en-estafas-timos-y-trampa-33c742b2eb.js",
+   "origen": [
+    "20261230-v10cc-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "estafas",
+    "timos",
+    "trampas"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-30"
+  },
+  "plato-campo-ae156947f3": {
+   "tipo": "plato",
+   "nombre": "campo",
+   "archivo": "biblioteca/platos/plato-campo-ae156947f3.js",
+   "origen": [
+    "20261230-v10cc-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "abajo",
+    "arbol",
+    "arbusto",
+    "barril",
+    "bosque",
+    "buzon",
+    "caja",
+    "camino",
+    "campo",
+    "cartel",
+    "cartel_cuota",
+    "cartel_vende",
+    "casa",
+    "cofre",
+    "colinas",
+    "contento",
+    "cubo",
+    "estafas",
+    "fila",
+    "flores",
+    "granero",
+    "gruesas",
+    "hierba",
+    "hucha",
+    "libros"
+   ],
+   "lineas": 127,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-30"
+  },
+  "plato-ejemplo-c8966e693a": {
+   "tipo": "plato",
+   "nombre": "ejemplo",
+   "archivo": "biblioteca/platos/plato-ejemplo-c8966e693a.js",
+   "origen": [
+    "20261230-v10cc-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "arbol",
+    "cartel",
+    "casa",
+    "colinas",
+    "ejemplo",
+    "estafas",
+    "flores",
+    "hierba",
+    "montanas",
+    "pozo",
+    "timos",
+    "trampas",
+    "valla"
+   ],
+   "lineas": 21,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-30",
+   "foto": "biblioteca/fotos/plato-ejemplo-c8966e693a.jpg"
+  },
+  "plato-maquina-feceee776f": {
+   "tipo": "plato",
+   "nombre": "maquina",
+   "archivo": "biblioteca/platos/plato-maquina-feceee776f.js",
+   "origen": [
+    "20261230-v10cc-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "americano",
+    "cartel",
+    "cartel_no",
+    "cartel_oculto",
+    "cristal",
+    "entero",
+    "estafas",
+    "estrella",
+    "isla",
+    "maquina",
+    "maquina_flota",
+    "maquina_monedero",
+    "maquina_plataforma",
+    "maquina_soporte",
+    "maquina_tarro",
+    "maquina_vending",
+    "moneda",
+    "monedas",
+    "monedero",
+    "monton",
+    "noche",
+    "pared",
+    "pilas",
+    "planeta",
+    "primer"
+   ],
+   "lineas": 107,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-30"
+  },
+  "plato-tribunal-68d0977e84": {
+   "tipo": "plato",
+   "nombre": "tribunal",
+   "archivo": "biblioteca/platos/plato-tribunal-68d0977e84.js",
+   "origen": [
+    "20261230-v10cc-en-estafas-timos-y-trampas"
+   ],
+   "idioma": "en",
+   "etiquetas": [
+    "banco_madera",
+    "cartel",
+    "cartel_diez",
+    "cuadro",
+    "estafas",
+    "estanteria",
+    "interior_calido",
+    "lampara",
+    "maceta",
+    "mapa",
+    "pared",
+    "reloj_pared",
+    "retrato",
+    "sombrero",
+    "techo",
+    "timos",
+    "trampas",
+    "tribunal",
+    "tribunal_sombrero"
+   ],
+   "lineas": 59,
+   "estado": "en prueba",
+   "usos": [],
+   "fallos": [],
+   "entro": "2026-12-30",
+   "foto": "biblioteca/fotos/plato-tribunal-68d0977e84.jpg"
   }
  },
  "paquetes_cosechados": [
@@ -17208,7 +17378,8 @@
   "video-20261225-ve682-en-estafas-timos-y-trampas@17864974271",
   "video-20261225-z-es-mx-estafas-timos-y-trampas@17864681457",
   "video-20261226-v0653-en-estafas-timos-y-trampas@17890499587",
-  "video-20261229-m-es-mx-estafas-timos-y-trampas@18217031238"
+  "video-20261229-m-es-mx-estafas-timos-y-trampas@18217031238",
+  "video-20261230-v10cc-en-estafas-timos-y-trampas@18233404929"
  ],
- "actualizado": "2026-12-30T06:12Z"
+ "actualizado": "2026-12-30T14:41Z"
 }
