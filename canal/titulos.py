@@ -15,6 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # líneas de créditos de sonido o música: nunca son un título
 CREDITO = re.compile(r"^\s*[-*•]?\s*(music|música|musica|sound|sonido|efecto|efectos|sfx|créditos?|credits?)\b", re.I)
 CABECERA = re.compile(r"^\s*(t[ií]tulos?|titles?|descrip\w*|description)\b", re.I)
+# 1-ene-2027: instrucciones que se colaron como título («Under 60 chars?», «Under 60 characters each?») o créditos
+META = re.compile(r"\b\d+\s*(chars?|characters?|caracteres|letras)\b|\b(under|less than|menos de|max|máx)\.?\s*\d+\b"
+                  r"|\bCC[ -]?BY\b|\bcreative commons\b", re.I)
 
 
 def limpiar(t: str) -> str:
@@ -32,7 +35,7 @@ def valido(t: str) -> bool:
     """8-dic: un título de verdad. Salió «a- -t-o-d-a- -u-n-a-» (letras sueltas separadas por guiones): no sirve.
     Pide al menos 3 palabras reales (2+ letras), y que la mayoría de las «palabras» no sean letras sueltas."""
     t = (t or "").strip()
-    if not t or len(t) > 100 or CREDITO.match(t):
+    if not t or len(t) > 100 or CREDITO.match(t) or META.search(t):
         return False
     if re.search(r"(\b\w-\s*){3,}", t):                     # a- -t-o-d-a-  /  t-o-d-a
         return False
@@ -137,11 +140,15 @@ def main():
 def probar():
     assert not valido("a- -t-o-d-a- -u-n-a-") and not valido("t-o-d-a") and not valido("s wall.")
     assert not valido('Sound: "Coins Dropping" by f4ngy, CC BY 4.0')
+    assert not valido("Under 60 chars?") and not valido("Under 60 characters each?") and not valido("Menos de 60 caracteres")
+    assert not valido('"Wingspan" by Blue Dot Sessions, CC BY 3.0')
     for t in ("Atrapó a un espía de la KGB por 75 centavos", "He borrowed $180M on tanks of... water",
-              "A cereal-box whistle beat America's phone network", "Vendió un billete de 20 por 204"):
+              "A cereal-box whistle beat America's phone network", "Vendió un billete de 20 por 204",
+              "A Chip That Couldn't Divide Cost Intel $475 Million", "He Sold a Sheriff a Box That Prints $100 Bills",
+              "Under the Bridge, 40 Chairs Vanished"):
         assert valido(t), t
     assert titulos_reales("Títulos:\n1. a- -t-o-d-a- -u-n-a-\n\nMusic: x") == []
-    print("titulos: 4 pruebas ok")
+    print("titulos: 7 pruebas ok")
 
 
 if __name__ == "__main__":

@@ -11,6 +11,10 @@ BASE = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "base"
 
 CAMBIOS = {
     ".claude/skills/short-animado/SKILL.md": [
+        # 1-ene-2027: al elegir entre las cinco candidatas, también se puntúa con lo que ya funcionó (regla al final)
+        ("descartadas, en una línea cada una, también se apuntan.",
+         "descartadas, en una línea cada una, también se apuntan. Puntúa además con «Elegir la historia con lo que ya "
+         "funcionó» (al final de este archivo)."),
         ("tiene menos de 190 o más de 220 palabras (en español de Latinoamérica, de 185 a 212)",
          "tiene menos de 190 o más de 232 palabras (en español de Latinoamérica, de 185 a 225)"),
         ("**El vídeo nunca llega a 60 s**", "**El vídeo pasa de 60 s solo si el cierre lo necesita (tope blando de 65 s)**"),
@@ -31,6 +35,12 @@ CAMBIOS = {
 
 def main():
     regla = (RAIZ / "canal" / "cierre-regla.md").read_text(encoding="utf-8")
+    # 1-ene-2027: elegir la historia con lo que ya funcionó, y la lista semanal de los Shorts más vistos (canal/virales.py)
+    elegir = ""
+    if (RAIZ / "canal" / "elegir-regla.md").is_file():
+        elegir = (RAIZ / "canal" / "elegir-regla.md").read_text(encoding="utf-8")
+        if (RAIZ / "canal" / "virales.md").is_file():
+            elegir += "\n" + (RAIZ / "canal" / "virales.md").read_text(encoding="utf-8")
     for rel, lista in CAMBIOS.items():
         p = BASE / rel
         if not p.is_file():
@@ -45,6 +55,8 @@ def main():
                 print("AVISO", rel, "no encontré:", viejo[:60])
         if rel in ("CLAUDE.md", ".claude/skills/short-animado/SKILL.md") and "## El cierre manda" not in t:
             t += regla
+        if rel in ("CLAUDE.md", ".claude/skills/short-animado/SKILL.md") and "## Elegir la historia con lo que ya" not in t:
+            t += elegir
         p.write_text(t, encoding="utf-8")
 
 
