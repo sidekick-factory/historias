@@ -28,11 +28,13 @@ AQUI = Path(__file__).resolve().parent
 API = "https://www.googleapis.com/youtube/v3/"
 BUSQUEDAS = {
     "en": ["con man scam story", "promotion backfired company", "mistake that cost millions",
-           "heist true story", "hacker simple trick", "genius trick history war"],
+           "heist true story", "hacker true story", "crazy true story history"],
     "es": ["estafa historia real", "el estafador más grande", "error que costó millones",
            "promoción que salió mal", "robo increíble historia real", "truco genial historia guerra"],
 }
 MAX_SEG = 180          # un Short dura hasta 3 minutos
+# 1-ene-2027: la primera pasada trajo trucos caseros («Lobster Hack», origami): no son historias, se descartan
+FUERA = re.compile(r"\b(hacks?|diy|origami|recipe|receta|tutorial|crafts?|makeup|maquillaje|skin|lifehacks?)\b", re.I)
 POR_IDIOMA = 25
 
 
@@ -93,7 +95,7 @@ def datos_de(items: list, idioma: str) -> list[dict]:
         seg = segundos((v.get("contentDetails") or {}).get("duration", ""))
         vistas = int((v.get("statistics") or {}).get("viewCount", 0) or 0)
         titulo = limpio((v.get("snippet") or {}).get("title", ""))
-        if 0 < seg <= MAX_SEG and vistas > 0 and titulo:
+        if 0 < seg <= MAX_SEG and vistas > 0 and titulo and not FUERA.search(titulo):
             out.append({"id": v.get("id", ""), "idioma": idioma, "vistas": vistas, "segundos": seg, "titulo": titulo})
     return out
 
@@ -170,6 +172,8 @@ def probar() -> None:
              {"id": "b", "snippet": {"title": "Largo"}, "statistics": {"viewCount": "9"}, "contentDetails": {"duration": "PT20M"}},
              {"id": "c", "snippet": {"title": "he sold the eiffel tower $"}, "statistics": {"viewCount": "10"},
               "contentDetails": {"duration": "PT40S"}}]
+    items.append({"id": "d", "snippet": {"title": "Lobster Hack"}, "statistics": {"viewCount": "9000000"},
+                  "contentDetails": {"duration": "PT57S"}})
     f = elegir(datos_de(items, "en"))
     assert [x["id"] for x in f] == ["a"], f
     assert resumen(f)[0].startswith("- 1 de 1") and vistas_txt(5_000_000) == "5,0 M" and vistas_txt(42_400) == "42 mil"
