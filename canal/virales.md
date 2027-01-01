@@ -7,35 +7,35 @@ mismo tipo.
 
 ### Inglés
 
-- 133,2 M · 57 s · «Lobster Hack»
-- 104,0 M · 29 s · «I Couldn't Stop Watching This Paper Trick ❤️»
-- 103,2 M · 56 s · «Watermelon Slice Hack! @zackdfilms»
-- 67,1 M · 53 s · «Banana Peeling Hack! @zackdfilms»
-- 62,2 M · 43 s · «Perfectly Dotted Line Hack!»
-- 58,6 M · 57 s · «Origami Bat Hack!»
-- 47,9 M · 59 s · «Apple Swan»
-- 33,1 M · 72 s · «Onion Slice Hack!»
-- 31,8 M · 59 s · «Cycle Modify Hack 🤩🚴‍♀️ #shorts #viral #trending»
-- 26,7 M · 65 s · «Orange Candle Hack! @zackdfilms»
-- 21,1 M · 22 s · «Brown Sugar Hack»
-- 20,6 M · 74 s · «Uno Hack!»
-- 18,2 M · 66 s · «CARD FLIP HACK @zackdfilms»
-- 16,4 M · 25 s · «Vaseline hack for glowing skin 🧴✨»
-- 16,3 M · 19 s · «Stale Bread Hack»
-- 15,2 M · 47 s · «No dough No wrapper No Steam Dumplings🥟»
-- 14,6 M · 61 s · «Clever DIY Tomato Cage Hack 😱 #halloween #diydecor #SpookySeason #crafts #reuse #tipsandtricks»
-- 14,5 M · 75 s · «I Tested The Dollar Origami Hack! 😱 @zackdfilms»
-- 13,6 M · 22 s · «Instant Ramen Hack»
-- 11,4 M · 17 s · «Try this Easy 5 MIN Paper Hack ⭐️ the coolest paper idea»
-- 11,0 M · 67 s · «Origami Crane Hack!»
-- 10,3 M · 17 s · «It actually works 🪄I love this hack 🎀EASY Bandana BOW #diy #bow #hairstyle #shorts #hack»
-- 10,1 M · 49 s · «Origami Balloon Hack!»
+- 31,4 M · 140 s · «5 Things That Really Happened With Desmond Doss🤯 #military #faith»
+- 31,1 M · 59 s · «He Accidentally Solved The Hardest Math Equation In History🤯🔢»
+- 22,8 M · 50 s · «The REAL Jack and Rose 😳🚢⚓️🌊»
+- 18,0 M · 180 s · «Crazy Story 😂 Dave Chappelle»
+- 16,8 M · 52 s · «The REAL Little Mermaid story is CRAZY! 😳🧜🏻‍♀️🔮🌊✨»
+- 14,3 M · 54 s · «The REAL Rapunzel story is crazy! 😳👸🏼🏰🍳🦎»
+- 14,2 M · 113 s · «Lily Lovebraids' Sad Origin Story (from Poppy Playtime Chapter 5) | Music Video»
 - 9,3 M · 68 s · «The Man who Fooled Football Clubs for 20 Years 😳»
-- 8,9 M · 59 s · «DIY Hack From Name Slip #shorts #diy»
+- 8,0 M · 57 s · «This Mistake Cost Me $750,000»
+- 6,6 M · 180 s · «The Heist of the Century（2020）The real case subject personally financed this film.#movie #shorts»
+- 6,6 M · 25 s · «Travel Mistakes That Cost Millions! ✈️»
+- 5,4 M · 41 s · «100K worth ATM robbery went wrong.»
+- 5,3 M · 60 s · «Why Did This Chinese Spy Always Keep the Lights Off? #history #spy #shorts»
+- 4,2 M · 44 s · «😨 The Girl who Hacked Roblox»
+- 4,1 M · 48 s · «Based on a true story #clixfortnite #tapcap #lacyclips»
+- 3,7 M · 25 s · «😨🚨 Roblox Hacker Tubers93 is BACK!»
+- 3,5 M · 39 s · «Ben Affleck explains The Real Story Behind "The Town" 🚔🎭»
+- 3,5 M · 177 s · «🕵️ Real Cyber Crime Case #cyberawareness #onlinesafety #cybercrime #realcase #truestory #shorts»
+- 3,4 M · 57 s · «The Most Loved Hacker In Roblox History😭🙏»
+- 3,4 M · 24 s · «Travel Mistakes That Cost Millions! ✈️ #shorts»
+- 2,6 M · 178 s · «The WEIRDEST Murder Case In History!»
+- 2,3 M · 36 s · «Mistake That Cost NASA $135 Million»
+- 2,3 M · 23 s · «😨👺 Roblox Hacker c00lkidd is BACK!»
+- 2,1 M · 37 s · «This mistake cost them Millions 😱#shorts»
+- 1,9 M · 38 s · «The Crazy Origin Story of Nvidia in a Townhouse - Jensen Huang and Joe Rogan»
 
 En común:
-- 2 de 25 llevan una cifra o una cantidad de dinero en el título.
-- Duración: la mitad dura menos de 57 s (de 17 a 75 s).
+- 12 de 25 llevan una cifra o una cantidad de dinero en el título.
+- Duración: la mitad dura menos de 52 s (de 23 a 180 s).
 
 ### Español
 
