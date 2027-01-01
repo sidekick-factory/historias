@@ -45,7 +45,10 @@ def main():
             if sn.get("title") == nuevo:
                 print(f"{vid}: ya tenía el título bueno"); hechos[vid] = nuevo; continue
             if sn.get("title") != f["antes"]:
-                print(f"{vid}: su título ya no es el roto ({sn.get('title')!r}): lo dejo como está"); continue
+                print(f"{vid}: su título ya no es el roto ({sn.get('title')!r}): lo dejo como está")
+                if valido(sn.get("title") or ""):
+                    hechos[vid] = sn["title"]          # el registro queda igual que YouTube
+                continue
             cuerpo = {"id": vid, "snippet": {"title": nuevo, "description": sn.get("description", ""),
                                              "categoryId": sn.get("categoryId", "24"), "tags": sn.get("tags", []),
                                              "defaultLanguage": sn.get("defaultLanguage") or f["idioma"]}}
