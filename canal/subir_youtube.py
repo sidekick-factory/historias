@@ -85,6 +85,19 @@ def elegido(cuerpo):
     return t[:100].strip()
 
 
+def buen_titulo(titulo, h):
+    """1-ene-2027: nunca se publica un título roto (salieron «Under 60 chars?» y un crédito de sonido): si el elegido no
+    vale, el siguiente propuesto que sí; si ninguno vale, vacío (el video espera a que se elija uno en Studio)."""
+    try:
+        from titulos import valido
+    except ImportError:
+        return titulo
+    for t in [titulo] + list((h or {}).get("titulos") or []):
+        if t and valido(t):
+            return t[:100]
+    return ""
+
+
 def textos_red(cuerpo):
     """Textos por red que deja la vista previa de Studio (comentario <!-- textos-red BASE64 -->). Devuelve los de YouTube o None."""
     m = re.search(r"<!-- textos-red ([A-Za-z0-9+/=]+) -->", cuerpo or "")
@@ -250,6 +263,10 @@ def main():
         tx0 = textos_red(it["body"]) or {}  # 11-dic: sin textos de la vista previa de Studio, se usa el titulo de siempre
         if tx0.get("titulo"):
             titulo = tx0["titulo"][:100]
+        titulo = buen_titulo(titulo, h)
+        if not titulo:
+            print(f"#{n}: ningún título propuesto sirve (parecen instrucciones o créditos); se deja para elegirlo en Studio")
+            continue
         if publico and yt_buffer.get(idioma):
             # 8-dic: «YouTube: Público» en Studio. La API propia (sin auditoría de Google) deja todo bloqueado en privado;
             # Buffer sí está verificado, así que la sube redes_buffer.py en público, a la hora de siempre.
@@ -277,7 +294,7 @@ def main():
             desc = descripcion(txt)
             tx = textos_red(it["body"])  # 8-dic: lo que Stephano revisó en la vista previa de Studio manda
             if tx:
-                titulo = (tx.get("titulo") or titulo)[:100]
+                titulo = buen_titulo((tx.get("titulo") or titulo)[:100], h) or titulo
                 desc = (tx.get("texto") or desc)[:4900]
             vid = subir(idioma, tmp / "v.mp4", titulo, desc)
         except Exception as e:
