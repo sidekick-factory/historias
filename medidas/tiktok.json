@@ -1,15 +1,15 @@
 {
- "fecha": "2026-12-31",
+ "fecha": "2027-01-01",
  "cuentas": {
   "sidekickdaily7": {
-   "seguidores": 78,
-   "megusta": 865,
-   "videos": 102
+   "seguidores": 77,
+   "megusta": 899,
+   "videos": 103
   },
   "sidekickdiario": {
    "seguidores": 2,
-   "megusta": 811,
-   "videos": 197
+   "megusta": 839,
+   "videos": 202
   }
  }
 }
