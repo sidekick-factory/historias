@@ -1,0 +1,30 @@
+name: Arreglar titulos rotos
+# 1-ene-2027: pone en YouTube los títulos de canal/titulos-arreglo.json a los Shorts que salieron con un título roto
+# («Under 60 chars?», un crédito de sonido). Solo a mano (Run workflow). No usa a Claude ni gasta el plan.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: arreglar-titulos
+  cancel-in-progress: false
+jobs:
+  arreglar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_ES: ${{ secrets.YT_REFRESH_ES }}
+      YT_REFRESH_EN: ${{ secrets.YT_REFRESH_EN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cambiar los titulos
+        run: python3 canal/arreglar_titulos.py
+      - name: Guardar en el registro
+        if: always()
+        run: |
+          git config user.name "fabrica-bot"; git config user.email "fabrica-bot"
+          git add canal/subidas.jsonl
+          git commit -q -m "Titulos arreglados en el registro" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
